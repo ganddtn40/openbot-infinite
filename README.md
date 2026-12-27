@@ -1,0 +1,110 @@
+<h1 align="center">
+  <img src="build/icon-production.png" alt="Openbot Infinite" width="168">
+  <br>
+  Openbot Infinite
+</h1>
+
+<p align="center">
+  <strong>Your AI workspace, with OpenCode Infinite built in.</strong><br>
+  Run agents, manage providers and keep work moving in one local-first Windows desktop app.
+</p>
+
+<p align="center">
+  <a href="https://github.com/ganddtn40/openbot-infinite/releases/latest"><strong>Download</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://openbot-infinite-feedback.vercel.app/">Report a bug or send feedback</a>
+</p>
+
+> [!NOTE]
+> Openbot Infinite works on your computer with your user account. By default an agent has full access:
+> it can change files, run commands and use the network. Open **Permissions** in the agent settings to
+> limit an agent to **Workspace only** or **Ask first**.
+
+## What works
+
+- **OpenCode Infinite built in**: the Infinite engine runs from a bundled sidecar with a loopback control
+  API. You do not need to install or open the OpenCode Infinite desktop app.
+- **Infinite bar**: one row aligned with the chat box. Switch engine mode (Auto, Direct, More), see
+  engine status and the active IP, then use Change IP, Fix connection, Auto-rotate, Auto JB, Settings
+  and the live token counter.
+- **Infinite panel**: Agents, Providers and Status sections. Auto JB limits, provider assignment and
+  session status load without hanging.
+- **Auto JB**: continues work at a free-tier limit and moves to the next available session.
+- **IP rotation**: change the exit IP on demand, on a schedule or on a limit. Fix connection
+  reconnects the engine.
+- **Marketplace**: browse and install agents and skills.
+- **Agents and channels**: agents, channels, threads, routines, workflows, per-agent model, reasoning
+  and panel settings, and shared channel chats with delegation and stop, resume and reassign controls.
+- **Embedded browser and Computer Use**: a persistent browser agents can open, inspect and control,
+  plus optional screen control on Windows through the bundled driver.
+- **Local-first workspace**: workspaces, conversations, attachments, settings and browser data stay
+  on this computer. Providers, visited pages and installed plugins use the network.
+- **Languages**: English, Bahasa Indonesia, Arabic, German, Spanish, French, Hebrew, Italian,
+  Japanese, Korean, Dutch, Polish, Portuguese, Russian, Thai, Turkish and Chinese.
+
+## Install
+
+Openbot Infinite supports Windows 10 or newer on x64 systems.
+
+1. Open [Releases](https://github.com/ganddtn40/openbot-infinite/releases/latest).
+2. Download `Openbot-Infinite-0.0.1-Setup.exe` to install the app, or
+   `Openbot-Infinite-0.0.1-Portable.exe` to run it without installation.
+3. Start **Openbot Infinite**.
+
+The installer and the app use the Openbot Infinite icon.
+
+## Build from source
+
+Requirements: Windows x64, [Bun](https://bun.sh) 1.4 or newer and Node.js 22 or newer.
+
+```powershell
+bun install --frozen-lockfile
+bun run dev
+```
+
+To make the installer:
+
+```powershell
+bun run build
+bun x electron-builder --win nsis --x64 --publish never
+```
+
+To make the portable executable:
+
+```powershell
+bun run build
+bun x electron-builder --win portable --x64 --publish never
+```
+
+The output is in `dist/`.
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `src/main` | Electron main process, windows, IPC handlers and provider runtimes |
+| `src/preload` | Preload bridges for the renderer and embedded pages |
+| `src/renderer` | SolidJS desktop interface, including the Infinite bar and panel |
+| `src/backend` | Local database, migrations and agent data services |
+| `packages/` | Shared contracts, UI components, i18n catalogs, logging and Team client |
+| `resources/` | Skills, plugin catalog, agent imports, CLI runtime and the Infinite sidecar |
+| `infinite-sidecar`, `infinite-plugin` | Sources for the bundled OpenCode Infinite engine |
+| `build/` | Icons, installer configuration and packaged runtime files |
+| `scripts/` | Development, build and verification scripts |
+
+## Privacy
+
+Openbot Infinite keeps workspace data on your computer. See [PRIVACY.md](PRIVACY.md) for what is stored
+and what can leave the computer.
+
+## Credits
+
+- **Creator**: Lune
+- **Maintainer**: [ganddtn40](https://github.com/ganddtn40)
+- **Discord**: [ganddtn40](https://discord.com/users/1548011913173270569)
+
+Thanks to all [contributors](https://github.com/ganddtn40/openbot-infinite/graphs/contributors).
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE). See [NOTICE](NOTICE) for third-party components.
