@@ -1,0 +1,33 @@
+.openbot-mascot {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--openbot-radius-logo);
+  isolation: isolate;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.openbot-mascot-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.openbot-mascot-image[data-theme="light"] {
+  display: none;
+}
+
+:root[data-openbot-color-scheme="light"] .openbot-mascot-image[data-theme="dark"] {
+  display: none;
+}
+
+:root[data-openbot-color-scheme="light"] .openbot-mascot-image[data-theme="light"] {
+  display: block;
+}

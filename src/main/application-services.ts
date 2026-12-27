@@ -655,6 +655,7 @@ import {
 import { THEME_PALETTE_DIRECTORY } from "./theme-palette-files";
 import { THREE_LIBRARY_FILE } from "./three-game-library";
 import { TraceFile } from "./trace-file";
+import { resolveUpdateFeedConfig } from "./update-feed";
 import {
   macShipItDirectory,
   readNotInstalledUpdate,
@@ -6073,6 +6074,8 @@ export async function createApplicationServices({
   voiceServer.on("settings", forwardVoiceServerSettings);
   const currentVersion = app.getVersion();
   const updateMetadataAvailable = app.isPackaged && existsSync(join(process.resourcesPath, "app-update.yml"));
+  const githubReleaseUpdates =
+    app.isPackaged && process.platform === "win32" && resolveUpdateFeedConfig(app.getPath("userData")) === null;
   const packagedLinux = process.platform === "linux" && app.isPackaged;
   const containerInstaller = packagedLinux && installationMode === "container" && existsSync(CONTAINER_UPDATE_TRIGGER);
   const selfManaged = installationMode === "self" && serverModeEnvironment !== null;
@@ -6083,7 +6086,8 @@ export async function createApplicationServices({
     !localServerChild &&
     app.isPackaged &&
     !isNixStoreInstall() &&
-    (hostedInstaller || (supportsInstalledUpdates(process.platform) && updateMetadataAvailable)) &&
+    (hostedInstaller ||
+      (supportsInstalledUpdates(process.platform) && (updateMetadataAvailable || githubReleaseUpdates))) &&
     isValidSemver(currentVersion);
   if (app.isPackaged && updateMetadataAvailable && !isValidSemver(currentVersion)) {
     logger.warn(`OpenBot updates are disabled because the application version is not valid SemVer: ${currentVersion}`);
@@ -6099,7 +6103,7 @@ export async function createApplicationServices({
       ...(containerInstaller ? { paths: CONTAINER_UPDATE_PATHS } : {}),
     });
   } else if (updatesEnabled) {
-    const realAdapter = await loadElectronUpdater(app.getPath("userData"));
+    const realAdapter = await loadElectronUpdater(app.getPath("userData"), currentVersion);
     if (realAdapter) {
       updateAdapter = realAdapter;
       updaterCacheDirectory = electronUpdaterCacheDirectory();

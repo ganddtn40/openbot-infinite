@@ -432,13 +432,6 @@
   transform-origin: 50% 100%;
 }
 
-.global-search-plush[data-gaze="follow"] .ui-plush-eyes {
-  animation: none;
-  translate: calc(var(--global-search-gaze-x) * var(--ui-plush-size) * 0.07)
-    calc(var(--global-search-gaze-y) * var(--ui-plush-size) * 0.05);
-  transition: translate var(--openbot-duration-fast) var(--openbot-ease-out);
-}
-
 @keyframes global-search-fade-in {
   from {
     opacity: 0;

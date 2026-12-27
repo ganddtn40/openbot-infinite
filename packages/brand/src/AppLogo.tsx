@@ -1,5 +1,5 @@
 import { createEffect, createSignal, flush, onCleanup } from "solid-js";
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "./app-logo-shape";
+import { Mascot } from "./Mascot";
 
 export type AppLogoAnimation = "none" | "blink" | "look-around";
 export type AppLogoVariant = "production" | "dev" | "preview";
@@ -12,8 +12,6 @@ export interface AppLogoProps {
   class?: string;
 }
 
-const EYE_RANGE = { x: 2.4, y: 1.8 };
-const AREA_EYE_RANGE = { x: 9, y: 7 };
 const BLINK_PERIOD = 4_800;
 const BLINK_DURATION = 192;
 const FIRST_BLINK_DELAY = 2_112;
@@ -26,44 +24,11 @@ export function AppLogo(props: AppLogoProps) {
   const animation = () => props.animation ?? "none";
   let clickReactionTimer: number | undefined;
   let easterEggTimer: number | undefined;
-  let logoElement: SVGSVGElement | undefined;
+  let logoElement: HTMLSpanElement | HTMLButtonElement | undefined;
   let rapidClicks: number[] = [];
 
   function shouldReduceMotion(): boolean {
     return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-  }
-
-  function setEyePosition(x: number, y: number): void {
-    const range = props.pointerArea ? AREA_EYE_RANGE : EYE_RANGE;
-    logoElement?.style.setProperty("--app-logo-eye-x", `${x * range.x}%`);
-    logoElement?.style.setProperty("--app-logo-eye-y", `${y * range.y}%`);
-  }
-
-  function resetEyePosition(): void {
-    setEyePosition(0, 0);
-  }
-
-  function lookAt(event: PointerEvent, area: Element): void {
-    if (!props.interactive || shouldReduceMotion()) return;
-    if (event.pointerType && event.pointerType !== "mouse") return;
-    const logo = logoElement?.getBoundingClientRect();
-    if (!logo) return;
-    const bounds = area.getBoundingClientRect();
-    const centerX = logo.left + logo.width / 2;
-    const centerY = logo.top + logo.height / 2;
-    const reachX = Math.max(centerX - bounds.left, bounds.right - centerX);
-    const reachY = Math.max(centerY - bounds.top, bounds.bottom - centerY);
-    const x = Math.max(-1, Math.min(1, (event.clientX - centerX) / reachX));
-    const y = Math.max(-1, Math.min(1, (event.clientY - centerY) / reachY));
-    setEyePosition(x, y);
-  }
-
-  function handlePointerMove(event: PointerEvent): void {
-    if (!props.pointerArea && logoElement) lookAt(event, logoElement);
-  }
-
-  function handlePointerLeave(): void {
-    if (!props.pointerArea) resetEyePosition();
   }
 
   function triggerClickReaction(): void {
@@ -104,19 +69,12 @@ export function AppLogo(props: AppLogoProps) {
     () => props.pointerArea,
     (area) => {
       if (!area) return;
-      const handleAreaPointerMove = (event: PointerEvent) => lookAt(event, area);
       const handleAreaClick = (event: MouseEvent) => {
         if (event.target instanceof Node && logoElement?.contains(event.target)) return;
         handleClick();
       };
-      area.addEventListener("pointermove", handleAreaPointerMove);
-      area.addEventListener("pointerleave", resetEyePosition);
       area.addEventListener("click", handleAreaClick);
-      return () => {
-        area.removeEventListener("pointermove", handleAreaPointerMove);
-        area.removeEventListener("pointerleave", resetEyePosition);
-        area.removeEventListener("click", handleAreaClick);
-      };
+      return () => area.removeEventListener("click", handleAreaClick);
     },
   );
 
@@ -149,39 +107,37 @@ export function AppLogo(props: AppLogoProps) {
     globalThis.clearTimeout(easterEggTimer);
   });
 
+  if (!props.interactive) {
+    return (
+      <span
+        ref={(element) => (logoElement = element)}
+        class={className()}
+        data-animation={animation()}
+        data-blink={blinking() ? "" : undefined}
+        data-variant={props.variant}
+        aria-hidden="true"
+      >
+        <Mascot class="app-logo-mascot" />
+      </span>
+    );
+  }
+
   return (
-    <svg
+    <button
+      type="button"
       ref={(element) => (logoElement = element)}
       class={className()}
       data-animation={animation()}
       data-blink={blinking() ? "" : undefined}
-      data-click-reaction={clickReaction() ? "wink" : undefined}
+      data-click-reaction={clickReaction() ? "bounce" : undefined}
       data-easter-egg={easterEgg() ? "party" : undefined}
-      data-interactive={props.interactive ? "true" : undefined}
+      data-interactive="true"
       data-variant={props.variant}
-      viewBox={`0 0 ${APP_LOGO_SIZE} ${APP_LOGO_SIZE}`}
-      aria-hidden={props.interactive ? undefined : "true"}
-      aria-label={props.interactive ? "Animate OpenBot logo" : undefined}
-      role={props.interactive ? "button" : undefined}
-      tabindex={props.interactive ? 0 : undefined}
+      aria-label="Animate Openbot Infinite logo"
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      onPointerLeave={handlePointerLeave}
-      onPointerMove={handlePointerMove}
     >
-      <rect
-        class="app-logo-background"
-        width={APP_LOGO_SIZE}
-        height={APP_LOGO_SIZE}
-        rx={APP_LOGO_CORNER}
-        ry={APP_LOGO_CORNER}
-      />
-      <g class="app-logo-eye-motion">
-        <polyline class="app-logo-eye app-logo-eye-left" points={APP_LOGO_EYE_POINTS.left} />
-      </g>
-      <g class="app-logo-eye-motion">
-        <polyline class="app-logo-eye app-logo-eye-right" points={APP_LOGO_EYE_POINTS.right} />
-      </g>
-    </svg>
+      <Mascot class="app-logo-mascot" />
+    </button>
   );
 }

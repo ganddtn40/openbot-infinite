@@ -39,11 +39,11 @@ export function GlobalSearchPlush(props: { input: () => HTMLInputElement | undef
   function lookForResult(): void {
     waiting = false;
     setGaze(null);
-    const eyes = root?.querySelector(".ui-plush-eyes");
-    if (!root || !eyes || typeof root.animate !== "function") return;
+    const face = root?.querySelector(".ui-plush-body");
+    if (!root || !face || typeof root.animate !== "function") return;
     stopAnimations();
     animations = [
-      eyes.animate(
+      face.animate(
         [
           { translate: "0 0" },
           { translate: `${-LOOK_PX}px 0`, offset: 0.2 },

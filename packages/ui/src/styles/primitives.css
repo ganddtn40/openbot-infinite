@@ -2088,20 +2088,13 @@ html.ui-textarea-resizing {
 }
 
 .ui-plush-mascot {
-  --ui-plush-look: calc(var(--ui-plush-size) * 0.035);
   position: relative;
   display: block;
   width: var(--ui-plush-size);
   flex: 0 0 auto;
 }
 
-.ui-plush-body {
-  position: relative;
-  display: block;
-  transform-origin: 50% 100%;
-}
-
-.ui-plush-body-image,
+.ui-plush-body,
 .ui-plush-ball {
   display: block;
   width: 100%;
@@ -2110,28 +2103,9 @@ html.ui-textarea-resizing {
   -webkit-user-drag: none;
 }
 
-.ui-plush-eyes,
-.ui-plush-eye {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  max-width: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-.ui-plush-eye {
-  transform-origin: 35.6% 48.1%;
-  transition: scale var(--openbot-duration-overlay) var(--openbot-ease-out);
-}
-
-.ui-plush-eye[data-side="right"] {
-  transform-origin: 64.4% 48.1%;
-}
-
-.ui-plush-mascot[data-face="wide"] .ui-plush-eye {
-  scale: 1.18;
+.ui-plush-body {
+  position: relative;
+  transform-origin: 50% 100%;
 }
 
 .ui-plush-balls {
@@ -2158,28 +2132,8 @@ html.ui-textarea-resizing {
     animation: ui-plush-breathe 3.2s ease-in-out 600ms infinite;
   }
 
-  .ui-plush-eye {
-    animation: ui-plush-blink 5.2s ease-in-out 1.8s infinite;
-  }
-
-  .ui-plush-eyes {
-    animation: ui-plush-look 6s ease-in-out 2.2s infinite;
-  }
-
-  .ui-plush-mascot[data-face="wink"] .ui-plush-eye[data-side="left"] {
-    animation: ui-plush-wink 600ms var(--openbot-ease-out);
-  }
-
-  .ui-plush-mascot[data-face="happy"] .ui-plush-eye {
-    animation: ui-plush-squint 220ms var(--openbot-ease-out) forwards;
-  }
-
   .ui-plush-loader > .ui-plush-mascot {
     animation: ui-plush-pop-in 520ms var(--openbot-ease-out) both;
-  }
-
-  .ui-plush-loader .ui-plush-eyes {
-    animation: ui-plush-follow 1.2s ease-in-out 700ms infinite;
   }
 
   .ui-plush-ball {
@@ -2214,68 +2168,6 @@ html.ui-textarea-resizing {
   }
 }
 
-@keyframes ui-plush-blink {
-  0%,
-  93%,
-  100% {
-    transform: scaleY(1);
-  }
-  96% {
-    transform: scaleY(0.1);
-  }
-}
-
-@keyframes ui-plush-wink {
-  0%,
-  100% {
-    transform: scaleY(1);
-  }
-  30%,
-  60% {
-    transform: scaleY(0.1);
-  }
-}
-
-@keyframes ui-plush-squint {
-  to {
-    transform: translateY(-1.5%) scaleY(0.35);
-  }
-}
-
-@keyframes ui-plush-look {
-  0%,
-  28%,
-  86%,
-  100% {
-    transform: translate(0, 0);
-  }
-  34%,
-  50% {
-    transform: translate(calc(var(--ui-plush-look) * -1), calc(var(--ui-plush-look) * 0.2));
-  }
-  58%,
-  78% {
-    transform: translate(var(--ui-plush-look), calc(var(--ui-plush-look) * -0.3));
-  }
-}
-
-@keyframes ui-plush-follow {
-  0%,
-  18% {
-    transform: translate(calc(var(--ui-plush-look) * -0.9), calc(var(--ui-plush-look) * 0.6));
-  }
-  32% {
-    transform: translate(0, calc(var(--ui-plush-look) * 0.6));
-  }
-  46%,
-  70% {
-    transform: translate(calc(var(--ui-plush-look) * 0.9), calc(var(--ui-plush-look) * 0.6));
-  }
-  100% {
-    transform: translate(calc(var(--ui-plush-look) * -0.9), calc(var(--ui-plush-look) * 0.6));
-  }
-}
-
 @keyframes ui-plush-ball-bounce {
   0%,
   60%,
@@ -2292,7 +2184,6 @@ html.ui-textarea-resizing {
     transform: translateY(0) scale(1);
   }
 }
-
 .ui-skeleton {
   min-height: var(--openbot-leading-md);
   border-radius: var(--openbot-radius-sm);

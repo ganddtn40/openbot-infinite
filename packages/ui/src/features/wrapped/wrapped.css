@@ -2035,8 +2035,7 @@ aside.sidebar:hover .wrapped-promo,
   animation-play-state: running, var(--wrapped-promo-play);
 }
 
-.wrapped-promo-plush .ui-plush-body,
-.wrapped-promo-plush .ui-plush-eyes {
+.wrapped-promo-plush .ui-plush-body {
   animation-play-state: var(--wrapped-promo-play);
 }
 

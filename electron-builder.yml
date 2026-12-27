@@ -6,7 +6,7 @@ protocols:
     schemes:
       - openbot
 asar: true
-artifactName: ${productName}-${version}-${arch}.${ext}
+artifactName: Openbot-Infinite-${version}-${arch}.${ext}
 electronUpdaterCompatibility: ">=2.16"
 electronFuses:
   resetAdHocDarwinSignature: true
@@ -162,6 +162,9 @@ win:
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
+  artifactName: Openbot-Infinite-${version}-Setup.${ext}
+portable:
+  artifactName: Openbot-Infinite-${version}-Portable.${ext}
 linux:
   category: Development
   icon: build/icon-production.png

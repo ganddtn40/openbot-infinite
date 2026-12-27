@@ -4,6 +4,7 @@
 @import "@openbot/brand/tokens.css";
 @import "@openbot/brand/tokens-light.css";
 @import "@openbot/brand/logo.css";
+@import "@openbot/brand/mascot.css";
 @import "@openbot/ui/styles.css";
 @import "@openbot/ui/features/account/otp-input.css";
 @import "./styles/transitions.css";

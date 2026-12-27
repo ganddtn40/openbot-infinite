@@ -12,13 +12,14 @@ import type {
   UpdateStatus,
 } from "@openbot/contracts/ipc";
 import { isUpdateBusyPhase } from "@openbot/contracts/ipc";
-import { isNewerRelease } from "@openbot/contracts/release-version";
+import { isNewerRelease, isValidSemver } from "@openbot/contracts/release-version";
 import { sourceText } from "@openbot/i18n/source";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
 import { Cause, Deferred, Effect, Exit, Fiber, Result, Schema, Scope, Semaphore } from "effect";
 import type { AppImageUpdater, ProgressInfo, UpdateInfo } from "electron-updater";
 import type { HostUpdateState } from "../../packages/contracts/src/host-manager";
 import { causeHelpers } from "../backend/effect-boundary";
+import { createGithubReleaseUpdater } from "./github-update-adapter";
 import { retargetAppImageLauncher } from "./linux-appimage-launcher";
 import { startOutsideOwnMount } from "./linux-appimage-relaunch";
 import { resolveUpdateFeedConfig } from "./update-feed";
@@ -106,7 +107,21 @@ function applyUpdateFeed(
   }
 }
 
-export async function loadElectronUpdater(userDataDir?: string): Promise<UpdateAdapter | null> {
+export async function loadElectronUpdater(
+  userDataDir?: string,
+  currentVersion?: string,
+): Promise<UpdateAdapter | null> {
+  if (
+    process.platform === "win32" &&
+    currentVersion &&
+    isValidSemver(currentVersion) &&
+    resolveUpdateFeedConfig(userDataDir) === null
+  ) {
+    return createGithubReleaseUpdater({
+      currentVersion,
+      cacheDirectory: electronUpdaterCacheDirectory(),
+    });
+  }
   try {
     const updaterModule = await import("electron-updater");
     const adapter = updaterModule.autoUpdater ?? updaterModule.default?.autoUpdater ?? updaterModule.default;

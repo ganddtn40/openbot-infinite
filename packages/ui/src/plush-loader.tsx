@@ -1,25 +1,24 @@
+import { Mascot, type MascotExpression } from "@openbot/brand";
 import { For } from "solid-js";
 import ballLilac from "./assets/plush/ball-lilac.webp";
 import ballMint from "./assets/plush/ball-mint.webp";
 import ballPink from "./assets/plush/ball-pink.webp";
-import bodyLilac from "./assets/plush/body-lilac.webp";
-import eyeLeft from "./assets/plush/eye-left.webp";
-import eyeRight from "./assets/plush/eye-right.webp";
 
 export type PlushMascotFace = "idle" | "wide" | "wink" | "happy";
 
 const BALLS = [ballLilac, ballMint, ballPink];
 
+const FACE_EXPRESSION: Readonly<Record<PlushMascotFace, MascotExpression>> = {
+  idle: "neutral",
+  wide: "surprised",
+  wink: "mischievous",
+  happy: "sparkle",
+};
+
 export function PlushMascot(props: { face?: PlushMascotFace }) {
   return (
     <span class="ui-plush-mascot" data-face={props.face ?? "idle"} aria-hidden="true">
-      <span class="ui-plush-body">
-        <img class="ui-plush-body-image" src={bodyLilac} alt="" draggable={false} />
-        <span class="ui-plush-eyes">
-          <img class="ui-plush-eye" data-side="left" src={eyeLeft} alt="" draggable={false} />
-          <img class="ui-plush-eye" data-side="right" src={eyeRight} alt="" draggable={false} />
-        </span>
-      </span>
+      <Mascot class="ui-plush-body" expression={FACE_EXPRESSION[props.face ?? "idle"]} />
     </span>
   );
 }
