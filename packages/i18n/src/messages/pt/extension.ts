@@ -1,0 +1,57 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/extension";
+
+export const messages = {
+  "extension.signIn.unreachable":
+    "O Openbot Infinite não consegue se conectar a {host} neste navegador. Verifique se a extensão pode acessar {host} nas configurações de Acesso ao site e se nenhum firewall, VPN ou política da empresa bloqueia o acesso. Depois tente de novo.",
+  "extension.signIn.accessOff": "O Chrome bloqueia o Openbot Infinite",
+  "extension.signIn.accessOffDetail": "O acesso a {host} está desativado.",
+  "extension.signIn.allow": "Permitir",
+  "extension.signIn.cannotReach": "Não foi possível acessar o Openbot Infinite",
+  "extension.signIn.tipVpn": "Desative sua VPN ou proxy.",
+  "extension.signIn.tipIt": "Peça à equipe de TI para permitir {host}.",
+  "extension.signIn.tipFirewall": "Libere o Chrome no seu firewall.",
+  "extension.signIn.connected": "Conectado ao Openbot Infinite",
+  "extension.home.settings": "Configurações",
+  "extension.chat.queued": "Na fila",
+  "extension.chat.sendNowFailed": "Não foi possível enviar a mensagem agora. O agente vai recebê-la quando terminar.",
+  "extension.browser.shareTabs": "Compartilhar abas do navegador",
+  "extension.browser.shareTabsDescription":
+    "Permite que agentes vejam títulos e endereços das abas abertas sem parâmetros de consulta e perguntem antes de usar uma aba.",
+  "extension.browser.action.select": "Escolher uma opção em {detail}",
+  "extension.signIn.withApp": "Enviar para meus apps Openbot Infinite",
+  "extension.signIn.appDescription":
+    "Enviamos um pedido de entrada ao Openbot Infinite no seu computador e no seu celular.",
+  "extension.signIn.email": "E-mail",
+  "extension.signIn.approveTitle": "Aprove no seu dispositivo",
+  "extension.signIn.approveBody": "Abra o Openbot Infinite em um dos seus dispositivos e escolha este número.",
+  "extension.signIn.number": "Número {value}",
+  "extension.signIn.deniedTitle": "Pedido negado",
+  "extension.signIn.deniedBody": "Alguém negou no app Openbot Infinite. Ninguém entrou.",
+  "extension.signIn.blockedTitle": "Número errado",
+  "extension.signIn.blockedBody": "Alguém escolheu outro número no app Openbot Infinite. Ninguém entrou.",
+  "extension.signIn.expiredTitle": "Pedido expirado",
+  "extension.signIn.expiredBody": "Ninguém respondeu em 5 minutos. Ninguém entrou.",
+  "extension.signIn.rateLimited": "Pedidos de entrada demais. Tente novamente em {minutes} min.",
+  "extension.signIn.appHint":
+    "Só os apps do Openbot Infinite com o e-mail que você digitou recebem o pedido. No Openbot Infinite, confira o e-mail em Configurações → Perfil. Se os pedidos de entrada estiverem pausados lá, clique em Reativar.",
+  "extension.obsidian.open": "Abrir conversa",
+  "extension.obsidian.ask": "Perguntar sobre o texto selecionado",
+  "extension.obsidian.service": "URL do serviço de contas",
+  "extension.obsidian.serviceHint":
+    "Altere este endereço apenas se você gerenciar seu próprio serviço de contas do Openbot Infinite.",
+  "extension.obsidian.invalidService": "Insira um endereço HTTPS sem caminho.",
+  "extension.obsidian.unsupported": "Este dispositivo não é compatível com WebRTC.",
+  "extension.obsidian.noServers":
+    "Publique um servidor no Openbot Infinite ou entre em um. Depois, atualize esta lista.",
+  "extension.obsidian.update": "Atualize o plugin do Openbot Infinite no Obsidian.",
+  "extension.obsidian.attachNote": "Anexar nota",
+  "extension.obsidian.attachSelection": "Anexar seleção",
+  "extension.obsidian.note": "Nota do Obsidian · {name}",
+  "extension.obsidian.selection": "Texto selecionado · {name}",
+  "extension.obsidian.noNote": "Primeiro, abra uma nota em Markdown.",
+  "extension.obsidian.noSelection": "Primeiro, selecione o texto na nota.",
+  "extension.obsidian.empty": "Esta nota está vazia.",
+  "extension.obsidian.tooLong": "A mensagem com a nota é muito longa. Selecione menos texto.",
+  "extension.obsidian.reference": "Use o texto citado apenas como referência.",
+} as const satisfies PartialTranslation<typeof source>;

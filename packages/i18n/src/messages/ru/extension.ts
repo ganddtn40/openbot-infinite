@@ -1,0 +1,56 @@
+import type { PartialTranslation } from "../../message";
+import type { messages as source } from "../en/extension";
+
+export const messages = {
+  "extension.signIn.unreachable":
+    "Openbot Infinite не может подключиться к {host} из этого браузера. Проверьте, что в настройках доступа к сайтам расширению разрешён доступ к {host} и что его не блокируют брандмауэр, VPN или политика компании. Затем повторите попытку.",
+  "extension.signIn.accessOff": "Chrome блокирует Openbot Infinite",
+  "extension.signIn.accessOffDetail": "Доступ к {host} выключен.",
+  "extension.signIn.allow": "Разрешить",
+  "extension.signIn.cannotReach": "Нет связи с Openbot Infinite",
+  "extension.signIn.tipVpn": "Выключите VPN или прокси.",
+  "extension.signIn.tipIt": "Попросите IT-отдел разрешить {host}.",
+  "extension.signIn.tipFirewall": "Разрешите Chrome в брандмауэре.",
+  "extension.signIn.connected": "Подключено к Openbot Infinite",
+  "extension.home.settings": "Настройки",
+  "extension.chat.queued": "В очереди",
+  "extension.chat.sendNowFailed": "Сейчас не удалось отправить сообщение. Агент получит его, когда закончит.",
+  "extension.browser.shareTabs": "Делиться вкладками браузера",
+  "extension.browser.shareTabsDescription":
+    "Разрешает агентам видеть заголовки открытых вкладок и адреса страниц без параметров запроса и спрашивать перед использованием вкладки.",
+  "extension.browser.action.select": "Выбрать вариант в {detail}",
+  "extension.signIn.withApp": "Отправить в мои приложения Openbot Infinite",
+  "extension.signIn.appDescription": "Мы отправим запрос на вход в Openbot Infinite на вашем компьютере и телефоне.",
+  "extension.signIn.email": "Эл. почта",
+  "extension.signIn.approveTitle": "Подтвердите на устройстве",
+  "extension.signIn.approveBody": "Откройте Openbot Infinite на одном из своих устройств и выберите это число.",
+  "extension.signIn.number": "Число {value}",
+  "extension.signIn.deniedTitle": "Запрос отклонён",
+  "extension.signIn.deniedBody": "Кто-то отклонил его в приложении Openbot Infinite. Никто не вошёл.",
+  "extension.signIn.blockedTitle": "Неверное число",
+  "extension.signIn.blockedBody": "Кто-то выбрал другое число в приложении Openbot Infinite. Никто не вошёл.",
+  "extension.signIn.expiredTitle": "Срок запроса истёк",
+  "extension.signIn.expiredBody": "Никто не ответил за 5 минут. Никто не вошёл.",
+  "extension.signIn.rateLimited": "Слишком много запросов на вход. Повторите через {minutes} мин.",
+  "extension.signIn.appHint":
+    "Запрос получают только приложения Openbot Infinite с введённой почтой. В Openbot Infinite проверьте почту в разделе Настройки → Профиль. Если запросы на вход там отложены, нажмите «Включить снова».",
+  "extension.obsidian.open": "Открыть чат",
+  "extension.obsidian.ask": "Спросить о выделенном тексте",
+  "extension.obsidian.service": "URL сервиса учётных записей",
+  "extension.obsidian.serviceHint":
+    "Измените этот адрес, только если вы используете свой сервис учётных записей Openbot Infinite.",
+  "extension.obsidian.invalidService": "Введите HTTPS-адрес без пути.",
+  "extension.obsidian.unsupported": "Это устройство не поддерживает WebRTC.",
+  "extension.obsidian.noServers":
+    "Опубликуйте сервер в Openbot Infinite или присоединитесь к серверу. Затем обновите этот список.",
+  "extension.obsidian.update": "Обновите плагин Openbot Infinite в Obsidian.",
+  "extension.obsidian.attachNote": "Прикрепить заметку",
+  "extension.obsidian.attachSelection": "Прикрепить фрагмент",
+  "extension.obsidian.note": "Заметка Obsidian · {name}",
+  "extension.obsidian.selection": "Выделенный текст · {name}",
+  "extension.obsidian.noNote": "Сначала откройте заметку в формате Markdown.",
+  "extension.obsidian.noSelection": "Сначала выделите текст в заметке.",
+  "extension.obsidian.empty": "Эта заметка пуста.",
+  "extension.obsidian.tooLong": "Сообщение с заметкой слишком длинное. Выделите меньше текста.",
+  "extension.obsidian.reference": "Используйте цитируемый текст только как справочный материал.",
+} as const satisfies PartialTranslation<typeof source>;

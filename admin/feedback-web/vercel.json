@@ -1,0 +1,6 @@
+{
+  "rewrites": [{ "source": "/feedback", "destination": "/" }],
+  "functions": {
+    "api/feedback.js": { "maxDuration": 10 }
+  }
+}

@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Openbot Infinite feedback</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #121212; color: #f2f2f2; font-family: Inter, system-ui, sans-serif; font-size: 14px; }
+  a { color: #c4a5ff; } a:hover { color: #dcc9ff; }
+  [hidden] { display: none !important; }
+  input::placeholder, textarea::placeholder { color: #77727f; }
+  input, textarea { outline: none; }
+  button:focus-visible, a:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+  .rise { animation: rise .6s cubic-bezier(.2,.8,.2,1) backwards; }
+  .box { position: relative; transition: border-color .3s, background .3s; }
+  .box::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: -1px; height: 2px; background: linear-gradient(90deg, transparent, #a78bfa, transparent); transform: scaleX(0); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .box:focus-within { border-color: #4a3d68; background: #1f1d25; }
+  .box:focus-within::after { transform: scaleX(1); }
+  .pill { transition: transform .4s cubic-bezier(.3,1.3,.5,1); }
+  .tab { transition: color .3s; }
+  .shakeA { animation: shakeA .4s; } .shakeB { animation: shakeB .4s; }
+  .send svg { transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .send:hover svg { transform: translate(3px, -3px); }
+  .send:active { transform: scale(.97); }
+  .send:disabled { opacity: .6; cursor: default; }
+  .tuck { animation: tuck .5s cubic-bezier(.5,0,.7,.4) forwards; pointer-events: none; }
+  .fly { animation: fly 1.5s cubic-bezier(.5,0,.3,1) forwards; }
+  .paper { animation: paper .6s .1s cubic-bezier(.4,0,.2,1) forwards; }
+  .flap { transform-origin: 60px 24px; animation: flap .3s .65s ease-in-out backwards; }
+  .draw { stroke-dasharray: 40; animation: draw .6s .25s ease-out backwards; }
+  .halo { animation: halo 1s .2s ease-out forwards; opacity: 0; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes shakeA { 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }
+  @keyframes shakeB { 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }
+  @keyframes tuck { to { opacity: 0; transform: translateY(40px) scale(.7); } }
+  @keyframes fly { 0% { opacity: 0; transform: translateY(20px); } 12%,68% { opacity: 1; transform: none; } 78% { transform: translate(-18px,8px) rotate(-6deg); } 100% { opacity: 0; transform: translate(260px,-240px) rotate(14deg) scale(.5); } }
+  @keyframes paper { from { transform: translateY(-34px); } to { transform: translateY(10px); } }
+  @keyframes flap { from { transform: scaleY(-1); } }
+  @keyframes draw { from { stroke-dashoffset: 40; } }
+  @keyframes halo { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(2.2); } }
+  #bot * { transform-box: fill-box; transform-origin: center; }
+  .float { animation: float 3.2s ease-in-out infinite; }
+  .hopA { animation: hopA .7s cubic-bezier(.3,1.4,.5,1); } .hopB { animation: hopB .7s cubic-bezier(.3,1.4,.5,1); }
+  .typing { animation: nod .7s ease-in-out infinite; }
+  .no { animation: no .5s 2; }
+  .busy { animation: busy .75s cubic-bezier(.5,0,.5,1) infinite; }
+  .happy { animation: happy .8s cubic-bezier(.3,1.4,.5,1) infinite; }
+  .antenna { animation: wiggle 2.4s ease-in-out infinite; transform-origin: bottom center !important; }
+  .blink { animation: blink 4.2s infinite; }
+  .eyes { transform: translate(var(--ex,0px), var(--ey,0px)); transition: transform .15s ease-out; }
+  .down { transform: translate(0,5px); }
+  .hand { transition: transform .45s cubic-bezier(.3,1.5,.5,1); }
+  .wave { animation: wave .5s ease-in-out infinite; }
+  .talkA { animation: talkA .35s cubic-bezier(.3,1.5,.5,1); } .talkB { animation: talkB .35s cubic-bezier(.3,1.5,.5,1); }
+  @keyframes float { 50% { transform: translateY(-5px); } }
+  @keyframes hopA { 35% { transform: translateY(-22px) scale(.95,1.06); } 70% { transform: translateY(0) scale(1.07,.93); } }
+  @keyframes hopB { 35% { transform: translateY(-22px) scale(.95,1.06); } 70% { transform: translateY(0) scale(1.07,.93); } }
+  @keyframes nod { 50% { transform: translateY(3px) rotate(-2deg); } }
+  @keyframes no { 25% { transform: translateX(-8px) rotate(-6deg); } 75% { transform: translateX(8px) rotate(6deg); } }
+  @keyframes busy { 50% { transform: translateY(-12px) rotate(8deg); } }
+  @keyframes happy { 40% { transform: translateY(-14px) scale(.96,1.05); } 75% { transform: scale(1.06,.94); } }
+  @keyframes wiggle { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+  @keyframes blink { 0%,93%,100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  @keyframes wave { 50% { transform: translate(8px,-40px) rotate(25deg); } }
+  @keyframes talkA { from { opacity: 0; transform: scale(.7); } }
+  @keyframes talkB { from { opacity: 0; transform: scale(.7); } }
+  @media (prefers-reduced-motion: reduce) {
+    .float,.hopA,.hopB,.typing,.no,.busy,.happy,.antenna,.blink,.wave,.talkA,.talkB { animation: none; }
+    .eyes,.hand { transition: none; }
+    .rise,.shakeA,.shakeB,.fly,.paper,.flap,.draw,.halo { animation: none; }
+    .tuck { animation: none; opacity: 0; }
+    .box,.box::after,.pill,.tab,.send svg { transition: none; }
+  }
+  .page { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 28px 16px; background: #121212; color: #f2f2f2; }
+  #shader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; }
+  main { position: relative; width: 100%; max-width: 620px; min-height: 650px; margin-top: 84px; padding: 28px; display: flex; flex-direction: column; border-radius: 24px; border: 1px solid #2e2b36; background: #18171c; box-shadow: 0 24px 80px rgba(0,0,0,0.6); }
+  .bot-dock { position: absolute; right: 24px; top: -101px; display: flex; align-items: flex-start; gap: 6px; }
+  .speech-wrap { margin-top: 14px; }
+  .speech { max-width: 210px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; border: 1px solid #5b4a86; background: #231e31; font-size: 13px; font-weight: 500; line-height: 1.4; transform-origin: bottom right; }
+  .bot-btn { flex: none; width: 118px; height: 118px; padding: 0; border: 0; border-radius: 24px; background: transparent; cursor: pointer; }
+  .brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .brand-title { font-weight: 700; font-size: 15px; }
+  .brand-sub { font-size: 12px; color: #a29dab; }
+  .form-col { display: flex; flex-direction: column; gap: 16px; margin-top: 26px; }
+  .form-col h1 { margin: 0; font-size: 26px; line-height: 1.25; letter-spacing: -.02em; font-weight: 700; }
+  .form-col .lead { margin: 8px 0 0; color: #a29dab; }
+  .tabs { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; min-width: 0; padding: 4px; border-radius: 26px; background: #101014; border: 1px solid #2a2831; }
+  .tabs-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 22px; background: #2d2640; border: 1px solid #5b4a86; transform: translateX(0); }
+  .tabs button { position: relative; height: 44px; border: 0; border-radius: 22px; background: transparent; color: #a29dab; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tabs button[aria-pressed="true"] { color: #f2f2f2; }
+  .input-box { border-radius: 18px; border: 1px solid #2e2b36; background: #1d1c21; }
+  .input-box input { width: 100%; height: 58px; padding: 0 18px; border: 0; background: transparent; color: #f2f2f2; font-family: inherit; font-size: 18px; font-weight: 600; }
+  .input-sep { height: 1px; margin: 0 18px; background: #2e2b36; }
+  .input-box textarea { display: block; width: 100%; padding: 16px 18px 6px; border: 0; background: transparent; color: #f2f2f2; font-family: inherit; font-size: 14px; line-height: 1.7; resize: vertical; }
+  .count { padding: 0 18px 12px; text-align: right; font-size: 11px; color: #8b8694; }
+  .contact-box { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; padding: 0 18px; border-radius: 16px; border: 1px solid #2e2b36; background: #1d1c21; }
+  .contact-box span { font-size: 13px; color: #a29dab; }
+  .contact-box input { flex: 1 1 200px; min-width: 0; height: 50px; border: 0; background: transparent; color: #f2f2f2; font-family: inherit; font-size: 14px; }
+  .form-error { font-size: 13px; color: #f0a6b8; margin: 0; }
+  .send-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .meta-note { flex: 1 1 240px; font-size: 12px; line-height: 1.6; color: #8b8694; }
+  .send { display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: #fff; color: #141414; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .sending-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .sent-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  .sent-icon { position: relative; width: 72px; height: 72px; }
+  .sent-icon .halo { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #a78bfa; }
+  .sent-title { font-size: 24px; font-weight: 700; }
+  .sent-sub { max-width: 100%; text-align: center; color: #a29dab; overflow-wrap: anywhere; }
+  .sent-again { height: 46px; padding: 0 24px; border: 0; border-radius: 23px; background: #fff; color: #141414; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  @media (max-width: 560px) {
+    main { margin-top: 92px; padding: 22px; }
+    .bot-dock { right: 10px; gap: 2px; }
+    .speech { max-width: 140px; font-size: 12px; }
+    .bot-btn { width: 92px; height: 92px; }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <canvas id="shader" aria-hidden="true"></canvas>
+  <main class="rise" id="card">
+    <div class="bot-dock">
+      <div class="speech-wrap" aria-live="polite">
+        <div class="speech" id="speech">Hi! What broke?</div>
+      </div>
+      <button type="button" class="bot-btn" id="botBtn" aria-label="Poke the Openbot mascot">
+        <svg id="bot" width="118" height="118" viewBox="0 0 120 120" aria-hidden="true" style="overflow:visible">
+          <g id="botBody" class="float">
+            <g id="botHop">
+              <g class="antenna">
+                <path d="M60 30V14" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"></path>
+                <circle id="botTip" cx="60" cy="11" r="6" fill="#e9ddff"></circle>
+              </g>
+              <rect x="20" y="28" width="80" height="74" rx="28" fill="#b79cf5"></rect>
+              <rect x="30" y="42" width="60" height="42" rx="18" fill="#18171c"></rect>
+              <g id="eyesOpen" class="eyes">
+                <g class="blink"><ellipse cx="47" cy="62" rx="6" ry="9" fill="#ffffff"></ellipse><ellipse cx="73" cy="62" rx="6" ry="9" fill="#ffffff"></ellipse></g>
+              </g>
+              <g id="eyesHappy" hidden>
+                <path d="M40 66q7-11 14 0M66 66q7-11 14 0" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"></path>
+              </g>
+              <g id="eyesSad" hidden>
+                <path d="M41 58l12 5M79 58l-12 5" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"></path>
+                <path d="M51 76q9-7 18 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"></path>
+              </g>
+            </g>
+          </g>
+          <g class="hand" id="handL"><ellipse cx="30" cy="101" rx="12" ry="9" fill="#d3c2fb" stroke="#8b6ee0" stroke-width="2"></ellipse></g>
+          <g class="hand" id="handR"><g id="waveGroup"><ellipse cx="90" cy="101" rx="12" ry="9" fill="#d3c2fb" stroke="#8b6ee0" stroke-width="2"></ellipse></g></g>
+        </svg>
+      </button>
+    </div>
+
+    <div class="brand-row">
+      <svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#c4a5ff"></rect><circle cx="7" cy="10" r="2.1" fill="#18171c"></circle><circle cx="13" cy="10" r="2.1" fill="#18171c"></circle></svg>
+      <span class="brand-title">Openbot Infinite</span>
+      <span class="brand-sub">Feedback &amp; problem reports</span>
+    </div>
+
+    <form id="formWrap" class="form-col" aria-label="Feedback form">
+      <div class="rise" style="animation-delay:.08s">
+        <h1>Tell us what broke or what to build next</h1>
+        <p class="lead">Your report goes straight to the admin inbox. No account needed.</p>
+      </div>
+
+      <fieldset class="tabs rise" aria-label="Report type" style="animation-delay:.14s">
+        <span class="tabs-pill" id="tabsPill" aria-hidden="true"></span>
+        <button type="button" id="tabProblem" class="tab" aria-pressed="true">Report a problem</button>
+        <button type="button" id="tabIdea" class="tab" aria-pressed="false">Share an idea</button>
+      </fieldset>
+
+      <div id="shakeWrap">
+        <div class="rise" style="animation-delay:.2s">
+          <div class="box input-box">
+            <input id="title" type="text" aria-label="Title" maxlength="200" placeholder="Short summary" autocomplete="off">
+            <div class="input-sep" aria-hidden="true"></div>
+            <textarea id="details" aria-label="Details" rows="6" maxlength="8000" placeholder="What happened, what you expected, and how to reproduce it."></textarea>
+            <div class="count"><span id="count">0</span> characters</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rise" style="animation-delay:.26s">
+        <label class="box contact-box">
+          <span>Contact (optional)</span>
+          <input id="contact" type="text" maxlength="200" placeholder="Email, Discord or X handle" autocomplete="off">
+        </label>
+      </div>
+
+      <p class="form-error" id="formError" role="alert" hidden></p>
+
+      <div class="rise" style="animation-delay:.32s; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px">
+        <span class="meta-note" id="metaNote"></span>
+        <button type="button" class="send" id="sendBtn">
+          <span id="sendLabel">Send report</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"></path></svg>
+        </button>
+      </div>
+    </form>
+
+    <div class="sending-overlay" id="sendingOverlay" hidden>
+      <svg class="fly" width="168" height="140" viewBox="0 0 120 100" aria-hidden="true" style="overflow:visible">
+        <path d="M14 40h92v48H14z" fill="#2d2640"></path>
+        <g class="paper"><rect x="28" y="24" width="64" height="46" rx="4" fill="#f2eefc"></rect><path d="M37 36h46M37 45h46M37 54h28" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"></path></g>
+        <path d="M14 40l46 30 46-30v48H14z" fill="#4a3d70" stroke="#a78bfa" stroke-width="1.5" stroke-linejoin="round"></path>
+        <path class="flap" d="M14 40l46 28 46-28z" fill="#5b4a86" stroke="#a78bfa" stroke-width="1.5" stroke-linejoin="round"></path>
+      </svg>
+    </div>
+
+    <div class="sent-view" id="sentView" role="status" hidden>
+      <div class="sent-icon">
+        <span class="halo" aria-hidden="true"></span>
+        <svg class="rise" width="72" height="72" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#2d2640"></circle><path class="draw" d="M18 29l7 7 13-15" stroke="#dcc9ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+      <div class="sent-title rise" id="sentLabel" style="animation-delay:.35s">Report received</div>
+      <div class="sent-sub rise" id="sentSub" style="animation-delay:.45s"></div>
+      <button type="button" class="sent-again rise" id="againBtn" style="animation-delay:.55s">Send another</button>
+    </div>
+  </main>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const $ = (id) => document.getElementById(id);
+const state = {
+  kind: params.get("kind") === "idea" ? "idea" : "problem",
+  focus: "",
+  tried: false,
+  sending: false,
+  sent: false,
+  shakes: 0,
+  pokes: 0,
+  speech: "",
+  flip: false,
+  apiError: "",
+  timer: null,
+  pokeTimer: null,
+};
+
+const appVersion = (params.get("version") || params.get("appVersion") || "").slice(0, 60);
+const platform = [params.get("platform"), params.get("os")].filter(Boolean).join(" · ").slice(0, 60);
+const metaParts = [];
+if (appVersion) metaParts.push("App v" + appVersion);
+if (platform) metaParts.push(platform);
+$("metaNote").textContent = metaParts.length
+  ? "Included automatically: " + metaParts.join(" · ")
+  : "App version and platform are included automatically when opened from the app.";
+
+function startShader(canvas) {
+  const gl = canvas.getContext("webgl");
+  if (!gl) return;
+  const VERT = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }";
+  const FRAG = [
+    "precision mediump float;",
+    "uniform float t; uniform float dpr; uniform vec2 res; uniform sampler2D atlas;",
+    "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
+    "float noise(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f*f*(3.0-2.0*f);",
+    "  return mix(mix(hash(i), hash(i+vec2(1.0,0.0)), f.x), mix(hash(i+vec2(0.0,1.0)), hash(i+vec2(1.0,1.0)), f.x), f.y); }",
+    "void main(){",
+    "  vec2 size = vec2(11.0, 16.0) * dpr;",
+    "  vec2 cell = floor(gl_FragCoord.xy / size);",
+    "  vec2 f = fract(gl_FragCoord.xy / size);",
+    "  vec2 q = cell * vec2(0.055, 0.08);",
+    "  float w = noise(q * 0.8 + vec2(t * 0.07, -t * 0.05));",
+    "  float n = noise(q + vec2(w * 2.4 - t * 0.09, w * 1.6 + t * 0.06)) * 0.7 + noise(q * 2.3 - t * 0.11) * 0.3;",
+    "  float v = smoothstep(0.28, 0.82, n);",
+    "  float idx = floor(v * 9.99);",
+    "  float glyph = texture2D(atlas, vec2((idx + f.x) / 10.0, 1.0 - f.y)).a;",
+    "  vec3 bg = vec3(0.071);",
+    "  vec3 ink = mix(vec3(0.30, 0.11, 0.58), vec3(0.75, 0.52, 0.99), v);",
+    "  vec3 col = bg + vec3(0.09, 0.03, 0.18) * v * 0.7;",
+    "  col = mix(col, ink, glyph * (0.3 + 0.7 * v));",
+    "  gl_FragColor = vec4(col, 1.0);",
+    "}",
+  ].join("\n");
+  const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "p");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const chars = " .:-=+*#%@";
+  const atlas = document.createElement("canvas");
+  atlas.width = 320; atlas.height = 48;
+  const c = atlas.getContext("2d");
+  c.font = "600 36px ui-monospace, Consolas, monospace";
+  c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#fff";
+  for (let i = 0; i < chars.length; i++) c.fillText(chars[i], i * 32 + 16, 24);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const uT = gl.getUniformLocation(prog, "t");
+  const uDpr = gl.getUniformLocation(prog, "dpr");
+  const uRes = gl.getUniformLocation(prog, "res");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let frame = 0;
+  const draw = (ms) => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(canvas.clientWidth * dpr);
+    const h = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+    gl.uniform1f(uT, motion.matches ? 8 : ms / 1000);
+    gl.uniform1f(uDpr, dpr);
+    gl.uniform2f(uRes, w, h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const loop = (ms) => { draw(ms); frame = motion.matches ? 0 : requestAnimationFrame(loop); };
+  const restart = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(loop); };
+  motion.addEventListener("change", restart);
+  new ResizeObserver(restart).observe(canvas);
+  loop(0);
+}
+startShader($("shader"));
+
+function values() {
+  return {
+    title: $("title").value,
+    details: $("details").value,
+    contact: $("contact").value,
+  };
+}
+
+function paint() {
+  const s = state;
+  const v = values();
+  const kindProblem = s.kind === "problem";
+  const empty = !v.title.trim() || !v.details.trim();
+  const ready = !empty && !s.focus;
+  const err = s.tried && empty && !s.focus;
+  let mood = "idle";
+  if (s.sent) mood = "sent";
+  else if (s.sending) mood = "sending";
+  else if (s.apiError) mood = "error";
+  else if (err) mood = "error";
+  else if (s.focus) mood = s.focus;
+  else if (ready) mood = "ready";
+
+  const lines = {
+    idle: kindProblem ? "Hi! What broke?" : "Ooh, tell me your idea!",
+    title: "Keep it short and clear.",
+    details: kindProblem ? "Steps to reproduce help a lot." : "How would it help you?",
+    contact: "I won't peek.",
+    ready: "Looks good. Send it!",
+    error: s.apiError || "I need a title and details.",
+    sending: "Off it goes!",
+    sent: "Got it, thank you!",
+  };
+  const speech = lines[mood];
+  if (speech !== s.speech) {
+    s.speech = speech;
+    s.flip = !s.flip;
+    $("speech").textContent = speech;
+    $("speech").className = "speech " + (s.flip ? "talkA" : "talkB");
+  }
+
+  const bodyClasses = { title: "typing", details: "typing", error: "no", sending: "busy", sent: "happy" };
+  $("botBody").setAttribute("class", bodyClasses[mood] || "float");
+  const hopClass = s.pokes === 0 ? "" : (s.pokes % 2 ? "hopA" : "hopB");
+  $("botHop").setAttribute("class", hopClass);
+  const happy = mood === "sent" || mood === "ready";
+  const sad = mood === "error";
+  $("eyesOpen").hidden = happy || sad;
+  $("eyesOpen").setAttribute("class", "eyes" + (mood === "title" || mood === "details" ? " down" : ""));
+  $("eyesHappy").hidden = !happy;
+  $("eyesSad").hidden = !sad;
+  $("botTip").setAttribute("fill", sad ? "#f0a6b8" : kindProblem ? "#e9ddff" : "#ffe3a3");
+  const handsUp = mood === "contact";
+  $("handL").style.transform = handsUp ? "translate(16px, -39px)" : "none";
+  $("handR").style.transform = handsUp ? "translate(-16px, -39px)" : "none";
+  $("waveGroup").setAttribute("class", (mood === "sent" || s.pokes % 2) ? "wave" : "");
+
+  $("tabProblem").setAttribute("aria-pressed", kindProblem ? "true" : "false");
+  $("tabIdea").setAttribute("aria-pressed", kindProblem ? "false" : "true");
+  $("tabsPill").style.transform = kindProblem ? "translateX(0)" : "translateX(100%)";
+  $("details").placeholder = kindProblem
+    ? "What happened, what you expected, and how to reproduce it."
+    : "What you would like to see, and how it would help you.";
+  $("sendLabel").textContent = kindProblem ? "Send report" : "Send idea";
+  $("sentLabel").textContent = kindProblem ? "Report received" : "Idea received";
+  $("count").textContent = String(v.details.length);
+
+  $("formWrap").hidden = s.sent;
+  $("sentView").hidden = !s.sent;
+  $("sendingOverlay").hidden = !s.sending;
+  $("sendBtn").disabled = s.sending;
+  $("formError").hidden = !(s.tried && empty && !s.apiError) && !s.apiError;
+  $("formError").textContent = s.apiError || "Add a title and details before sending.";
+  $("shakeWrap").className = s.shakes === 0 ? "" : (s.shakes % 2 ? "shakeA" : "shakeB");
+}
+
+$("title").addEventListener("focus", () => { state.focus = "title"; state.apiError = ""; paint(); });
+$("details").addEventListener("focus", () => { state.focus = "details"; state.apiError = ""; paint(); });
+$("contact").addEventListener("focus", () => { state.focus = "contact"; state.apiError = ""; paint(); });
+for (const id of ["title", "details", "contact"]) {
+  $(id).addEventListener("blur", () => { if (state.focus === id) state.focus = ""; paint(); });
+  $(id).addEventListener("input", () => { state.apiError = ""; paint(); });
+}
+$("tabProblem").addEventListener("click", () => { state.kind = "problem"; state.apiError = ""; paint(); });
+$("tabIdea").addEventListener("click", () => { state.kind = "idea"; state.apiError = ""; paint(); });
+$("botBtn").addEventListener("click", () => {
+  clearTimeout(state.pokeTimer);
+  state.pokes += 1;
+  paint();
+  state.pokeTimer = setTimeout(() => {
+    if (state.pokes % 2) { state.pokes += 1; paint(); }
+  }, 1200);
+});
+$("page").addEventListener("pointermove", (event) => {
+  const bot = $("bot");
+  const r = bot.getBoundingClientRect();
+  const clamp = (v) => Math.max(-5, Math.min(5, v / 50)) + "px";
+  bot.style.setProperty("--ex", clamp(event.clientX - r.left - r.width / 2));
+  bot.style.setProperty("--ey", clamp(event.clientY - r.top - r.height / 2));
+});
+
+async function submit() {
+  if (state.sending || state.sent) return;
+  const v = values();
+  if (!v.title.trim() || !v.details.trim()) {
+    state.tried = true;
+    state.shakes += 1;
+    state.apiError = "";
+    paint();
+    return;
+  }
+  state.tried = false;
+  state.sending = true;
+  state.focus = "";
+  state.apiError = "";
+  paint();
+  const started = Date.now();
+  let ok = false;
+  let errorText = "Could not send the report. Try again.";
+  let resultId = "";
+  try {
+    const response = await fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kind: state.kind === "problem" ? "bug" : "idea",
+        title: v.title.trim(),
+        description: v.details.trim(),
+        contact: v.contact.trim(),
+        appVersion,
+        platform,
+      }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || errorText);
+    ok = true;
+    resultId = data.id || "";
+  } catch (error) {
+    errorText = error.message || errorText;
+  }
+  const elapsed = Date.now() - started;
+  const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : Math.max(0, 1500 - elapsed);
+  clearTimeout(state.timer);
+  state.timer = setTimeout(() => {
+    state.sending = false;
+    if (ok) {
+      state.sent = true;
+      $("sentSub").textContent = v.title.trim() + (resultId ? " · Reference " + resultId : "");
+      state.apiError = "";
+    } else {
+      state.apiError = errorText;
+    }
+    paint();
+  }, wait);
+}
+$("sendBtn").addEventListener("click", () => { void submit(); });
+$("formWrap").addEventListener("submit", (event) => { event.preventDefault(); void submit(); });
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void submit(); }
+});
+$("againBtn").addEventListener("click", () => {
+  state.title = "";
+  $("title").value = "";
+  $("details").value = "";
+  $("contact").value = "";
+  state.sent = false;
+  state.tried = false;
+  state.apiError = "";
+  state.focus = "";
+  paint();
+});
+
+paint();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "openbot-infinite-update-manager",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run server.ts",
+    "publish": "bun run publish.ts",
+    "build:exe": "bun build --compile --outfile=release/OpenbotInfiniteUpdateManager.exe --windows-icon=../../build/icon-production.ico --windows-hide-console --windows-title=\"Openbot Infinite Update Manager\" --windows-publisher=\"Lune\" --windows-version=0.0.1.0 --windows-description=\"Admin update manager for Openbot Infinite\" --windows-copyright=\"Copyright (c) 2026 Lune\" server.ts"
+  }
+}
