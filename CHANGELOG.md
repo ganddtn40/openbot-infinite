@@ -2,6 +2,16 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.8] - 2026-12-29
+
+### Fixed
+
+- The Dynamic Island, agent dock and other transparent overlay windows no longer paint an opaque
+  dark grey rectangle behind themselves. The shared-renderer startup flag from 0.0.7 is gone
+  because Chromium painted additional transparent windows in a shared renderer opaque.
+- Help > What's new opens the selected version's own notes instead of always showing the newest
+  release.
+
 ## [0.0.7] - 2026-12-28
 
 ### Changed

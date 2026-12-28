@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.0.8",
+    "date": "2026-12-29",
+    "notices": ["This update delivers the 0.0.7 fixes to existing 0.0.7 installs through the in-app updater."],
+    "groups": [
+      {
+        "type": "fixed",
+        "items": [
+          "Dynamic Island, agent dock and other transparent overlay windows no longer paint an opaque dark grey rectangle behind themselves.",
+          "Help > What's new opens the selected version's own notes instead of always showing the newest release."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.7",
     "date": "2026-12-28",
     "notices": [
