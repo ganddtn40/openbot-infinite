@@ -1171,6 +1171,7 @@ const openbotApi: OpenBotDesktopApi = {
     snapshot: decodeInfiniteStatus,
     tokens: decodeInfiniteTokens,
     setOptions: decodeInfiniteOptions,
+    setAutoRoute: decodeInfiniteOptions,
     resetDefaults: decodeInfiniteOptions,
     setMode: decodeInfiniteOutcome,
     newIp: decodeInfiniteOutcome,

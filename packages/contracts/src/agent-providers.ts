@@ -165,10 +165,10 @@ const AGENT_PROVIDER_DESCRIPTOR_TABLE = {
   },
   opencode: {
     id: "opencode",
-    displayName: "OpenCode",
+    displayName: "OpenCode Infinite",
     cliName: "OpenCode CLI",
     onboardingDescription: "Free models, no account needed",
-    signInMessage: "OpenCode listed no model. Add an OpenCode Go key to continue.",
+    signInMessage: "OpenCode Infinite listed no model. Add an OpenCode Go key to continue.",
     installGuideLink: null,
     defaultModel: "",
     legacyModelPrefix: null,

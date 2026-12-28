@@ -61,7 +61,7 @@ const SERVICE_NAMES = new Map([
   ["moonshotai", "Moonshot AI"],
   ["nvidia", "NVIDIA"],
   ["openai", "OpenAI"],
-  ["opencode", "OpenCode"],
+  ["opencode", "OpenCode Infinite"],
   ["xai", "xAI"],
   ["zai", "Z.ai"],
 ]);

@@ -129,7 +129,7 @@ export function InitialSetup(props: InitialSetupProps) {
   }
 
   async function connectRemote(): Promise<void> {
-    const provider = selectedProvider() ?? "codex";
+    const provider = selectedProvider() ?? "opencode";
     if (saving()) return;
     if (!invitePreview()) {
       await previewRemote();

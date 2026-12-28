@@ -18,12 +18,13 @@ export const APP_LOGO_COLORS = [
   "beige",
   "gray",
   "white",
+  "black",
 ] as const;
 
 export type AppLogoColor = (typeof APP_LOGO_COLORS)[number];
 
 /** The released brand color, `--openbot-logo-production`. */
-export const DEFAULT_APP_LOGO_COLOR: AppLogoColor = "lavender";
+export const DEFAULT_APP_LOGO_COLOR: AppLogoColor = "white";
 
 /**
  * The logo body color of each choice. The main process recolors the app icon with it, and the
@@ -40,12 +41,13 @@ export const APP_LOGO_COLOR_HEX = {
   beige: "#edcec3",
   gray: "#b4b4b4",
   white: "#fefdff",
+  black: "#121318",
 } as const satisfies Record<AppLogoColor, `#${string}`>;
 
 /** The released eye color, `--openbot-logo-eye`. */
 export const DEFAULT_APP_LOGO_EYE_HEX = "#040007";
 
-/** The eye color of each choice. Every choice has a light body, so each one keeps the released eyes. */
+/** The eye color of each choice. Light bodies keep the released eyes; black uses light eyes. */
 export const APP_LOGO_EYE_HEX = {
   lavender: DEFAULT_APP_LOGO_EYE_HEX,
   green: DEFAULT_APP_LOGO_EYE_HEX,
@@ -57,6 +59,7 @@ export const APP_LOGO_EYE_HEX = {
   beige: DEFAULT_APP_LOGO_EYE_HEX,
   gray: DEFAULT_APP_LOGO_EYE_HEX,
   white: DEFAULT_APP_LOGO_EYE_HEX,
+  black: "#f4f3f8",
 } as const satisfies Record<AppLogoColor, `#${string}`>;
 
 /** The preference as it is stored and as it crosses IPC. */

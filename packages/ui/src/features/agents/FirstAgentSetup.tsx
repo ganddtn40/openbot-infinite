@@ -1,5 +1,5 @@
 import type { ExpressionId } from "@norbert_bodziony/bloub";
-import { agentProviderDescriptor } from "@openbot/contracts/agent-providers";
+import { OPENCODE_DEFAULT_FREE_MODEL } from "@openbot/contracts/agent-providers";
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import type {
   AccountUsage,
@@ -119,8 +119,8 @@ export function createFirstAgentDraft(random: () => number = Math.random): First
     avatarSeed: FIRST_AGENT_AVATAR_SEEDS[index] ?? "first-bot",
     avatarHue: null,
     suggestionId: null,
-    provider: "codex",
-    model: agentProviderDescriptor("codex").defaultModel,
+    provider: "opencode",
+    model: OPENCODE_DEFAULT_FREE_MODEL,
   };
 }
 

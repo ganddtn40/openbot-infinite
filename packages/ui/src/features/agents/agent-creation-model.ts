@@ -8,6 +8,7 @@ import {
   type ClientAgentModelOption,
   defaultProviderModel,
   firstChatModel,
+  OPENCODE_DEFAULT_FREE_MODEL,
   PICKER_PROVIDERS,
   type SaveSetupInput,
 } from "@openbot/contracts/ipc";
@@ -65,7 +66,7 @@ export function resolveCreationModel(
 ): CreationModelChoice | null {
   const modelOptions = listedOptions.filter((option) => option.listing !== "kept");
   const preferred = setup?.preferredProvider ?? null;
-  const developmentStart = development !== null && (preferred ?? "codex") === "codex" && !setup?.preferredModel;
+  const developmentStart = development !== null && (preferred ?? "opencode") === "codex" && !setup?.preferredModel;
   const start = developmentStartingModel({
     enabled: developmentStart,
     models: modelOptions,
@@ -75,7 +76,7 @@ export function resolveCreationModel(
     return { provider: start.provider, model: start.model.id, reasoningEffort: start.model.defaultReasoningEffort };
   const ordered: AgentProviderId[] = preferred
     ? [preferred, ...PICKER_PROVIDERS.filter((provider) => provider !== preferred)]
-    : [...PICKER_PROVIDERS];
+    : ["opencode", ...PICKER_PROVIDERS.filter((provider) => provider !== "opencode")];
   const runnable = (provider: AgentProviderId) => {
     const row = status?.providers?.find((item) => item.id === provider);
     return !row || row.state === "available" || row.state === "checking";
@@ -95,7 +96,8 @@ export function resolveCreationModel(
           ...(effort && kept.supportedReasoningEfforts.includes(effort) ? { reasoningEffort: effort } : {}),
         };
     }
-    const fallback = options.find((option) => option.id === defaultProviderModel(provider)) ?? firstChatModel(options);
+    const preferredModel = provider === "opencode" ? OPENCODE_DEFAULT_FREE_MODEL : defaultProviderModel(provider);
+    const fallback = options.find((option) => option.id === preferredModel) ?? firstChatModel(options);
     if (fallback) return { provider, model: fallback.id };
   }
   return null;

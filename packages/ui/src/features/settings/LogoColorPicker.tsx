@@ -16,6 +16,7 @@ const COLOR_LABEL_KEYS = {
   beige: "settings.logoColor.beige",
   gray: "settings.logoColor.gray",
   white: "settings.logoColor.white",
+  black: "settings.logoColor.black",
 } as const satisfies Record<AppLogoColor, AppTextKey>;
 
 export interface LogoColorPickerProps {

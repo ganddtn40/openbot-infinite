@@ -20,6 +20,8 @@
 > it can change files, run commands and use the network. Open **Permissions** in the agent settings to
 > limit an agent to **Workspace only** or **Ask first**.
 
+![Openbot Infinite preview](build/preview.gif)
+
 ## What works
 
 - **OpenCode Infinite built in**: the Infinite engine runs from a bundled sidecar with a loopback control
@@ -47,8 +49,8 @@
 Openbot Infinite supports Windows 10 or newer on x64 systems.
 
 1. Open [Releases](https://github.com/ganddtn40/openbot-infinite/releases/latest).
-2. Download `Openbot-Infinite-0.0.3-Setup.exe` to install the app, or
-   `Openbot-Infinite-0.0.3-Portable.exe` to run it without installation.
+2. Download `Openbot-Infinite-0.0.4-Setup.exe` to install the app, or
+   `Openbot-Infinite-0.0.4-Portable.exe` to run it without installation.
 3. Start **Openbot Infinite**.
 
 The installer and the app use the Openbot Infinite icon.

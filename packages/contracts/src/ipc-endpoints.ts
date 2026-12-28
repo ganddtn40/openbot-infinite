@@ -2671,6 +2671,7 @@ export const IPC_ENDPOINTS = {
     snapshot: request<undefined, InfiniteStatus>()("infinite:snapshot"),
     tokens: request<undefined, InfiniteTokens>()("infinite:tokens"),
     setOptions: request<InfiniteOptionsPatch, InfiniteEngineOptions>()("infinite:set-options"),
+    setAutoRoute: request<boolean, InfiniteEngineOptions>()("infinite:set-auto-route"),
     resetDefaults: request<undefined, InfiniteEngineOptions>()("infinite:reset-defaults"),
     setMode: request<InfiniteMode, InfiniteOutcome>()("infinite:set-mode"),
     newIp: request<undefined, InfiniteOutcome>()("infinite:new-ip"),

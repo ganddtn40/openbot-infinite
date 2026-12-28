@@ -2,6 +2,32 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.4] - 2026-12-28
+
+### Added
+
+- Black logo color swatch in the OpenBot Infinite mascot palette (`#121318`, light eyes), with
+  matching Windows, macOS and in-app icons.
+- README preview GIF of the app.
+
+### Changed
+
+- The OpenCode provider now shows as OpenCode Infinite in the model picker and provider settings.
+- Fresh installs start with an OpenCode model (DeepSeek V4.1 Flash Free) instead of Codex.
+- Infinite settings match OpenCode Infinite: switches and the WARP engine save immediately, Auto
+  route failover has its own switch, and rotation attempts use the 15-50 range (disabled while
+  Auto-rotate runs forever).
+- The default app and README icon is the white mascot.
+
+### Fixed
+
+- The "What's new in Openbot Infinite" dialog is no longer empty and shows the 0.0.3 and 0.0.4
+  release notes.
+- Mobile Connect QR instructions match the official Play Store app: sign out first if already
+  signed in, then tap Scan QR code on the sign-in screen. Add server and Scan invitation reject
+  this code.
+- Toggling "Resume paused goals" (and the other Infinite switches) persists immediately.
+
 ## [0.0.3] - 2026-12-28
 
 ### Fixed

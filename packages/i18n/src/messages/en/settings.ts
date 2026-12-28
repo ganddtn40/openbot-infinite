@@ -65,6 +65,7 @@ export const messages = defineMessages("settings", {
   "settings.logoColor.beige": "Beige",
   "settings.logoColor.gray": "Gray",
   "settings.logoColor.white": "White",
+  "settings.logoColor.black": "Black",
   "settings.chatBackground.title": "Chat background",
   "settings.chatBackground.description":
     "Each theme keeps its own color. A color that makes text hard to read becomes darker or lighter.",
@@ -538,8 +539,10 @@ export const messages = defineMessages("settings", {
   "settings.mobileConnect.qr.signIn": "Scan in the Openbot Infinite app",
   "settings.mobileConnect.qr.permanent": "Permanent code",
   "settings.mobileConnect.qr.connected": "{name} connected",
-  "settings.mobileConnect.step.open": "Open the OpenBot app on your phone.",
-  "settings.mobileConnect.step.scan": "Sign in, then tap Scan QR code. Do not use Add server or Scan invitation.",
+  "settings.mobileConnect.step.open":
+    "Open the OpenBot app on your phone. If you are already signed in, sign out first to reach the sign-in screen.",
+  "settings.mobileConnect.step.scan":
+    "On the sign-in screen, tap Scan QR code. Do not use Add server or Scan invitation; they reject this code.",
   "settings.mobileConnect.step.point": "Point the camera at this screen.",
   "settings.mobileConnect.code.expired": "Code expired",
   "settings.mobileConnect.code.none": "No active code",

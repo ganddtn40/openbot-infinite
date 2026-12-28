@@ -125,6 +125,10 @@ export function createMockInfinite(): OpenBotDesktopApi["infinite"] {
       options = { ...options, ...patch };
       return options;
     },
+    setAutoRoute: async (on) => {
+      options = { ...options, autoRoute: on };
+      return options;
+    },
     resetDefaults: async () => {
       options = {
         ...options,

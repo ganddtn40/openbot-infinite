@@ -1,5 +1,59 @@
 [
   {
+    "version": "0.0.4",
+    "date": "2026-12-28",
+    "notices": [
+      "Openbot Infinite 0.0.4 adds a black logo color, starts fresh installs on OpenCode Infinite, and fixes Infinite settings and Mobile Connect help."
+    ],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "Black logo color swatch in the OpenBot Infinite mascot palette, with matching app icons.",
+          "README preview GIF of the app."
+        ]
+      },
+      {
+        "type": "changed",
+        "items": [
+          "The OpenCode provider is now labeled OpenCode Infinite in the model picker and provider settings.",
+          "Fresh installs start with an OpenCode model (DeepSeek V4.1 Flash Free) instead of Codex.",
+          "Infinite settings switches and the WARP engine save immediately; Auto route failover has its own switch; rotation attempts use the 15-50 range and are disabled while Auto-rotate runs forever.",
+          "The default app and README icon uses the white mascot."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "The What's new in Openbot Infinite dialog shows release notes again, including 0.0.3 and 0.0.4.",
+          "Mobile Connect QR steps match the official Play Store app: sign out first if signed in, then tap Scan QR code on the sign-in screen. Do not use Add server or Scan invitation.",
+          "Toggling Resume paused goals and the other Infinite switches persists immediately."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.0.3",
+    "date": "2026-12-28",
+    "notices": ["Openbot Infinite 0.0.3 includes the OpenBot 0.96.9 update and OpenCode Infinite plugin 0.8.0."],
+    "groups": [
+      {
+        "type": "changed",
+        "items": [
+          "Mobile Connect QR codes are larger (240 px) with the full 4-module quiet zone, and the phone steps now explain where to scan.",
+          "The Infinite bar, Auto JB and free-limit auto-resume run only on OpenCode models."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "Logo color and app icons match the selected swatch for all 10 palette colors again.",
+          "Auto resume after a free-model limit rotates the WARP exit IP with the bundled wireproxy tunnel and continues the previous request instead of pausing."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.2",
     "date": "2026-12-28",
     "notices": ["Openbot Infinite 0.0.2 includes the OpenBot 0.96.9 update and OpenCode Infinite plugin 0.8.0."],

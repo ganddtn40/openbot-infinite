@@ -18,6 +18,7 @@ export interface InfiniteIpcDependencies {
     | "snapshot"
     | "tokens"
     | "setOptions"
+    | "setAutoRoute"
     | "resetDefaults"
     | "setMode"
     | "newIp"
@@ -84,6 +85,7 @@ export function infiniteIpcHandlers({ infinite }: InfiniteIpcDependencies): Pick
       snapshot: handler(() => infinite.snapshot()),
       tokens: handler(() => infinite.tokens()),
       setOptions: payloadHandler(decodeInfiniteOptionsPatch, (patch) => infinite.setOptions(patch)),
+      setAutoRoute: payloadHandler(decodeBoolean, (on) => infinite.setAutoRoute(on)),
       resetDefaults: handler(() => infinite.resetDefaults()),
       setMode: payloadHandler(decodeMode, (mode) => infinite.setMode(mode)),
       newIp: handler(() => infinite.newIp()),

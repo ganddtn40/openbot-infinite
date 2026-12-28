@@ -3181,7 +3181,7 @@ export async function createApplicationServices({
               ),
             )
         : Effect.void,
-    preferredProvider: setupState.preferredProvider ?? "codex",
+    preferredProvider: setupState.preferredProvider ?? "opencode",
     bundledExecutables: providerRuntimes.bundledExecutables(),
     prepareAgentWorkspace: (agent) =>
       Effect.forEach(managedSkills, (skill) => skill.syncAgent(agent), { discard: true }),

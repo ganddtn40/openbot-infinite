@@ -1,4 +1,9 @@
-﻿import type { InfiniteEngineOptions, InfiniteStatus, InfiniteWarpEngine } from "@openbot/contracts/ipc";
+﻿import type {
+  InfiniteEngineOptions,
+  InfiniteOptionsPatch,
+  InfiniteStatus,
+  InfiniteWarpEngine,
+} from "@openbot/contracts/ipc";
 import type { AppTextKey } from "@openbot/i18n";
 import { Button, Input, Switch, Textarea } from "@openbot/ui";
 import { useText } from "@openbot/ui/text";
@@ -7,6 +12,9 @@ import { actionToast } from "../../action-toast";
 import type { InfiniteApi } from "./infinite-port";
 
 const WARP_ENGINES: readonly InfiniteWarpEngine[] = ["auto", "builtin", "client"];
+const ATTEMPTS_MIN = 15;
+const ATTEMPTS_MAX = 50;
+const ATTEMPTS_DEFAULT = 15;
 
 const WARP_ENGINE_KEYS = {
   auto: "infinite.warpEngine.auto",
@@ -16,6 +24,7 @@ const WARP_ENGINE_KEYS = {
 
 interface SettingsDraft {
   auto: boolean;
+  autoRoute: boolean;
   country: string;
   custom: string;
   attempts: string;
@@ -30,12 +39,22 @@ interface SettingsDraft {
   autoResumeGoal: boolean;
 }
 
+type ToggleKey =
+  | "auto"
+  | "autoRoute"
+  | "rotateForever"
+  | "autoResumeGoal"
+  | "warpStable"
+  | "failClosed"
+  | "chainProxiesViaWarp";
+
 function draftFrom(options: InfiniteEngineOptions | undefined): SettingsDraft {
   return {
     auto: options?.auto ?? true,
+    autoRoute: options?.autoRoute ?? true,
     country: options?.country ?? "",
     custom: options?.custom ?? "",
-    attempts: String(options?.attempts ?? 15),
+    attempts: String(options?.attempts ?? ATTEMPTS_DEFAULT),
     rotateUrl: options?.rotateUrl ?? "",
     vpnLocations: options?.vpnLocations ?? "",
     socks: options?.socks ?? "",
@@ -66,6 +85,7 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
     const next = draftFrom(options);
     setDraft((state) => {
       state.auto = next.auto;
+      state.autoRoute = next.autoRoute;
       state.country = next.country;
       state.custom = next.custom;
       state.attempts = next.attempts;
@@ -81,10 +101,63 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
     });
   }
 
+  async function persistToggle(key: ToggleKey, checked: boolean): Promise<void> {
+    if (busy() || !props.snapshot) return;
+    const previous = props.snapshot.options[key];
+    setDraft((state) => {
+      state[key] = checked;
+    });
+    setBusy(key);
+    try {
+      let next: InfiniteEngineOptions;
+      if (key === "autoRoute") {
+        next = await props.api.setAutoRoute(checked);
+      } else {
+        const patch: InfiniteOptionsPatch = {};
+        patch[key] = checked;
+        next = await props.api.setOptions(patch);
+      }
+      setDraft((state) => {
+        state[key] = next[key];
+      });
+      props.onChanged();
+    } catch (caught) {
+      setDraft((state) => {
+        state[key] = previous;
+      });
+      actionToast.error(errorMessage(caught, t("infinite.actionFailed")));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function persistWarpEngine(engine: InfiniteWarpEngine): Promise<void> {
+    if (busy() || !props.snapshot || draft.warpEngine === engine) return;
+    const previous = props.snapshot.options.warpEngine;
+    setDraft((state) => {
+      state.warpEngine = engine;
+    });
+    setBusy("warpEngine");
+    try {
+      const next = await props.api.setOptions({ warpEngine: engine });
+      setDraft((state) => {
+        state.warpEngine = next.warpEngine;
+      });
+      props.onChanged();
+    } catch (caught) {
+      setDraft((state) => {
+        state.warpEngine = previous;
+      });
+      actionToast.error(errorMessage(caught, t("infinite.actionFailed")));
+    } finally {
+      setBusy(null);
+    }
+  }
+
   async function save(): Promise<void> {
     if (busy() || !props.snapshot) return;
-    const attempts = Number.parseInt(draft.attempts, 10);
-    if (!Number.isInteger(attempts) || attempts < 1 || attempts > 100) {
+    const attempts = draft.rotateForever ? props.snapshot.options.attempts : Number.parseInt(draft.attempts, 10);
+    if (!draft.rotateForever && (!Number.isInteger(attempts) || attempts < ATTEMPTS_MIN || attempts > ATTEMPTS_MAX)) {
       actionToast.error(t("infinite.actionFailed"));
       return;
     }
@@ -142,25 +215,17 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
               aria-label={t("infinite.option.auto")}
               checked={draft.auto}
               disabled={isDisabled()}
-              onChange={(checked) =>
-                setDraft((state) => {
-                  state.auto = checked;
-                })
-              }
+              onChange={(checked) => void persistToggle("auto", checked)}
             />
           </div>
           <div class="infinite-field-row">
-            <span>{t("infinite.option.rotateForever")}</span>
+            <span>{t("infinite.option.autoRoute")}</span>
             <Switch
               size="sm"
-              aria-label={t("infinite.option.rotateForever")}
-              checked={draft.rotateForever}
+              aria-label={t("infinite.option.autoRoute")}
+              checked={draft.autoRoute}
               disabled={isDisabled()}
-              onChange={(checked) =>
-                setDraft((state) => {
-                  state.rotateForever = checked;
-                })
-              }
+              onChange={(checked) => void persistToggle("autoRoute", checked)}
             />
           </div>
           <div class="infinite-field-row">
@@ -170,22 +235,28 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
               aria-label={t("infinite.option.autoResumeGoal")}
               checked={draft.autoResumeGoal}
               disabled={isDisabled()}
-              onChange={(checked) =>
-                setDraft((state) => {
-                  state.autoResumeGoal = checked;
-                })
-              }
+              onChange={(checked) => void persistToggle("autoResumeGoal", checked)}
+            />
+          </div>
+          <div class="infinite-field-row">
+            <span>{t("infinite.option.rotateForever")}</span>
+            <Switch
+              size="sm"
+              aria-label={t("infinite.option.rotateForever")}
+              checked={draft.rotateForever}
+              disabled={isDisabled()}
+              onChange={(checked) => void persistToggle("rotateForever", checked)}
             />
           </div>
           <label class="infinite-field">
             <span class="infinite-field-label">{t("infinite.option.attempts")}</span>
             <Input
               type="number"
-              min={1}
-              max={100}
+              min={ATTEMPTS_MIN}
+              max={ATTEMPTS_MAX}
               size="sm"
               value={draft.attempts}
-              disabled={isDisabled()}
+              disabled={isDisabled() || draft.rotateForever}
               onValueChange={(value) =>
                 setDraft((state) => {
                   state.attempts = value;
@@ -271,11 +342,7 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
                     variant={engineVariant(engine)}
                     aria-pressed={isEngine(engine) ? "true" : "false"}
                     disabled={isDisabled()}
-                    onClick={() =>
-                      setDraft((state) => {
-                        state.warpEngine = engine;
-                      })
-                    }
+                    onClick={() => void persistWarpEngine(engine)}
                   >
                     {t(WARP_ENGINE_KEYS[engine])}
                   </Button>
@@ -290,11 +357,7 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
               aria-label={t("infinite.option.warpStable")}
               checked={draft.warpStable}
               disabled={isDisabled()}
-              onChange={(checked) =>
-                setDraft((state) => {
-                  state.warpStable = checked;
-                })
-              }
+              onChange={(checked) => void persistToggle("warpStable", checked)}
             />
           </div>
           <div class="infinite-field-row">
@@ -304,11 +367,7 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
               aria-label={t("infinite.option.failClosed")}
               checked={draft.failClosed}
               disabled={isDisabled()}
-              onChange={(checked) =>
-                setDraft((state) => {
-                  state.failClosed = checked;
-                })
-              }
+              onChange={(checked) => void persistToggle("failClosed", checked)}
             />
           </div>
           <div class="infinite-field-row">
@@ -318,11 +377,7 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
               aria-label={t("infinite.option.chainProxiesViaWarp")}
               checked={draft.chainProxiesViaWarp}
               disabled={isDisabled()}
-              onChange={(checked) =>
-                setDraft((state) => {
-                  state.chainProxiesViaWarp = checked;
-                })
-              }
+              onChange={(checked) => void persistToggle("chainProxiesViaWarp", checked)}
             />
           </div>
           <div class="infinite-button-row">

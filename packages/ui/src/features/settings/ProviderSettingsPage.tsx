@@ -799,7 +799,7 @@ const ACCOUNT_KEY_TEXT: Partial<Record<AgentProviderId, KeyDialogText>> = {
     label: "provider.cursorKey.label",
   },
   opencode: {
-    name: "OpenCode",
+    name: "OpenCode Infinite",
     title: "provider.openCodeAccountKey.title",
     description: "provider.openCodeAccountKey.description",
     descriptionHost: "provider.openCodeAccountKey.descriptionHost",

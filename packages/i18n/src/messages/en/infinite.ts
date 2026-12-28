@@ -84,6 +84,7 @@ export const messages = defineMessages("infinite", {
   "infinite.settings.saved": "Settings saved.",
   "infinite.settings.reset": "Defaults restored.",
   "infinite.option.auto": "Connect automatically",
+  "infinite.option.autoRoute": "Auto route failover",
   "infinite.option.country": "Country code",
   "infinite.option.custom": "Custom proxy",
   "infinite.option.attempts": "Attempts",

@@ -135,6 +135,11 @@ export class InfiniteService {
     return result.options;
   }
 
+  async setAutoRoute(on: boolean): Promise<InfiniteEngineOptions> {
+    await this.call("POST", `/auto-route?on=${on ? 1 : 0}`);
+    return this.guard("GET", "/options", isInfiniteEngineOptions);
+  }
+
   async resetDefaults(): Promise<InfiniteEngineOptions> {
     const result = await this.guard("POST", "/defaults", isOptionsEnvelope);
     return result.options;
