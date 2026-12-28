@@ -116,7 +116,6 @@ import { HOST_PERSONALITY_CAPABILITY } from "@openbot/contracts/team-protocol/ho
 import { HOST_RELEASE_CAPABILITY } from "@openbot/contracts/team-protocol/host-release-v1";
 import { HOST_SIGNAL_HOME_ROUTES } from "@openbot/contracts/team-protocol/host-signal-home-v1";
 import { HOST_TURN_LIMITS_ROUTES } from "@openbot/contracts/team-protocol/host-turn-limits-v1";
-import { HOST_UPDATE_EARLY_ACCESS_CAPABILITY } from "@openbot/contracts/team-protocol/host-update-early-access-v1";
 import { HOST_UPDATE_STATUS_V2_CAPABILITY } from "@openbot/contracts/team-protocol/host-update-status-v2";
 import { HOST_VOICE_LANGUAGE_ROUTES } from "@openbot/contracts/team-protocol/host-voice-language-v1";
 import { HOST_VOICE_MODEL_ROUTES } from "@openbot/contracts/team-protocol/host-voice-model-v1";
@@ -213,7 +212,6 @@ import {
   getHostSharedInstructions,
   getHostSkillLearning,
   getHostTimezone,
-  getHostUpdateEarlyAccess,
   getHostUpdateStatus,
   getHostVoiceAudio,
   getStorageUsage,
@@ -245,7 +243,6 @@ import {
   setHostSharedInstructions,
   setHostSkillLearning,
   setHostTimezone,
-  setHostUpdateEarlyAccess,
   setHostUpdateSettings,
   setHostVoiceAudio,
   startHostUpdate,
@@ -398,13 +395,14 @@ import {
   readableAgentError,
   remoteAgentError,
 } from "../agents/agent-error-text";
+import { keepEqualRecord } from "../agents/agent-runtime-snapshot";
 import {
   agentTakeoverTabIds,
   createNewestThreadLoading,
   createSideThreadWaitLoading,
   sideThreadToOpen,
   threadIdsOnScreen,
-  waitingThreadOffScreen,
+  threadToOpenFromShownRow,
   withSideThreadAttention,
 } from "../agents/agent-thread-attention";
 import { listAgentsWithAccounts, withHostAccountUsage, withHostProfileAccount } from "../agents/host-provider-accounts";
@@ -2311,12 +2309,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     cancelUpdate: async (serverId) => runTeamRequest(cancelHostUpdate(hostRequest(serverId))),
     setUpdateSettings: async (settings, serverId) =>
       runTeamRequest(setHostUpdateSettings(hostRequest(serverId), settings)),
-    getUpdateEarlyAccess: async (serverId) => runTeamRequest(getHostUpdateEarlyAccess(hostRequest(serverId))),
-    setUpdateEarlyAccess: async (earlyAccess, serverId) =>
-      runTeamRequest(setHostUpdateEarlyAccess(hostRequest(serverId), earlyAccess)),
   };
-  const hostUpdateEarlyAccess = () =>
-    workspace.state.capabilities.includes(HOST_UPDATE_EARLY_ACCESS_CAPABILITY) && serverRoleCanAdminister(server());
   const hostTimezoneCalls: HostTimezoneCalls = {
     getTimezone: async (serverId) => runTeamRequest(getHostTimezone(hostRequest(serverId))),
     setTimezone: async (timezone, serverId) => runTeamRequest(setHostTimezone(hostRequest(serverId), timezone)),
@@ -3099,17 +3092,24 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
       ),
     };
   });
-  const sidebarChannelWaitStates = createMemo(() =>
-    sidebarChannelWaits({
+  const sidebarChannelWaitStates = createMemo((previous?: ReturnType<typeof sidebarChannelWaits>) => {
+    const next = sidebarChannelWaits({
       channels: channelsSupported() ? withThreadActivity(channels.state.channels, channels.state.threads) : [],
       prompts: workspace.state.prompts,
       takeovers: workspace.state.takeovers,
       approvals: workspace.state.approvals,
-    }),
-  );
-  const agentWaits = createMemo(() => sidebarAgentWaits(sidebarActivity()));
+    });
+    return previous ? keepEqualRecord(previous, next) : next;
+  });
+  const agentWaits = createMemo((previous?: ReturnType<typeof sidebarAgentWaits>) => {
+    const next = sidebarAgentWaits(sidebarActivity());
+    return previous ? keepEqualRecord(previous, next) : next;
+  });
   const agentTakeoverTabs = createMemo(() => agentTakeoverTabIds(workspace.state.agents, workspace.state.takeovers));
-  const sidebarAgentMoods = createMemo(() => computeAgentAvatarMoods(sidebarActivity()));
+  const sidebarAgentMoods = createMemo((previous?: ReturnType<typeof computeAgentAvatarMoods>) => {
+    const next = computeAgentAvatarMoods(sidebarActivity());
+    return previous ? keepEqualRecord(previous, next) : next;
+  });
   const browserEnabled = createMemo(
     () =>
       workspace.state.status === "online" &&
@@ -3405,20 +3405,22 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   }));
   const muteSupported = () =>
     workspace.state.status === "online" && workspace.state.capabilities.includes(AGENT_NOTIFICATION_LEVELS_CAPABILITY);
-  const sidebarAgentStates = createMemo(() => {
+  const sidebarAgentStates = createMemo((previous?: ReturnType<typeof computeSidebarAgentStates>) => {
     const activity = sidebarActivity();
-    return computeSidebarAgentStates({
+    const next = computeSidebarAgentStates({
       ...activity,
       ...withSideThreadAttention(activity, agentThreads()?.tasks, activity.agentIds, threadWaits()),
       mutedAgentIds: muteSupported() ? mutedAgentIds(workspace.state.host?.hostId) : undefined,
     });
+    return previous ? keepEqualRecord(previous, next) : next;
   });
-  const studioProjectStates = createMemo(() =>
-    computeSidebarAgentStates({
+  const studioProjectStates = createMemo((previous?: ReturnType<typeof computeSidebarAgentStates>) => {
+    const next = computeSidebarAgentStates({
       ...sidebarActivity(),
       agentIds: workspace.state.studioProjects.map((project) => project.id),
-    }),
-  );
+    });
+    return previous ? keepEqualRecord(previous, next) : next;
+  });
   createSideThreadWaitLoading({
     tasks: () => agentThreads()?.tasks,
     agents: () => workspace.state.agents,
@@ -3665,10 +3667,11 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     const threads = agentThreads();
     const agent = workspace.state.agents.find((entry) => entry.id === id);
     const shownThreadIds = threads && !conversationHidden() ? threadIdsOnScreen(id, threads.tabs, controller) : [];
+    const state = sidebarAgentStates()[id];
     const tabId =
       id === sidebarActiveAgentId() && !pageCovered()
-        ? (waitingThreadOffScreen(threads?.tasks, agent, threadWaits(), shownThreadIds) ?? MAIN_THREAD_ID)
-        : sideThreadToOpen(threads?.tasks, agent, threadWaits(), sidebarAgentStates()[id])?.id;
+        ? (threadToOpenFromShownRow(threads?.tasks, agent, threadWaits(), state, shownThreadIds) ?? MAIN_THREAD_ID)
+        : sideThreadToOpen(threads?.tasks, agent, threadWaits(), state)?.id;
     if (tabId) threads?.tabs.open(id, tabId);
     setMobilePane("conversation");
     void select(id);
@@ -5018,7 +5021,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                             : undefined
                         }
                         providers={providerSettings()}
-                        hostUpdate={{ calls: hostUpdateCalls, earlyAccess: hostUpdateEarlyAccess() }}
+                        hostUpdate={{ calls: hostUpdateCalls }}
                         hostTimezone={{ calls: hostTimezoneCalls }}
                         hostVoiceModel={{
                           calls: hostVoiceModelCalls,

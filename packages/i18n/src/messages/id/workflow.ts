@@ -781,6 +781,8 @@ export const messages = {
   "workflow.page.failed": "Openbot Infinite gagal melakukan tindakan ini. Coba lagi.",
   "workflow.page.needsNewerApp":
     "Alur kerja ini berisi langkah dari versi Openbot Infinite yang lebih baru. Perbarui Openbot Infinite untuk mengubahnya.",
+  "workflow.page.needsReload":
+    "Alur kerja ini berisi langkah dari versi Openbot Infinite yang lebih baru. Muat ulang halaman ini untuk mengubahnya.",
   "workflow.page.manageOnly":
     "Untuk mengubah alur kerja ini, Anda memerlukan izin “Dapat mengelola” untuk setiap agennya.",
 } as const satisfies PartialTranslation<typeof source>;

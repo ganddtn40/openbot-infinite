@@ -785,5 +785,7 @@ export const messages = {
   "workflow.page.failed": "Openbot Infinite kan dit niet doen. Probeer het opnieuw.",
   "workflow.page.needsNewerApp":
     "Deze workflow heeft stappen uit een nieuwere Openbot Infinite. Werk Openbot Infinite bij om hem te wijzigen.",
+  "workflow.page.needsReload":
+    "Deze workflow heeft stappen uit een nieuwere Openbot Infinite. Laad deze pagina opnieuw om hem te wijzigen.",
   "workflow.page.manageOnly": "Om deze workflow te wijzigen, heb je “Kan beheren” nodig voor elk van de agents ervan.",
 } as const satisfies PartialTranslation<typeof source>;

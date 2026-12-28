@@ -1,7 +1,7 @@
 // infinite-plugin/index.ts
 import { readFile } from "node:fs/promises";
-import { homedir as homedir2 } from "node:os";
-import { join as join2 } from "node:path";
+import { homedir as homedir3 } from "node:os";
+import { join as join3 } from "node:path";
 import { Plugin } from "@opencode/plugin";
 
 // infinite-plugin/deepai.ts
@@ -1704,6 +1704,19 @@ var InfiniteRpc = Rpc.define({
         required: ["token"],
         additionalProperties: false
       }
+    },
+    usage: {
+      input: {
+        type: "object",
+        properties: { days: { type: "integer", minimum: 1, maximum: 366 } },
+        additionalProperties: false
+      },
+      output: {
+        type: "object",
+        properties: { json: { type: "string" } },
+        required: ["json"],
+        additionalProperties: false
+      }
     }
   },
   events: {}
@@ -2312,6 +2325,201 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// infinite-plugin/usage.ts
+import { readdir, stat } from "node:fs/promises";
+import { homedir as homedir2 } from "node:os";
+import { join as join2, resolve } from "node:path";
+var USAGE_DEFAULT_DAYS = 30;
+var USAGE_MAX_DAYS = 366;
+var DB_FILE = "opencode.db";
+function zeroTotals() {
+  return { requests: 0, tokens: 0, input: 0, output: 0, reasoning: 0, cacheRead: 0, cacheWrite: 0 };
+}
+function finiteNumber(value) {
+  const n = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
+function clampUsageDays(raw) {
+  const n = Math.trunc(finiteNumber(raw));
+  if (n === 0)
+    return USAGE_DEFAULT_DAYS;
+  return Math.min(USAGE_MAX_DAYS, Math.max(1, n));
+}
+function opencodeDataDir(env = process.env) {
+  const base = env.XDG_DATA_HOME?.trim() || join2(homedir2(), ".local", "share");
+  return join2(base, "opencode");
+}
+async function resolveUsageDatabase(env = process.env) {
+  const dataDir = opencodeDataDir(env);
+  const explicit = env.OPENCODE_DB?.trim();
+  if (explicit && explicit !== ":memory:") {
+    const path = resolve(dataDir, explicit);
+    return await isFile(path) ? path : null;
+  }
+  const direct = resolve(dataDir, DB_FILE);
+  if (await isFile(direct))
+    return direct;
+  let names = [];
+  try {
+    names = await readdir(dataDir);
+  } catch {
+    return null;
+  }
+  let best = null;
+  for (const name of names) {
+    if (!/^opencode-[A-Za-z0-9._-]+\.db$/.test(name))
+      continue;
+    const path = resolve(dataDir, name);
+    try {
+      const info = await stat(path);
+      if (!info.isFile())
+        continue;
+      if (!best || info.mtimeMs > best.mtime)
+        best = { path, mtime: info.mtimeMs };
+    } catch {}
+  }
+  return best ? best.path : null;
+}
+async function isFile(path) {
+  try {
+    return (await stat(path)).isFile();
+  } catch {
+    return false;
+  }
+}
+function localDayKey(date) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+function usageWindow(days, now) {
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days - 1));
+  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const dates = [];
+  for (let i = 0;i < days; i += 1) {
+    const day = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    dates.push({ date: localDayKey(day), ts: day.getTime() });
+  }
+  return { from: start.getTime(), to: end.getTime(), dates };
+}
+function addInto(target, source) {
+  target.requests += source.requests;
+  target.tokens += source.tokens;
+  target.input += source.input;
+  target.output += source.output;
+  target.reasoning += source.reasoning;
+  target.cacheRead += source.cacheRead;
+  target.cacheWrite += source.cacheWrite;
+}
+function sortModels(list) {
+  return list.sort((a, b) => b.tokens - a.tokens || b.requests - a.requests || a.model.localeCompare(b.model) || a.provider.localeCompare(b.provider));
+}
+var QUERY = `
+SELECT
+  date(CAST(time_created / 1000 AS INTEGER), 'unixepoch', 'localtime') AS day,
+  COALESCE(json_extract(data, '$.model.id'), '') AS model,
+  COALESCE(json_extract(data, '$.model.providerID'), '') AS provider,
+  COUNT(*) AS requests,
+  COALESCE(SUM(CAST(json_extract(data, '$.tokens.input') AS INTEGER)), 0) AS input,
+  COALESCE(SUM(CAST(json_extract(data, '$.tokens.output') AS INTEGER)), 0) AS output,
+  COALESCE(SUM(CAST(json_extract(data, '$.tokens.reasoning') AS INTEGER)), 0) AS reasoning,
+  COALESCE(SUM(CAST(json_extract(data, '$.tokens.cache.read') AS INTEGER)), 0) AS cacheRead,
+  COALESCE(SUM(CAST(json_extract(data, '$.tokens.cache.write') AS INTEGER)), 0) AS cacheWrite
+FROM session_message
+WHERE type = 'assistant'
+  AND time_created >= ?
+  AND time_created < ?
+  AND json_extract(data, '$.tokens') IS NOT NULL
+GROUP BY day, model, provider
+ORDER BY day, model, provider
+`;
+async function openReadOnly(path) {
+  const specifier = ["bun", "sqlite"].join(":");
+  const sqlite = await import(specifier);
+  if (!sqlite || typeof sqlite.Database !== "function")
+    throw new Error("bun:sqlite is not available in this runtime");
+  return new sqlite.Database(path, { readonly: true });
+}
+async function collectUsage(options = {}) {
+  const generatedAt = Date.now();
+  const days = clampUsageDays(options.days);
+  const now = options.now ?? new Date(generatedAt);
+  const window = usageWindow(days, now);
+  let dbPath = options.dbPath;
+  if (dbPath === undefined)
+    dbPath = await resolveUsageDatabase(options.env ?? process.env);
+  if (!dbPath) {
+    return { ok: false, error: "OpenCode session database (opencode.db) was not found.", generatedAt };
+  }
+  let db = null;
+  try {
+    db = await openReadOnly(dbPath);
+    db.exec("PRAGMA busy_timeout = 2000");
+    const rows = db.prepare(QUERY).all(window.from, window.to);
+    return buildPayload(rows, window, days, generatedAt);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return { ok: false, error: `Could not read session usage: ${message}`, generatedAt };
+  } finally {
+    if (db) {
+      try {
+        db.close();
+      } catch {}
+    }
+  }
+}
+function buildPayload(rows, window, days, generatedAt) {
+  const daily = window.dates.map(({ date, ts }) => ({ date, ts, ...zeroTotals(), models: [] }));
+  const byDate = new Map(daily.map((day) => [day.date, day]));
+  for (const row of rows) {
+    const day = byDate.get(row.day);
+    if (!day)
+      continue;
+    const input = finiteNumber(row.input);
+    const output = finiteNumber(row.output);
+    const reasoning = finiteNumber(row.reasoning);
+    const cacheRead = finiteNumber(row.cacheRead);
+    const cacheWrite = finiteNumber(row.cacheWrite);
+    const model = {
+      model: typeof row.model === "string" && row.model ? row.model : "unknown",
+      provider: typeof row.provider === "string" ? row.provider : "",
+      requests: finiteNumber(row.requests),
+      tokens: input + output + reasoning + cacheRead + cacheWrite,
+      input,
+      output,
+      reasoning,
+      cacheRead,
+      cacheWrite
+    };
+    day.models.push(model);
+    addInto(day, model);
+  }
+  const totals = zeroTotals();
+  const modelsByKey = new Map;
+  for (const day of daily) {
+    day.models = sortModels(day.models);
+    addInto(totals, day);
+    for (const model of day.models) {
+      const key = `${model.provider}\x00${model.model}`;
+      const existing = modelsByKey.get(key);
+      if (existing)
+        addInto(existing, model);
+      else
+        modelsByKey.set(key, { ...model });
+    }
+  }
+  const models = sortModels([...modelsByKey.values()]);
+  return {
+    ok: true,
+    from: window.from,
+    to: window.to,
+    days,
+    generatedAt,
+    totals,
+    daily,
+    models
+  };
+}
+
 // infinite-plugin/stop-gate.ts
 var SHARED_STOP_KEY = Symbol.for("opencode.infinite.stopState");
 function sharedStopState() {
@@ -2574,8 +2782,8 @@ function findTrailingBarrenResumeId(msgs) {
   return earliest;
 }
 async function readServiceInfo() {
-  const stateRoot = process.env.XDG_STATE_HOME?.trim() || join2(homedir2(), ".local", "state");
-  const serviceFile = join2(stateRoot, "opencode", "service.json");
+  const stateRoot = process.env.XDG_STATE_HOME?.trim() || join3(homedir3(), ".local", "state");
+  const serviceFile = join3(stateRoot, "opencode", "service.json");
   try {
     const raw = JSON.parse(await readFile(serviceFile, "utf8"));
     if (typeof raw.url !== "string" || !raw.url.trim())
@@ -3028,7 +3236,7 @@ async function isGoalPausedByFreeLimit(sessionID) {
     return false;
   }
 }
-var index_default = Plugin.define({
+var infinite_plugin_default = Plugin.define({
   id: "opencode.infinite",
   async setup(ctx) {
     const sidecar = new Sidecar;
@@ -3038,7 +3246,10 @@ var index_default = Plugin.define({
       console.warn("[infinite] sidecar start failed; will retry", error);
     }
     const rpc = await ctx.rpc.register(InfiniteRpc, {
-      control: async () => ({ token: readControlToken() })
+      control: async () => ({ token: readControlToken() }),
+      usage: async (input) => ({
+        json: JSON.stringify(await collectUsage({ days: input?.days }))
+      })
     });
     const providersCleanup = [];
     try {
@@ -3833,6 +4044,6 @@ ${statusText(await readStatus() ?? await sidecar.status())}`;
   }
 });
 export {
-  index_default as default,
+  infinite_plugin_default as default,
   findTrailingBarrenResumeId
 };

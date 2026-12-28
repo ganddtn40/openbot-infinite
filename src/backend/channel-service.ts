@@ -2778,14 +2778,11 @@ export class ChannelService {
     return assignment.turnId === null || !this.#changedTurns.has(assignment.turnId);
   }
 
-  deliveredOrWaits(deliveryId: string): boolean {
+  waitsForMember(deliveryId: string): boolean {
     const assignment = this.store.assignmentForDelivery(deliveryId);
     if (!assignment) return false;
     const task = this.store.task(assignment.channelId, assignment.taskId);
-    return (
-      this.store.message(assignment.channelId, channelResultId(assignment)) !== null ||
-      task?.dependencies.some((id) => !assignment.awaitedTaskIds.includes(id)) === true
-    );
+    return task?.dependencies.some((id) => !assignment.awaitedTaskIds.includes(id)) === true;
   }
 
   readonly keepForRetry = Effect.fn("ChannelService.keepForRetry")(function* (
@@ -3273,7 +3270,7 @@ export class ChannelService {
         loaded?.agentId === event.agentId
           ? loaded
           : this.store.database.readConversation(event.agentId, event.threadId);
-      this.capture(snapshot, event.turnId);
+      this.capture(snapshot, event.turnId, event.messageId);
       return true;
     }
     if (event.type === "turn-completed") {
@@ -3393,9 +3390,16 @@ export class ChannelService {
     if (turnId) this.capture(this.store.database.readTurnConversation(context.id, context.threadId, turnId), turnId);
   }
 
-  private capture(snapshot: ConversationSnapshot, turnId?: string): boolean {
+  private capture(snapshot: ConversationSnapshot, turnId?: string, messageId?: string): boolean {
     const channelId = snapshot.threadId ? this.store.channelForThread(snapshot.threadId) : null;
     if (!channelId) return false;
+    const candidates =
+      messageId !== undefined
+        ? snapshot.messages.filter((item) => item.id === messageId && (turnId === undefined || item.turnId === turnId))
+        : turnId === undefined
+          ? snapshot.messages
+          : snapshot.messages.filter((item) => item.turnId === turnId);
+    if (messageId !== undefined && candidates.length === 0) return true;
     const assignments =
       turnId === undefined
         ? this.store.agentAssignments(channelId, snapshot.agentId)
@@ -3452,9 +3456,7 @@ export class ChannelService {
       return provisional;
     };
     const active = assignments.find(activeAssignment);
-    for (let message of turnId === undefined
-      ? snapshot.messages
-      : snapshot.messages.filter((item) => item.turnId === turnId)) {
+    for (let message of candidates) {
       if (!channelCandidate(message)) continue;
       const lateId = message.turnId === undefined ? undefined : this.#lateTurns.get(message.turnId);
       const late =

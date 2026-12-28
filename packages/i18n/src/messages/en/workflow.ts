@@ -799,5 +799,6 @@ export const messages = defineMessages("workflow", {
   "workflow.page.failed": "Openbot Infinite could not do this. Try again.",
   "workflow.page.needsNewerApp":
     "This workflow has steps from a newer Openbot Infinite. Update Openbot Infinite to change it.",
+  "workflow.page.needsReload": "This workflow has steps from a newer Openbot Infinite. Reload this page to change it.",
   "workflow.page.manageOnly": "To change this workflow, you need “Can manage” on each of its agents.",
 });

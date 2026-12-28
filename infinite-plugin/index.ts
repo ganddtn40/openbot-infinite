@@ -9,6 +9,7 @@ import { setupPromptCacheKey } from "./prompt-cache-key"
 import { InfiniteRpc } from "./rpc"
 import { readControlToken } from "./control"
 import { Sidecar, type Mode, type Status } from "./sidecar"
+import { collectUsage } from "./usage"
 import {
   observeStop,
   sharedStopState,
@@ -737,6 +738,11 @@ export default Plugin.define({
     // reaches the GUI without a reload.
     const rpc = await ctx.rpc.register(InfiniteRpc, {
       control: async () => ({ token: readControlToken() }),
+      // Read-only aggregation over the local opencode.db for the GUI usage dialog. Failures are
+      // returned inside the JSON payload so the dialog can show them without an RPC error.
+      usage: async (input) => ({
+        json: JSON.stringify(await collectUsage({ days: (input as { days?: unknown } | null | undefined)?.days })),
+      }),
     })
     // Host provider adapters: DeepAI sign-in and lane discovery, the user's OmniRoute gateway,
     // and `prompt_cache_key` support on the catalog providers that accept it.

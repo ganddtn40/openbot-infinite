@@ -852,5 +852,7 @@ export const messages = {
   "workflow.page.failed": "Openbot Infinite nie mógł tego zrobić. Spróbuj ponownie.",
   "workflow.page.needsNewerApp":
     "Ten przepływ ma kroki z nowszej wersji Openbot Infinite. Zaktualizuj Openbot Infinite, aby go zmienić.",
+  "workflow.page.needsReload":
+    "Ten przepływ ma kroki z nowszej wersji Openbot Infinite. Odśwież tę stronę, aby go zmienić.",
   "workflow.page.manageOnly": "Aby zmienić ten przepływ, potrzebujesz dostępu do zarządzania każdym z jego agentów.",
 } as const satisfies PartialTranslation<typeof source>;

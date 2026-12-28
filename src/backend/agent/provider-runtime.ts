@@ -8,7 +8,6 @@ import { agentProviderName } from "@openbot/contracts/agent-providers";
 import { isVersion } from "@openbot/contracts/cli-version";
 import type {
   AccountUsage,
-  AccountUsageReadFailedReason,
   AccountUsageWindow,
   AgentEvent,
   AgentModelId,
@@ -136,7 +135,8 @@ import {
   foundExpiredSignIn,
   normalizeAccountUsage,
   readFailedUsageLimit,
-  UsageReadFailed,
+  type UsageReadFailure,
+  usageReadFailure,
   usageReadRefused,
   usageWindowHasReset,
   usageWindowResetSince,
@@ -530,6 +530,7 @@ export class ProviderRuntime implements ProviderPort {
   readonly #recordMcpStartFailure: ((config: McpServerConfig) => void) | null;
   readonly #mcpAwaitsSignIn: ((config: McpServerConfig) => boolean) | null;
   readonly #configRevisions = new WeakMap<AgentClient, number>();
+  readonly #codexMcpKeys = new WeakMap<AgentClient, Map<string, string>>();
   readonly #cli = new Map<AgentProvider, AgentCliInfo>();
   readonly #cliSources = new Map<AgentProvider, Pick<AgentCliInfo, "source" | "incomplete">>();
   readonly #wakeClis = new Map<AgentProvider, WakeCli>();
@@ -573,7 +574,7 @@ export class ProviderRuntime implements ProviderPort {
   readonly #creditsAvailable = new WeakMap<AgentClient, boolean>();
   readonly #codexRoutesToOpenai = new WeakMap<AgentClient, boolean>();
   readonly #usageUnreported = new Set<AgentProvider>();
-  readonly #usageReadFailed = new Map<AgentProvider, AccountUsageReadFailedReason | null>();
+  readonly #usageReadFailed = new Map<AgentProvider, UsageReadFailure>();
   readonly #usageSignInExpired = new Set<AgentProvider>();
   readonly #endedSignInClients = new Map<AgentProvider, AgentClient>();
   readonly #endedSignInStaysListed = new Set<AgentProvider>();
@@ -1452,10 +1453,10 @@ export class ProviderRuntime implements ProviderPort {
       const keptReading = (provider: AgentProvider) => {
         if (this.#usageUnreported.has(provider)) return null;
         const failure = this.#usageReadFailed.get(provider);
-        if (failure) return readFailedUsageLimit(provider, failure);
+        if (failure?.reason) return readFailedUsageLimit(provider, failure);
         const last = this.#lastUsage.get(provider);
         if (last && !usageWindowResetSince(last, this.#usageGate(provider).readAt)) return last;
-        return failure === null ? readFailedUsageLimit(provider, null) : null;
+        return failure ? readFailedUsageLimit(provider, failure) : null;
       };
       const readOwn = (provider: AgentProvider) =>
         Effect.gen({ self: this }, function* () {
@@ -1501,7 +1502,7 @@ export class ProviderRuntime implements ProviderPort {
             const idleRead =
               released &&
               (asked ||
-                this.#usageReadFailed.get(provider) === "accountVerification" ||
+                this.#usageReadFailed.get(provider)?.reason === "accountVerification" ||
                 (kept ? usageWindowHasReset(kept) : !this.#usageUnreported.has(provider)))
                 ? this.#idleUsageRead(provider)
                 : undefined;
@@ -1515,7 +1516,7 @@ export class ProviderRuntime implements ProviderPort {
               if (kept && !(first && accountUsageHasReading(first)) && !usageWindowHasReset(kept)) return kept;
             } else {
               const failure = released ? this.#usageReadFailed.get(provider) : undefined;
-              if (failure) return readFailedUsageLimit(provider, failure);
+              if (failure?.reason) return readFailedUsageLimit(provider, failure);
               if (kept && !usageWindowHasReset(kept) && (leavesSession || !asked)) return kept;
               if (released && this.#usageUnreported.has(provider)) return null;
               if (released && leavesSession) return null;
@@ -1896,13 +1897,13 @@ export class ProviderRuntime implements ProviderPort {
     if (foundExpiredSignIn(error)) this.#usageSignInExpired.add(provider);
     else this.#usageSignInExpired.delete(provider);
     if (usageReadRefused(error)) this.#usageReadFailed.delete(provider);
-    else this.#usageReadFailed.set(provider, error.cause instanceof UsageReadFailed ? error.cause.reason : null);
+    else this.#usageReadFailed.set(provider, usageReadFailure(error));
   }
 
   #keptOrFailedUsage(provider: AgentProvider): AccountUsage["limits"][number] | null {
     const failure = this.#usageReadFailed.get(provider);
-    if (failure) return readFailedUsageLimit(provider, failure);
-    return this.#lastUsage.get(provider) ?? (failure === null ? readFailedUsageLimit(provider, null) : null);
+    if (failure?.reason) return readFailedUsageLimit(provider, failure);
+    return this.#lastUsage.get(provider) ?? (failure ? readFailedUsageLimit(provider, failure) : null);
   }
 
   #forgetUsage(provider: AgentProvider): void {
@@ -5761,15 +5762,28 @@ export class ProviderRuntime implements ProviderPort {
     });
   }
 
+  recordCodexMcpKeys(client: AgentClient, keys: ReadonlyMap<string, string>): void {
+    this.#codexMcpKeys.set(client, new Map([...(this.#codexMcpKeys.get(client) ?? []), ...keys]));
+  }
+
+  #mcpServerReportedAs(client: AgentClient, key: string): McpServerConfig | undefined {
+    const rows = this.#credentials.mcpServers();
+    if (client.provider === "codex") {
+      const sent = this.#codexMcpKeys.get(client);
+      return rows.find((row) => sent?.get(row.id) === key);
+    }
+    return (
+      rows.find((row) => key === `openbot_${providerMcpServerName(row.name)}`) ??
+      rows.find((row) => key === providerMcpServerName(row.name)) ??
+      rows.find((row) => key === row.name)
+    );
+  }
+
   #reportMcpStartupStatus(client: AgentClient, params: unknown): void {
     const key = getString(params, "name");
     const status = getString(params, "status");
     if ((status !== "failed" && status !== "ready") || !key) return;
-    const rows = this.#credentials.mcpServers();
-    const config =
-      rows.find((row) => key === `openbot_${providerMcpServerName(row.name)}`) ??
-      rows.find((row) => key === providerMcpServerName(row.name)) ??
-      rows.find((row) => key === row.name);
+    const config = this.#mcpServerReportedAs(client, key);
     const builtIn = config?.id === COMPUTER_USE_MCP_SERVER_ID || config?.id === GITHUB_CONNECTOR_MCP_SERVER_ID;
     const server = config && !builtIn ? config.name : null;
     const threadId = getString(params, "threadId");
@@ -5782,11 +5796,10 @@ export class ProviderRuntime implements ProviderPort {
     stderrLogger.warn("A provider reported an MCP server failure.", {
       provider: client.provider,
       server: server ?? config?.id ?? null,
+      reportedName: this.#redactMcp(key),
       message,
     });
-    const githubKey =
-      client.provider === "codex" ? `openbot_${providerMcpServerName(config?.name ?? "")}` : config?.name;
-    if (config?.id === GITHUB_CONNECTOR_MCP_SERVER_ID && key === githubKey)
+    if (config?.id === GITHUB_CONNECTOR_MCP_SERVER_ID && (client.provider === "codex" || key === config.name))
       this.#reportGitHubToolsFailure(client.provider);
     if (config?.id === COMPUTER_USE_MCP_SERVER_ID) this.#reportComputerUseFailure(client.provider);
     if (!config || !server) return;

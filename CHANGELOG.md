@@ -2,6 +2,30 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.2] - 2026-12-28
+
+### Added
+
+- OpenCode Infinite plugin 0.8.0 with 30-day token usage collection in the bundled engine.
+- Creator Discord avatar in Settings > Credits.
+- Branded Setup welcome page, sidebar, header and Portable startup splash using the mascot.
+
+### Changed
+
+- Updated the core app to OpenBot 0.96.9: faster startup, smoother agent streaming, lower CPU use
+  in long chats and channels, and multi-run workflow requests that finish without a new message.
+- Logo color choices follow the mascot palette: lavender, green, gold, terracotta, blue, rose, pink,
+  beige, gray and white.
+- Removed the Early access update setting and its host controls; Openbot Infinite ships from GitHub
+  Releases only.
+- Portable EXE uses zip payload extraction so it opens much faster.
+
+### Fixed
+
+- Computer Use screenshots on macOS, server reconnect during sign-in, very long reply freezes,
+  edited chat files, routine failure status and Telegram messages with other triggers connected.
+- Credits card layout now includes the creator avatar.
+
 ## [0.0.1] - 2026-12-28
 
 ### Added

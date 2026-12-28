@@ -790,5 +790,6 @@ export const messages = {
   "workflow.builder.change.linked": "已連線",
   "workflow.page.failed": "Openbot Infinite 無法完成該操作，請重試。",
   "workflow.page.needsNewerApp": "該工作流包含來自更新版 Openbot Infinite 的步驟。更新 Openbot Infinite 後才能更改它。",
+  "workflow.page.needsReload": "該工作流包含來自更新版 Openbot Infinite 的步驟。重新載入此頁面後才能更改它。",
   "workflow.page.manageOnly": "要更改該工作流，你需要對其中每個助手擁有「可管理」權限。",
 } as const satisfies PartialTranslation<typeof source>;

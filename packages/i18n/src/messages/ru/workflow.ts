@@ -853,5 +853,7 @@ export const messages = {
   "workflow.page.failed": "Openbot Infinite не смог это сделать. Повторите попытку.",
   "workflow.page.needsNewerApp":
     "В этом рабочем процессе есть шаги из более новой версии Openbot Infinite. Обновите Openbot Infinite, чтобы изменить его.",
+  "workflow.page.needsReload":
+    "В этом рабочем процессе есть шаги из более новой версии Openbot Infinite. Перезагрузите эту страницу, чтобы изменить его.",
   "workflow.page.manageOnly": "Чтобы изменить этот рабочий процесс, нужен доступ на управление каждым из его агентов.",
 } as const satisfies PartialTranslation<typeof source>;

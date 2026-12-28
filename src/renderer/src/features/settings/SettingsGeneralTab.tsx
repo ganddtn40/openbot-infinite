@@ -44,6 +44,7 @@ import { setShowAcpNotes, useShowAcpNotes } from "../../acp-notes-preference";
 import { useInstalledFonts } from "../../app-fonts";
 import { appPort } from "../../app-port";
 import { useAppearanceChoice } from "../../appearance-choice";
+import creatorDiscordAvatar from "../../assets/openbot-creator-discord.jpg";
 import { setChatBubbleStyle, useChatBubbleStyle } from "../../chat-bubble-style-preference";
 import { useI18n } from "../../i18n-context";
 import { useInterfaceSizeChoice } from "../../interface-size";
@@ -174,7 +175,10 @@ export function SettingsGeneralTab(props: SettingsGeneralTabProps) {
           <ItemGroup class="settings-modal-card">
             <Item data-settings-row="settings.credits.title" class="settings-modal-row">
               <ItemContent>
-                <ItemTitle>{i18n.t("settings.credits.creator")}</ItemTitle>
+                <div class="settings-credits-identity">
+                  <img class="settings-credits-avatar" src={creatorDiscordAvatar} alt="" width="32" height="32" />
+                  <ItemTitle>{i18n.t("settings.credits.creator")}</ItemTitle>
+                </div>
                 <ItemDescription>{i18n.t("settings.credits.description")}</ItemDescription>
               </ItemContent>
               <ItemActions>

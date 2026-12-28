@@ -870,5 +870,7 @@ export const messages = {
   "workflow.page.failed": "تعذّر على Openbot Infinite تنفيذ هذا. حاول مرة أخرى.",
   "workflow.page.needsNewerApp":
     "يحتوي سير العمل هذا على خطوات من إصدار أحدث من Openbot Infinite. حدّث Openbot Infinite لتغييره.",
+  "workflow.page.needsReload":
+    "يحتوي سير العمل هذا على خطوات من إصدار أحدث من Openbot Infinite. أعد تحميل هذه الصفحة لتغييره.",
   "workflow.page.manageOnly": "لتغيير سير العمل هذا، تحتاج إلى إذن «يمكنه الإدارة» على كل وكيل فيه.",
 } as const satisfies PartialTranslation<typeof source>;

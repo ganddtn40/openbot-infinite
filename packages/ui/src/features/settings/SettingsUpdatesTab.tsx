@@ -5,7 +5,6 @@ import {
   AlertDescription,
   AlertIcon,
   AlertTitle,
-  Badge,
   Button,
   Clock3,
   ConfirmDialog,
@@ -146,13 +145,7 @@ export function SettingsUpdatesTab(props: SettingsUpdatesTabProps) {
           <ItemContent>
             <ItemTitle>{t("settings.updates.version", { version: props.store.installedVersion() })}</ItemTitle>
             <Show when={!managed()}>
-              <ItemDescription>
-                {t(
-                  props.value.earlyAccessUpdates
-                    ? "settings.updates.followsEarlyAccess"
-                    : "settings.updates.followsStable",
-                )}
-              </ItemDescription>
+              <ItemDescription>{t("settings.updates.followsStable")}</ItemDescription>
             </Show>
             <ItemDescription class={props.store.messageClass()}>{props.store.message()}</ItemDescription>
           </ItemContent>
@@ -174,21 +167,6 @@ export function SettingsUpdatesTab(props: SettingsUpdatesTabProps) {
             </ItemActions>
           </Show>
         </Item>
-        <Show when={!managed()}>
-          <SwitchField
-            data-settings-row="settings.updates.earlyAccess.title"
-            checked={props.value.earlyAccessUpdates}
-            disabled={!props.store.presentation().supported}
-            onChange={(checked) => props.onUpdateSetting("earlyAccessUpdates", checked)}
-            label={
-              <span class="settings-modal-early-access-label">
-                {t("settings.updates.earlyAccess.title")}
-                <Badge variant="warning-light">{t("settings.updates.earlyAccess.unstable")}</Badge>
-              </span>
-            }
-            description={t("settings.updates.earlyAccess.description")}
-          />
-        </Show>
         <Show when={props.store.idleRestartOffered()}>
           <Item data-settings-row="settings.updates.idleRestart.title" class="settings-modal-row">
             <ItemContent>

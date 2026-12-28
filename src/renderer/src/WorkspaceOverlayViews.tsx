@@ -271,7 +271,6 @@ export function ServerSettingsOverlay(
             ? {
                 ...props.hostUpdate,
                 canManage: serverRoleCanAdminister(props.server),
-                earlyAccess: serverCanAdminister(props.server, "host-update-early-access-v1"),
               }
             : undefined
         }

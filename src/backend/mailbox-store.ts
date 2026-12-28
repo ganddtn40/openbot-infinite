@@ -135,6 +135,7 @@ const WorkflowRunReport = Schema.Struct({
   number: Schema.Number,
   title: Schema.String,
   status: Schema.Literals(["done", "failed", "stopped"]),
+  requestId: Schema.optionalKey(Schema.NonEmptyString),
 });
 export type WorkflowRunReport = typeof WorkflowRunReport.Type;
 const isWorkflowRunReport = Schema.is(WorkflowRunReport);
@@ -1770,6 +1771,16 @@ export class MailboxStore {
     return (delivery?.planContinuation?.turnIds ?? []).filter((turnId) => turnId !== delivery?.turnId);
   }
 
+  deliveryForScripts(deliveryId: string) {
+    const delivery = this.getDelivery(deliveryId)?.delivery;
+    if (!delivery) return null;
+    return {
+      ...delivery,
+      ...(this.deliveryInFinishCheck(deliveryId) ? { status: "running" as const } : {}),
+      earlierTurnIds: this.earlierTurnIds(deliveryId),
+    };
+  }
+
   laneActive(agentId: string, taskId: string | null): boolean {
     if (taskId === null && this.#inFinishCheck(agentId)) return true;
     const messages = this.#messagesById();
@@ -1822,6 +1833,15 @@ export class MailboxStore {
         this.#awaitsTeammateDelivery(agentId, taskId, delivery, messages, handedOn) &&
         (turnIds === null || turnIds.has(sourceTurnIds.get(delivery.messageId) ?? "")),
     );
+  }
+
+  answerQueuedFor(agentId: string, turnIds: ReadonlySet<string>): boolean {
+    const sourceTurnIds = this.#sourceTurnIds();
+    return this.#queuedFor(agentId).some(({ messageId }) => {
+      const replyToMessageId = this.#messageById(messageId)?.replyToMessageId;
+      const request = replyToMessageId ? this.#answeredRequestOf(agentId, { replyToMessageId }) : undefined;
+      return request !== undefined && turnIds.has(sourceTurnIds.get(request.id) ?? "");
+    });
   }
 
   teammateStillWorks(agentId: string, taskId: string | null): boolean {
@@ -3404,6 +3424,23 @@ export class MailboxStore {
           delivery.recipientAgentId === agentId && delivery.turnId === turnId && delivery.status === "failed",
       ),
     );
+  }
+
+  workflowRequest(agentId: string, requestId: string): { stoppedByUser: boolean; reportedRunIds: string[] } {
+    const messages = this.#messagesById();
+    let stoppedByUser = false;
+    const reportedRunIds: string[] = [];
+    for (const delivery of this.#deliveriesFor(agentId)) {
+      const report = messages.get(delivery.messageId)?.workflowRunReport;
+      const reportsRequest = report?.requestId === requestId;
+      if (!reportsRequest && delivery.id !== requestId) continue;
+      if (reportsRequest) reportedRunIds.push(report.runId);
+      stoppedByUser ||=
+        (delivery.status === "interrupted" && delivery.error === null) ||
+        (delivery.id === requestId && delivery.status === "cancelled") ||
+        (reportsRequest && report.status === "stopped");
+    }
+    return { stoppedByUser, reportedRunIds };
   }
 
   completedDeliveriesOfTurn(agentId: string, turnId: string): DeliveryContext[] {
@@ -5288,6 +5325,17 @@ export class MailboxStore {
     return yield* this.#files.resolveTransfer(attachment).pipe(toStoredStateFailure);
   }, Effect.uninterruptible).bind(this);
 
+  attachmentPathToOpen = Effect.fn("MailboxStore.attachmentPathToOpen")(function* (
+    this: MailboxStore,
+    id: string,
+  ): Effect.fn.Return<string | null, StoredStateFailure> {
+    const draft = this.#state.drafts.find((candidate) => candidate.id === id);
+    if (draft) return (yield* this.#files.resolveDraft(draft).pipe(toStoredStateFailure))?.path ?? null;
+    const attachment = this.#storedFile(id, true)?.attachment;
+    if (!attachment || attachment.deletedAt) return null;
+    return yield* this.#files.openWorkingCopy(attachment).pipe(toStoredStateFailure);
+  }, Effect.uninterruptible).bind(this);
+
   #storedFile(id: string, includeDeleted = false): IndexedFile | undefined {
     const matches = (file: IndexedFile) => includeDeleted || !file.attachment.deletedAt;
     this.#keptMessageFiles = extendKeptIndex(
@@ -5934,7 +5982,7 @@ export class MailboxStore {
     for (const item of pending) {
       const removed = yield* Effect.result(
         Effect.gen({ self: this }, function* () {
-          yield* this.#files.remove(item.path).pipe(toStoredStateFailure);
+          yield* this.#files.removeWithWorkingCopy(item.path).pipe(toStoredStateFailure);
           yield* storedSync(() => this.#database.completeFileDeletion(item.id));
         }),
       );

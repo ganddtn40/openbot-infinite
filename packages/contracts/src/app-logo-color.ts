@@ -8,12 +8,12 @@
  * order: the first row goes around the color wheel, and the second ends with the neutral colors.
  */
 export const APP_LOGO_COLORS = [
-  "rose",
-  "terracotta",
-  "gold",
-  "green",
-  "blue",
   "lavender",
+  "green",
+  "gold",
+  "terracotta",
+  "blue",
+  "rose",
   "pink",
   "beige",
   "gray",

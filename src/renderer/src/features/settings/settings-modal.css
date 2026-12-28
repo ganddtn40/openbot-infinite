@@ -750,3 +750,17 @@
   padding: 0;
   font-size: var(--openbot-text-sm);
 }
+
+.settings-credits-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--openbot-space-2);
+}
+
+.settings-credits-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--openbot-radius-pill);
+  object-fit: cover;
+}

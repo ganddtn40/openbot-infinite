@@ -787,5 +787,6 @@ export const messages = {
   "workflow.builder.change.linked": "เชื่อมต่อแล้ว",
   "workflow.page.failed": "Openbot Infinite ทำสิ่งนี้ไม่ได้ ลองอีกครั้ง",
   "workflow.page.needsNewerApp": "เวิร์กโฟลว์นี้มีขั้นตอนจาก Openbot Infinite เวอร์ชันที่ใหม่กว่า อัปเดต Openbot Infinite เพื่อแก้ไข",
+  "workflow.page.needsReload": "เวิร์กโฟลว์นี้มีขั้นตอนจาก Openbot Infinite เวอร์ชันที่ใหม่กว่า โหลดหน้านี้ใหม่เพื่อแก้ไข",
   "workflow.page.manageOnly": "หากต้องการแก้ไขเวิร์กโฟลว์นี้ คุณต้องมีสิทธิ์ “จัดการได้” ในเอเจนต์ทุกตัวของเวิร์กโฟลว์",
 } as const satisfies PartialTranslation<typeof source>;

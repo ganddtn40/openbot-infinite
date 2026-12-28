@@ -271,6 +271,19 @@
     Pop $0
   !macroend
 
+  ; A branded welcome page for first installs. Updates skip it so the progress page stays immediate.
+  !macro customWelcomePage
+    !define MUI_PAGE_CUSTOMFUNCTION_PRE openBotSkipWelcomePageInUpdate
+    !define MUI_WELCOMEPAGE_TITLE "Welcome to Openbot Infinite Setup"
+    !define MUI_WELCOMEPAGE_TEXT "Openbot Infinite installs a local-first agent workspace on this computer.$\r$\n$\r$\nChoose Continue to pick the install folder. Setup creates a Start Menu shortcut and can create a desktop shortcut."
+    !insertmacro MUI_PAGE_WELCOME
+    Function openBotSkipWelcomePageInUpdate
+      ${if} ${isUpdated}
+        Abort
+      ${endIf}
+    FunctionEnd
+  !macroend
+
   ; The installer runs this check before it removes the earlier version. It is the default check.
   ; When the registry names a folder with user data, the update closes the app there, so the check
   ; looks for the earlier OpenBot.exe only: a match on the folder would also stop the programs that

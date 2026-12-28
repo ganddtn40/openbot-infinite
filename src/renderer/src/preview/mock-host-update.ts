@@ -10,7 +10,6 @@ import { clone } from "./mock-support";
 export interface MockHostUpdateOptions {
   hostUpdate?: HostUpdateStatus;
   hostRelease?: HostReleaseStatus;
-  hostUpdateEarlyAccess?: HostUpdateEarlyAccess;
 }
 
 const MOCK_HOST_UPDATE: HostUpdateStatus = {
@@ -40,7 +39,7 @@ type MockHostUpdateApi = Pick<
 
 export function createMockHostUpdate(options: MockHostUpdateOptions): MockHostUpdateApi {
   let status = clone(options.hostUpdate ?? MOCK_HOST_UPDATE);
-  let earlyAccess = clone(options.hostUpdateEarlyAccess ?? { earlyAccess: false, stagedRollout: true });
+  let earlyAccess: HostUpdateEarlyAccess = { earlyAccess: false, stagedRollout: true };
   const refuse = () => {
     if (status.remoteUpdates === "disabled") throw new Error(sourceText("error.update.remoteDisabled"));
     if (status.remoteUpdates === "managed") throw new Error(sourceText("error.update.managedByHost"));

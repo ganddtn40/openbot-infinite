@@ -1,6 +1,5 @@
 import {
   type HostReleaseStatus,
-  type HostUpdateEarlyAccess,
   type HostUpdateSettingsChange,
   type HostUpdateStatus,
   hostUpdateRunning,
@@ -14,7 +13,6 @@ import {
   AlertDescription,
   AlertIcon,
   AlertTitle,
-  Badge,
   Button,
   Clock3,
   Info,
@@ -39,16 +37,10 @@ export type HostUpdateCalls = Pick<
   OpenBotDesktopApi["hostAdmin"],
   "getUpdateStatus" | "checkForUpdate" | "startUpdate" | "cancelUpdate" | "setUpdateSettings"
 > &
-  Partial<
-    Pick<
-      OpenBotDesktopApi["hostAdmin"],
-      "getReleaseStatus" | "checkRelease" | "getUpdateEarlyAccess" | "setUpdateEarlyAccess"
-    >
-  >;
+  Partial<Pick<OpenBotDesktopApi["hostAdmin"], "getReleaseStatus" | "checkRelease">>;
 
 export interface ServerUpdateOptions {
   canManage?: boolean;
-  earlyAccess?: boolean;
   calls?: HostUpdateCalls;
 }
 
@@ -62,7 +54,6 @@ export function ServerUpdatePanel(
   const calls = (): HostUpdateCalls => props.calls ?? window.openbot.hostAdmin;
   const [release, setRelease] = createSignal<HostReleaseStatus | null>(null);
   const [status, setStatus] = createSignal<HostUpdateStatus | null>(null);
-  const [earlyAccess, setEarlyAccess] = createSignal<HostUpdateEarlyAccess | null>(null);
   const [loadError, setLoadError] = createSignal<string | null>(null);
   const [busy, setBusy] = createSignal<string | null>(null);
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -89,14 +80,12 @@ export function ServerUpdatePanel(
     const request = ++revision;
     const serverId = props.serverId;
     try {
-      const [next, nextRelease, nextEarlyAccess] = await Promise.all([
+      const [next, nextRelease] = await Promise.all([
         calls().getUpdateStatus(serverId),
         calls().getReleaseStatus?.(serverId) ?? Promise.resolve(null),
-        readEarlyAccess(serverId),
       ]);
       if (current === generation && request === revision) {
         setRelease(nextRelease);
-        setEarlyAccess(nextEarlyAccess);
         show(next);
       }
     } catch (error) {
@@ -107,45 +96,6 @@ export function ServerUpdatePanel(
     }
   }
 
-  function earlyAccessCalls() {
-    const read = calls().getUpdateEarlyAccess;
-    const write = calls().setUpdateEarlyAccess;
-    if (props.earlyAccess === false || props.canManage === false || !read || !write) return null;
-    return { read, write };
-  }
-
-  async function readEarlyAccess(serverId: string) {
-    return (
-      (await earlyAccessCalls()
-        ?.read(serverId)
-        .catch(() => null)) ?? null
-    );
-  }
-
-  async function changeEarlyAccess(enabled: boolean): Promise<void> {
-    const write = earlyAccessCalls()?.write;
-    if (!write || busy()) return;
-    const current = generation;
-    revision += 1;
-    stopPolling();
-    setBusy("earlyAccess");
-    try {
-      const next = await write(enabled, props.serverId);
-      if (current === generation) setEarlyAccess(next);
-    } catch (error) {
-      if (current !== generation) return;
-      actionToast.error(t("server.settings.actionFailedTitle"), {
-        description: errorMessage(error, t("server.settings.actionFailed")),
-        report: { operation: "update", source: "action", cause_code: classifyFailure(error) },
-      });
-    } finally {
-      if (current === generation) {
-        setBusy(null);
-        void read();
-      }
-    }
-  }
-
   createEffect(
     () => [props.serverId, props.actionsAvailable] as const,
     () => {
@@ -153,7 +103,6 @@ export function ServerUpdatePanel(
       stopPolling();
       setStatus(null);
       setRelease(null);
-      setEarlyAccess(null);
       setBusy(null);
       setLoadError(null);
       void untrack(read);
@@ -201,10 +150,6 @@ export function ServerUpdatePanel(
   const blocked = () => {
     const remote = status()?.remoteUpdates;
     return remote === "disabled" || remote === "managed" || status()?.phase === "unsupported";
-  };
-  const stagedEarlyAccess = () => {
-    const state = earlyAccess();
-    return state?.stagedRollout ? state : null;
   };
   const readOnlyRelease = () => (release()?.method !== "self-update" || blocked() ? release() : null);
   const checkDisabled = () =>
@@ -333,24 +278,6 @@ export function ServerUpdatePanel(
                   </Show>
                 </ItemActions>
               </Item>
-              <Show when={props.canManage !== false && !blocked()}>
-                <Show when={stagedEarlyAccess()}>
-                  {(state) => (
-                    <SwitchField
-                      checked={state().earlyAccess}
-                      disabled={disabled()}
-                      onChange={(enabled) => void changeEarlyAccess(enabled)}
-                      label={
-                        <span class="settings-modal-early-access-label">
-                          {t("server.update.earlyAccessTitle")}
-                          <Badge variant="warning-light">{t("server.update.earlyAccessUnstable")}</Badge>
-                        </span>
-                      }
-                      description={t("server.update.earlyAccessDescription", { name: props.hostName })}
-                    />
-                  )}
-                </Show>
-              </Show>
               <Show when={props.canManage !== false && !blocked()}>
                 <SwitchField
                   checked={current().autoDownload}

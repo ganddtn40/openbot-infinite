@@ -1,5 +1,40 @@
 [
   {
+    "version": "0.0.2",
+    "date": "2026-12-28",
+    "notices": ["Openbot Infinite 0.0.2 includes the OpenBot 0.96.9 update and OpenCode Infinite plugin 0.8.0."],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "OpenCode Infinite plugin 0.8.0 adds 30-day token usage collection to the bundled engine.",
+          "Credits show the creator's Discord avatar next to the GitHub and Discord links."
+        ]
+      },
+      {
+        "type": "changed",
+        "items": [
+          "Openbot Infinite starts faster and stays smoother while agents write. It also uses less CPU in long chats and channels.",
+          "An agent can finish a request that needs several workflow runs. Before, it stopped after the first run and waited for a new message.",
+          "Logo color choices now follow the mascot palette: lavender, green, gold, terracotta, blue, rose, pink, beige, gray and white.",
+          "Removed the Early access update setting. Openbot Infinite ships one release channel from GitHub Releases."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "Agents with Computer Use can take screenshots again. On some Macs, version 0.96.8 refused each screenshot.",
+          "The app connects to a joined server again by itself when the connection breaks during sign-in. Before, you had to click Retry.",
+          "A very long reply no longer freezes the window.",
+          "A chat file stays available after you edit it in another app, such as Excel. If a file already shows \"This file is no longer available\", attach it again.",
+          "A routine shows \"Failed\" with the reason when its agent could not do the task. Before, it could show \"Succeeded\".",
+          "Telegram messages no longer go missing after a start of Openbot Infinite when Discord or a GitHub trigger is connected too.",
+          "The Portable EXE extracts faster and shows a splash screen while it starts. Setup has a branded welcome page and mascot artwork."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.1",
     "date": "2026-12-28",
     "notices": ["Welcome to Openbot Infinite 0.0.1."],
