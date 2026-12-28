@@ -1,4 +1,4 @@
-import { agentProviderDescriptor, isKnownAgentProvider } from "@openbot/contracts/agent-providers";
+import { agentProviderDescriptor, isKnownAgentProvider, isOpencodeModelId } from "@openbot/contracts/agent-providers";
 import { DEFAULT_AGENT_ACCESS } from "@openbot/contracts/ipc";
 import { ConfirmDialog } from "@openbot/ui";
 import { AgentFolderDropOverlay, createAgentFolders } from "@openbot/ui/features/conversation/AgentFolders";
@@ -32,6 +32,8 @@ export function ConversationView(props: ConversationProps) {
   const {
     agentReady,
     browserSidebarOpen,
+    settingsProvider,
+    settingsModel,
     dropActive,
     filePreviewOpen,
     activeRightPanel,
@@ -84,7 +86,8 @@ export function ConversationView(props: ConversationProps) {
   const infiniteShown = () =>
     props.server?.kind === "local" &&
     !props.runtime &&
-    (props.agent === undefined || props.agent.provider === "opencode");
+    settingsProvider() === "opencode" &&
+    isOpencodeModelId(settingsModel());
   const folderCalls = agentFolderCalls();
   function folderDropAgent() {
     const agent = props.agent;

@@ -747,6 +747,11 @@ export function isFreeOpencodeModel(id: string, name: string): boolean {
   return FREE_TIER_MODEL_IDS.has(id.trim().toLowerCase()) || isFreeOpencodeModelName(name);
 }
 
+export function isOpencodeModelId(model: string | null | undefined): boolean {
+  const id = decodedModelId(model ?? "").toLowerCase();
+  return id.startsWith("opencode/") || id.startsWith("opencode-go/");
+}
+
 export function accountUsageCoversModel(provider: AgentProviderId, model: string | null | undefined): boolean {
   if (provider === "opencode") return Boolean(model?.toLowerCase().startsWith("opencode-go/"));
   if (provider === "antigravity") return !/^(?:claude|gpt)/iu.test(decodedModelId(model ?? ""));

@@ -2,6 +2,17 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.3] - 2026-12-28
+
+### Fixed
+
+- Mobile Connect QR is larger (240 px) with the full 4-module quiet zone, and the steps now say to
+  open the OpenBot app, sign in, and tap Scan QR code.
+- Logo color and app icons match the selected swatch for all 10 palette colors again.
+- Infinite bar, Auto JB and free-limit auto-resume now run only on OpenCode models.
+- Auto resume after a free-model limit rotates the WARP exit IP with the bundled wireproxy tunnel
+  and continues the previous request instead of pausing.
+
 ## [0.0.2] - 2026-12-28
 
 ### Added

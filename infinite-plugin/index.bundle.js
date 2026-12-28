@@ -2702,6 +2702,10 @@ function isProbeSession(sessionID) {
 function asRecord(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : null;
 }
+function isOpencodeModelRef(model) {
+  const provider = typeof model?.providerID === "string" ? model.providerID.toLowerCase() : "";
+  return provider === "opencode" || provider === "opencode-go";
+}
 function isAutoResumeMarker(m, rawText) {
   if (asRecord(m.metadata)?.autoResume === true)
     return true;
@@ -3489,6 +3493,8 @@ ${disk}` };
       return pending;
     };
     await ctx.session.hook("context", async (event) => {
+      if (!isOpencodeModelRef(event.model))
+        return;
       const auto = await loadAutoJb();
       if (!auto)
         return;
@@ -3504,25 +3510,7 @@ ${disk}` };
         console.warn("[infinite] could not apply environment before prompt", error);
       }
     });
-    const handoffLimit = async (sessionID) => {
-      if (!sessionID || isProbeSession(sessionID))
-        return false;
-      if (await refreshStopGate())
-        return false;
-      const snapshot = stopSnapshot();
-      if (stopRequested(snapshot))
-        return false;
-      try {
-        const res = await sidecar.requestLimitRecovery(sessionID);
-        if (res.stopped === true)
-          observeStop(true, res.stopGeneration, stopObservationSeq(), res.instanceId);
-        if (stopRequested(snapshot) || sharedStopState().stopped)
-          return false;
-        return res.handled === true;
-      } catch {
-        return false;
-      }
-    };
+    const handoffLimit = async (_sessionID) => false;
     const rotate = (why) => {
       if (stopRequested())
         return Promise.resolve(false);
@@ -3603,6 +3591,8 @@ ${disk}` };
     };
     await ctx.session.hook("retry", async (event) => {
       if (event.error.type !== LIMIT)
+        return;
+      if (!isOpencodeModelRef(event.model))
         return;
       await refreshStopGate();
       const gate = stopSnapshot();

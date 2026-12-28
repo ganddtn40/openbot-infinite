@@ -13,7 +13,7 @@ export interface QrCodeProps {
   children?: JSX.Element;
 }
 
-const QR_MARGIN = 2;
+const QR_MARGIN = 4;
 
 interface MarkBox {
   width: number;

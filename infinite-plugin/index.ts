@@ -151,6 +151,11 @@ function asRecord(value: unknown): AnyRecord | null {
   return value && typeof value === "object" && !Array.isArray(value) ? (value as AnyRecord) : null
 }
 
+function isOpencodeModelRef(model: { readonly providerID?: unknown } | null | undefined): boolean {
+  const provider = typeof model?.providerID === "string" ? model.providerID.toLowerCase() : ""
+  return provider === "opencode" || provider === "opencode-go"
+}
+
 function isAutoResumeMarker(m: AnyRecord, rawText: string): boolean {
   if (asRecord(m.metadata)?.autoResume === true) return true
   const lowered = rawText.trim().toLowerCase()
@@ -999,6 +1004,7 @@ export default Plugin.define({
     // sidecar inside the running server, so Auto JB changes have to reach the model through the
     // context hook. Skip when the host's instruction loader already carries the Auto JB file.
     await ctx.session.hook("context", async (event) => {
+      if (!isOpencodeModelRef(event.model)) return
       const auto = await loadAutoJb()
       if (!auto) return
       if (instructionMentions(event.system as ReadonlyArray<SystemLike>, auto.file)) return
@@ -1019,23 +1025,10 @@ export default Plugin.define({
     // One rotation at a time. Wait for any parallel active session (not itself in limit retry
     // and not a probe) to finish before rotating so switching the exit IP never drops it mid-flight.
 
-    // Hand a limit session to the sidecar watch loop. It owns the pending set, rotation and
-    // synthetic resume when it answers `handled: true`; the caller must then skip its own rotate
-    // and resume so the chat is never woken twice. False (watch not running / error) falls back.
-    const handoffLimit = async (sessionID: string | undefined): Promise<boolean> => {
-      if (!sessionID || isProbeSession(sessionID)) return false
-      if (await refreshStopGate()) return false
-      const snapshot = stopSnapshot()
-      if (stopRequested(snapshot)) return false
-      try {
-        const res = await sidecar.requestLimitRecovery(sessionID)
-        if (res.stopped === true) observeStop(true, res.stopGeneration, stopObservationSeq(), res.instanceId)
-        if (stopRequested(snapshot) || sharedStopState().stopped) return false
-        return res.handled === true
-      } catch {
-        return false
-      }
-    }
+    // OpenBot runs OpenCode over ACP stdio, not `opencode serve`: the sidecar has no HTTP host
+    // endpoint to call and cannot resume a session. It rotates the exit; the plugin keeps
+    // ownership of the synthetic continue through its own session channel.
+    const handoffLimit = async (_sessionID: string | undefined): Promise<boolean> => false
 
     const rotate = (why: string): Promise<boolean> => {
       if (stopRequested()) return Promise.resolve(false)
@@ -1118,6 +1111,7 @@ export default Plugin.define({
     // recovery runs through the `session.execution.failed` event subscription below.
     await ctx.session.hook("retry", async (event) => {
       if (event.error.type !== LIMIT) return
+      if (!isOpencodeModelRef(event.model)) return
       await refreshStopGate()
       const gate = stopSnapshot()
       if (stopRequested(gate)) {
