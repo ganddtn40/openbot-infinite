@@ -106,7 +106,8 @@ function clampProgress(progress: number | null): number {
   return Math.round(Math.max(0, Math.min(100, progress ?? 0)));
 }
 
-const SILENT_UPDATE_PROVIDERS: ReadonlySet<AgentProviderId> = new Set(["antigravity"]);
+// OpenCode Infinite updates ship inside Openbot Infinite releases, not as provider toasts.
+const SILENT_UPDATE_PROVIDERS: ReadonlySet<AgentProviderId> = new Set(["antigravity", "opencode"]);
 
 export function providerAnnouncesUpdate(provider: AgentProviderId): boolean {
   return !SILENT_UPDATE_PROVIDERS.has(provider);

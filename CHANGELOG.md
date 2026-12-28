@@ -2,6 +2,20 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.5] - 2026-12-28
+
+### Fixed
+
+- The What's new header logo and the other in-app logos use the selected logo color and its matching
+  eye color, so the black swatch no longer shows white eyes on a white tile.
+- OpenCode Infinite no longer shows the "OpenCode Infinite update available" toast. Openbot Infinite
+  updates come only from GitHub Releases, and OpenCode Infinite stays available in App Studio and
+  workflow agents.
+- "Do this after the update" lists post-update actions such as restarting Openbot Infinite instead
+  of a release summary.
+- Help > What's new shows one Openbot Infinite entry for this release instead of several same-day
+  entries.
+
 ## [0.0.4] - 2026-12-28
 
 ### Added

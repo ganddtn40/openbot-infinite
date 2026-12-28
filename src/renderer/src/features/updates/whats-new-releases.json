@@ -1,16 +1,22 @@
 [
   {
-    "version": "0.0.4",
+    "version": "0.0.5",
     "date": "2026-12-28",
     "notices": [
-      "Openbot Infinite 0.0.4 adds a black logo color, starts fresh installs on OpenCode Infinite, and fixes Infinite settings and Mobile Connect help."
+      "Restart Openbot Infinite once after the update so the new app and taskbar icons refresh.",
+      "Open Settings > Appearance to pick the black logo swatch or keep the white mascot."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
+          "OpenCode Infinite engine built in, with the Infinite bar and Infinite panel. It includes engine mode, active IP, Change IP, Fix connection, Auto-rotate, Auto JB, Settings and live token counter.",
+          "OpenCode Infinite plugin 0.8.0 adds 30-day token usage collection to the bundled engine.",
           "Black logo color swatch in the OpenBot Infinite mascot palette, with matching app icons.",
-          "README preview GIF of the app."
+          "README preview GIF of the app.",
+          "Credits show the creator's Discord avatar next to the GitHub and Discord links.",
+          "Auto JB, the Infinite panel and Marketplace are included in the Openbot Infinite app.",
+          "Help -> Report a problem and Send feedback open the feedback form with the app version and platform filled in."
         ]
       },
       {
@@ -19,91 +25,13 @@
           "The OpenCode provider is now labeled OpenCode Infinite in the model picker and provider settings.",
           "Fresh installs start with an OpenCode model (DeepSeek V4.1 Flash Free) instead of Codex.",
           "Infinite settings switches and the WARP engine save immediately; Auto route failover has its own switch; rotation attempts use the 15-50 range and are disabled while Auto-rotate runs forever.",
-          "The default app and README icon uses the white mascot."
-        ]
-      },
-      {
-        "type": "fixed",
-        "items": [
-          "The What's new in Openbot Infinite dialog shows release notes again, including 0.0.3 and 0.0.4.",
-          "Mobile Connect QR steps match the official Play Store app: sign out first if signed in, then tap Scan QR code on the sign-in screen. Do not use Add server or Scan invitation.",
-          "Toggling Resume paused goals and the other Infinite switches persists immediately."
-        ]
-      }
-    ]
-  },
-  {
-    "version": "0.0.3",
-    "date": "2026-12-28",
-    "notices": ["Openbot Infinite 0.0.3 includes the OpenBot 0.96.9 update and OpenCode Infinite plugin 0.8.0."],
-    "groups": [
-      {
-        "type": "changed",
-        "items": [
+          "The default app and README icon uses the white mascot.",
+          "Logo color choices follow the mascot palette: lavender, green, gold, terracotta, blue, rose, pink, beige, gray, white and black.",
           "Mobile Connect QR codes are larger (240 px) with the full 4-module quiet zone, and the phone steps now explain where to scan.",
-          "The Infinite bar, Auto JB and free-limit auto-resume run only on OpenCode models."
-        ]
-      },
-      {
-        "type": "fixed",
-        "items": [
-          "Logo color and app icons match the selected swatch for all 10 palette colors again.",
-          "Auto resume after a free-model limit rotates the WARP exit IP with the bundled wireproxy tunnel and continues the previous request instead of pausing."
-        ]
-      }
-    ]
-  },
-  {
-    "version": "0.0.2",
-    "date": "2026-12-28",
-    "notices": ["Openbot Infinite 0.0.2 includes the OpenBot 0.96.9 update and OpenCode Infinite plugin 0.8.0."],
-    "groups": [
-      {
-        "type": "added",
-        "items": [
-          "OpenCode Infinite plugin 0.8.0 adds 30-day token usage collection to the bundled engine.",
-          "Credits show the creator's Discord avatar next to the GitHub and Discord links."
-        ]
-      },
-      {
-        "type": "changed",
-        "items": [
+          "The Infinite bar, Auto JB and free-limit auto-resume run only on OpenCode models.",
           "Openbot Infinite starts faster and stays smoother while agents write. It also uses less CPU in long chats and channels.",
           "An agent can finish a request that needs several workflow runs. Before, it stopped after the first run and waited for a new message.",
-          "Logo color choices now follow the mascot palette: lavender, green, gold, terracotta, blue, rose, pink, beige, gray and white.",
-          "Removed the Early access update setting. Openbot Infinite ships one release channel from GitHub Releases."
-        ]
-      },
-      {
-        "type": "fixed",
-        "items": [
-          "Agents with Computer Use can take screenshots again. On some Macs, version 0.96.8 refused each screenshot.",
-          "The app connects to a joined server again by itself when the connection breaks during sign-in. Before, you had to click Retry.",
-          "A very long reply no longer freezes the window.",
-          "A chat file stays available after you edit it in another app, such as Excel. If a file already shows \"This file is no longer available\", attach it again.",
-          "A routine shows \"Failed\" with the reason when its agent could not do the task. Before, it could show \"Succeeded\".",
-          "Telegram messages no longer go missing after a start of Openbot Infinite when Discord or a GitHub trigger is connected too.",
-          "The Portable EXE extracts faster and shows a splash screen while it starts. Setup has a branded welcome page and mascot artwork."
-        ]
-      }
-    ]
-  },
-  {
-    "version": "0.0.1",
-    "date": "2026-12-28",
-    "notices": ["Welcome to Openbot Infinite 0.0.1."],
-    "groups": [
-      {
-        "type": "added",
-        "items": [
-          "OpenCode Infinite engine built in, with the Infinite bar and Infinite panel: engine mode, active IP, Change IP, Fix connection, Auto-rotate, Auto JB, Settings and live token counter.",
-          "Auto JB, the Infinite panel and Marketplace are included in the Openbot Infinite app.",
-          "Help → Report a problem and Send feedback open the feedback form with the app version and platform filled in."
-        ]
-      },
-      {
-        "type": "changed",
-        "items": [
+          "Removed the Early access update setting. Openbot Infinite ships one release channel from GitHub Releases.",
           "Rebranded to Openbot Infinite. Created by Lune and maintained by ganddtn40 on GitHub and Discord. Version starts at 0.0.1.",
           "Social follow, Discord community and GitHub star prompts are removed.",
           "The Infinite bar is one row aligned with the chat box and wraps on narrow windows. The Infinite panel has tighter spacing."
@@ -112,8 +40,24 @@
       {
         "type": "fixed",
         "items": [
+          "The What's new header logo uses the selected logo color with matching eyes, so the black swatch no longer shows white eyes on a white tile.",
+          "OpenCode Infinite no longer shows an \"OpenCode Infinite update available\" toast. Openbot Infinite updates come only from GitHub Releases, and OpenCode Infinite stays available in App Studio and workflow agents.",
+          "\"Do this after the update\" now lists post-update actions such as restarting Openbot Infinite instead of a feature summary.",
+          "Help > What's new shows one Openbot Infinite entry for this release instead of three same-day entries.",
+          "The \"What's new in Openbot Infinite\" dialog shows release notes again.",
+          "Mobile Connect QR steps match the official Play Store app: sign out first if signed in, then tap Scan QR code on the sign-in screen. Do not use Add server or Scan invitation.",
+          "Toggling Resume paused goals and the other Infinite switches persists immediately.",
+          "Logo color and app icons match the selected swatch for all 11 palette colors again.",
+          "Auto resume after a free-model limit rotates the WARP exit IP with the bundled wireproxy tunnel and continues the previous request instead of pausing.",
+          "Agents with Computer Use can take screenshots again. On some Macs, version 0.96.8 refused each screenshot.",
+          "The app connects to a joined server again by itself when the connection breaks during sign-in. Before, you had to click Retry.",
+          "A very long reply no longer freezes the window.",
+          "A chat file stays available after you edit it in another app, such as Excel. If a file already shows \"This file is no longer available\", attach it again.",
+          "A routine shows \"Failed\" with the reason when its agent could not do the task. Before, it could show \"Succeeded\".",
+          "Telegram messages no longer go missing after a start of Openbot Infinite when Discord or a GitHub trigger is connected too.",
+          "The Portable EXE extracts faster and shows a splash screen while it starts. Setup has a branded welcome page and mascot artwork.",
           "Auto JB, Settings, Providers and Status sections no longer stay loading.",
-          "Status messages show `…` correctly instead of garbled characters."
+          "Status messages show arrows correctly instead of garbled characters."
         ]
       }
     ]
