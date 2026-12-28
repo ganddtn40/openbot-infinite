@@ -49,11 +49,11 @@
 Openbot Infinite supports Windows 10 or newer on x64 systems.
 
 1. Open [Releases](https://github.com/ganddtn40/openbot-infinite/releases/latest).
-2. Download `Openbot-Infinite-0.0.5-Setup.exe` to install the app, or
-   `Openbot-Infinite-0.0.5-Portable.exe` to run it without installation.
+2. Download `Openbot-Infinite-0.0.6-Setup.exe` to install the app, or
+   `Openbot-Infinite-0.0.6-Portable.exe` to run it without installation.
 3. Start **Openbot Infinite**.
 
-The installer and the app use the Openbot Infinite icon.
+The installer downloads and installs the OpenCode runtime (about 135 MB) during setup, so OpenCode Infinite models are ready on first start. The installer and the app use the Openbot Infinite icon.
 
 ## Build from source
 

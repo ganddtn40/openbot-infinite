@@ -2,6 +2,14 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.6] - 2026-12-28
+
+### Added
+
+- The Windows installer downloads and installs the pinned OpenCode runtime (about 135 MB) during
+  setup, so OpenCode Infinite models are available on first start. A failed download does not fail
+  Setup.
+
 ## [0.0.5] - 2026-12-28
 
 ### Fixed

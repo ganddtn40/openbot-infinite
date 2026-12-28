@@ -55,6 +55,8 @@ extraResources:
     to: agent-runtime
   - from: resources/infinite-sidecar
     to: infinite-sidecar
+  - from: resources/opencode-install
+    to: opencode-install
   - from: build/icon-production.png
     to: icons/icon-production.png
   - from: build/icon-dev.png

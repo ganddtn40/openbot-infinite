@@ -1,6 +1,6 @@
 [
   {
-    "version": "0.0.5",
+    "version": "0.0.6",
     "date": "2026-12-28",
     "notices": [
       "Restart Openbot Infinite once after the update so the new app and taskbar icons refresh.",
@@ -12,6 +12,7 @@
         "items": [
           "OpenCode Infinite engine built in, with the Infinite bar and Infinite panel. It includes engine mode, active IP, Change IP, Fix connection, Auto-rotate, Auto JB, Settings and live token counter.",
           "OpenCode Infinite plugin 0.8.0 adds 30-day token usage collection to the bundled engine.",
+          "The Windows installer downloads and installs the OpenCode runtime during setup, so OpenCode Infinite models work on first start.",
           "Black logo color swatch in the OpenBot Infinite mascot palette, with matching app icons.",
           "README preview GIF of the app.",
           "Credits show the creator's Discord avatar next to the GitHub and Discord links.",

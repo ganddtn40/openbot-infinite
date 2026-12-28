@@ -50,6 +50,24 @@
   !insertmacro openBotRestrictInstallDirectory
 !macroend
 
+; Downloads the pinned OpenCode CLI runtime into the current user's provider runtime folder so
+; OpenCode Infinite models are ready on first start. Mirrors native-runtime.lock.json
+; opencode.win32-x64. A failed download does not fail Setup; the app downloads it on first use.
+!macro openBotInstallOpencode
+  Push $0
+  ${if} ${FileExists} "$INSTDIR\resources\opencode-install\install-opencode.ps1"
+    DetailPrint "Downloading OpenCode runtime (about 135 MB)..."
+    nsExec::ExecToLog 'powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$INSTDIR\resources\opencode-install\install-opencode.ps1" -AppData "$APPDATA"'
+    Pop $0
+    ${if} $0 == 0
+      DetailPrint "OpenCode runtime installed."
+    ${else}
+      DetailPrint "OpenCode runtime download failed. Openbot Infinite will download it on first start."
+    ${endIf}
+  ${endIf}
+  Pop $0
+!macroend
+
 !macro customInstall
   WriteRegStr SHCTX "Software\Classes\openbot" "" "URL:OpenBot invitations"
   WriteRegStr SHCTX "Software\Classes\openbot" "URL Protocol" ""
@@ -57,6 +75,7 @@
   WriteRegStr SHCTX "Software\Classes\openbot\shell\open\command" "" '"$appExe" "%1"'
   !insertmacro openBotRemoveAppFromDataFolder
   !insertmacro openBotRemoveAppAboveInstallDirectory
+  !insertmacro openBotInstallOpencode
 !macroend
 
 ; OpenBot keeps the agent workspaces in %USERPROFILE%\OpenBot (`src/backend/agent-store.ts`) and its
