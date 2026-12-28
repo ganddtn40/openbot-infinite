@@ -17,7 +17,7 @@ export function WhatsNewOverlay(props: { ready: boolean }) {
   return (
     <WhatsNewDialog
       open={props.ready && whatsNew.state.open}
-      version={whatsNew.state.version}
+      version={whatsNew.state.shownVersion || whatsNew.state.version}
       previousVersion={whatsNew.state.previousVersion}
       notes={whatsNew.state.notes}
       onOpenChange={(open) => {

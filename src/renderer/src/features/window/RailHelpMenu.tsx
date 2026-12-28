@@ -14,7 +14,7 @@ const HELP_NEWS_COUNT = 3;
 
 export function RailHelpMenu(props: {
   version: string | null;
-  onOpenWhatsNew: () => void;
+  onOpenWhatsNew: (version: string) => void;
   onOpenLink: (destination: HelpLink) => void;
   onOpenUrl: (url: string) => Promise<void>;
 }) {
@@ -43,7 +43,9 @@ export function RailHelpMenu(props: {
           .sort((a, b) => compareReleaseVersions(b.version, a.version))
           .flatMap((release) => {
             const note = release.groups[0]?.items[0];
-            return note ? [{ headline: whatsNewEntry(note).headline, date: release.date }] : [];
+            return note
+              ? [{ version: release.version, headline: whatsNewEntry(note).headline, date: release.date }]
+              : [];
           })
           .slice(0, HELP_NEWS_COUNT),
       );

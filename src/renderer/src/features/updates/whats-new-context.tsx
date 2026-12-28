@@ -26,9 +26,10 @@ const WhatsNew = createSimpleContext({
     const [state, setState] = createStore<{
       open: boolean;
       version: string;
+      shownVersion: string;
       previousVersion: string | null;
       notes: WhatsNewNotes;
-    }>({ open: false, version: "", previousVersion: null, notes: { status: "loading" } });
+    }>({ open: false, version: "", shownVersion: "", previousVersion: null, notes: { status: "loading" } });
     let initialized = false;
     let request = 0;
     let pending: AbortController | undefined;
@@ -47,6 +48,7 @@ const WhatsNew = createSimpleContext({
       shown = { locale, automatic };
       setState((draft) => {
         draft.version = version;
+        draft.shownVersion = version;
         draft.previousVersion = from;
         draft.notes = { status: "loading" };
         if (!automatic) draft.open = true;
@@ -76,7 +78,7 @@ const WhatsNew = createSimpleContext({
 
     createEffect(i18n.locale, (locale) => {
       if (!shown || shown.locale === locale) return;
-      void load(shown.automatic && !state.open, state.version, state.previousVersion);
+      void load(shown.automatic && !state.open, state.shownVersion || state.version, state.previousVersion);
     });
 
     createEffect(platform.appInfo, (info) => {
@@ -104,12 +106,13 @@ const WhatsNew = createSimpleContext({
       if (state.previousVersion !== null) void load(true, state.version, state.previousVersion);
     }
 
-    function reopen(): void {
-      const version = state.version;
-      if (!version) return;
-      claimWhatsNewVersion(storage, version);
+    function reopen(version?: string): void {
+      const current = state.version;
+      const target = version ?? current;
+      if (!current || !target) return;
+      claimWhatsNewVersion(storage, current);
       started = true;
-      void load(false, version, null);
+      void load(false, target, null);
     }
 
     return {
@@ -117,7 +120,7 @@ const WhatsNew = createSimpleContext({
       start,
       reopen,
       retry: () => {
-        void load(false, state.version, state.previousVersion);
+        void load(false, state.shownVersion || state.version, state.previousVersion);
       },
       close: () => {
         request++;
