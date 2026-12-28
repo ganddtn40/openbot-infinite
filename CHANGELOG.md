@@ -2,6 +2,22 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.7] - 2026-12-28
+
+### Changed
+
+- Openbot Infinite starts faster and uses less memory. The app's background windows share one
+  renderer process, so one extra Chromium process is gone.
+
+### Fixed
+
+- Windows Portable ships as a ZIP archive (`Openbot-Infinite-0.0.7-Portable.zip`) instead of a
+  self-extracting EXE, so antivirus engines no longer flag the download as a false positive.
+- Help > What's new lists each Openbot Infinite version separately (0.0.1 to 0.0.7) instead of
+  merging same-day releases into one entry.
+- The Dynamic Island overlay stays transparent from its first frame instead of painting an opaque
+  dark grey rectangle behind the island.
+
 ## [0.0.6] - 2026-12-28
 
 ### Added

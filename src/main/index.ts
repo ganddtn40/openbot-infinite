@@ -302,6 +302,8 @@ const disabledChromiumFeatures = [
   ...(process.platform === "darwin" ? ["RWHVMacHasFocusReturnsFalseForNonKeyWindow"] : []),
 ];
 app.commandLine.appendSwitch("disable-features", disabledChromiumFeatures.join(","));
+// App windows share one openbot-app:// renderer instead of one Chromium process per window.
+app.commandLine.appendSwitch("process-per-site");
 if (developmentRemoteDebuggingPort) {
   app.commandLine.appendSwitch("remote-debugging-port", developmentRemoteDebuggingPort);
   app.commandLine.appendSwitch("remote-debugging-address", "127.0.0.1");

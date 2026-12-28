@@ -1,23 +1,68 @@
 [
   {
-    "version": "0.0.6",
+    "version": "0.0.7",
     "date": "2026-12-28",
     "notices": [
-      "Restart Openbot Infinite once after the update so the new app and taskbar icons refresh.",
-      "Open Settings > Appearance to pick the black logo swatch or keep the white mascot."
+      "Portable is now a ZIP archive. Unzip Openbot-Infinite-0.0.7-Portable.zip and run Openbot Infinite.exe; Setup is unchanged."
+    ],
+    "groups": [
+      {
+        "type": "changed",
+        "items": [
+          "Openbot Infinite starts faster and uses less memory: the app's background windows share one renderer process, so one extra process and its memory are gone."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "Windows Portable ships as a ZIP archive instead of a self-extracting EXE, so antivirus engines no longer flag the download as a false positive.",
+          "Help > What's new lists each Openbot Infinite version separately (0.0.1 to 0.0.7) instead of merging same-day releases into one entry.",
+          "The Dynamic Island overlay stays transparent from its first frame instead of painting an opaque dark grey rectangle behind the island."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.0.6",
+    "date": "2026-12-28",
+    "notices": ["Restart Openbot Infinite once after the update so the new app and taskbar icons refresh."],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "The Windows installer downloads and installs the OpenCode runtime during setup, so OpenCode Infinite models work on first start. A failed download does not fail Setup; Openbot Infinite downloads the runtime on first run."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.0.5",
+    "date": "2026-12-28",
+    "notices": ["Restart Openbot Infinite once after the update so the new app and taskbar icons refresh."],
+    "groups": [
+      {
+        "type": "fixed",
+        "items": [
+          "The What's new header logo and the other in-app logos use the selected logo color and its matching eye color, so the black swatch no longer shows white eyes on a white tile.",
+          "OpenCode Infinite no longer shows the \"OpenCode Infinite update available\" toast. Openbot Infinite updates come only from GitHub Releases, and OpenCode Infinite stays available in App Studio and workflow agents.",
+          "\"Do this after the update\" lists post-update actions such as restarting Openbot Infinite instead of a release summary.",
+          "Help > What's new shows one Openbot Infinite entry for this release instead of several same-day entries."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.0.4",
+    "date": "2026-12-28",
+    "notices": [
+      "Openbot Infinite 0.0.4 adds a black logo color, starts fresh installs on OpenCode Infinite, and fixes Infinite settings and Mobile Connect help."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "OpenCode Infinite engine built in, with the Infinite bar and Infinite panel. It includes engine mode, active IP, Change IP, Fix connection, Auto-rotate, Auto JB, Settings and live token counter.",
-          "OpenCode Infinite plugin 0.8.0 adds 30-day token usage collection to the bundled engine.",
-          "The Windows installer downloads and installs the OpenCode runtime during setup, so OpenCode Infinite models work on first start.",
           "Black logo color swatch in the OpenBot Infinite mascot palette, with matching app icons.",
-          "README preview GIF of the app.",
-          "Credits show the creator's Discord avatar next to the GitHub and Discord links.",
-          "Auto JB, the Infinite panel and Marketplace are included in the Openbot Infinite app.",
-          "Help -> Report a problem and Send feedback open the feedback form with the app version and platform filled in."
+          "README preview GIF of the app."
         ]
       },
       {
@@ -26,13 +71,91 @@
           "The OpenCode provider is now labeled OpenCode Infinite in the model picker and provider settings.",
           "Fresh installs start with an OpenCode model (DeepSeek V4.1 Flash Free) instead of Codex.",
           "Infinite settings switches and the WARP engine save immediately; Auto route failover has its own switch; rotation attempts use the 15-50 range and are disabled while Auto-rotate runs forever.",
-          "The default app and README icon uses the white mascot.",
-          "Logo color choices follow the mascot palette: lavender, green, gold, terracotta, blue, rose, pink, beige, gray, white and black.",
+          "The default app and README icon uses the white mascot."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "The What's new in Openbot Infinite dialog shows release notes again, including 0.0.3 and 0.0.4.",
+          "Mobile Connect QR steps match the official Play Store app: sign out first if signed in, then tap Scan QR code on the sign-in screen. Do not use Add server or Scan invitation.",
+          "Toggling Resume paused goals and the other Infinite switches persists immediately."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.0.3",
+    "date": "2026-12-28",
+    "notices": ["Openbot Infinite 0.0.3 includes the OpenBot 0.96.9 update and OpenCode Infinite plugin 0.8.0."],
+    "groups": [
+      {
+        "type": "changed",
+        "items": [
           "Mobile Connect QR codes are larger (240 px) with the full 4-module quiet zone, and the phone steps now explain where to scan.",
-          "The Infinite bar, Auto JB and free-limit auto-resume run only on OpenCode models.",
+          "The Infinite bar, Auto JB and free-limit auto-resume run only on OpenCode models."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "Logo color and app icons match the selected swatch for all 10 palette colors again.",
+          "Auto resume after a free-model limit rotates the WARP exit IP with the bundled wireproxy tunnel and continues the previous request instead of pausing."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.0.2",
+    "date": "2026-12-28",
+    "notices": ["Openbot Infinite 0.0.2 includes the OpenBot 0.96.9 update and OpenCode Infinite plugin 0.8.0."],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "OpenCode Infinite plugin 0.8.0 adds 30-day token usage collection to the bundled engine.",
+          "Credits show the creator's Discord avatar next to the GitHub and Discord links."
+        ]
+      },
+      {
+        "type": "changed",
+        "items": [
           "Openbot Infinite starts faster and stays smoother while agents write. It also uses less CPU in long chats and channels.",
           "An agent can finish a request that needs several workflow runs. Before, it stopped after the first run and waited for a new message.",
-          "Removed the Early access update setting. Openbot Infinite ships one release channel from GitHub Releases.",
+          "Logo color choices now follow the mascot palette: lavender, green, gold, terracotta, blue, rose, pink, beige, gray and white.",
+          "Removed the Early access update setting. Openbot Infinite ships one release channel from GitHub Releases."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "Agents with Computer Use can take screenshots again. On some Macs, version 0.96.8 refused each screenshot.",
+          "The app connects to a joined server again by itself when the connection breaks during sign-in. Before, you had to click Retry.",
+          "A very long reply no longer freezes the window.",
+          "A chat file stays available after you edit it in another app, such as Excel. If a file already shows \"This file is no longer available\", attach it again.",
+          "A routine shows \"Failed\" with the reason when its agent could not do the task. Before, it could show \"Succeeded\".",
+          "Telegram messages no longer go missing after a start of Openbot Infinite when Discord or a GitHub trigger is connected too.",
+          "The Portable EXE extracts faster and shows a splash screen while it starts. Setup has a branded welcome page and mascot artwork."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.0.1",
+    "date": "2026-12-28",
+    "notices": ["Welcome to Openbot Infinite 0.0.1."],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "OpenCode Infinite engine built in, with the Infinite bar and Infinite panel: engine mode, active IP, Change IP, Fix connection, Auto-rotate, Auto JB, Settings and live token counter.",
+          "Auto JB, the Infinite panel and Marketplace are included in the Openbot Infinite app.",
+          "Help → Report a problem and Send feedback open the feedback form with the app version and platform filled in."
+        ]
+      },
+      {
+        "type": "changed",
+        "items": [
           "Rebranded to Openbot Infinite. Created by Lune and maintained by ganddtn40 on GitHub and Discord. Version starts at 0.0.1.",
           "Social follow, Discord community and GitHub star prompts are removed.",
           "The Infinite bar is one row aligned with the chat box and wraps on narrow windows. The Infinite panel has tighter spacing."
@@ -41,24 +164,8 @@
       {
         "type": "fixed",
         "items": [
-          "The What's new header logo uses the selected logo color with matching eyes, so the black swatch no longer shows white eyes on a white tile.",
-          "OpenCode Infinite no longer shows an \"OpenCode Infinite update available\" toast. Openbot Infinite updates come only from GitHub Releases, and OpenCode Infinite stays available in App Studio and workflow agents.",
-          "\"Do this after the update\" now lists post-update actions such as restarting Openbot Infinite instead of a feature summary.",
-          "Help > What's new shows one Openbot Infinite entry for this release instead of three same-day entries.",
-          "The \"What's new in Openbot Infinite\" dialog shows release notes again.",
-          "Mobile Connect QR steps match the official Play Store app: sign out first if signed in, then tap Scan QR code on the sign-in screen. Do not use Add server or Scan invitation.",
-          "Toggling Resume paused goals and the other Infinite switches persists immediately.",
-          "Logo color and app icons match the selected swatch for all 11 palette colors again.",
-          "Auto resume after a free-model limit rotates the WARP exit IP with the bundled wireproxy tunnel and continues the previous request instead of pausing.",
-          "Agents with Computer Use can take screenshots again. On some Macs, version 0.96.8 refused each screenshot.",
-          "The app connects to a joined server again by itself when the connection breaks during sign-in. Before, you had to click Retry.",
-          "A very long reply no longer freezes the window.",
-          "A chat file stays available after you edit it in another app, such as Excel. If a file already shows \"This file is no longer available\", attach it again.",
-          "A routine shows \"Failed\" with the reason when its agent could not do the task. Before, it could show \"Succeeded\".",
-          "Telegram messages no longer go missing after a start of Openbot Infinite when Discord or a GitHub trigger is connected too.",
-          "The Portable EXE extracts faster and shows a splash screen while it starts. Setup has a branded welcome page and mascot artwork.",
           "Auto JB, Settings, Providers and Status sections no longer stay loading.",
-          "Status messages show arrows correctly instead of garbled characters."
+          "Status messages show `…` correctly instead of garbled characters."
         ]
       }
     ]
@@ -77,7 +184,7 @@
         "items": [
           "OpenBot no longer stops when an agent closes a browser tab that crashed. Before, this could end all active chats.",
           "A Gemini agent moves to its backup model when a usage limit comes after a background command. The backup continues the same request.",
-          "\"Delete history\" also deletes the copy of the chat that OpenCode, Claude Code or Pi keeps. If you continued the chat in the provider\u0027s own app, it is deleted there too.",
+          "\"Delete history\" also deletes the copy of the chat that OpenCode, Claude Code or Pi keeps. If you continued the chat in the provider's own app, it is deleted there too.",
           "Agents now see why a workflow step waits. Before, an agent could start the same work again."
         ]
       }
@@ -174,7 +281,7 @@
       {
         "type": "added",
         "items": [
-          "Choose a model and a reasoning effort for one thread. Open the model menu in the thread. \"Same as agent\" goes back to the agent\u0027s model.",
+          "Choose a model and a reasoning effort for one thread. Open the model menu in the thread. \"Same as agent\" goes back to the agent's model.",
           "Get a notification when work in a channel stops before it is finished. Open the channel, then select \"Continue\" or give the task to another agent.",
           "Approve all the CRM suggestions that you see with one click. Select \"Approve all\" in the Suggestions panel."
         ]
@@ -182,7 +289,7 @@
       {
         "type": "changed",
         "items": [
-          "Your messages in a chat now use your own chat color. To get the agent\u0027s color back, set \"Chat color\" to \"None\".",
+          "Your messages in a chat now use your own chat color. To get the agent's color back, set \"Chat color\" to \"None\".",
           "The message box of an agent has one + button again. \"Attach files\" is the first item in its menu."
         ]
       },
@@ -194,7 +301,7 @@
           "Routines run again when \"Restart now\" finds that the update file is missing. Before, they stayed stopped until you restarted OpenBot.",
           "A routine no longer stops in the middle of its plan and then shows as succeeded. The agent now continues with the open steps.",
           "A Mac with \"Keep this computer awake\" on stays awake while OpenBot restarts to install an update.",
-          "You can open the same page of an agent\u0027s browser on two devices at the same time."
+          "You can open the same page of an agent's browser on two devices at the same time."
         ]
       }
     ]
@@ -225,7 +332,7 @@
     "notices": [
       "Update your joined server to 0.96.2 to use the new server features and fixes.",
       "Sign in to Mistral one more time on each Mac that runs Mistral agents. After that, agents with \"Workspace only\" stay signed in.",
-      "The folders of a channel now apply only in that channel. If an agent also needs such a folder in its own chats, add it in the agent\u0027s settings \u003e Folders."
+      "The folders of a channel now apply only in that channel. If an agent also needs such a folder in its own chats, add it in the agent's settings > Folders."
     ],
     "groups": [
       {
@@ -233,7 +340,7 @@
         "items": [
           "Archive old threads of an agent in one step. Open the thread list and select \"Archive finished threads\". Undo opens them again.",
           "Add a skill to each new agent automatically. In the Marketplace, open a skill, select \"Add to agents\" and turn on \"Add to new agents too\".",
-          "Set the language of the speech recognition on a joined server. Open Server settings \u003e Agent defaults \u003e Speech recognition."
+          "Set the language of the speech recognition on a joined server. Open Server settings > Agent defaults > Speech recognition."
         ]
       },
       {
@@ -270,7 +377,7 @@
           "Choose a model for each routine of an agent. Open the routine and use Model.",
           "Start a voice conversation in a thread. The voice button is in the message box of a thread after its first message.",
           "Run a workflow agent step in its own thread. Select the step and click \"Run in a separate thread\". You can then write to the agent in its main chat while the step works.",
-          "Delete the downloaded files of a provider on a joined server to free disk space. Turn the provider off in Server settings \u003e Providers, then select \"Delete\"."
+          "Delete the downloaded files of a provider on a joined server to free disk space. Turn the provider off in Server settings > Providers, then select \"Delete\"."
         ]
       },
       {
@@ -290,7 +397,7 @@
           "An agent also finds older parts of a long chat. Before, it could say that you never discussed a topic.",
           "A server connects again about one minute after its internet comes back. Before, this could take 10 minutes.",
           "In a Gemini live voice call, you hear the full answer when the agent completes the work. Before, you could hear only an unfinished answer.",
-          "The owner can choose who can control the computer of each server. Open Server settings \u003e Remote desktop."
+          "The owner can choose who can control the computer of each server. Open Server settings > Remote desktop."
         ]
       }
     ]
@@ -304,10 +411,10 @@
         "type": "added",
         "items": [
           "Make your own app or game in App Studio. Say what you want, play it at once, and share it with a link. App Studio is experimental.",
-          "Set a limit per payment and per day on a saved card in Server settings \u003e Vault. Agents then pay on the approved sites without asking, up to these limits.",
-          "Let Proactivity check your calendar. Connect Google Calendar or Outlook Calendar in Apps, then turn on \"Check calendar meetings\" in Settings \u003e Proactivity \u003e Sources.",
-          "Choose which agents can use GitHub. Open Marketplace \u003e Apps \u003e GitHub \u003e Agents.",
-          "Clean up old data automatically. Turn on \"Automatic cleanup\" in Server settings \u003e Storage. It is off until you turn it on.",
+          "Set a limit per payment and per day on a saved card in Server settings > Vault. Agents then pay on the approved sites without asking, up to these limits.",
+          "Let Proactivity check your calendar. Connect Google Calendar or Outlook Calendar in Apps, then turn on \"Check calendar meetings\" in Settings > Proactivity > Sources.",
+          "Choose which agents can use GitHub. Open Marketplace > Apps > GitHub > Agents.",
+          "Clean up old data automatically. Turn on \"Automatic cleanup\" in Server settings > Storage. It is off until you turn it on.",
           "End a voice conversation with your voice. Say \"bye\" or \"hang up\"."
         ]
       },
@@ -316,7 +423,7 @@
         "items": [
           "A saved card with no limit now asks you before each payment. Before, agents could use it again on an approved site without asking.",
           "When you delete an agent, OpenBot also deletes the chat history that Claude, Pi and OpenCode keep for it.",
-          "OpenBot starts faster and has a new start animation. You can turn off the animation in Settings \u003e Appearance.",
+          "OpenBot starts faster and has a new start animation. You can turn off the animation in Settings > Appearance.",
           "The cards in a chat have one design. An answered card becomes one short line with your answer.",
           "Agents can upload files larger than 100 MB to websites in the browser, such as a long video."
         ]
@@ -340,16 +447,16 @@
     "date": "2026-12-22",
     "notices": [
       "Update your joined server to 0.95.0 to use the new server features and fixes.",
-      "Your Claude agents can stop after this update if your Claude sign-in expired and they used your saved API key. To continue, open Server settings \u003e Providers \u003e Claude and select \"Sign in again\"."
+      "Your Claude agents can stop after this update if your Claude sign-in expired and they used your saved API key. To continue, open Server settings > Providers > Claude and select \"Sign in again\"."
     ],
     "groups": [
       {
         "type": "added",
         "items": [
-          "Set the model and effort of all agents on one page. Open Server settings \u003e Agent defaults \u003e Model and effort. \"Undo\" puts the old models back.",
+          "Set the model and effort of all agents on one page. Open Server settings > Agent defaults > Model and effort. \"Undo\" puts the old models back.",
           "Set up OpenBot on a new computer in a short chat. Use your AI plan or a free model, select your tasks, and get three agents that fit them.",
-          "Let an agent solve the CAPTCHAs of a site itself. OpenBot asks you first, and you can stop it in the agent\u0027s settings.",
-          "See how full the disk of your server is in the page rail. Click the disk to open Server settings \u003e Storage.",
+          "Let an agent solve the CAPTCHAs of a site itself. OpenBot asks you first, and you can stop it in the agent's settings.",
+          "See how full the disk of your server is in the page rail. Click the disk to open Server settings > Storage.",
           "Connect Paper Cloud in the Marketplace. You sign in with the browser and do not need Paper Desktop."
         ]
       },
@@ -385,7 +492,7 @@
         "type": "added",
         "items": [
           "Stop the background work of a Claude agent. Click \"Stop background work\" on the line that says the agent waits for it. The agent keeps its chat.",
-          "See the progress and the time left when you export a joined server in Server settings \u003e Transfer.",
+          "See the progress and the time left when you export a joined server in Server settings > Transfer.",
           "Write and send a message while the voice model downloads. You can also cancel the voice input."
         ]
       },
@@ -452,12 +559,12 @@
       {
         "type": "added",
         "items": [
-          "Read selected text aloud. Turn it on in Settings \u003e Keyboard, select text in an app and click the speaker.",
+          "Read selected text aloud. Turn it on in Settings > Keyboard, select text in an app and click the speaker.",
           "Agents can join a Google Meet call. They answer spoken questions and save the transcript and a summary in a meeting thread.",
           "Edit the cells of an Excel workbook in the side panel of a chat.",
           "Give a routine an end time. The routine stops at that time, or when the agent gets the reply that it waits for.",
-          "Agent memories have an archive. When an agent has too many memories, it archives the least used one. You can restore it in Settings \u003e Memories.",
-          "Add Outlook Mail and Outlook Calendar from Marketplace, and more than one OpenCode account in Settings \u003e Providers."
+          "Agent memories have an archive. When an agent has too many memories, it archives the least used one. You can restore it in Settings > Memories.",
+          "Add Outlook Mail and Outlook Calendar from Marketplace, and more than one OpenCode account in Settings > Providers."
         ]
       },
       {
@@ -465,7 +572,7 @@
         "items": [
           "You can chat while an agent runs routines. Each routine run has its own thread.",
           "A thread with no activity for 14 days moves to Archived. You can restore it at any time.",
-          "Agents with Computer Use can use your signed-in Chrome profiles. To stop this, turn off \"Use signed-in browser profiles\" in Settings \u003e Computer Use.",
+          "Agents with Computer Use can use your signed-in Chrome profiles. To stop this, turn off \"Use signed-in browser profiles\" in Settings > Computer Use.",
           "OpenBot upgrades the Kimi CLI 1.x that it installed to Kimi Code 2.x. Your chats stay. You may need to sign in again."
         ]
       },
@@ -491,12 +598,12 @@
       {
         "type": "added",
         "items": [
-          "OpenBot can check in before a deadline that you mention in a main chat. Choose the servers and topics in Settings \u003e Proactivity.",
-          "Connect more than one GitHub account in Connectors \u003e GitHub. Agents use the account that can reach each repository.",
+          "OpenBot can check in before a deadline that you mention in a main chat. Choose the servers and topics in Settings > Proactivity.",
+          "Connect more than one GitHub account in Connectors > GitHub. Agents use the account that can reach each repository.",
           "Email has All Inboxes. It shows the new mail of every mailbox in one list.",
           "An approval card for an app tool has \"Allow for this request\". The agent then does not ask again until its reply ends.",
-          "Settings \u003e Appearance has new text settings: Text weight, Letter spacing, Chat text size and Chat line spacing.",
-          "On macOS, turn off \"Show OpenBot in the Dock\" in Settings \u003e App behavior to keep OpenBot only in the menu bar."
+          "Settings > Appearance has new text settings: Text weight, Letter spacing, Chat text size and Chat line spacing.",
+          "On macOS, turn off \"Show OpenBot in the Dock\" in Settings > App behavior to keep OpenBot only in the menu bar."
         ]
       },
       {
@@ -504,7 +611,7 @@
         "items": [
           "Email shows each recipient as a chip, and the Cc and Bcc rows always show.",
           "Long chats, large channels and workflows with a long run history open and update faster.",
-          "Disconnect in Settings \u003e Providers signs out only your own account. The other accounts of that provider keep running."
+          "Disconnect in Settings > Providers signs out only your own account. The other accounts of that provider keep running."
         ]
       },
       {
@@ -529,10 +636,10 @@
       {
         "type": "added",
         "items": [
-          "Connect trusted apps and other OpenBot servers in Server Settings \u003e MCP access. You choose the agents and actions for each key.",
+          "Connect trusted apps and other OpenBot servers in Server Settings > MCP access. You choose the agents and actions for each key.",
           "Workflow runs of one trigger can run at the same time or wait in a queue. The Runs drawer on the canvas shows the open runs and the queued events.",
           "Agents can design Home Screen widgets for the phone app, with text, icons, charts and a background picture.",
-          "You can let an agent send email without asking each time. Each email shows a short countdown, and \"Don\u0027t send\" stops it.",
+          "You can let an agent send email without asking each time. Each email shows a short countdown, and \"Don't send\" stops it.",
           "Turn on automatic retries in channel settings. When an agent gives no reply, the server tries again up to three times.",
           "Email has Bcc recipients, and a reply can have Cc recipients without \"Reply all\"."
         ]
@@ -542,8 +649,8 @@
         "items": [
           "\"Agent starts new chats\" is on by default. When a chat gets long, the agent saves notes and starts a new chat.",
           "Settings and Server Settings fit narrow windows.",
-          "Server Settings \u003e Permissions shows the roles on the left and the agents of the selected role on the right.",
-          "⌘1 to ⌘9 (Ctrl+1 to Ctrl+9 on Windows and Linux) now opens your first nine agents. Settings \u003e Keyboard shows the new server shortcut."
+          "Server Settings > Permissions shows the roles on the left and the agents of the selected role on the right.",
+          "⌘1 to ⌘9 (Ctrl+1 to Ctrl+9 on Windows and Linux) now opens your first nine agents. Settings > Keyboard shows the new server shortcut."
         ]
       },
       {
@@ -569,10 +676,10 @@
         "items": [
           "Agents can work with the mail on the Email page. They find, read, sort and answer mail, and you press Send before an email goes out.",
           "Workflows can start on a new email and answer it. The \"Answer new email\" template saves each reply as a draft for you to check.",
-          "Agents on a joined server can use your own computer. Turn on \"Share this computer with agents\" in Server Settings \u003e General.",
+          "Agents on a joined server can use your own computer. Turn on \"Share this computer with agents\" in Server Settings > General.",
           "Agents on a joined server can also use Computer Use on your shared computer. They ask for your approval first, and Stop in the menu bar stops them.",
-          "Turn on \"Check in on its own\" in an agent\u0027s settings. The agent looks four times a day for what needs you, and writes only when it finds something.",
-          "In a voice conversation, OpenBot can send your recording to a model that can hear audio. Turn on \"Send voice as audio\" for the provider in Server Settings \u003e Providers."
+          "Turn on \"Check in on its own\" in an agent's settings. The agent looks four times a day for what needs you, and writes only when it finds something.",
+          "In a voice conversation, OpenBot can send your recording to a model that can hear audio. Turn on \"Send voice as audio\" for the provider in Server Settings > Providers."
         ]
       },
       {
@@ -635,9 +742,9 @@
         "type": "added",
         "items": [
           "Chat with the workflow builder next to the workflow canvas. It knows which steps you selected and shows each step that it changes.",
-          "Talk to any agent with Gemini Live voice. Turn it on in Settings \u003e Voice and add your Gemini API key.",
+          "Talk to any agent with Gemini Live voice. Turn it on in Settings > Voice and add your Gemini API key.",
           "The Usage page shows how much your ChatGPT, Claude, Gemini and Grok plans save compared with API prices.",
-          "Delete your account in Settings \u003e Profile. You can cancel the deletion for 30 days."
+          "Delete your account in Settings > Profile. You can cancel the deletion for 30 days."
         ]
       },
       {
@@ -663,7 +770,7 @@
         "items": [
           "Add Gmail, Google Drive, Docs, Sheets, Slides and Calendar from the Marketplace. Sign in with your Google account; you do not need to set up Google Cloud.",
           "Open Your Year with OpenBot from the sidebar card to see a short recap of your year on a server, and share it as a picture or a video.",
-          "A new thread now gets a short title from the agent\u0027s model."
+          "A new thread now gets a short title from the agent's model."
         ]
       },
       {
@@ -677,7 +784,7 @@
         "type": "fixed",
         "items": [
           "A message that you send to a busy Claude agent no longer makes it stop its task.",
-          "An agent\u0027s question card no longer closes by itself after 10 minutes."
+          "An agent's question card no longer closes by itself after 10 minutes."
         ]
       }
     ]
@@ -756,7 +863,7 @@
       {
         "type": "fixed",
         "items": [
-          "When an agent\u0027s turn fails before it writes a reply, the chat now keeps a row that tells why.",
+          "When an agent's turn fails before it writes a reply, the chat now keeps a row that tells why.",
           "A server with many agents no longer stops responding for some seconds when it opens chats, sends chat updates or chooses the next turn. A long message search no longer stops the app.",
           "A message that you send while an agent works on a request from another agent now waits in the queue and gets its own reply.",
           "An OpenCode agent, or another agent that runs over ACP, no longer repeats the same step hundreds of times. OpenBot stops the turn after 8 identical steps.",
@@ -802,7 +909,7 @@
           "Typing in the email composer is fast again in a mailbox with many folders.",
           "Hermes, Grok, Gemini (Antigravity), OpenCode and OMP agents no longer get the full OpenBot instructions again after a pause of 10 minutes or more, so they use fewer tokens.",
           "The message box keeps the cursor while an agent opens or loads pages in the browser.",
-          "An agent\u0027s chat continues after the disk was full when a turn ended. Free disk space and send a new message, and your queued messages start.",
+          "An agent's chat continues after the disk was full when a turn ended. Free disk space and send a new message, and your queued messages start.",
           "An agent can now send files to a person in a Slack direct message.",
           "When you read a thread on one device, it now shows as read on your other devices too."
         ]
@@ -841,7 +948,7 @@
         "items": [
           "On Windows, an update now closes the last OpenBot process before it replaces the files. When an update still cannot replace the earlier version, OpenBot opens again on the earlier version and shows \"Install failed\" with Restart. Before, OpenBot closed and did not come back.",
           "On Windows, OpenBot now opens at normal speed after you restart or shut down the computer while it runs. Before, the next start checked the full database before the window showed.",
-          "Agents now keep the reply language that their instructions name, also after a teammate\u0027s request and after a long chat is summarized. Before, their progress lines, questions and some answers often changed to English.",
+          "Agents now keep the reply language that their instructions name, also after a teammate's request and after a long chat is summarized. Before, their progress lines, questions and some answers often changed to English.",
           "An update of a Marketplace agent now keeps its routines as you set them. Before, a routine that you turned on could become paused and lose its schedule.",
           "On a slow connection to a joined server, opening many chats at once no longer makes the connection drop and reconnect about once a minute.",
           "An agent with its own provider process, such as an agent on a second Gemini account, now starts only one process when many messages or routines start at the same time. Before, extra processes stayed in memory.",
@@ -861,7 +968,7 @@
       {
         "type": "added",
         "items": [
-          "Use a Terminal pane in the side panel of a local agent. It is a full terminal that starts in the agent\u0027s folder. The shell keeps running when you close the pane. It ends when you delete the agent or quit OpenBot.",
+          "Use a Terminal pane in the side panel of a local agent. It is a full terminal that starts in the agent's folder. The shell keeps running when you close the pane. It ends when you delete the agent or quit OpenBot.",
           "Drag a side panel tab to change its order, to move it to another group, or to split a group. A dashed zone shows where the tab goes. The side panel has at most 3 groups.",
           "Set how many agents a server can have. Owners and admins choose 1 to 500 in Server Settings › Agent defaults › Agents on this server. The default stays 100. While a server has more than 100 agents, OpenBot apps of an older version cannot connect to it until they update.",
           "Dictate in the message box of the web app. The server writes the text with its own speech recognition model, which finds the language that you speak. The server must be on version 0.78.0 or later.",
@@ -991,7 +1098,7 @@
           "When the channel lead cannot route a message, the channel now says why and what to do next.",
           "Pictures in a chat on a joined server have their correct size before they load, so the chat does not move.",
           "On Windows, the app no longer stops for some seconds about every 5 minutes while it reads the Claude plan usage.",
-          "When the model\u0027s safety check refuses an OpenBot credits picture or video, the workflow and the agent now say why. No credits are used."
+          "When the model's safety check refuses an OpenBot credits picture or video, the workflow and the agent now say why. No credits are used."
         ]
       }
     ]
@@ -1046,7 +1153,7 @@
           "Agents can make images and videos with OpenBot credits, and edit your pictures. The approval card shows the model, the price and the prompt. You can choose another model before you allow it. The Credits item in the left rail shows your balance. An owner or an admin can turn \"Agents can use credits\" on or off.",
           "Agents can pay sites in crypto from a NEAR Intents wallet. Connect it in Server settings › Vault › Crypto with a passkey, then add funds. A payment waits for your approval in the chat, unless you select \"Always allow\" for that site. A daily budget limits what agents can spend. The wallet is only for this computer, and payments use real funds.",
           "Each account gets 10 free welcome credits. You can also redeem a credit code on the Credits page with Redeem code.",
-          "An agent\u0027s browser tab can ask for your location. The chat asks you first, and you choose Block, Allow always or Allow. Before, the browser always blocked the request.",
+          "An agent's browser tab can ask for your location. The chat asks you first, and you choose Block, Allow always or Allow. Before, the browser always blocked the request.",
           "The sidebar has tabs above the chat list: All, Unread and the folders that you choose. Each tab shows its unread chats."
         ]
       },
@@ -1064,7 +1171,7 @@
           "The app freezes less, mostly on Windows. It keeps the results of slow checks for a short time and does the slow work in the background.",
           "When a Claude agent finishes a plan in plan mode, the chat now shows the plan with Approve and Stop planning. Before, no approval showed and the agent started to build.",
           "A message from another agent or a routine no longer stops the work of a busy Claude agent.",
-          "An alert from a website in an agent\u0027s browser tab no longer covers the OpenBot window until you click OK. The alert closes by itself and the agent gets its text.",
+          "An alert from a website in an agent's browser tab no longer covers the OpenBot window until you click OK. The alert closes by itself and the agent gets its text.",
           "On a Linux X11 desktop, typing in OpenBot no longer stops after an agent uses Computer Use in another app. If typing already stopped, log out and log in again once."
         ]
       }
@@ -1080,7 +1187,7 @@
       {
         "type": "added",
         "items": [
-          "Use voice in channels. When you dictate a message to a channel, the app reads the answer of an agent aloud. You can also start a voice conversation from the channel\u0027s message box.",
+          "Use voice in channels. When you dictate a message to a channel, the app reads the answer of an agent aloud. You can also start a voice conversation from the channel's message box.",
           "Hide a server from the server rail. The server is also hidden on your other computers. Select it in the \"Hidden servers\" folder to show it again."
         ]
       },
@@ -1157,8 +1264,8 @@
           "See all open threads of an agent in the new Threads tab of the side panel. The tab shows the number of threads that wait for you.",
           "Change your keyboard shortcuts in the new Keyboard tab of Settings. New shortcuts start a thread and go to the next and previous thread.",
           "Workflows open in tabs, and workflow steps can give typed answers. Write {{name}} to put an answer in a later step.",
-          "Upload an MP4 or WebM video as the window backdrop in Settings \u003e Appearance.",
-          "Choose the ChatGPT account that GPT live voice uses in Settings \u003e Voice."
+          "Upload an MP4 or WebM video as the window backdrop in Settings > Appearance.",
+          "Choose the ChatGPT account that GPT live voice uses in Settings > Voice."
         ]
       },
       {
@@ -1192,11 +1299,11 @@
       {
         "type": "added",
         "items": [
-          "Talk to an agent with push to talk. Hold the talk button or the talk key while you speak. OpenBot sends what you said when you let go. Change the key in Settings \u003e Voice.",
+          "Talk to an agent with push to talk. Hold the talk button or the talk key while you speak. OpenBot sends what you said when you let go. Change the key in Settings > Voice.",
           "Start a workflow again from one step. In the step menu, select Run from this step. The steps before it keep their answers and do not run again.",
           "See the settings and inputs that made the result of a workflow step. Select Settings on the step, then Use these settings to run it again in the same way.",
-          "Give your server to another OpenBot account. In Server Settings \u003e Members, enter the email of the new owner. The server changes hands when they accept.",
-          "Update all providers at once. Settings \u003e Providers shows Update all when one or more providers have an update."
+          "Give your server to another OpenBot account. In Server Settings > Members, enter the email of the new owner. The server changes hands when they accept.",
+          "Update all providers at once. Settings > Providers shows Update all when one or more providers have an update."
         ]
       },
       {
@@ -1204,13 +1311,13 @@
         "items": [
           "OpenBot updates the provider CLIs that it downloaded each hour, when a new version is available. The update waits until the agents are idle.",
           "Each thread of an agent can use the browser tabs that the main chat or another thread of that agent opened.",
-          "The Routines tab is gone from the sidebar. Routines still run. Manage them in the agent settings, on the Schedule page and in Server Settings \u003e Routines."
+          "The Routines tab is gone from the sidebar. Routines still run. Manage them in the agent settings, on the Schedule page and in Server Settings > Routines."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "Restart for a downloaded update now waits until the agents are idle, with Cancel restart. Before, OpenBot closed at once and stopped the agent\u0027s task.",
+          "Restart for a downloaded update now waits until the agents are idle, with Cancel restart. Before, OpenBot closed at once and stopped the agent's task.",
           "An agent no longer stays \"working\" with its messages waiting after a restart or a usage limit. The stopped turn shows as interrupted, and the waiting messages start.",
           "A busy server with many agents and joined devices no longer runs out of memory, and no longer freezes when it selects the next turn.",
           "A message that you send after a pause no longer stays \"Not sent\" with \"Connect Claude to continue.\" when Claude is signed in.",
@@ -1231,7 +1338,7 @@
       {
         "type": "added",
         "items": [
-          "Share your invite link in Settings \u003e Invite friends. The tab shows your credit and the friends who joined. A friend gets 10% off each payment, and you get 10% of each paid invoice of your friend as credit.",
+          "Share your invite link in Settings > Invite friends. The tab shows your credit and the friends who joined. A friend gets 10% off each payment, and you get 10% of each paid invoice of your friend as credit.",
           "Put nodes of a workflow canvas in a group. Select them and press Group (⌘G). Collapse a group into one stack card, and press Ungroup (⇧⌘G) to end it.",
           "Give a video step on the workflow canvas any length that its Sunra or Higgsfield model makes. Select Custom in the Length menu and use the slider.",
           "Open the Marketplace from the Apps row in the settings of an agent. Connect an app, or add your own MCP server with Add custom.",
@@ -1244,7 +1351,7 @@
           "Agents finish your request without a \"continue\" from you. When a part of the request is not done, the agent continues with that part, at most 3 times. A question that needs your choice or approval still stops the agent.",
           "Side panel tabs keep their title and one width. When the tabs do not fit, the row scrolls, and a menu at the end of the row lists the other tabs. A middle click closes a tab.",
           "On a joined server, the pictures of the Workflows canvas show much faster. The canvas gets a small copy of each picture, and the full picture opens in the viewer.",
-          "A thread now looks like the agent\u0027s chat. Messages by one sender read as one block, and the steps of an answer show beside it."
+          "A thread now looks like the agent's chat. Messages by one sender read as one block, and the steps of an answer show beside it."
         ]
       },
       {
@@ -1274,7 +1381,7 @@
           "Filter the sidebar with the filter button at the end of the search field. Show only agents or channels, only unread chats or agents at work, or only the chats in the folders that you select.",
           "Give an image step on the workflow canvas a custom size in pixels, or use the 4:5 or 5:4 aspect ratio.",
           "The workflow canvas shows all the image and video models of Sunra and Higgsfield, and the Run button shows the price in credits.",
-          "Turn off Background blur and Moving agent faces in Settings \u003e Appearance \u003e Motion to make OpenBot faster on a slow computer."
+          "Turn off Background blur and Moving agent faces in Settings > Appearance > Motion to make OpenBot faster on a slow computer."
         ]
       },
       {
@@ -1283,7 +1390,7 @@
           "Several people can edit one workflow at the same time. The canvas adds the changes of the other people as they save.",
           "OpenBot uses much less CPU while many agents work, and you can type without delays.",
           "Agents finish a checkout when the bank asks for a 3-D Secure code. When the code is in an email or SMS that the agent can read, the agent types it.",
-          "Server settings \u003e Transfer \u003e Copy to another server now also copies the workflows and routine flows of the agents."
+          "Server settings > Transfer > Copy to another server now also copies the workflows and routine flows of the agents."
         ]
       },
       {
@@ -1308,8 +1415,8 @@
       {
         "type": "added",
         "items": [
-          "Play an animated backdrop behind the whole window. Choose a scene, such as Koi pond or Fireflies, in Settings \u003e Backdrop, or ask an agent to make one for you.",
-          "Keep leads, customers and payments on the new CRM page. It is experimental: an owner or admin turns it on in Server settings \u003e Experimental. It can import from Stripe, and agents propose changes that an owner or admin approves.",
+          "Play an animated backdrop behind the whole window. Choose a scene, such as Koi pond or Fireflies, in Settings > Backdrop, or ask an agent to make one for you.",
+          "Keep leads, customers and payments on the new CRM page. It is experimental: an owner or admin turns it on in Server settings > Experimental. It can import from Stripe, and agents propose changes that an owner or admin approves.",
           "Answer an agent in the agent dock chat. Allow or deny a command, answer a question, or finish a browser step without the main window.",
           "Organize the Library with folder tiles, Favorites, Recent and Undo. Drag files onto New folder to make a folder, or ask an agent to organize its folders.",
           "Add a ChatGPT (Codex), Grok or Claude account with a code. Open the menu next to Add account and select Add account with code.",
@@ -1320,8 +1427,8 @@
         "type": "changed",
         "items": [
           "Settings have a new layout. Sections are in labeled groups, and Server settings has new Memory and Agent defaults sections. On macOS, OpenBot uses the system font.",
-          "Add and edit custom MCP servers in Marketplace \u003e Apps. Server settings no longer has an MCP section.",
-          "In a chat with an agent, your bubbles now take the color of the agent\u0027s avatar. Change this in Settings \u003e Appearance \u003e Your bubbles.",
+          "Add and edit custom MCP servers in Marketplace > Apps. Server settings no longer has an MCP section.",
+          "In a chat with an agent, your bubbles now take the color of the agent's avatar. Change this in Settings > Appearance > Your bubbles.",
           "A voice conversation no longer opens the side panel. A small bar at the top of the chat shows the voice controls."
         ]
       },
@@ -1370,7 +1477,7 @@
           "A Claude agent keeps the model in its profile when Claude Code changes its default model.",
           "When Claude stops a turn at the monthly spend limit, an agent with backup models continues on its next model.",
           "Agents get the full transcript of a video that has captions, such as a YouTube video.",
-          "OpenBot uses less CPU: browser tabs that you do not see slow down, and the moving light on an agent\u0027s activity line is lighter."
+          "OpenBot uses less CPU: browser tabs that you do not see slow down, and the moving light on an agent's activity line is lighter."
         ]
       }
     ]
@@ -1386,11 +1493,11 @@
         "type": "added",
         "items": [
           "Restart a server that you host yourself from the app: as an owner or admin, select Restart server in the server menu.",
-          "Choose which agents can use each login, card, contact and API key in Server Settings \u003e Vault. An agent sees and fills only the items that it can use.",
+          "Choose which agents can use each login, card, contact and API key in Server Settings > Vault. An agent sees and fills only the items that it can use.",
           "Workflows have Image and Video steps. Make pictures and short videos with GPT Image, Grok Imagine or Sunra models, and connect pictures as references.",
           "Connect Sunra and TryPost from the Apps marketplace. Agents can then make media with your Sunra credits, and draft and publish social media posts.",
-          "Owners and admins can set how many threads run at the same time, on the server and for each agent, in Server Settings \u003e General.",
-          "Show agents with new messages on the dock: turn it on in Settings \u003e Agent dock. Right-click such an agent and select Add to the dock to keep it there.",
+          "Owners and admins can set how many threads run at the same time, on the server and for each agent, in Server Settings > General.",
+          "Show agents with new messages on the dock: turn it on in Settings > Agent dock. Right-click such an agent and select Add to the dock to keep it there.",
           "Add more than one Cursor account. Each agent can use a different account."
         ]
       },
@@ -1398,9 +1505,9 @@
         "type": "changed",
         "items": [
           "An API key that you save for only one agent is now kept in the encrypted Vault. The keys that agents read have a new path, so a script that has the old path must use the new one.",
-          "The agent settings, such as Steer agents while they work, are now in Server Settings \u003e Agents for each server, this computer too.",
+          "The agent settings, such as Steer agents while they work, are now in Server Settings > Agents for each server, this computer too.",
           "In the full browser view, the message box is at the bottom centre of the page again.",
-          "The chat header shows the agent\u0027s title after its name, for example \"Brock · Store manager\"."
+          "The chat header shows the agent's title after its name, for example \"Brock · Store manager\"."
         ]
       },
       {
@@ -1408,7 +1515,7 @@
         "items": [
           "OpenBot opens faster when your chats are long.",
           "On Windows and Linux, OpenBot asks before it quits while agents work. Select Keep Running to hide the window and let the agents finish.",
-          "Devices connect to a server again when the connection of one device stops during setup. The live view of an agent\u0027s browser on a joined server also stays open on a slow connection.",
+          "Devices connect to a server again when the connection of one device stops during setup. The live view of an agent's browser on a joined server also stays open on a slow connection.",
           "When you ask an agent for a screenshot of a web page, it now attaches the image to its reply.",
           "OpenCode free models answer again when an OpenCode Go key is saved."
         ]
@@ -1425,19 +1532,19 @@
       {
         "type": "added",
         "items": [
-          "Pin a message in an agent\u0027s chat: right-click it and select Pin. The pin button in the chat header shows the pins of all chats of the agent.",
+          "Pin a message in an agent's chat: right-click it and select Pin. The pin button in the chat header shows the pins of all chats of the agent.",
           "The Library has folders and three views. An agent can also save the files that it attaches in a folder that you name.",
-          "Teach a task: select Teach a task in the + menu, then do the task in the agent\u0027s browser. The agent saves the steps as a skill.",
+          "Teach a task: select Teach a task in the + menu, then do the task in the agent's browser. The agent saves the steps as a skill.",
           "Pool the accounts of a provider in Settings. Agents use one account until it nears a usage limit, then the next account.",
           "Add skills from GitHub: paste the link of a public repository into the Marketplace Skills search.",
-          "Server settings \u003e Transfer can export a full copy of a server, and copy agents to another server in one step.",
+          "Server settings > Transfer can export a full copy of a server, and copy agents to another server in one step.",
           "Mute an agent from its menu in the sidebar. A muted agent sends no notifications and plays no sound."
         ]
       },
       {
         "type": "changed",
         "items": [
-          "A message that you send to an agent while it works now steers the running turn. To queue it as before, turn off Steer agents while they work in Settings \u003e Agents.",
+          "A message that you send to an agent while it works now steers the running turn. To queue it as before, turn off Steer agents while they work in Settings > Agents.",
           "A hidden agent keeps working. It runs its routines, and it shows in Needs you when it waits for your answer.",
           "The open server shows as a logo at the bottom of the page rail. The New button is at the end of the sidebar search field.",
           "OpenBot uses Electron 45.3.0 with Chromium 156, and more sites with a bot check load in the agent browser."
@@ -1464,7 +1571,7 @@
         "type": "added",
         "items": [
           "Channel settings have a Browser setting. Choose if every member, one member or no member can use the browser in the channel.",
-          "The channel side panel has a Browser pane and a Files pane. They show the tabs of the channel\u0027s members and the files sent in the channel.",
+          "The channel side panel has a Browser pane and a Files pane. They show the tabs of the channel's members and the files sent in the channel.",
           "Right-click the Dynamic Island or the agent dock to hide it. You can also drag an agent to a new place on the dock and change the dock size in Settings.",
           "You can turn off the Unread group in the sidebar. Right-click the Unread heading, or set Sort chats to Manual.",
           "When a new version cannot start 3 times in a row, a recovery window opens. You can try again, download the previous version or export diagnostics."
@@ -1499,7 +1606,7 @@
         "type": "fixed",
         "items": [
           "Gemini installs and updates on Windows again. In 0.67.0, it stopped with an error about a link or special file.",
-          "An agent that sends a message to a busy teammate now knows if the message went into the teammate\u0027s running task. When the message waits, the agent can tell you why.",
+          "An agent that sends a message to a busy teammate now knows if the message went into the teammate's running task. When the message waits, the agent can tell you why.",
           "During Computer Use, agents no longer say that their cursor is not available. OpenBot draws the cursor where the agent clicks, scrolls or moves."
         ]
       }
@@ -1539,7 +1646,7 @@
           "A Claude agent that you stop now stops in about 10 seconds, and its queued messages start.",
           "On Windows, agents can use the browser while the OpenBot window is minimized or in the tray.",
           "On macOS, Restart to update no longer closes OpenBot when it runs from its disk image. It tells you to move OpenBot to Applications.",
-          "In a voice conversation, a cough or a key press no longer stops the agent\u0027s reply."
+          "In a voice conversation, a cough or a key press no longer stops the agent's reply."
         ]
       }
     ]
@@ -1573,7 +1680,7 @@
       {
         "type": "fixed",
         "items": [
-          "An agent\u0027s queue no longer starts the same message again and again while the agent waits on its own question.",
+          "An agent's queue no longer starts the same message again and again while the agent waits on its own question.",
           "A ChatGPT agent no longer compacts again and again, or stays on \"Compacting context\" with no end.",
           "Agents on Cursor and some other providers keep their OpenBot tools after OpenBot restarts.",
           "Agents can use a remote MCP server that you signed in to, such as n8n, with the newest MCP version."
@@ -1612,7 +1719,7 @@
           "Agents now use a login that you save in a password manager or the Vault after their chat started.",
           "A server connects to Signal again when Signal does not answer, so devices no longer see \"The host is offline.\" until a restart.",
           "The Dynamic Island and the agent dock no longer make other apps stutter while an agent works.",
-          "Claude agents on an Anthropic API key now use the key\u0027s promotional API credit."
+          "Claude agents on an Anthropic API key now use the key's promotional API credit."
         ]
       }
     ]
@@ -1650,7 +1757,7 @@
           "Mentions in Slack, Discord, Telegram and WhatsApp posts now notify the person.",
           "When a provider quota runs out, the agent continues the work on its first ready backup model.",
           "A chat that compacted again after each turn now stops automatic compactions after 2 in a row.",
-          "OpenBot no longer closes when an agent\u0027s browser action waits on a page that navigates.",
+          "OpenBot no longer closes when an agent's browser action waits on a page that navigates.",
           "Proton Pass logins work after OpenBot restarts."
         ]
       }
@@ -1675,7 +1782,7 @@
         "type": "changed",
         "items": [
           "The chat color picker has 11 new preset colors, and code, tables and cards in a colored bubble take its color.",
-          "Cards where an agent asks for an answer, such as an API key form, look like the agent\u0027s questions.",
+          "Cards where an agent asks for an answer, such as an API key form, look like the agent's questions.",
           "Ask an agent in a channel to make a new channel or change another channel, and it does it there."
         ]
       },
@@ -1701,7 +1808,7 @@
         "items": [
           "Give a browser profile its own proxy in Server settings → Browser profiles, or use your own computer as its proxy on a joined server.",
           "Connect Proton Pass in the Marketplace. The browser fills the logins of the vault that you share with OpenBot.",
-          "Type @ in an agent\u0027s chat to tag one of its browser tabs or side threads.",
+          "Type @ in an agent's chat to tag one of its browser tabs or side threads.",
           "Settings → Voice has two more local dictation models: Parakeet Unified EN and Cohere Transcribe.",
           "A thread shows a blue dot when the agent wrote in it and you did not read it.",
           "Agents can send files to WhatsApp, Slack, Discord and Telegram chats, and create GitHub repositories.",
@@ -1711,7 +1818,7 @@
       {
         "type": "changed",
         "items": [
-          "Routines run in the agent\u0027s chat again. Turn on \"Run in a separate thread\" to keep a routine in its own thread.",
+          "Routines run in the agent's chat again. Turn on \"Run in a separate thread\" to keep a routine in its own thread.",
           "Agent questions show in one bubble, one question at a time.",
           "When an agent asks for an API key, the key goes to the Vault for all agents by default.",
           "Icons have one line weight, and they turn white when you point to them."
@@ -1887,16 +1994,16 @@
         "type": "added",
         "items": [
           "Branch a conversation: right-click the last agent message of a turn and select Branch from here. A new thread opens with the conversation up to that message.",
-          "Agent settings have an Instructions page that shows the agent\u0027s AGENTS.md file. When the agent changes its instructions, the chat shows the change with Undo.",
+          "Agent settings have an Instructions page that shows the agent's AGENTS.md file. When the agent changes its instructions, the chat shows the change with Undo.",
           "The Marketplace is on openbot.run. Each agent and skill has its own page, and Copy link shares it.",
-          "An agent can answer a website\u0027s alert or confirmation that its own browser action opened.",
+          "An agent can answer a website's alert or confirmation that its own browser action opened.",
           "A stopped or failed channel task has a Cancel task button."
         ]
       },
       {
         "type": "changed",
         "items": [
-          "Memories open in the agent\u0027s settings pane, with a short title for each memory and a search field.",
+          "Memories open in the agent's settings pane, with a short title for each memory and a search field.",
           "Agents send fewer tokens in each request, with every provider.",
           "Each routine shows as its own card with a switch that pauses or resumes it.",
           "Settings › Notifications shows one card for each server, with All, Needs me and Nothing as one control."
@@ -1930,7 +2037,7 @@
       {
         "type": "changed",
         "items": [
-          "A provider uses the CLI that you installed when it is the same version as OpenBot\u0027s copy or newer.",
+          "A provider uses the CLI that you installed when it is the same version as OpenBot's copy or newer.",
           "Your analytics answer follows your account to your other devices. If you turned analytics off before this version, it stays off on this computer until you change it here.",
           "Drag the grip of the Instructions field to make it taller."
         ]
@@ -1958,10 +2065,10 @@
         "items": [
           "Settings › Notifications is the one place for notifications. Choose All activity, Only when it needs me, or Nothing for each server and agent. The choice applies on your computer, in the web client and on your phones.",
           "Create more servers on this computer. Each one is a separate workspace. Click the plus button on the server rail, then Other options › New server on this computer.",
-          "Exclude folders on an agent\u0027s Folders page, so the agent cannot change files in them.",
+          "Exclude folders on an agent's Folders page, so the agent cannot change files in them.",
           "Connect your own OpenAI-compatible voice server in Settings › Voice for dictation and spoken replies.",
           "Settings › Agents lists the background processes that agents left running, and Stop ends them.",
-          "Press Tab in the message box to send a message into the agent\u0027s running turn.",
+          "Press Tab in the message box to send a message into the agent's running turn.",
           "Log in to ChatGPT with an OpenAI API key, and disconnect the Claude and Codex sign-in from the ⋯ menu."
         ]
       },
@@ -1980,7 +2087,7 @@
           "Gemini no longer fills the memory of a computer or server over hours of use.",
           "A self-hosted server takes as many members as your license has users.",
           "The web app connects to your server again at once when you go back to it.",
-          "Picture in Picture shows the page of a joined server\u0027s browser."
+          "Picture in Picture shows the page of a joined server's browser."
         ]
       }
     ]
@@ -1993,7 +2100,7 @@
       {
         "type": "added",
         "items": [
-          "A Workspace only agent can change files in folders that you add. Open the agent\u0027s settings, then Folders, or drop a folder on the chat.",
+          "A Workspace only agent can change files in folders that you add. Open the agent's settings, then Folders, or drop a folder on the chat.",
           "Set the context window of each model of a custom provider, so OpenCode compacts the conversation at the correct size.",
           "Ctrl+F (⌘F on macOS) searches the open side thread.",
           "Buy a commercial license for work from Billing or from Add server: Starter for 1 user, or Team for 2 to 10 users. A new license is free until 1 December 2026."
@@ -2003,7 +2110,7 @@
         "type": "changed",
         "items": [
           "A new server allows fewer members: Starter 1, Standard 5 and Pro 10. Servers that already exist keep their limits.",
-          "An agent\u0027s post to Slack, Discord or Telegram gives the agent the ID of the post, so it can link to it."
+          "An agent's post to Slack, Discord or Telegram gives the agent the ID of the post, so it can link to it."
         ]
       },
       {
@@ -2014,7 +2121,7 @@
           "Gemini continues when one MCP server does not start. OpenBot tells you which server it left out.",
           "A new Gemini account stays added when its first usage reading fails.",
           "The chat stays steady when you switch between agents that have queued messages.",
-          "A side thread shows the agent\u0027s steps, as in the agent\u0027s own chat.",
+          "A side thread shows the agent's steps, as in the agent's own chat.",
           "An agent that a Codex usage limit moved to a backup model goes back to its model when Codex ends the limit early."
         ]
       }
@@ -2085,8 +2192,8 @@
       {
         "type": "added",
         "items": [
-          "Server settings → Storage shows the disk, memory and CPU use of the server\u0027s computer. Set an alert level and choose who gets the alert.",
-          "A side thread shows how full its context is next to the send button. Select Compact to compact the thread\u0027s context now.",
+          "Server settings → Storage shows the disk, memory and CPU use of the server's computer. Set an alert level and choose who gets the alert.",
+          "A side thread shows how full its context is next to the send button. Select Compact to compact the thread's context now.",
           "Send images and files in a side thread, also in a thread of a joined server and in the web app.",
           "A thread that you read on this computer is read on your phone too."
         ]
@@ -2154,7 +2261,7 @@
           "An image file that an agent names in its answer now shows as a preview under the answer.",
           "Choose Nederlands (Dutch) in Settings → General → Language.",
           "Connect Obsidian, Trello, Render, Neon, Prisma, Netlify, Railway, Atlassian, Todoist and Hugging Face from the Apps catalog.",
-          "An owner or admin of a joined server can open that server\u0027s Vault in Server settings."
+          "An owner or admin of a joined server can open that server's Vault in Server settings."
         ]
       },
       {
@@ -2191,7 +2298,7 @@
           "DeepSeek, Inception and OpenRouter now download the Pi CLI when you save their API key.",
           "On Linux, closing the OpenBot AppImage no longer shows a crash report.",
           "On a Docker server with LXCFS, Gemini starts again.",
-          "On a server, programs that Claude agents start now use the server\u0027s CPU limit.",
+          "On a server, programs that Claude agents start now use the server's CPU limit.",
           "Agents on a shared server no longer tell you to open the chat on another device."
         ]
       }
@@ -2221,7 +2328,7 @@
       {
         "type": "changed",
         "items": [
-          "Claude agents use Claude Code\u0027s own prompt cache time again. To keep the cache for 1 hour, choose \"1 hour\" on the Claude page in Server settings → Providers.",
+          "Claude agents use Claude Code's own prompt cache time again. To keep the cache for 1 hour, choose \"1 hour\" on the Claude page in Server settings → Providers.",
           "When OpenBot updates, it also updates the provider CLIs that it installed. A notice shows only when an update fails."
         ]
       },
@@ -2251,9 +2358,9 @@
         "items": [
           "Draw a workflow on the Workflows page in the page rail. Connect agent, model, condition, approval and output steps, and run it on a schedule or from a webhook.",
           "Save logins, payment cards and contact info in Server settings → Vault. Agents use them, but never see a password or a card number.",
-          "Open a trace of an agent\u0027s turn from its steps row. Each thought, tool call and subagent is a bar on one timeline, with the cost of the turn.",
+          "Open a trace of an agent's turn from its steps row. Each thought, tool call and subagent is a bar on one timeline, with the cost of the turn.",
           "Set the defaults of the agents on this computer in Settings → Agents.",
-          "Open an agent\u0027s chat in a window of its own with \"Open in new window\" in its sidebar menu.",
+          "Open an agent's chat in a window of its own with \"Open in new window\" in its sidebar menu.",
           "Add an Anthropic API key on the Claude page in Server settings → Providers, and bill selected agents to it.",
           "Add more than one Google account to Gemini with Add account on the Gemini row.",
           "Steer a Grok agent while it works: a message in Steer mode goes into its running turn.",
@@ -2298,7 +2405,7 @@
           "Choose System, Light or Dark in Settings → General → Theme. Dark stays the default.",
           "On macOS, turn on \"Transparent window\" in Settings → General to see the desktop behind the window.",
           "Give an agent a named browser profile in its settings → Advanced. Agents in one profile share its sign-ins, so different agents can use different accounts on the same site.",
-          "Open the steps of an agent\u0027s turn from its activity line, or from the \"steps\" row above its answer.",
+          "Open the steps of an agent's turn from its activity line, or from the \"steps\" row above its answer.",
           "When a task needs an API key or a token, the agent shows a secure form. The key does not go into the chat.",
           "Go back and forward between the chats that you opened with the arrows in the sidebar top bar.",
           "Show a visual reply full screen. A button in the page can put an answer in the message box.",
@@ -2337,8 +2444,8 @@
       {
         "type": "added",
         "items": [
-          "Sign in to a site for a server\u0027s browser on this computer: select \"Sign in on this computer\" in the browser\u0027s page menu.",
-          "Turn on \"Own browser session\" in an agent\u0027s settings to keep its sign-ins apart from other agents.",
+          "Sign in to a site for a server's browser on this computer: select \"Sign in on this computer\" in the browser's page menu.",
+          "Turn on \"Own browser session\" in an agent's settings to keep its sign-ins apart from other agents.",
           "Right-click a message to reply, copy, react or read it aloud.",
           "Duplicate a whole sidebar section from its menu.",
           "Reset the usage limits of a Codex account from Settings → Providers when Codex gave it a reset credit.",
@@ -2386,7 +2493,7 @@
           "Channels are back. Create one from the + menu in the sidebar. Restore a deleted or archived channel from its row menu in Deleted channels.",
           "Settings → General → Appearance has an Interface size control. Zoom In, Zoom Out and Actual Size in the View menu also change it.",
           "In a voice conversation, speak while the agent thinks or reads its reply to interrupt it.",
-          "Owners and admins of a joined server can set an agent\u0027s backup models.",
+          "Owners and admins of a joined server can set an agent's backup models.",
           "Settings → Voice has a Remove button for each downloaded voice model.",
           "Edit a saved custom endpoint in Server settings → Providers → Custom."
         ]
@@ -2396,7 +2503,7 @@
         "items": [
           "Tasks opens in the main pane, as Routines does.",
           "The Usage tab shows tokens without cache reads in its total.",
-          "A routine run in an agent\u0027s own chat starts its own provider session, so it uses fewer tokens."
+          "A routine run in an agent's own chat starts its own provider session, so it uses fewer tokens."
         ]
       },
       {
@@ -2511,7 +2618,7 @@
         "items": [
           "Settings → Billing has a License for work at a company: 5 to 25 users, in EUR, USD or PLN. See who uses it and change the number of users.",
           "The chat shows the subagents that a Claude or Codex agent starts. Click a subagent to see its task and its steps.",
-          "An agent can show its plan before a long task. Turn on \"Show the plan before long tasks\" in the agent\u0027s settings.",
+          "An agent can show its plan before a long task. Turn on \"Show the plan before long tasks\" in the agent's settings.",
           "The context meter in the composer has a New chat button.",
           "Ask side questions in the web client and on joined servers.",
           "One OpenBot server can connect more than one Slack workspace or Discord server, and you can choose which Discord roles can use OpenBot."
@@ -2522,7 +2629,7 @@
         "items": [
           "A chat with unread messages opens at the \"NEW\" divider.",
           "A Claude agent makes a routine in OpenBot when you ask for one, not a claude.ai cloud routine.",
-          "The Cline model picker shows Cline\u0027s free models, and a Cline agent runs on the model that you select.",
+          "The Cline model picker shows Cline's free models, and a Cline agent runs on the model that you select.",
           "An OpenCode agent uses the key that you paste into OpenBot, and an expired key shows an Update key button.",
           "On Windows, OpenBot finds an OpenCode that you installed yourself, and a failed provider download shows why.",
           "Renew in Settings → Billing works again for a cancelled server plan."
@@ -2547,7 +2654,7 @@
         "items": [
           "The rail of a long chat stays smooth while you scroll.",
           "Side question in the composer + menu opens the side question pane.",
-          "An agent template that contains OpenBot\u0027s own skills installs again."
+          "An agent template that contains OpenBot's own skills installs again."
         ]
       }
     ]
@@ -2576,7 +2683,7 @@
       {
         "type": "added",
         "items": [
-          "Owners and admins can set Memories per agent for a joined server in Server settings \u003e General \u003e Agents."
+          "Owners and admins can set Memories per agent for a joined server in Server settings > General > Agents."
         ]
       },
       {
@@ -2604,8 +2711,8 @@
         "items": [
           "Agents can ask with interactive blocks: buttons, reply chips, a list to choose from, or a short form. Answer them in the chat, or skip them as you skip a question.",
           "A Tasks page in the page rail shows the tasks of all agents by what they need. Write a task, choose the agent, and send it.",
-          "Settings \u003e Profile shows the activity of this computer in the past year. Share makes an image of your last six months.",
-          "Take over a browser tab from its agent at any time, and give it back with \"I\u0027m done\".",
+          "Settings > Profile shows the activity of this computer in the past year. Share makes an image of your last six months.",
+          "Take over a browser tab from its agent at any time, and give it back with \"I'm done\".",
           "Right-click a browser tab for more tab actions, and reopen a closed tab at its old place."
         ]
       },
@@ -2642,7 +2749,7 @@
           "Ask the agent a side question from the composer \"+\" menu. The answer shows in the side panel and does not go into the chat.",
           "Quote selected text from a chat message in a new message, and click a quote in a reply to go to the original message.",
           "The Schedule page has a Month view.",
-          "A Claude agent\u0027s context popover shows what fills its context."
+          "A Claude agent's context popover shows what fills its context."
         ]
       },
       {
@@ -2681,7 +2788,7 @@
           "Settings is now a page with a search. Open Server settings from the server menu.",
           "The server menu is now the default way to switch servers. If you chose the server rail before, it stays.",
           "One panel button in the chat header opens the side panel, with Browser, Files, Tasks and Agent settings as tabs.",
-          "Sign out is now in Settings \u003e Profile. The update notice shows at the bottom of the sidebar.",
+          "Sign out is now in Settings > Profile. The update notice shows at the bottom of the sidebar.",
           "The routine calendar is now named Schedule."
         ]
       },
@@ -2701,7 +2808,7 @@
         "items": [
           "An agent can work on tasks at the same time as its chat. Start one with \"New task\" in the chat menu, or select \"Run as task\" on a queued message.",
           "Each task has its own conversation, progress, stop button and result. Closed tasks stay under \"Earlier tasks\".",
-          "Set how many tasks of an agent run at once in Agent settings \u003e Advanced \u003e \"Tasks at once\"."
+          "Set how many tasks of an agent run at once in Agent settings > Advanced > \"Tasks at once\"."
         ]
       },
       {
@@ -2730,12 +2837,12 @@
       {
         "type": "added",
         "items": [
-          "Backup models: when an agent\u0027s model reaches its usage limit, send the message to another connected model, or let the agent switch by itself. Set the order in Agent settings \u003e Backup models.",
+          "Backup models: when an agent's model reaches its usage limit, send the message to another connected model, or let the agent switch by itself. Set the order in Agent settings > Backup models.",
           "A routine can run one time, at a date and time that you select.",
           "A routine can send each answer to a Slack, Discord or Telegram place. Select it in \"Send answers to\" in the routine editor.",
-          "Set a server timezone in Server settings \u003e General. Agents use it for new routines.",
-          "Connect 1Password on a joined server in Settings \u003e Connectors.",
-          "Settings \u003e Dynamic Island can hide the activity of each server.",
+          "Set a server timezone in Server settings > General. Agents use it for new routines.",
+          "Connect 1Password on a joined server in Settings > Connectors.",
+          "Settings > Dynamic Island can hide the activity of each server.",
           "Agents fill forms in the browser faster."
         ]
       },
@@ -2768,10 +2875,10 @@
       {
         "type": "added",
         "items": [
-          "Codex, Claude and Grok can have more than one account. Add one in Settings \u003e Providers, and select the account of each agent in the model picker.",
+          "Codex, Claude and Grok can have more than one account. Add one in Settings > Providers, and select the account of each agent in the model picker.",
           "The Usage menu shows the limits of each account.",
           "Agents can capture the screen: one display, one window, or an area. You approve each capture first, unless Turbo approves it for the agent.",
-          "Vercel is in Marketplace \u003e Apps."
+          "Vercel is in Marketplace > Apps."
         ]
       },
       {
@@ -2791,7 +2898,7 @@
       {
         "type": "added",
         "items": [
-          "Server settings \u003e Transfer moves agents, their skills, routines and memories, and server settings to another server, also between computers.",
+          "Server settings > Transfer moves agents, their skills, routines and memories, and server settings to another server, also between computers.",
           "Slack, Discord and Telegram now show in Marketplace › Apps.",
           "The server connection notice has a Details button that shows why the server is away and each step until it is back."
         ]
@@ -2826,7 +2933,7 @@
       {
         "type": "added",
         "items": [
-          "Italian interface. Choose Italiano in Settings \u003e General \u003e Language.",
+          "Italian interface. Choose Italiano in Settings > General > Language.",
           "A server sends iPhone notifications to its members when an agent finishes, stops with an error, or needs input.",
           "Agents can post to a connected Slack, Discord or Telegram place on their own initiative, from any chat or routine.",
           "You can cancel a Gemini sign-in that waits for the browser."
@@ -2862,7 +2969,7 @@
         "items": [
           "A message in Slack, Discord or Telegram starts a hosted server that sleeps. The server answers it when it starts.",
           "The Routines canvas is in the web app and on joined servers.",
-          "Dictation can use ElevenLabs Scribe v2 Realtime with your own API key. Select it in Settings \u003e Voice.",
+          "Dictation can use ElevenLabs Scribe v2 Realtime with your own API key. Select it in Settings > Voice.",
           "A permanent Mobile Connect link signs in a phone each time you use it, until you revoke it.",
           "Agents in Slack, Discord or Telegram can save short facts about the workspace and read earlier messages of the channel or thread.",
           "The owner of a hosted server can restart it from the server menu."
@@ -2871,14 +2978,14 @@
       {
         "type": "changed",
         "items": [
-          "Desktop notifications show the start of the agent\u0027s reply, its question or the command to approve. Turn off \"Show message preview\" in Settings \u003e Notifications to show only the fixed text.",
+          "Desktop notifications show the start of the agent's reply, its question or the command to approve. Turn off \"Show message preview\" in Settings > Notifications to show only the fixed text.",
           "An account can have 50 hosted servers."
         ]
       },
       {
         "type": "fixed",
         "items": [
-          "Claude background subagents keep running after the agent\u0027s turn ends, and the agent\u0027s answer after them shows in the chat.",
+          "Claude background subagents keep running after the agent's turn ends, and the agent's answer after them shows in the chat.",
           "OpenBot uses Electron 44.7.0, which can stop rare crashes while the app is idle on macOS.",
           "Account sessions show a hosted server with its name, not as \"Desktop\"."
         ]
@@ -2894,7 +3001,7 @@
         "type": "added",
         "items": [
           "On a joined server, sign-in pages for providers, MCP servers and Marketplace apps open in the browser of your own computer. The host keeps every grant.",
-          "On a joined server, Server settings \u003e Connectors shows the host\u0027s GitHub, Slack, Discord and Telegram connections. You can connect and disconnect them from your computer.",
+          "On a joined server, Server settings > Connectors shows the host's GitHub, Slack, Discord and Telegram connections. You can connect and disconnect them from your computer.",
           "A URL MCP server can use a sign-in app: the OAuth app that you registered with its provider."
         ]
       },
@@ -2921,7 +3028,7 @@
       {
         "type": "added",
         "items": [
-          "Settings \u003e Voice shows the dictation models. You can download Whisper large-v3 turbo and set a fixed dictation language, for example Hungarian.",
+          "Settings > Voice shows the dictation models. You can download Whisper large-v3 turbo and set a fixed dictation language, for example Hungarian.",
           "A scheduled routine can skip a time that OpenBot missed while it was closed, or run once when OpenBot opens.",
           "When a browser sign-in does not finish, you can log in with a code. Grok, Cursor, Cline and Muse also accept a code.",
           "Run openbot mobile-connect on a self-hosted or Docker server to connect the phone app to it."
@@ -2952,7 +3059,7 @@
       {
         "type": "added",
         "items": [
-          "OpenBot is now available in Polish. Choose Polski in Settings \u003e General \u003e Language.",
+          "OpenBot is now available in Polish. Choose Polski in Settings > General > Language.",
           "With analytics on, OpenBot sends one daily summary of its memory and CPU use. It does not send process names, command lines or paths."
         ]
       },
@@ -3010,7 +3117,7 @@
           "The file preview panel highlights code, can wrap long lines and has a Copy button.",
           "Choose which agent memories are always in the prompt. Agents can search the other saved memories.",
           "Add Cobrain from the Apps catalog. Agents can load, search and save notes in your Cobrain memory.",
-          "See the release notes after an update. Open them again in Settings \u003e Updates."
+          "See the release notes after an update. Open them again in Settings > Updates."
         ]
       },
       {
@@ -3068,7 +3175,7 @@
       {
         "type": "changed",
         "items": [
-          "Open joined servers faster after a restart. Fast connection to servers is on by default in Settings \u003e General.",
+          "Open joined servers faster after a restart. Fast connection to servers is on by default in Settings > General.",
           "Manage notifications in their own Settings tab. Desktop notifications, sounds and the test notification are together."
         ]
       }
