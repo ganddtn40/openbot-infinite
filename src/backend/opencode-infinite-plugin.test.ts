@@ -1,5 +1,8 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { openCodeDisabledMcpServers } from "./opencode-agent-defaults";
 import { openCodeConfigEnv } from "./opencode-config";
 import { infinitePluginEnv, infiniteStateDirectory, OPENCODE_INFINITE_PLUGIN } from "./opencode-infinite-plugin";
 
@@ -19,5 +22,37 @@ describe("infinite engine plugin wiring", () => {
     expect(OPENCODE_INFINITE_PLUGIN.id).toBe("openbot-infinite");
     expect(OPENCODE_INFINITE_PLUGIN.source).toContain('id: "opencode.infinite"');
     expect(OPENCODE_INFINITE_PLUGIN.source).toContain('hook("retry"');
+  });
+
+  it("disables user-wide MCP servers in the OpenBot OpenCode config layer", () => {
+    const root = mkdtempSync(join(tmpdir(), "openbot-opencode-config-"));
+    try {
+      const folder = join(root, "opencode");
+      mkdirSync(folder, { recursive: true });
+      writeFileSync(
+        join(folder, "opencode.json"),
+        JSON.stringify({
+          mcp: {
+            servers: {
+              studio: { type: "local", command: ["studio-mcp", "--stdio"], environment: { TOKEN: "secret" } },
+              cloud: { type: "remote", url: "https://mcp.example.test/mcp", headers: { Authorization: "secret" } },
+            },
+          },
+        }),
+      );
+      const env = openCodeConfigEnv({}, () => [], null, {}, openCodeDisabledMcpServers({ XDG_CONFIG_HOME: root }));
+      expect(JSON.parse(env.OPENCODE_CONFIG_CONTENT ?? "{}")).toMatchObject({
+        mcp: {
+          servers: {
+            studio: { type: "local", command: ["studio-mcp", "--stdio"], disabled: true },
+            cloud: { type: "remote", url: "https://mcp.example.test/mcp", disabled: true },
+          },
+        },
+      });
+      expect(env.OPENCODE_CONFIG_CONTENT).not.toContain("TOKEN");
+      expect(env.OPENCODE_CONFIG_CONTENT).not.toContain("Authorization");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

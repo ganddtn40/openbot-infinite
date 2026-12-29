@@ -13,7 +13,7 @@ import {
 } from "./infinite-labels";
 import { infinitePort } from "./infinite-port";
 
-const POLL_MS = 3_000;
+const POLL_MS = 10_000;
 // /tokens reconciles the token store against SQLite, so the always-visible bar does not need it every status tick.
 const TOKENS_POLL_MS = 30_000;
 

@@ -32,12 +32,16 @@ import { endsWithToolCall, mayStartToolText, withoutLeftoverToolTags, withoutToo
 
 const logger = createOpenBotLogger("acp-client");
 
-function isOpenCodeTimeoutRetry(update: SessionUpdate): boolean {
+interface RetryUpdateCandidate {
+  readonly sessionUpdate: string;
+  readonly _meta?: unknown;
+}
+
+export function isOpenCodeRetryUpdate(update: RetryUpdateCandidate): boolean {
   if (update.sessionUpdate !== "session_info_update" || !isRecord(update._meta)) return false;
   if (!("opencode/retry" in update._meta)) return false;
   const retry = update._meta["opencode/retry"];
-  if (retry === null) return true;
-  return isRecord(retry) && isRecord(retry.error) && /\btimed out\b/iu.test(String(retry.error.message ?? ""));
+  return retry === null || isRecord(retry);
 }
 
 const CODE_MODE_SHELL_CALL = /\btools\s*(?:\.\s*shell|\[\s*["'`]shell["'`]\s*\])\s*\(/u;
@@ -835,7 +839,7 @@ export const OPENCODE_ACP_FLAVOR: AcpFlavor = {
   contextCompaction: "events",
   reopenKeepsPrompts: true,
   keepsFailedPrompts: true,
-  modelRetryUpdate: isOpenCodeTimeoutRetry,
+  modelRetryUpdate: isOpenCodeRetryUpdate,
   modelStallFactor: openCodeHeaderWaitFactor,
   retryUpdate: openCodeRetryUpdate,
   attemptRetry: isOpenCodeAttemptRetry,

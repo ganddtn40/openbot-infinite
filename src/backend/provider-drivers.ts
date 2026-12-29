@@ -123,6 +123,7 @@ import { MuseAgentClient } from "./muse-client";
 import { acceptsConnections, isPublicAddress } from "./network-address";
 import {
   openCodeAgentDefaultsEnv,
+  openCodeDisabledMcpServers,
   openCodeUserConfigFiles,
   openCodeUserConfigHasMediaSetup,
   openCodeUserExperimental,
@@ -1200,6 +1201,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
                 nulText: writeOpenCodePlugin(OPENCODE_NUL_TEXT_PLUGIN, context.providerStateDirectory, cli.version),
                 infinite: writeOpenCodePlugin(OPENCODE_INFINITE_PLUGIN, context.providerStateDirectory, cli.version),
               },
+              openCodeDisabledMcpServers(processEnv),
             ),
             ...infinitePluginEnv(context.providerStateDirectory),
             ...keyEnv,
@@ -1285,9 +1287,13 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
         redactValues: openCodeSecrets(context),
         extraEnv: () => ({
           ...opencodeEnv(cli),
-          ...openCodeConfigEnv(OPENCODE_PROFILE_CONFIG, openCodeEndpoints(context), openCodeGoKey(context), {
-            goKey: savedGoKeyPlugin(cli, context),
-          }),
+          ...openCodeConfigEnv(
+            OPENCODE_PROFILE_CONFIG,
+            openCodeEndpoints(context),
+            openCodeGoKey(context),
+            { goKey: savedGoKeyPlugin(cli, context) },
+            openCodeDisabledMcpServers(process.env),
+          ),
           ...clearedInheritedOpenCodeKeyEnv(openCodeGoKey(context)),
         }),
         signInMessage: openCodeSignInMessage(openCodeEndpoints(context)().length),

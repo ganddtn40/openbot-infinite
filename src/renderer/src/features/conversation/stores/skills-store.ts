@@ -47,7 +47,6 @@ export function createSkillsStore(deps: SkillsStoreDeps) {
   let skillsConnectionSequence: number | undefined;
   let lastReload = 0;
   let lastSettingsOpen = false;
-  let lastTurnKey = "";
   const showLoadedSkills = (agentIds: readonly string[]) =>
     setInstalledSkills(mergedSkills(agentIds.map((agentId) => skillsByAgent.get(agentId) ?? [])));
   const agentIdsKey = createMemo(() => skillAgentIds(deps.props).join(SKILL_AGENT_ID_SEPARATOR));
@@ -94,7 +93,7 @@ export function createSkillsStore(deps: SkillsStoreDeps) {
       const eventsSupported =
         server?.kind !== "remote" || server.compatibility?.capabilities.includes(SKILLS_EVENTS_CAPABILITY) === true;
       return {
-        key: `${installedSkillsSource()}\0${installedSkillsReload()}\0${deps.props.activeTurnId ?? ""}\0${deps.settingsOpen()}`,
+        key: `${installedSkillsSource()}\0${installedSkillsReload()}\0${deps.settingsOpen()}`,
         connectionSequence: server?.connectionSequence ?? 0,
         online: server?.kind !== "remote" || server.state === "online",
         eventsSupported: eventsSupported && skillChanges(deps.props) !== undefined,
@@ -110,27 +109,14 @@ export function createSkillsStore(deps: SkillsStoreDeps) {
   );
   createEffect(refreshSource, ({ key: source, connectionSequence, online, eventsSupported }) => {
     const request = ++installedSkillsRequest;
-    const [
-      serverId = "",
-      agentIdsText = "",
-      support,
-      visibility,
-      reloadText = "0",
-      turnId = "",
-      settingsText = "false",
-    ] = source.split("\0");
+    const [serverId = "", agentIdsText = "", support, visibility, reloadText = "0", settingsText = "false"] =
+      source.split("\0");
     const reload = Number(reloadText);
     const settingsOpen = settingsText === "true";
-    const turnKey = `${serverId}\0${agentIdsText}\0${turnId}`;
-    const turnFinished =
-      lastTurnKey.startsWith(`${serverId}\0${agentIdsText}\0`) &&
-      lastTurnKey.length > `${serverId}\0${agentIdsText}\0`.length &&
-      turnId === "";
     const settingsOpened = settingsOpen && !lastSettingsOpen;
     const forcedReload = reload !== lastReload;
     lastReload = reload;
     lastSettingsOpen = settingsOpen;
-    lastTurnKey = turnKey;
     if (!agentIdsText) {
       installedSkillsSourceId = undefined;
       failedInstalledSkillsAttempt = undefined;
@@ -160,7 +146,7 @@ export function createSkillsStore(deps: SkillsStoreDeps) {
       return;
     }
     if (!online) return;
-    const canReuseCache = !forcedReload && !settingsOpened && !turnFinished && eventsSupported;
+    const canReuseCache = !forcedReload && !settingsOpened && eventsSupported;
     const toFetch = canReuseCache
       ? agentIds.filter((agentId) => !skillsByAgent.has(agentId) || agentsToRevalidate.has(agentId))
       : agentIds;

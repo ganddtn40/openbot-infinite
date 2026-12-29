@@ -226,6 +226,49 @@ export function openCodeUserConfigFiles(env: NodeJS.ProcessEnv): string[] {
   ];
 }
 
+const UserMcpConfig = Schema.Struct({
+  mcp: Schema.optional(
+    Schema.Struct({
+      servers: Schema.optional(
+        Schema.Record(
+          Schema.String,
+          Schema.Struct({
+            type: Schema.String,
+            command: Schema.optional(Schema.Array(Schema.String)),
+            url: Schema.optional(Schema.String),
+          }),
+        ),
+      ),
+    }),
+  ),
+});
+
+const decodeUserMcpConfig = Schema.decodeUnknownOption(Schema.fromJsonString(UserMcpConfig));
+
+export type OpenCodeDisabledMcpServer =
+  | { readonly type: "local"; readonly command: readonly string[]; readonly disabled: true }
+  | { readonly type: "remote"; readonly url: string; readonly disabled: true };
+
+// OpenBot launches one OpenCode runtime per agent workspace; user-wide MCP servers would
+// connect in every one of them, so the config layer disables the ones the user configured.
+export function openCodeDisabledMcpServers(env: NodeJS.ProcessEnv): Record<string, OpenCodeDisabledMcpServer> {
+  const disabled: Record<string, OpenCodeDisabledMcpServer> = {};
+  for (const file of openCodeUserConfigFiles(env)) {
+    const text = readTextOrNull(file);
+    if (text === null) continue;
+    const config = decodeUserMcpConfig(stripJsonc(text));
+    if (Option.isNone(config)) continue;
+    for (const [name, value] of Object.entries(config.value.mcp?.servers ?? {})) {
+      if (value.type === "local" && value.command) {
+        disabled[name] = { type: "local", command: value.command, disabled: true };
+      } else if (value.type === "remote" && value.url) {
+        disabled[name] = { type: "remote", url: value.url, disabled: true };
+      }
+    }
+  }
+  return disabled;
+}
+
 export function openCodeUserConfigHasMediaSetup(
   env: NodeJS.ProcessEnv,
   paysForMedia: (provider: string) => boolean,

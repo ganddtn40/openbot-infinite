@@ -6,6 +6,7 @@ import {
   customModelKey,
 } from "@openbot/contracts/ipc";
 import type { Schema } from "effect";
+import type { OpenCodeDisabledMcpServer } from "./opencode-agent-defaults";
 
 export interface CustomProviderConfig {
   readonly id: string;
@@ -131,9 +132,10 @@ interface OpenCodeConfig {
   readonly providers?: Readonly<Record<string, OpenCodeNativeProviderEntry>>;
   readonly experimental?: Schema.JsonObject;
   readonly plugins?: readonly string[];
+  readonly mcp?: { readonly servers: Readonly<Record<string, OpenCodeDisabledMcpServer>> };
 }
 
-export type OpenCodeConfigBase = Omit<OpenCodeConfig, "agent" | "provider" | "providers" | "plugins">;
+export type OpenCodeConfigBase = Omit<OpenCodeConfig, "agent" | "provider" | "providers" | "plugins" | "mcp">;
 
 const OPENCODE_TITLE_OFF = { title: { disable: true } } as const;
 
@@ -349,6 +351,7 @@ function mergeOpenCodeConfig(
   providers: readonly CustomProviderConfig[],
   apiKey: string | null,
   plugins: OpenCodePluginAddresses,
+  disabledMcpServers: Readonly<Record<string, OpenCodeDisabledMcpServer>>,
 ): OpenCodeConfig {
   const customEntries = customProviderEntries(providers);
   const entries = {
@@ -363,6 +366,7 @@ function mergeOpenCodeConfig(
   return {
     ...base,
     agent: OPENCODE_TITLE_OFF,
+    ...(Object.keys(disabledMcpServers).length > 0 ? { mcp: { servers: disabledMcpServers } } : {}),
     ...(Object.keys(entries).length > 0 ? { provider: entries } : {}),
     ...(native ? { providers: native } : {}),
     ...(loaded.length > 0 ? { plugins: loaded } : {}),
@@ -378,8 +382,11 @@ export function openCodeConfigEnv(
   source: CustomProviderSource,
   apiKey: string | null,
   plugins: OpenCodePluginAddresses = {},
+  disabledMcpServers: Readonly<Record<string, OpenCodeDisabledMcpServer>> = {},
 ): Record<string, string> {
-  return { [OPENCODE_CONFIG_ENV]: JSON.stringify(mergeOpenCodeConfig(base, source(), apiKey, plugins)) };
+  return {
+    [OPENCODE_CONFIG_ENV]: JSON.stringify(mergeOpenCodeConfig(base, source(), apiKey, plugins, disabledMcpServers)),
+  };
 }
 
 const OPENCODE_PROVIDER_NAMES: Readonly<Record<string, string>> = {

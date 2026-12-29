@@ -18,8 +18,8 @@ import { documentFocused } from "../../document-focus";
 import { documentStillFaces } from "../../document-rendering";
 import { observeOnScreen } from "../../on-screen";
 
-const AVATAR_FPS = 80;
-const BACKGROUND_AVATAR_FPS = 30;
+const AVATAR_FPS = 30;
+const BACKGROUND_AVATAR_FPS = 15;
 
 interface PlushMood {
   state: PlushState;
