@@ -2,6 +2,16 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.13] - 2026-12-29
+
+### Fixed
+
+- Toolless generations used by channel routing, profiles, reviews and background summaries now wait
+  for the OpenCode Infinite synthetic continuation after a free-limit failure instead of failing
+  immediately with a usage-limit error. Channel leads keep routing after the rotated retry completes,
+  so channels no longer pause with "The lead's model reached its usage limit" while the plugin is
+  still recovering.
+
 ## [0.0.12] - 2026-12-29
 
 ### Fixed

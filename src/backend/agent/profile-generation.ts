@@ -22,6 +22,8 @@ import {
   getRecord,
   getString,
   isRecord,
+  type RequestId,
+  type RpcError,
 } from "../protocol";
 import { extractJsonObject, StructuredOutputError } from "../structured-output";
 import { isBalanceDiagnostic, isPlanLimitDiagnostic, reportedRetryAfter } from "./provider-diagnostics";
@@ -378,8 +380,19 @@ function providerFailure(message: string, provider: ProviderErrorText): Error {
   );
 }
 
-const profileCompletion = Effect.fnUntraced(function* (
-  client: AgentClient,
+export interface ProfileCompletionClient {
+  readonly resumesAfterLimit?: boolean;
+  respondError(id: RequestId, error: RpcError): void;
+  on(event: "notification", listener: (notification: AppServerNotification) => void): unknown;
+  on(event: "request", listener: (request: AppServerRequest) => void): unknown;
+  once(event: "exit", listener: (error: Error) => void): unknown;
+  off(event: "notification", listener: (notification: AppServerNotification) => void): unknown;
+  off(event: "request", listener: (request: AppServerRequest) => void): unknown;
+  off(event: "exit", listener: (error: Error) => void): unknown;
+}
+
+export const profileCompletion = Effect.fnUntraced(function* (
+  client: ProfileCompletionClient,
   provider: ProviderErrorText,
   observe?: GenerationObserver,
 ) {
@@ -456,8 +469,16 @@ const profileCompletion = Effect.fnUntraced(function* (
           provider.last = turnError;
           provider.causeCode = null;
         }
-        if (getString(turn, "status") === "completed") finish(Effect.succeed(answer()));
-        else if (limit)
+        const status = getString(turn, "status");
+        if (status === "completed") finish(Effect.succeed(answer()));
+        else if (status === "failed" && client.resumesAfterLimit === true && provider.causeCode === "usage_limit") {
+          // The OpenCode plugin rotates the exit and sends a synthetic turn into this session.
+          answers.clear();
+          commentary.clear();
+          limit = null;
+          provider.last = null;
+          provider.causeCode = null;
+        } else if (limit)
           finish(
             Effect.fail(
               new GenerationUsageLimitError({

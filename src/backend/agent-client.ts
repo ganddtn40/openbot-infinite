@@ -93,6 +93,7 @@ export interface AgentClient {
   readsOnlyText?(externalThreadId: string): Effect.Effect<boolean>;
   readonly compactsItself?: (externalThreadId: string) => boolean;
   readonly provisionalAnswers?: boolean;
+  readonly resumesAfterLimit?: boolean;
   readonly turnContext?: boolean;
   readonly userInputNote?: boolean;
   readonly modelAddressVariable?: string;

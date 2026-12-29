@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.0.13",
+    "date": "2026-12-29",
+    "notices": [
+      "Openbot Infinite 0.0.13 keeps channel leads routing through OpenCode Infinite free-limit rotation instead of stopping with a usage-limit error."
+    ],
+    "groups": [
+      {
+        "type": "fixed",
+        "items": [
+          "Channel routing and other toolless generations now wait for the OpenCode Infinite synthetic continuation after a free-limit failure, so the rotated retry's answer completes the request instead of pausing the channel."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.12",
     "date": "2026-12-29",
     "notices": [
