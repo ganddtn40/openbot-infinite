@@ -1,6 +1,14 @@
 import { Plugin } from "@opencode/plugin/tui"
 import { createSignal, onCleanup } from "solid-js"
 import { controlHeaders } from "./control"
+import { panelLines, tokensText, type TokensPayload, type UsagePayloadLite } from "./panellines"
+import {
+  VERSION as PLUGIN_VERSION,
+  checkForUpdate,
+  fetchReleaseNotes,
+  startUpdate,
+  type UpdateCheck,
+} from "./update"
 
 const CONTROL = "http://127.0.0.1:18130"
 
@@ -137,8 +145,35 @@ export default Plugin.define({
   id: "opencode.infinite.tui",
   async setup(context) {
     const [status, setStatus] = createSignal<Status | null>(null)
+    const [totalTokens, setTotalTokens] = createSignal<number | undefined>(undefined)
+    // Signed-manifest update state, cached in memory. Checked in the background at startup and
+    // every 6h (same cadence as Desktop, gui/init.js) — never on the 4s status poll, and silent
+    // on failure: a bad network or signature simply shows nothing.
+    const [updateInfo, setUpdateInfo] = createSignal<UpdateCheck | null>(null)
+    let updateChecking = false
+    const refreshUpdate = async (force = false) => {
+      if (updateChecking) return
+      const cached = updateInfo()
+      if (!force && cached) return
+      updateChecking = true
+      try {
+        const res = await checkForUpdate(fetch, PLUGIN_VERSION)
+        setUpdateInfo(res)
+      } catch {
+        // checkForUpdate already folds failures into { ok:false }; stay silent regardless.
+      } finally {
+        updateChecking = false
+      }
+    }
+    void refreshUpdate(true)
+    const updateTimer = setInterval(() => void refreshUpdate(true), 6 * 60 * 60 * 1000)
+    onCleanup(() => clearInterval(updateTimer))
 
-    const poll = async () => setStatus(await getStatus())
+    const poll = async () => {
+      setStatus(await getStatus())
+      const t = await request<TokensPayload>("/tokens", undefined, 1200).catch(() => null)
+      if (t && typeof t.allTime?.total === "number") setTotalTokens(t.allTime.total)
+    }
     await poll()
     const timer = setInterval(() => void poll(), 4000)
     onCleanup(() => clearInterval(timer))
@@ -148,13 +183,79 @@ export default Plugin.define({
       render: () => <text fg={status() ? context.theme.text.base : context.theme.text.muted}>{label(status())}</text>,
     })
 
+    // Right sidebar panel, inside the scroll area after Context/MCP (host slot
+    // "sidebar.content", confirmed present in opencode v2.6.7). The old
+    // "sidebar.footer" line was pinned outside the scroll box and got cut off
+    // at the bottom of the screen, so it is gone.
     context.ui.slot({
-      append: "sidebar.footer",
-      render: () => <text fg={status() ? context.theme.text.base : context.theme.text.muted}>{label(status())}</text>,
+      append: "sidebar.content",
+      render: () => (
+        <box flexDirection="column" paddingLeft={1} paddingRight={1} paddingTop={1} paddingBottom={1} gap={0}>
+          <text fg={context.theme.text.base}>Infinite</text>
+          {panelLines(status(), totalTokens(), updateInfo()?.ok && updateInfo()?.available ? { available: true, version: (updateInfo() as { version: string }).version } : null).map((line) => (
+            <text fg={context.theme.text.muted}>{line}</text>
+          ))}
+        </box>
+      ),
+    })
+
+    context.ui.slot({
+      append: "session.composer.top",
+      render: () => <text fg={status() ? context.theme.text.muted : context.theme.text.muted}>{label(status())}</text>,
     })
 
     const toast = (message: string, variant: "info" | "success" | "warning" | "error" = "info") =>
       context.ui.toast.show({ message, variant })
+
+    // /infinite update and the palette command: re-check the signed manifest (or reuse the
+    // background result), then offer Install only for a verified newer version. Release notes
+    // are display-only; install authority always comes from the signed manifest (src/update.ts).
+    const showUpdate = async () => {
+      let res = updateInfo()
+      if (!res || !res.ok) {
+        res = await checkForUpdate(fetch, PLUGIN_VERSION)
+        setUpdateInfo(res)
+      }
+      if (!res.ok) {
+        await context.ui.dialog.alert({
+          title: "Infinite: update",
+          message: `Could not verify the signed update manifest (${res.error}).\n\nInstalled version: ${PLUGIN_VERSION}`,
+        })
+        return
+      }
+      if (!res.available) {
+        await context.ui.dialog.alert({
+          title: "Infinite: update",
+          message: `Plugin is up to date (${PLUGIN_VERSION}).`,
+        })
+        return
+      }
+      const notes = await fetchReleaseNotes(fetch, res.version).catch(() => null)
+      const notesText =
+        notes && notes.ok
+          ? `\n\n${notes.notes.name}${notes.notes.releasedAt ? ` (${notes.notes.releasedAt})` : ""}\n${notes.notes.description}`
+          : ""
+      const picked = await context.ui.dialog.select<string>({
+        title: `Infinite: update ${res.version} available`,
+        placeholder: `Installed ${PLUGIN_VERSION} · ${res.archiveName} (${(res.size / 1024 / 1024).toFixed(1)} MB)${notesText}`,
+        options: [
+          {
+            title: `Install v${res.version}`,
+            value: "install",
+            description: "Download, verify SHA-256 against the signed manifest, then install. Restart OpenCode when it finishes.",
+          },
+          { title: "Not now", value: "cancel", description: "Keep the current version" },
+        ],
+      })
+      if (picked !== "install") return
+      try {
+        startUpdate(res.version, res.sha256)
+      } catch (error) {
+        toast(`infinite: update failed to start (${error instanceof Error ? error.message : String(error)})`, "error")
+        return
+      }
+      toast(`infinite: updating to v${res.version} in the background — restart OpenCode when it finishes`, "success")
+    }
 
     const showStatus = async () => {
       const s = await getStatus()
@@ -221,6 +322,67 @@ export default Plugin.define({
       await poll()
     }
 
+    const showTokens = async () => {
+      const [tokens, usage] = await Promise.all([
+        request<TokensPayload>("/tokens"),
+        request<UsagePayloadLite>("/usage", undefined, 5000).catch(() => null),
+      ])
+      await context.ui.dialog.alert({ title: "Infinite: tokens", message: tokensText(tokens, usage) })
+    }
+
+    const runDictate = async () => {
+      // Voice typing (Win+H) is Windows only, same gate as Desktop (init.js).
+      if (typeof process !== "undefined" && process.platform !== "win32") {
+        toast("infinite: voice typing (Win+H) is Windows only", "error")
+        return
+      }
+      const res = await post<{ ok?: boolean; message?: string }>("/dictate", 15_000).catch(() => null)
+      if (!res) {
+        toast("infinite: sidecar did not answer", "error")
+        return
+      }
+      toast(
+        res.ok === false
+          ? `infinite: ${res.message ?? "could not trigger Win+H"}`
+          : "infinite: voice typing triggered (Win+H). Press Enter yourself to send.",
+        res.ok === false ? "error" : "success",
+      )
+    }
+
+    const showSettings = async () => {
+      const s = await getStatus()
+      if (!s) {
+        toast("infinite: sidecar is not running", "error")
+        return
+      }
+      const o = s.options || {}
+      const on = (v?: boolean) => (v ? "on" : "off")
+      type Opt = { value: string; label: string; hint?: string }
+      const opts: Opt[] = [
+        ...MODES.map((m) => ({ value: `mode:${m.id}`, label: `Mode: ${m.label}`, hint: m.hint })),
+        { value: "opt:auto", label: `Auto-rotate: ${o.auto === false ? "off" : "on"}` },
+        { value: "opt:autoRoute", label: `Auto route: ${on(o.autoRoute)}` },
+        { value: "opt:rotateForever", label: `Rotate until it works: ${on(o.rotateForever)}` },
+        { value: "opt:autoResumeGoal", label: `Auto-resume goal: ${on(o.autoResumeGoal)}` },
+        { value: "opt:warpStable", label: `Warp stable: ${on(o.warpStable)}` },
+        { value: "opt:failClosed", label: `Fail closed: ${on(o.failClosed)}` },
+        { value: "opt:chainProxiesViaWarp", label: `Chain proxies via WARP: ${on(o.chainProxiesViaWarp)}` },
+      ]
+      const picked = await context.ui.dialog.select({ title: "Infinite settings", options: opts })
+      if (!picked) return
+      if (picked.startsWith("mode:")) {
+        const mode = picked.slice(5)
+        const res = await request<{ ok?: boolean; message?: string }>("/mode", { method: "POST", body: JSON.stringify({ mode }) }, 30_000)
+        toast(res && res.ok !== false ? `infinite: switched to ${mode}` : `infinite: ${res?.message ?? "mode change failed"}`, res && res.ok !== false ? "success" : "error")
+        await poll()
+        return
+      }
+      const key = picked.slice(4) as keyof Options
+      const current = s.options?.[key]
+      const next = !(current === true)
+      await setOptions({ [key]: next } as Partial<Options>)
+    }
+
     const runSlash = async (raw?: string) => {
       try {
         const words = (raw ?? "").trim().toLowerCase().split(/\s+/).filter(Boolean)
@@ -229,6 +391,18 @@ export default Plugin.define({
         switch (arg) {
           case "status":
             await showStatus()
+            break
+          case "tokens":
+            await showTokens()
+            break
+          case "dictate":
+            await runDictate()
+            break
+          case "settings":
+            await showSettings()
+            break
+          case "update":
+            await showUpdate()
             break
           case "new-ip":
             await rotate()
@@ -447,7 +621,7 @@ export default Plugin.define({
         },
         {
           id: "opencode.infinite.menu",
-          title: "Infinite: command (status|new-ip|mode|fix|stop|force-unlock|lock-holder|auto-route|history|providers|check|auto|off|forget|diagnostics|agents)",
+          title: "Infinite: command (status|new-ip|mode|fix|stop|force-unlock|lock-holder|auto-route|history|providers|check|auto|off|forget|diagnostics|agents|update)",
           group: "Infinite",
           slash: { name: "infinite", arguments: true },
           run: (input?: string) => runSlash(input),
@@ -479,6 +653,34 @@ export default Plugin.define({
           group: "Infinite",
           palette: true,
           run: () => runSlash("auto-route"),
+        },
+        {
+          id: "opencode.infinite.tokens",
+          title: "Infinite: tokens usage",
+          group: "Infinite",
+          palette: true,
+          run: () => showTokens(),
+        },
+        {
+          id: "opencode.infinite.dictate",
+          title: "Infinite: voice typing (Win+H)",
+          group: "Infinite",
+          palette: true,
+          run: () => runDictate(),
+        },
+        {
+          id: "opencode.infinite.settings",
+          title: "Infinite: settings",
+          group: "Infinite",
+          palette: true,
+          run: () => showSettings(),
+        },
+        {
+          id: "opencode.infinite.update",
+          title: "Infinite: check for updates",
+          group: "Infinite",
+          palette: true,
+          run: () => showUpdate(),
         },
       ],
     }))

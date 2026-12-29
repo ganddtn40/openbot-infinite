@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.0.11",
+    "date": "2026-12-29",
+    "notices": ["Openbot Infinite 0.0.11 brings the bundled OpenCode Infinite plugin up to plugin v0.9.0."],
+    "groups": [
+      {
+        "type": "changed",
+        "items": [
+          "Bundled plugin source updated to OpenCode Infinite plugin v0.9.0 with the TUI sidebar panel, signed-manifest update flow, shared panel lines, and v0.9.0 version metadata.",
+          "Built-in WARP tunnel, bundled Tor and Psiphon, compaction wait fix, stop/cancel quiet window and hunt backoff remain wired into the sidecar and plugin."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.10",
     "date": "2026-12-29",
     "notices": ["This update fixes message sending and effort changes failing after the 0.0.9 update."],

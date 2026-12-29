@@ -2,6 +2,16 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.11] - 2026-12-29
+
+### Changed
+
+- Updated the bundled OpenCode Infinite plugin source to plugin v0.9.0: brings the TUI sidebar
+  panel, signed-manifest update flow, shared panel lines, and the v0.9.0 plugin version metadata
+  alongside the built-in WARP tunnel and bundled Tor/Psiphon engine already in the sidecar.
+- Kept OpenBot's ACP stdio `handoffLimit` adaptation so limit recovery still runs through the
+  plugin's own session channel.
+
 ## [0.0.10] - 2026-12-29
 
 ### Fixed
