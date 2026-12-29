@@ -106,7 +106,7 @@ and what can leave the computer.
 
 - **Creator**: Lune
 - **Maintainer**: [ganddtn40](https://github.com/ganddtn40)
-- **Discord**: [ganddtn40](https://discord.com/users/1548011913173270569)
+- **Discord**: [Lune.](https://discord.com/users/1548011913173270569)
 
 Thanks to all [contributors](https://github.com/ganddtn40/openbot-infinite/graphs/contributors).
 
