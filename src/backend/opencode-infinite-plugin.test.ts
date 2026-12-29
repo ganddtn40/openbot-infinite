@@ -12,6 +12,7 @@ describe("infinite engine plugin wiring", () => {
     expect(infiniteStateDirectory(join("root", "provider-state"))).toBe(join("root", "provider-state", "infinite"));
     const env = infinitePluginEnv(join("root", "provider-state"));
     expect(env.INFINITE_STATE_DIR).toBe(join("root", "provider-state", "infinite"));
+    expect(env.OPENBOT_ACP).toBe("1");
   });
 
   it("registers the bundled OpenCode Infinite plugin in the OpenCode config", () => {
@@ -22,6 +23,7 @@ describe("infinite engine plugin wiring", () => {
     expect(OPENCODE_INFINITE_PLUGIN.id).toBe("openbot-infinite");
     expect(OPENCODE_INFINITE_PLUGIN.source).toContain('id: "opencode.infinite"');
     expect(OPENCODE_INFINITE_PLUGIN.source).toContain('hook("retry"');
+    expect(OPENCODE_INFINITE_PLUGIN.source).toContain('process.env.OPENBOT_ACP === "1"');
   });
 
   it("disables user-wide MCP servers in the OpenBot OpenCode config layer", () => {

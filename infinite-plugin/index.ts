@@ -21,6 +21,9 @@ import {
 } from "./stop-gate"
 
 const LIMIT = "provider.free-limit"
+// OpenBot drives OpenCode over ACP stdio; no loopback HTTP host owns service.json, so the
+// plugin must rotate through the sidecar and resume through its own session channel only.
+const ACP_HOSTLESS = process.env.OPENBOT_ACP === "1"
 const RESUME_COOLDOWN_MS = 10_000
 const AUTO_JB_TTL_MS = 1_000
 // Just "continue": the transcript already carries the request. The engine treats a plain
@@ -252,6 +255,7 @@ export function findTrailingBarrenResumeId(msgs: ReadonlyArray<unknown>): string
 }
 
 async function readServiceInfo(): Promise<{ url: string; auth?: string } | null> {
+  if (ACP_HOSTLESS) return null
   const stateRoot = process.env.XDG_STATE_HOME?.trim() || join(homedir(), ".local", "state")
   const serviceFile = join(stateRoot, "opencode", "service.json")
   try {
@@ -1236,48 +1240,50 @@ export default Plugin.define({
               inFlightResume.add(sessionID)
               lastResume.set(sessionID, now)
               try {
-                const cleaned = await cleanTrailingRetries(
-                  sessionID,
-                  () => isCancelled() || stopRequested(gate) || sharedStopState().stopped,
-                )
-                if (isCancelled() || stopRequested(gate) || !stopSnapshotValid(gate)) return
-                if (cleaned.outcome === "cancelled") return
-                if (cleaned.outcome === "active") {
-                  console.log(`[infinite] skipped auto-resume for ${sessionID}: session is already running`)
-                  return
-                }
-                if (cleaned.outcome === "failed") {
-                  console.warn(`[infinite] skipped auto-resume for ${sessionID}: trailing cleanup could not be confirmed`)
-                  return
-                }
-                if (cleaned.pendingResume && !cleaned.reverted) {
-                  console.log(`[infinite] skipped duplicate auto-resume for ${sessionID}: continue already queued`)
-                  return
-                }
-                if ((cleaned.reverted && cleaned.burnedAfterResume) || cleaned.failedCompaction) {
-                  const compactOutcome = await maybeCompactBeforeResume(
+                if (!ACP_HOSTLESS) {
+                  const cleaned = await cleanTrailingRetries(
                     sessionID,
                     () => isCancelled() || stopRequested(gate) || sharedStopState().stopped,
                   )
-                  if (compactOutcome === "failed-limit" || compactOutcome === "failed-other") {
-                    console.log(`[infinite] skipped auto-resume for ${sessionID}: compaction ${compactOutcome}`)
+                  if (isCancelled() || stopRequested(gate) || !stopSnapshotValid(gate)) return
+                  if (cleaned.outcome === "cancelled") return
+                  if (cleaned.outcome === "active") {
+                    console.log(`[infinite] skipped auto-resume for ${sessionID}: session is already running`)
                     return
                   }
-                }
-                if (isCancelled() || (await refreshStopGate()) || stopRequested(gate)) return
-                if (options.autoResumeGoal) {
-                  const paused = await isGoalPausedByFreeLimit(sessionID)
-                  if (isCancelled() || stopRequested(gate)) return
-                  if (paused) {
-                    if (isCancelled() || (await refreshStopGate()) || stopRequested(gate)) return
-                    try {
-                      if (isCancelled()) return
-                      await ctx.session.command({ sessionID, name: "goal", text: "resume" })
-                      console.log(`[infinite] resumed paused goal in ${sessionID}`)
+                  if (cleaned.outcome === "failed") {
+                    console.warn(`[infinite] skipped auto-resume for ${sessionID}: trailing cleanup could not be confirmed`)
+                    return
+                  }
+                  if (cleaned.pendingResume && !cleaned.reverted) {
+                    console.log(`[infinite] skipped duplicate auto-resume for ${sessionID}: continue already queued`)
+                    return
+                  }
+                  if ((cleaned.reverted && cleaned.burnedAfterResume) || cleaned.failedCompaction) {
+                    const compactOutcome = await maybeCompactBeforeResume(
+                      sessionID,
+                      () => isCancelled() || stopRequested(gate) || sharedStopState().stopped,
+                    )
+                    if (compactOutcome === "failed-limit" || compactOutcome === "failed-other") {
+                      console.log(`[infinite] skipped auto-resume for ${sessionID}: compaction ${compactOutcome}`)
                       return
-                    } catch (error) {
-                      if (isCancelled() || stopRequested(gate)) return
-                      console.warn(`[infinite] goal resume failed for ${sessionID}, falling back to continue`, error)
+                    }
+                  }
+                  if (isCancelled() || (await refreshStopGate()) || stopRequested(gate)) return
+                  if (options.autoResumeGoal) {
+                    const paused = await isGoalPausedByFreeLimit(sessionID)
+                    if (isCancelled() || stopRequested(gate)) return
+                    if (paused) {
+                      if (isCancelled() || (await refreshStopGate()) || stopRequested(gate)) return
+                      try {
+                        if (isCancelled()) return
+                        await ctx.session.command({ sessionID, name: "goal", text: "resume" })
+                        console.log(`[infinite] resumed paused goal in ${sessionID}`)
+                        return
+                      } catch (error) {
+                        if (isCancelled() || stopRequested(gate)) return
+                        console.warn(`[infinite] goal resume failed for ${sessionID}, falling back to continue`, error)
+                      }
                     }
                   }
                 }

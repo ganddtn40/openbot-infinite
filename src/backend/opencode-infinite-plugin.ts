@@ -32,6 +32,8 @@ export function infinitePluginEnv(providerStateDirectory: string | undefined): R
   const binary = infiniteSidecarBinary();
   return {
     INFINITE_STATE_DIR: state,
+    // ACP stdio has no HTTP host; plugin owns recovery and the sidecar must not read service.json.
+    OPENBOT_ACP: "1",
     ...(binary ? { INFINITE_SIDECAR: binary } : {}),
   };
 }
