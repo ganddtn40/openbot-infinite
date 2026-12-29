@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.0.12",
+    "date": "2026-12-29",
+    "notices": [
+      "Openbot Infinite 0.0.12 fixes OpenCode Infinite free-limit rotation and auto-resume, plus the earlier OpenCode retry and runtime load fixes."
+    ],
+    "groups": [
+      {
+        "type": "fixed",
+        "items": [
+          "OpenCode Infinite free-limit recovery rotates the IP, compacts when needed, and resumes the same chat automatically; the resumed answer now appears in the conversation on ACP sessions instead of being dropped.",
+          "OpenCode retries no longer look idle while waiting, user-wide MCP servers no longer load into every OpenBot runtime, and background UI polling and avatar animation use less CPU."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.11",
     "date": "2026-12-29",
     "notices": ["Openbot Infinite 0.0.11 brings the bundled OpenCode Infinite plugin up to plugin v0.9.0."],

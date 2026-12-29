@@ -51,8 +51,8 @@
 Openbot Infinite supports Windows 10 or newer on x64 systems.
 
 1. Open [Releases](https://github.com/ganddtn40/openbot-infinite/releases/latest).
-2. Download `Openbot-Infinite-0.0.11-Setup.exe` to install the app, or
-   `Openbot-Infinite-0.0.11-Portable.zip`, unzip it and run `Openbot Infinite.exe` without
+2. Download `Openbot-Infinite-0.0.12-Setup.exe` to install the app, or
+   `Openbot-Infinite-0.0.12-Portable.zip`, unzip it and run `Openbot Infinite.exe` without
    installation.
 3. Start **Openbot Infinite**.
 

@@ -782,6 +782,10 @@ function usageLimitFailure(turn: AcpTurn): string | null {
   return turn.failureCause === "usage_limit" ? turn.providerError : null;
 }
 
+export function resumesAfterLimit(flavor: AcpFlavor, status: string, failureCause: CauseCode | null): boolean {
+  return status === "failed" && flavor.resumesAfterLimit === true && failureCause === "usage_limit";
+}
+
 function isHttpMcpServer(server: UsableMcpServer): server is ResolvedMcpServer {
   return server.error === undefined && server.config.transport === "http";
 }
@@ -7601,7 +7605,21 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       this.#turnContext.resend(thread.id);
     }
     thread.promptUnconfirmed = status !== "completed" && !turn.unprompted && !turn.promptConfirmed;
-    if (status !== "completed") {
+    const resumeCause =
+      status === "failed" && this.#flavor.resumesAfterLimit === true && error !== null && error !== undefined
+        ? (turn.failureCause ??
+          acpFailureCause(
+            error,
+            this.#flavor,
+            failureText(error),
+            turn.text,
+            this.options.customEndpoint?.(thread.currentModelId) ?? null,
+          ))
+        : turn.failureCause;
+    if (resumesAfterLimit(this.#flavor, status, resumeCause)) {
+      thread.backgroundSkipUntil = 0;
+      thread.backgroundTurnsLive = true;
+    } else if (status !== "completed") {
       const hermesGoesOn = turn.unprompted && turn.stopped && this.#isHermes();
       thread.backgroundSkipUntil = hermesGoesOn ? Number.POSITIVE_INFINITY : Date.now() + ACP_STOPPED_OUTPUT_MS;
       if (hermesGoesOn)

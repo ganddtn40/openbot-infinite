@@ -249,6 +249,8 @@ export interface AcpFlavor {
   promptOpenForBackgroundTasks?: true;
   silentTurnLimitMs?: number;
   unsentBackgroundTurns?: true;
+  // The infinite plugin resumes a limit-failed session with a synthetic prompt, so its reply arrives unprompted.
+  resumesAfterLimit?: true;
   steeringTellsRunningTurn?: true;
   backgroundJobTurns?: true;
   backgroundTurnsSentSince?: { tasks: string; jobs: string };

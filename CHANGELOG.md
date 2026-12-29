@@ -2,6 +2,20 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.12] - 2026-12-29
+
+### Fixed
+
+- OpenCode Infinite free-limit recovery now works on ACP stdio sessions: the plugin ignores any
+  stale local `service.json` endpoint, rotates the IP, compacts when needed, and resumes the same
+  chat with a synthetic continuation. The sidecar keeps its IP watchdog running without a host
+  endpoint, and the resumed answer is shown in the conversation instead of being dropped as an
+  unsolicited turn.
+- OpenCode retry metadata for every retry type keeps the turn stall timer alive instead of treating
+  a waiting retry as idle.
+- User-wide OpenCode MCP servers are disabled inside OpenBot runtimes so they no longer connect in
+  every agent workspace, and idle UI polling and avatar animation use less CPU.
+
 ## [0.0.11] - 2026-12-29
 
 ### Changed
