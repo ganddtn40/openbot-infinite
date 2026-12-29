@@ -68,6 +68,13 @@
   background: var(--openbot-success);
 }
 
+.infinite-bar-status {
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .infinite-bar-ip {
   max-width: 150px;
   overflow: hidden;

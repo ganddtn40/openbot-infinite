@@ -27,6 +27,8 @@ export const messages = defineMessages("infinite", {
   "infinite.status.stopped": "Stopped",
   "infinite.status.starting": "Starting",
   "infinite.status.offline": "Offline",
+  "infinite.status.attempt": "Changing exit IP · attempt {attempt}/{budget}",
+  "infinite.status.attemptForever": "Changing exit IP · attempt {attempt}",
   "infinite.status.heading": "Engine status",
   "infinite.loadFailed": "Could not reach the Infinite engine.",
   "infinite.actionFailed": "The Infinite action failed.",

@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.0.14",
+    "date": "2026-12-29",
+    "notices": [
+      "Openbot Infinite 0.0.14 holds OpenCode Infinite free-limit turns until the exit IP rotates, then resumes channels and queued agents automatically and shows rotation progress in the Infinite bar."
+    ],
+    "groups": [
+      {
+        "type": "fixed",
+        "items": [
+          "OpenCode free-limit errors now hold and requeue the turn instead of failing it; a successful Infinite rotation clears the hold and wakes the waiting channel or agent.",
+          "The bundled Infinite plugin no longer adds a duplicate synthetic continuation on ACP sessions, and the Infinite bar shows the rotation message with its attempt counter."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.13",
     "date": "2026-12-29",
     "notices": [

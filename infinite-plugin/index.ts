@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises"
+import { readFile, writeFile } from "node:fs/promises"
 import { homedir } from "node:os"
 import { join } from "node:path"
 import { Plugin } from "@opencode/plugin"
@@ -7,7 +7,7 @@ import { setupEgressIdentity } from "./egress-identity"
 import { setupOmniRoute } from "./omniroute"
 import { setupPromptCacheKey } from "./prompt-cache-key"
 import { InfiniteRpc } from "./rpc"
-import { readControlToken } from "./control"
+import { controlStateDir, readControlToken } from "./control"
 import { Sidecar, type Mode, type Status } from "./sidecar"
 import { collectUsage } from "./usage"
 import {
@@ -24,6 +24,16 @@ const LIMIT = "provider.free-limit"
 // OpenBot drives OpenCode over ACP stdio; no loopback HTTP host owns service.json, so the
 // plugin must rotate through the sidecar and resume through its own session channel only.
 const ACP_HOSTLESS = process.env.OPENBOT_ACP === "1"
+const ROTATION_MARKER = "rotation-ok"
+// OpenBot holds a limited ACP turn until the exit changes; the marker is how it hears that the
+// rotation succeeded, since the sidecar has no callback into the host.
+const recordRotation = async (): Promise<void> => {
+  try {
+    await writeFile(join(controlStateDir(), ROTATION_MARKER), String(Date.now()), "utf8")
+  } catch (error) {
+    console.warn("[infinite] could not record rotation marker", error)
+  }
+}
 const RESUME_COOLDOWN_MS = 10_000
 const AUTO_JB_TTL_MS = 1_000
 // Just "continue": the transcript already carries the request. The engine treats a plain
@@ -1071,6 +1081,7 @@ export default Plugin.define({
           if (result.ok) {
             if (envFailed) return false
             console.log(`[infinite] ${why}: ${result.message}`)
+            await recordRotation()
             return true
           }
           console.warn(`[infinite] ${why}: ${result.message}`)
@@ -1289,6 +1300,9 @@ export default Plugin.define({
                 }
                 if (isCancelled() || (await refreshStopGate()) || stopRequested(gate)) return
                 if (isCancelled()) return
+                // Under ACP the host owns the requeued turn and resumes it once the marker lands;
+                // pushing our own "continue" would race a duplicate turn into the session.
+                if (ACP_HOSTLESS) return
                 await ctx.session.synthetic({
                   sessionID,
                   text: AUTO_RESUME_TEXT,
@@ -1367,6 +1381,7 @@ export default Plugin.define({
             case "new-ip": {
               const result = await sidecar.newIp()
               await refreshStopGate()
+              if (result.ok) await recordRotation()
               text = result.ok
                 ? `infinite: new exit ${result.ip ?? "(unknown)"} -- ${result.message}`
                 : `infinite: no clean exit -- ${result.message}`

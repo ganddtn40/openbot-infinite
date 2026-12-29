@@ -1,5 +1,5 @@
 // infinite-plugin/index.ts
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { homedir as homedir3 } from "node:os";
 import { join as join3 } from "node:path";
 import { Plugin } from "@opencode/plugin";
@@ -2602,6 +2602,14 @@ function stopRequested(snapshot) {
 // infinite-plugin/index.ts
 var LIMIT = "provider.free-limit";
 var ACP_HOSTLESS = process.env.OPENBOT_ACP === "1";
+var ROTATION_MARKER = "rotation-ok";
+var recordRotation = async () => {
+  try {
+    await writeFile(join3(controlStateDir(), ROTATION_MARKER), String(Date.now()), "utf8");
+  } catch (error) {
+    console.warn("[infinite] could not record rotation marker", error);
+  }
+};
 var RESUME_COOLDOWN_MS = 1e4;
 var AUTO_JB_TTL_MS = 1000;
 var AUTO_RESUME_TEXT = "continue";
@@ -3558,6 +3566,7 @@ ${disk}` };
             if (envFailed)
               return false;
             console.log(`[infinite] ${why}: ${result.message}`);
+            await recordRotation();
             return true;
           }
           console.warn(`[infinite] ${why}: ${result.message}`);
@@ -3773,6 +3782,8 @@ ${disk}` };
                   return;
                 if (isCancelled())
                   return;
+                if (ACP_HOSTLESS)
+                  return;
                 await ctx.session.synthetic({
                   sessionID,
                   text: AUTO_RESUME_TEXT,
@@ -3843,6 +3854,8 @@ ${disk}` };
               case "new-ip": {
                 const result = await sidecar.newIp();
                 await refreshStopGate();
+                if (result.ok)
+                  await recordRotation();
                 text = result.ok ? `infinite: new exit ${result.ip ?? "(unknown)"} -- ${result.message}` : `infinite: no clean exit -- ${result.message}`;
                 break;
               }

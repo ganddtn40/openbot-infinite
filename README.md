@@ -56,10 +56,14 @@
 Openbot Infinite supports Windows 10 or newer on x64 systems.
 
 1. Open [Releases](https://github.com/ganddtn40/openbot-infinite/releases/latest).
-2. Download `Openbot-Infinite-0.0.13-Setup.exe` to install the app, or
-   `Openbot-Infinite-0.0.13-Portable.zip`, unzip it and run `Openbot Infinite.exe` without
+2. Download `Openbot-Infinite-0.0.14-Setup.exe` to install the app, or
+   `Openbot-Infinite-0.0.14-Portable.zip`, unzip it and run `Openbot Infinite.exe` without
    installation.
 3. Start **Openbot Infinite**.
+
+Builds are currently unsigned, so Windows SmartScreen can show a prompt and a few VirusTotal
+engines flag the installer heuristically. Compare `Get-FileHash <file> -Algorithm SHA256` with the
+`SHA256SUMS.txt` asset on the release to verify a download.
 
 The installer downloads and installs the OpenCode runtime (about 135 MB) during setup, so OpenCode Infinite models are ready on first start. The installer and the app use the Openbot Infinite icon.
 

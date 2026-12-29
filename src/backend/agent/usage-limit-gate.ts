@@ -904,6 +904,22 @@ export class UsageLimitGate {
       if (limit.provider === provider && limit.accountId === accountId) yield* this.#release(key, true);
   }).bind(this);
 
+  // An exit-IP change clears IP-scoped usage limits without touching account-scoped failures.
+  readonly providerRecovered = Effect.fn("UsageLimitGate.providerRecovered")(function* (
+    this: UsageLimitGate,
+    provider: AgentProvider,
+  ) {
+    const account = `${provider}\u0000`;
+    for (const key of [...this.#readReleased.keys()]) if (key.startsWith(account)) this.#readReleased.delete(key);
+    for (const key of [...this.#blindRechecks.keys()]) if (key.startsWith(account)) this.#blindRechecks.delete(key);
+    this.#forgetFullWindows(account);
+    this.#forgetMoveUps(account);
+    for (const limit of this.#recovery.forgetAccount(account)) yield* this.#hooks.released(limit);
+    for (const [key, limit] of [...this.#limits]) if (limit.provider === provider) yield* this.#release(key, true);
+    for (const [key, failure] of [...this.#failures])
+      if (failure.provider === provider && failure.usageLimit) yield* this.#releaseFailure(key);
+  }).bind(this);
+
   readonly credentialChanged = Effect.fn("UsageLimitGate.credentialChanged")(function* (
     this: UsageLimitGate,
     provider: AgentProvider,

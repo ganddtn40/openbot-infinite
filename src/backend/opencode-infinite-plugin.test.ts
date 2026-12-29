@@ -24,6 +24,8 @@ describe("infinite engine plugin wiring", () => {
     expect(OPENCODE_INFINITE_PLUGIN.source).toContain('id: "opencode.infinite"');
     expect(OPENCODE_INFINITE_PLUGIN.source).toContain('hook("retry"');
     expect(OPENCODE_INFINITE_PLUGIN.source).toContain('process.env.OPENBOT_ACP === "1"');
+    expect(OPENCODE_INFINITE_PLUGIN.source).toContain('ROTATION_MARKER = "rotation-ok"');
+    expect(OPENCODE_INFINITE_PLUGIN.source).toMatch(/if \(ACP_HOSTLESS\)\s+return;\s+await ctx\.session\.synthetic/);
   });
 
   it("disables user-wide MCP servers in the OpenBot OpenCode config layer", () => {

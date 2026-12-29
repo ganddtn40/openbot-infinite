@@ -1,3 +1,4 @@
+import { RequestError } from "@agentclientprotocol/sdk";
 import { describe, expect, it } from "vitest";
 import { resumesAfterLimit } from "./acp-client";
 import { HERMES_ACP_FLAVOR } from "./acp-flavor";
@@ -17,6 +18,15 @@ describe("OpenCode retry updates", () => {
     expect(isOpenCodeRetryUpdate(retryUpdate(null))).toBe(true);
     expect(isOpenCodeRetryUpdate(retryUpdate({ attempt: 2 }, "agent_message_chunk"))).toBe(false);
     expect(isOpenCodeRetryUpdate({ sessionUpdate: "session_info_update" })).toBe(false);
+  });
+});
+
+describe("OpenCode free-limit holding", () => {
+  it("treats provider.free-limit as a plan limit so the host requeues the turn", () => {
+    const freeLimit = new RequestError(-32603, "free limit", { errorName: "provider.free-limit" });
+    const internal = new RequestError(-32603, "internal", { errorName: "provider.internal" });
+    expect(OPENCODE_ACP_FLAVOR.planLimit?.(freeLimit)).toBe(true);
+    expect(OPENCODE_ACP_FLAVOR.planLimit?.(internal)).toBe(false);
   });
 });
 

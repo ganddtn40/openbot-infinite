@@ -44,6 +44,10 @@ const STARTUP_DEADLINE_MS = 20_000;
 const GRACE_DEADLINE_MS = 1_500;
 const RELEASE_DEADLINE_MS = 4_000;
 const SOCKET_PROBE_MS = 400;
+// Written by the OpenCode Infinite plugin after a successful exit rotation (same name in
+// infinite-plugin/index.ts).
+const ROTATION_MARKER = "rotation-ok";
+const ROTATION_POLL_MS = 1_000;
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 type SpawnLike = (command: string, args: string[], options: SpawnOptions) => ChildProcess;
@@ -69,6 +73,8 @@ export interface InfiniteServiceOptions {
   graceMs?: number;
   releaseMs?: number;
   now?: () => number;
+  onRotated?: () => void;
+  markerPollMs?: number;
 }
 
 function isRecord(value: unknown): value is DynamicRecord {
@@ -101,9 +107,13 @@ export class InfiniteService {
   private readonly graceMs: number;
   private readonly releaseMs: number;
   private readonly now: () => number;
+  private readonly onRotated: (() => void) | undefined;
+  private readonly markerPollMs: number;
   private child: ChildProcess | null = null;
   private starting: Promise<void> | null = null;
   private stopped = false;
+  private rotationTimer: ReturnType<typeof setInterval> | null = null;
+  private lastMarker: string | null = null;
 
   constructor(options: InfiniteServiceOptions) {
     this.stateDir = options.stateDir;
@@ -118,6 +128,33 @@ export class InfiniteService {
     this.graceMs = options.graceMs ?? GRACE_DEADLINE_MS;
     this.releaseMs = options.releaseMs ?? RELEASE_DEADLINE_MS;
     this.now = options.now ?? Date.now;
+    this.onRotated = options.onRotated;
+    this.markerPollMs = options.markerPollMs ?? ROTATION_POLL_MS;
+    this.watchRotation();
+  }
+
+  private watchRotation(): void {
+    if (!this.onRotated) return;
+    try {
+      mkdirSync(this.stateDir, { recursive: true });
+    } catch {}
+    this.lastMarker = this.readRotationMarker();
+    const timer = setInterval(() => {
+      const marker = this.readRotationMarker();
+      if (marker === null || marker === this.lastMarker) return;
+      this.lastMarker = marker;
+      this.onRotated?.();
+    }, this.markerPollMs);
+    timer.unref?.();
+    this.rotationTimer = timer;
+  }
+
+  private readRotationMarker(): string | null {
+    try {
+      return readFileSync(join(this.stateDir, ROTATION_MARKER), "utf8").trim() || null;
+    } catch {
+      return null;
+    }
   }
 
   async snapshot(): Promise<InfiniteStatus> {
@@ -150,11 +187,15 @@ export class InfiniteService {
   }
 
   async newIp(): Promise<InfiniteOutcome> {
-    return this.guard("POST", "/new-ip", isInfiniteOutcome);
+    const result = await this.guard("POST", "/new-ip", isInfiniteOutcome);
+    if (result.ok) this.onRotated?.();
+    return result;
   }
 
   async fixConnection(): Promise<InfiniteOutcome> {
-    return this.guard("POST", "/auto-connect", isInfiniteOutcome);
+    const result = await this.guard("POST", "/auto-connect", isInfiniteOutcome);
+    if (result.ok) this.onRotated?.();
+    return result;
   }
 
   async cancel(): Promise<InfiniteOutcome> {
@@ -237,6 +278,10 @@ export class InfiniteService {
 
   async dispose(): Promise<void> {
     this.stopped = true;
+    if (this.rotationTimer) {
+      clearInterval(this.rotationTimer);
+      this.rotationTimer = null;
+    }
     this.killSpawned();
     const starting = this.starting;
     if (starting) await starting.catch(() => undefined);

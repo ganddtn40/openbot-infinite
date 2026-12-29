@@ -673,7 +673,13 @@ const OPENCODE_ERROR_CAUSES: Readonly<Record<string, CauseCode>> = {
   SseError: "provider_internal_error",
 };
 
-const OPENCODE_PLAN_LIMITS: ReadonlySet<string> = new Set(["provider.go-limit", "provider.budget-limit"]);
+const OPENCODE_PLAN_LIMITS: ReadonlySet<string> = new Set([
+  "provider.go-limit",
+  "provider.budget-limit",
+  // Free-tier limits are per exit IP, so the Infinite engine rotates past them; still flag the
+  // turn as held so the host requeues it instead of failing it outright.
+  "provider.free-limit",
+]);
 
 function isOpenCodePlanLimit(error: unknown): boolean {
   return (

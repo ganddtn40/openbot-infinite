@@ -13,7 +13,8 @@ import {
 } from "./infinite-labels";
 import { infinitePort } from "./infinite-port";
 
-const POLL_MS = 10_000;
+const POLL_MS = 2_500;
+const BUSY_POLL_MS = 1_000;
 // /tokens reconciles the token store against SQLite, so the always-visible bar does not need it every status tick.
 const TOKENS_POLL_MS = 30_000;
 
@@ -32,6 +33,7 @@ export function InfiniteBar() {
   let polling = false;
   let disposed = false;
   let lastTokensAt = 0;
+  let pollTimer: ReturnType<typeof setTimeout> | null = null;
 
   const refresh = async (forceTokens = false): Promise<void> => {
     if (polling) return;
@@ -55,15 +57,31 @@ export function InfiniteBar() {
       setLoadError(errorMessage(caught, t("infinite.loadFailed")));
     } finally {
       polling = false;
+      schedule();
     }
   };
 
-  const timer = setInterval(() => {
-    if (document.visibilityState === "visible") void refresh();
-  }, POLL_MS);
+  const isBusyStatus = () => {
+    const current = snapshot();
+    return current !== null && (current.rotating || current.recovering);
+  };
+
+  const schedule = () => {
+    if (disposed) return;
+    if (pollTimer) clearTimeout(pollTimer);
+    const visible = document.visibilityState === "visible";
+    pollTimer = setTimeout(
+      () => {
+        if (document.visibilityState === "visible") void refresh();
+        else schedule();
+      },
+      visible && isBusyStatus() ? BUSY_POLL_MS : POLL_MS,
+    );
+  };
+
   onCleanup(() => {
     disposed = true;
-    clearInterval(timer);
+    if (pollTimer) clearTimeout(pollTimer);
   });
   void refresh(true);
 
@@ -74,6 +92,19 @@ export function InfiniteBar() {
   const rotateChecked = () => snapshot()?.options.rotateForever ?? false;
   const statusKind = () => infiniteStatusKind(snapshot(), failed());
   const statusLabel = () => t(INFINITE_STATUS_KEYS[statusKind()]);
+  const statusText = () => {
+    const current = snapshot();
+    if (current && (current.rotating || current.recovering)) {
+      const message = repairInfiniteText(current.message ?? "").trim();
+      if (message) return message;
+      if (current.attempt !== null) {
+        return current.budget !== null
+          ? t("infinite.status.attempt", { attempt: current.attempt, budget: current.budget })
+          : t("infinite.status.attemptForever", { attempt: current.attempt });
+      }
+    }
+    return statusLabel();
+  };
   const ipLabel = () => {
     const current = snapshot();
     const ip = current?.ip || current?.statusIp || "";
@@ -169,7 +200,9 @@ export function InfiniteBar() {
               <Show when={failed()} fallback={<span class="infinite-bar-dot" aria-hidden="true" />}>
                 <TriangleAlert aria-hidden="true" />
               </Show>
-              <span>{statusLabel()}</span>
+              <span class="infinite-bar-status" title={statusText()}>
+                {statusText()}
+              </span>
               <span class="infinite-bar-ip" title={ipLabel()}>
                 {ipLabel()}
               </span>

@@ -2,6 +2,22 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.14] - 2026-12-29
+
+### Fixed
+
+- OpenCode Infinite free-limit failures (`provider.free-limit`) now hold and requeue the turn
+  instead of failing it. When the Infinite engine rotates to a new exit IP, the usage gate clears
+  the IP-scoped hold and wakes channels and queued agents so the interrupted work resumes
+  automatically on its own turn.
+- Under ACP sessions the bundled Infinite plugin rotates the exit IP without pushing a duplicate
+  synthetic "continue" turn into the session; OpenBot owns the retry.
+
+### Changed
+
+- The Infinite bar shows the live rotation or recovery message with its attempt counter and polls
+  faster while the engine is busy.
+
 ## [0.0.13] - 2026-12-29
 
 ### Fixed

@@ -3832,6 +3832,12 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     return this.#providers.readUsageNow(provider).pipe(toLifecycleFailed("refresh usage"));
   }
 
+  providerRecovered(provider: AgentProvider): void {
+    Effect.runFork(
+      this.#usageLimits.providerRecovered(provider).pipe(Effect.forkIn(this.#scope, { startImmediately: true })),
+    );
+  }
+
   getProviderAccountUsage() {
     return this.#providers.accountUsage();
   }

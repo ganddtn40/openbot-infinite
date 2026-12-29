@@ -6113,6 +6113,7 @@ export async function createApplicationServices({
   const infinite = new InfiniteService({
     stateDir: join(app.getPath("userData"), "provider-state", "infinite"),
     binary: infiniteSidecarBinary,
+    onRotated: () => service.providerRecovered("opencode"),
   });
   teardown.push(TEARDOWN_ORDER.infinite, "the Infinite engine", () => infinite.dispose());
   const voiceServer = new VoiceServerService({ preferences: voiceServerPreferences, apiKeys: voiceServerKeys });
