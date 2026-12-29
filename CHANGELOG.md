@@ -2,6 +2,14 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.10] - 2026-12-29
+
+### Fixed
+
+- Restored the missing `eventSkipsMessageExtensions` import in the team API server, which could
+  throw an uncaught `ReferenceError` in the main process and leave agent message sending and
+  reasoning-effort changes failing with "Could not send the message" / "Could not change effort".
+
 ## [0.0.9] - 2026-12-29
 
 ### Added

@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.0.10",
+    "date": "2026-12-29",
+    "notices": ["This update fixes message sending and effort changes failing after the 0.0.9 update."],
+    "groups": [
+      {
+        "type": "fixed",
+        "items": [
+          "Sending messages and changing reasoning effort no longer fail with \"Could not send the message\" or \"Could not change effort\" after the 0.0.9 update.",
+          "The main process no longer throws an uncaught ReferenceError from the team API server's optional event handling."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.9",
     "date": "2026-12-29",
     "notices": [
