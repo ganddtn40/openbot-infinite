@@ -2649,7 +2649,6 @@ function statusText(status) {
     `auto-rotate on limit: ${status.options?.auto === false ? "off" : "on"}`,
     `rotate forever: ${status.options?.rotateForever ? "on" : "off"}`,
     `auto-resume goal: ${status.options?.autoResumeGoal ? "on" : "off"}`,
-    `warp engine: ${status.options?.warpEngine ?? "auto"}`,
     `warp stable: ${status.options?.warpStable ? "on" : "off"}`,
     `fail closed: ${status.options?.failClosed ? "on" : "off"}`,
     `spent exits: ${status.burned}`,
@@ -2701,10 +2700,6 @@ function isProbeSession(sessionID) {
 }
 function asRecord(value) {
   return value && typeof value === "object" && !Array.isArray(value) ? value : null;
-}
-function isOpencodeModelRef(model) {
-  const provider = typeof model?.providerID === "string" ? model.providerID.toLowerCase() : "";
-  return provider === "opencode" || provider === "opencode-go";
 }
 function isAutoResumeMarker(m, rawText) {
   if (asRecord(m.metadata)?.autoResume === true)
@@ -3167,8 +3162,10 @@ async function maybeCompactBeforeResume(sessionID, cancelled) {
     await new Promise((resolve) => setTimeout(resolve, 1200));
     if (cancelled?.())
       return "skipped";
-    await waitForSessionIdle(svc, sessionID, 60000, cancelled);
-    let outcome = "failed-other";
+    await waitForSessionIdle(svc, sessionID, 90000, cancelled);
+    const afterLookup = await fetchActiveSessionMap(svc);
+    const stillActive = afterLookup.ok && sessionID in afterLookup.map;
+    let outcome = null;
     for (let attempt = 0;attempt < 10; attempt++) {
       if (cancelled?.())
         return "skipped";
@@ -3189,12 +3186,24 @@ async function maybeCompactBeforeResume(sessionID, cancelled) {
         outcome = found;
         break;
       }
+      if (stillActive)
+        break;
     }
-    if (outcome !== "succeeded") {
-      compactHistory.delete(sessionID);
-      console.warn(`[infinite] auto-compact did not succeed (${outcome}) in ${sessionID} — skipping auto-resume`);
+    const finalOutcome = outcome ?? "failed-other";
+    if (finalOutcome !== "succeeded") {
+      if (finalOutcome === "failed-limit") {
+        compactHistory.delete(sessionID);
+        console.warn(`[infinite] auto-compact hit free limit in ${sessionID} — skipping auto-resume`);
+        return "failed-limit";
+      }
+      if (stillActive) {
+        console.warn(`[infinite] auto-compact still running in ${sessionID} — skipping auto-resume`);
+        return "failed-other";
+      }
+      console.warn(`[infinite] auto-compact failed (non-limit) in ${sessionID} — resuming without compacting`);
+      return "skipped";
     }
-    return outcome;
+    return finalOutcome;
   } catch (error) {
     compactHistory.delete(sessionID);
     if (!cancelled?.())
@@ -3493,8 +3502,6 @@ ${disk}` };
       return pending;
     };
     await ctx.session.hook("context", async (event) => {
-      if (!isOpencodeModelRef(event.model))
-        return;
       const auto = await loadAutoJb();
       if (!auto)
         return;
@@ -3591,8 +3598,6 @@ ${disk}` };
     };
     await ctx.session.hook("retry", async (event) => {
       if (event.error.type !== LIMIT)
-        return;
-      if (!isOpencodeModelRef(event.model))
         return;
       await refreshStopGate();
       const gate = stopSnapshot();

@@ -2,7 +2,7 @@
   "name": "openbot",
   "productName": "Openbot Infinite",
   "desktopName": "openbot.desktop",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "description": "Openbot Infinite: a local-first desktop workspace with OpenCode Infinite, Auto JB, agents, automations and updates.",
   "author": {
     "name": "Lune"

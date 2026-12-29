@@ -47,6 +47,7 @@ export function InfiniteProvidersSection(props: InfiniteProvidersSectionProps) {
       });
       setDeepaiKey("");
       setOmniKey("");
+      setRefreshOmni(false);
       actionToast.success(result.message.trim() ? result.message : t("infinite.providers.saved"));
       await load();
     } catch (caught) {

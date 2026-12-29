@@ -11,7 +11,6 @@ type Options = {
   rotateForever?: boolean
   autoResumeGoal?: boolean
   autoRoute?: boolean
-  warpEngine?: string
   warpStable?: boolean
   failClosed?: boolean
   chainProxiesViaWarp?: boolean
@@ -32,10 +31,9 @@ type Status = {
   burned: number
   blocked?: boolean
   warp: boolean
-  warp_direct: boolean
   tor: boolean
   routes?: {
-    wireproxy?: boolean
+    warp?: boolean
     tor?: boolean
     psiphon?: boolean
     lantern?: boolean
@@ -124,10 +122,10 @@ function statusText(s: Status): string {
     `spent exits: ${s.burned}`,
     `auto-rotate: ${o.auto === false ? "off" : "on"} / attempts: ${o.attempts ?? 15}`,
     `rotate until it works: ${o.rotateForever ? "on" : "off"} / auto-resume goal: ${o.autoResumeGoal ? "on" : "off"}`,
-    `warp engine: ${o.warpEngine ?? "auto"} / warp stable: ${o.warpStable ? "on" : "off"} / fail closed: ${o.failClosed ? "on" : "off"}`,
-    `warp tunnel: ${s.warp_direct ? "ready" : "not available"} / tor: ${s.tor ? "active" : "not active"} / auto route: ${o.autoRoute ? "on" : "off"}`,
+    `warp stable: ${o.warpStable ? "on" : "off"} / fail closed: ${o.failClosed ? "on" : "off"}`,
+    `warp tunnel: ${s.warp ? "ready" : "not available"} / tor: ${s.tor ? "active" : "not active"} / auto route: ${o.autoRoute ? "on" : "off"}`,
     s.routes
-      ? `installed: wireproxy=${s.routes.wireproxy ? "yes" : "no"} tor=${s.routes.tor ? "yes" : "no"} psiphon=${s.routes.psiphon ? "yes" : "no"} lantern=${s.routes.lantern ? "yes" : "no"} mullvad=${s.routes.mullvad ? "yes" : "no"} windscribe=${s.routes.windscribe ? "yes" : "no"}`
+      ? `installed: warp=${s.routes.warp ? "yes" : "no"} tor=${s.routes.tor ? "yes" : "no"} psiphon=${s.routes.psiphon ? "yes" : "no"} lantern=${s.routes.lantern ? "yes" : "no"} mullvad=${s.routes.mullvad ? "yes" : "no"} windscribe=${s.routes.windscribe ? "yes" : "no"}`
       : "",
     s.message ? `message: ${s.message}` : "",
   ]

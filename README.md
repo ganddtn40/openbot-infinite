@@ -29,8 +29,10 @@
 - **Infinite bar**: one row aligned with the chat box. Switch engine mode (Auto, Direct, More), see
   engine status and the active IP, then use Change IP, Fix connection, Auto-rotate, Auto JB, Settings
   and the live token counter.
-- **Infinite panel**: Agents, Providers and Status sections. Auto JB limits, provider assignment and
-  session status load without hanging.
+- **Infinite engines**: built-in WARP tunnel, bundled Tor and Psiphon tunnel core, plus optional
+  Lantern, Mullvad, Windscribe, SOCKS, custom proxy and URnetwork routes.
+- **Infinite panel**: Status, Settings, Providers and Auto JB sections. Route readiness, provider
+  assignment and session status load without hanging.
 - **Auto JB**: continues work at a free-tier limit and moves to the next available session.
 - **IP rotation**: change the exit IP on demand, on a schedule or on a limit. Fix connection
   reconnects the engine.
@@ -49,8 +51,8 @@
 Openbot Infinite supports Windows 10 or newer on x64 systems.
 
 1. Open [Releases](https://github.com/ganddtn40/openbot-infinite/releases/latest).
-2. Download `Openbot-Infinite-0.0.8-Setup.exe` to install the app, or
-   `Openbot-Infinite-0.0.8-Portable.zip`, unzip it and run `Openbot Infinite.exe` without
+2. Download `Openbot-Infinite-0.0.9-Setup.exe` to install the app, or
+   `Openbot-Infinite-0.0.9-Portable.zip`, unzip it and run `Openbot Infinite.exe` without
    installation.
 3. Start **Openbot Infinite**.
 

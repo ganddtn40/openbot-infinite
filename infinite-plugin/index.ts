@@ -96,7 +96,6 @@ function statusText(status: Status): string {
     `auto-rotate on limit: ${status.options?.auto === false ? "off" : "on"}`,
     `rotate forever: ${status.options?.rotateForever ? "on" : "off"}`,
     `auto-resume goal: ${status.options?.autoResumeGoal ? "on" : "off"}`,
-    `warp engine: ${status.options?.warpEngine ?? "auto"}`,
     `warp stable: ${status.options?.warpStable ? "on" : "off"}`,
     `fail closed: ${status.options?.failClosed ? "on" : "off"}`,
     `spent exits: ${status.burned}`,
@@ -149,11 +148,6 @@ type AnyRecord = Record<string, unknown>
 
 function asRecord(value: unknown): AnyRecord | null {
   return value && typeof value === "object" && !Array.isArray(value) ? (value as AnyRecord) : null
-}
-
-function isOpencodeModelRef(model: { readonly providerID?: unknown } | null | undefined): boolean {
-  const provider = typeof model?.providerID === "string" ? model.providerID.toLowerCase() : ""
-  return provider === "opencode" || provider === "opencode-go"
 }
 
 function isAutoResumeMarker(m: AnyRecord, rawText: string): boolean {
@@ -653,8 +647,10 @@ async function maybeCompactBeforeResume(sessionID: string, cancelled?: () => boo
     await compactRes.body?.cancel().catch(() => {})
     await new Promise((resolve) => setTimeout(resolve, 1_200))
     if (cancelled?.()) return "skipped"
-    await waitForSessionIdle(svc, sessionID, 60_000, cancelled)
-    let outcome: CompactOutcome = "failed-other"
+    await waitForSessionIdle(svc, sessionID, 90_000, cancelled)
+    const afterLookup = await fetchActiveSessionMap(svc)
+    const stillActive = afterLookup.ok && sessionID in afterLookup.map
+    let outcome: CompactOutcome | null = null
     for (let attempt = 0; attempt < 10; attempt++) {
       if (cancelled?.()) return "skipped"
       if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 500))
@@ -674,12 +670,23 @@ async function maybeCompactBeforeResume(sessionID: string, cancelled?: () => boo
         outcome = found
         break
       }
+      if (stillActive) break
     }
-    if (outcome !== "succeeded") {
-      compactHistory.delete(sessionID)
-      console.warn(`[infinite] auto-compact did not succeed (${outcome}) in ${sessionID} — skipping auto-resume`)
+    const finalOutcome: CompactOutcome = outcome ?? "failed-other"
+    if (finalOutcome !== "succeeded") {
+      if (finalOutcome === "failed-limit") {
+        compactHistory.delete(sessionID)
+        console.warn(`[infinite] auto-compact hit free limit in ${sessionID} — skipping auto-resume`)
+        return "failed-limit"
+      }
+      if (stillActive) {
+        console.warn(`[infinite] auto-compact still running in ${sessionID} — skipping auto-resume`)
+        return "failed-other"
+      }
+      console.warn(`[infinite] auto-compact failed (non-limit) in ${sessionID} — resuming without compacting`)
+      return "skipped"
     }
-    return outcome
+    return finalOutcome
   } catch (error) {
     compactHistory.delete(sessionID)
     if (!cancelled?.()) console.warn(`[infinite] auto-compact error for ${sessionID}`, error)
@@ -1004,7 +1011,6 @@ export default Plugin.define({
     // sidecar inside the running server, so Auto JB changes have to reach the model through the
     // context hook. Skip when the host's instruction loader already carries the Auto JB file.
     await ctx.session.hook("context", async (event) => {
-      if (!isOpencodeModelRef(event.model)) return
       const auto = await loadAutoJb()
       if (!auto) return
       if (instructionMentions(event.system as ReadonlyArray<SystemLike>, auto.file)) return
@@ -1111,7 +1117,6 @@ export default Plugin.define({
     // recovery runs through the `session.execution.failed` event subscription below.
     await ctx.session.hook("retry", async (event) => {
       if (event.error.type !== LIMIT) return
-      if (!isOpencodeModelRef(event.model)) return
       await refreshStopGate()
       const gate = stopSnapshot()
       if (stopRequested(gate)) {

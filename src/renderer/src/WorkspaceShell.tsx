@@ -12,7 +12,7 @@ import {
 import { createServerPaywall } from "@openbot/ui/features/servers/ServerPaywall";
 import { serverPlanBlocks, serverPlanScreenShown } from "@openbot/ui/features/servers/ServerPlanEnd";
 import { useText } from "@openbot/ui/text";
-import { createEffect, createMemo, createSignal, Show, untrack } from "solid-js";
+import { createEffect, createMemo, createSignal, Loading, Show, untrack } from "solid-js";
 import { actionToast } from "./action-toast";
 import { appPort } from "./app-port";
 import { useAuth } from "./features/account/account-context";
@@ -54,7 +54,6 @@ import { serversPort } from "./features/servers/servers-port";
 import { WorkspaceServerRail } from "./features/servers/WorkspaceServerRail";
 import { useSettings } from "./features/settings/settings-context";
 import { WorkspaceSidebar } from "./features/sidebar/WorkspaceSidebar";
-import { TasksPanel } from "./features/tasks/TasksPanel";
 import { createHostRestartToasts, type HostRestartView, noteServerAgents } from "./features/updates/host-restart-toast";
 import { useUsage } from "./features/usage/usage-context";
 import { finishRestartedStart, startsAfterRestart } from "./features/window/restarted-start";
@@ -67,6 +66,7 @@ import { useWindowPage, windowPageKind } from "./features/window/window-page-con
 import { useWorkspaceShortcuts } from "./features/window/workspace-shortcuts";
 import { createGlobalShortcutToasts } from "./global-shortcut-toast";
 import { useLayout } from "./layout";
+import { TasksPanel } from "./lazy-views";
 import { usePlatform } from "./platform";
 import { type LoadingCover, noticeLoadingScene } from "./startup-animation-preference";
 import { WorkspaceFrame } from "./WorkspaceFrame";
@@ -575,12 +575,14 @@ export function WorkspaceShell(props: {
         >
           <Show when={middlePane() === "tasks" && tasksSupported() ? usage.state.serverId : null}>
             {(serverId) => (
-              <TasksPanel
-                serverId={serverId()}
-                hostName={servers().find((server) => server.id === serverId())?.name ?? t("app.page.serverFallback")}
-                ownChatColor={props.account().chatColor ?? undefined}
-                onBack={usage.closeUsage}
-              />
+              <Loading fallback={null}>
+                <TasksPanel
+                  serverId={serverId()}
+                  hostName={servers().find((server) => server.id === serverId())?.name ?? t("app.page.serverFallback")}
+                  ownChatColor={props.account().chatColor ?? undefined}
+                  onBack={usage.closeUsage}
+                />
+              </Loading>
             )}
           </Show>
           <Show when={serverOnboardingOpen() && middlePane() !== "tasks"}>

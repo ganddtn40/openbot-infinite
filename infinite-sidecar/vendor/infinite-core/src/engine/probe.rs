@@ -1,8 +1,7 @@
 #![forbid(unsafe_code)]
 
-use super::net::{drop_gate_tunnels, percent_encode_component, sidecar_client};
+use super::net::{percent_encode_component, sidecar_client};
 use super::tor_proxy::refill_pool_if_proxy;
-use super::warp::{new_warp_registration, run_warp, warp_direct_stop};
 use super::{
     PROBE_MODEL, apply_mode, attempt_label, auto_status, cancellable_sleep, cut_after,
     emit_rotate_progress, find_trailing_barren_resume_id, get_mode, is_burned, is_cancelled,
@@ -1033,16 +1032,19 @@ async fn maybe_compact_before_resume(
         }
         return CompactOutcome::FailedOther;
     }
-    // Give the server a beat to start the compaction turn, then wait for it to finish before resume.
+    // Give the server a beat to start the compaction turn, then wait up to 90s while checking
+    // for the persisted compaction row so slow large-context compactions are not misread as failed.
     if cancellable_sleep(Duration::from_millis(1_200), cancel_at).await {
         return CompactOutcome::Skipped;
     }
-    let deadline = tokio::time::Instant::now() + Duration::from_secs(60);
+    let mut outcome: Option<CompactOutcome> = None;
+    let deadline = tokio::time::Instant::now() + Duration::from_secs(90);
     while tokio::time::Instant::now() < deadline {
         if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) || super::is_stopped() {
             return CompactOutcome::Skipped;
         }
-        if let Some(map) = fetch_active_session_map(client, base, auth).await
+        let active = fetch_active_session_map(client, base, auth).await;
+        if let Some(ref map) = active
             && map.get(session_id).is_none()
         {
             break;
@@ -1051,7 +1053,9 @@ async fn maybe_compact_before_resume(
             return CompactOutcome::Skipped;
         }
     }
-    let mut outcome = CompactOutcome::FailedOther;
+    let still_active = fetch_active_session_map(client, base, auth)
+        .await
+        .is_some_and(|m| m.get(session_id).is_some());
     for attempt in 0..10 {
         if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) || super::is_stopped() {
             return CompactOutcome::Skipped;
@@ -1078,36 +1082,62 @@ async fn maybe_compact_before_resume(
             continue;
         };
         if let Some(found) = classify_compaction_result(check_msgs, prev_head_id.as_deref()) {
-            outcome = found;
+            outcome = Some(found);
+            break;
+        }
+        if still_active {
             break;
         }
     }
+    let outcome = outcome.unwrap_or(CompactOutcome::FailedOther);
     if outcome != CompactOutcome::Succeeded {
-        if let Ok(mut g) = compact_history().lock() {
-            g.remove(session_id);
-        }
         if outcome == CompactOutcome::FailedLimit {
+            if let Ok(mut g) = compact_history().lock() {
+                g.remove(session_id);
+            }
             record_compact_limit_failure(session_id);
             let _ = auto_status(
                 "Compaction hit free limit — rotating IP before resuming…".into(),
                 None,
                 None,
             );
-        } else {
+        } else if still_active {
+            // Compaction is still running after 90s: keep cooldown so we don't stack another one,
+            // and let watch.rs retry resuming without dropping this session permanently.
             let _ = auto_status(
-                "Compaction failed — skipping auto-resume".into(),
+                "Compaction is still running — waiting before resuming…".into(),
                 None,
                 None,
             );
+        } else {
+            // Non-limit compaction failure (e.g. output token limit / transient server error):
+            // keep the 5-min cooldown and let the session resume instead of parking it forever.
+            let _ = auto_status(
+                "Compaction failed (non-limit) — resuming without compacting…".into(),
+                None,
+                None,
+            );
+            return CompactOutcome::Skipped;
         }
     }
     outcome
 }
 
 pub(super) async fn resume_session_impl(session_id: String) -> Result<Value, String> {
+    resume_session_cancellable_impl(session_id, None).await
+}
+
+pub(super) async fn resume_session_cancellable_impl(
+    session_id: String,
+    cancel_at: Option<u64>,
+) -> Result<Value, String> {
     let stop_gen = super::stop_generation();
     let _ = take_compact_limit_failure(&session_id);
-    if session_id.is_empty() || super::is_stopped() || super::stop_changed(stop_gen) {
+    if session_id.is_empty()
+        || super::is_cancelled(cancel_at)
+        || super::stop_changed(stop_gen)
+        || super::is_stopped()
+    {
         return Ok(Value::Bool(false));
     }
     if let Ok(mut g) = st().lock() {
@@ -1116,13 +1146,19 @@ pub(super) async fn resume_session_impl(session_id: String) -> Result<Value, Str
         let now = now_ms();
         g.resumed_at
             .retain(|_, at| now - *at < super::RENDERER_QUIET_MS);
-        if super::stop_changed(stop_gen) || super::is_stopped() {
+        if super::is_cancelled(cancel_at)
+            || super::stop_changed(stop_gen)
+            || super::is_stopped()
+        {
             return Ok(Value::Bool(false));
         }
         g.resumed_at.insert(session_id.clone(), now);
     }
     let cleaned = clean_trailing_retries(&session_id).await;
-    if super::stop_changed(stop_gen) || super::is_stopped() {
+    if super::is_cancelled(cancel_at)
+        || super::stop_changed(stop_gen)
+        || super::is_stopped()
+    {
         return Ok(Value::Bool(false));
     }
     let client = sidecar_client(15)?;
@@ -1141,10 +1177,10 @@ pub(super) async fn resume_session_impl(session_id: String) -> Result<Value, Str
             &session_id,
             &enc,
             stop_gen,
-            None,
+            cancel_at,
         )
         .await;
-        if super::stop_changed(stop_gen) || super::is_stopped() {
+        if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) || super::is_stopped() {
             return Ok(Value::Bool(false));
         }
         if matches!(outcome, CompactOutcome::FailedLimit | CompactOutcome::FailedOther) {
@@ -1153,7 +1189,7 @@ pub(super) async fn resume_session_impl(session_id: String) -> Result<Value, Str
     }
     let mut try_goal_resume = super::load_saved().auto_resume_goal;
     for _ in 0..20 {
-        if super::stop_changed(stop_gen) {
+        if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) {
             return Ok(Value::Bool(false));
         }
         let (base, pass) = st()
@@ -1164,7 +1200,7 @@ pub(super) async fn resume_session_impl(session_id: String) -> Result<Value, Str
             let auth = pass.map(|p| format!("Basic {}", STANDARD.encode(format!("opencode:{p}"))));
             if try_goal_resume {
                 if is_goal_paused_by_free_limit(&client, &base, &auth, &session_id, &enc).await {
-                    if super::stop_changed(stop_gen) {
+                    if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) {
                         return Ok(Value::Bool(false));
                     }
                     let mut cmd = client
@@ -1184,7 +1220,9 @@ pub(super) async fn resume_session_impl(session_id: String) -> Result<Value, Str
                             try_goal_resume = false;
                         }
                         _ => {
-                            tokio::time::sleep(Duration::from_millis(500)).await;
+                            if cancellable_sleep(Duration::from_millis(500), cancel_at).await {
+                                return Ok(Value::Bool(false));
+                            }
                             continue;
                         }
                     }
@@ -1192,7 +1230,7 @@ pub(super) async fn resume_session_impl(session_id: String) -> Result<Value, Str
                     try_goal_resume = false;
                 }
             }
-            if super::stop_changed(stop_gen) {
+            if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) {
                 return Ok(Value::Bool(false));
             }
             let mut req = client
@@ -1213,7 +1251,9 @@ pub(super) async fn resume_session_impl(session_id: String) -> Result<Value, Str
                 }
             }
         }
-        tokio::time::sleep(Duration::from_millis(500)).await;
+        if cancellable_sleep(Duration::from_millis(500), cancel_at).await {
+            return Ok(Value::Bool(false));
+        }
     }
     Ok(Value::Bool(false))
 }
@@ -1296,6 +1336,7 @@ pub(super) async fn hunt_ip_impl(
     if get_mode()?.as_str().unwrap_or("NONE") == "NONE" && load_saved().auto_route {
         return super::auto_connect().await;
     }
+    let mut repeats: i64 = 0;
     loop {
         if super::rotation_cancelled(cancel_at) {
             return Ok(serde_json::json!({ "ok": false, "stopped": true, "message": "Stopped." }));
@@ -1332,7 +1373,14 @@ pub(super) async fn hunt_ip_impl(
         if !load_saved().rotate_forever || super::rotation_cancelled(cancel_at) {
             return Ok(net);
         }
-        if cancellable_sleep(Duration::from_secs(2), Some(cancel_at)).await {
+        // The outer hunt repeats the whole chain in forever mode; use the same capped
+        // exponential backoff as hunt_chain/rotate_until_answer instead of a fixed 2s cadence.
+        // A result explicitly marked limited is a real limit; anything else is untestable/failed
+        // and starts one step slower.
+        let limited = net["limited"].as_bool() == Some(true);
+        super::forever_pause_for_try(repeats, limited, cancel_at).await;
+        repeats += 1;
+        if super::rotation_cancelled(cancel_at) {
             return Ok(serde_json::json!({ "ok": false, "stopped": true, "message": "Stopped." }));
         }
     }
@@ -1380,7 +1428,9 @@ async fn hunt_chain(
             break;
         }
         if forever && attempt > max {
-            super::forever_pause(cancel_at).await;
+            // Same capped backoff as rotate_until_answer: past the budget the hunt waits
+            // 2s, 4s, 8s … (cap 2 min) instead of re-probing a spent route every 2 seconds.
+            super::forever_pause_for_try(attempt - max - 1, limit_streak == 0, cancel_at).await;
         }
         if super::rotation_cancelled(cancel_at) {
             let _ = auto_status("auto-rotate stopped by user.".into(), Some(true), time_str);
@@ -1427,7 +1477,7 @@ async fn hunt_chain(
             .lock()
             .ok()
             .and_then(|g| g.known.get(&cur_mode).cloned());
-        let mut net = remember_result(rotate_cancellable(cur_mode.clone(), Some(cancel_at)).await?);
+        let net = remember_result(rotate_cancellable(cur_mode.clone(), Some(cancel_at)).await?);
         if cut_after(cut_ticket) {
             super::none_teardown(&cur_mode).await;
             return Ok(superseded());
@@ -1453,27 +1503,6 @@ async fn hunt_chain(
             continue;
         }
         rotate_fails = 0;
-        // Handing WARP to the Cloudflare app is only for "Automatic": a chosen engine stays chosen.
-        let auto_engine = load_saved().warp_engine == "auto";
-        if cur_mode == "WARP"
-            && auto_engine
-            && !super::warp::registration_blocked()
-            && let Some(ref ip) = net["ip"].as_str().map(ToOwned::to_owned)
-            && before.as_deref() == Some(ip.as_str())
-            && run_warp(&["status"]).await.0
-        {
-            if let Ok(mut g) = st().lock() {
-                g.prefer_warp_client = true;
-                g.warp_client_failed = false;
-            }
-            let (client_res, _) = new_warp_registration().await;
-            if client_res["ok"].as_bool() == Some(true) {
-                net = remember_result(client_res);
-            } else if let Ok(mut g) = st().lock() {
-                g.prefer_warp_client = false;
-                g.warp_client_failed = true;
-            }
-        }
         let ip = net["ip"].as_str().map(ToOwned::to_owned);
         if let Some(ref addr) = ip
             && (before.as_deref() == Some(addr.as_str()) || is_burned(addr))
@@ -1516,22 +1545,6 @@ async fn hunt_chain(
                 net["message"].as_str().unwrap_or("")
             );
             return Ok(serde_json::json!({ "ok": true, "ip": net["ip"], "message": msg }));
-        }
-        let is_tunnel = st().lock().ok().is_some_and(|g| g.warp_tunnel);
-        if state == "limit"
-            && cur_mode == "WARP"
-            && auto_engine
-            && is_tunnel
-            && !super::warp::registration_blocked()
-            && run_warp(&["status"]).await.0
-        {
-            if let Ok(mut g) = st().lock() {
-                g.prefer_warp_client = true;
-                g.warp_client_failed = false;
-                g.warp_tunnel = false;
-            }
-            warp_direct_stop().await;
-            drop_gate_tunnels();
         }
         // The same account answering "limit" on two fresh exits is spent, not the route: stop
         // making probe sessions and let Auto move on. Waking one probe per try was the cascade of

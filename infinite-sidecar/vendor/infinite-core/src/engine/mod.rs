@@ -11,7 +11,7 @@ mod tor_proxy;
 mod urnetwork;
 pub(crate) mod warp;
 
-pub(crate) use warp::kill_lingering;
+pub(crate) use net::kill_lingering;
 
 pub use lantern::installed as lantern_installed;
 pub use psiphon::installed as psiphon_installed;
@@ -42,10 +42,9 @@ use tor_proxy::{
     pick_proxy, proxy_works, refill_pool, rotate_proxy, rotate_socks, rotate_tor, rotate_vpn,
     start_tor, stop_tor,
 };
-use warp::{connect_warp, warp_direct_stop, warp_proxy};
+use warp::{connect_warp, stop_warp, warp_proxy};
 
-const WARP_PORT: u16 = 40000;
-const WARP_DIRECT_PORT: u16 = 40001;
+const WARP_PORT: u16 = 40001;
 const TOR_SOCKS: u16 = 19050;
 const TOR_CONTROL: u16 = 19051;
 const TOR_HTTP: u16 = 18118;
@@ -104,7 +103,6 @@ pub(self) struct Saved {
     socks: String,
     burned: Vec<String>,
     burned_at: f64,
-    warp_engine: String,
     /// Opt-in WARP hardening: MTU/keepalive, wider endpoint pool, per-endpoint check, handshake timings.
     warp_stable: bool,
     /// Retry IP rotation indefinitely until a clean exit answers (stopped explicitly by user).
@@ -130,13 +128,7 @@ pub(self) struct Saved {
 pub(self) struct State {
     saved: Option<Saved>,
     warp_tunnel: bool,
-    prefer_warp_client: bool,
-    warp_client_failed: bool,
-    /// The Cloudflare app's mode (as a `warp-cli mode` argument) and whether it was connected,
-    /// before WARP put it in proxy mode. Leaving WARP puts it back.
-    warp_client_prev: Option<(String, bool)>,
     last_warp_endpoint: Option<String>,
-    warp_child: Option<Child>,
     locked: bool,
     locked_since: f64,
     locked_by: String,
@@ -337,11 +329,6 @@ pub(self) fn load_saved() -> Saved {
                 })
                 .unwrap_or_default(),
             burned_at: raw["burnedAt"].as_f64().unwrap_or(0.0),
-            warp_engine: match raw["warpEngine"].as_str() {
-                Some("client") => "client".into(),
-                Some("builtin") => "builtin".into(),
-                _ => "auto".into(),
-            },
             warp_stable: raw["warpStable"].as_bool().unwrap_or(false),
             fail_closed: raw["failClosed"].as_bool().unwrap_or(false),
             chain_proxies_via_warp: raw["chainProxiesViaWarp"].as_bool().unwrap_or(false),
@@ -355,7 +342,6 @@ pub(self) fn load_saved() -> Saved {
             auto: true,
             auto_route: true,
             attempts: 15,
-            warp_engine: "auto".into(),
             ..Saved::default()
         },
     };
@@ -385,7 +371,6 @@ pub(self) fn save_saved(s: &Saved) -> Result<(), String> {
         "socks": s.socks,
         "burned": s.burned,
         "burnedAt": s.burned_at,
-        "warpEngine": s.warp_engine,
         "autoRoute": s.auto_route,
         "urnProxy": s.urn_proxy,
         "urnClient": s.urn_client,
@@ -771,7 +756,6 @@ pub fn get_options() -> Result<Value, String> {
         "rotateUrl": s.rotate_url,
         "vpnLocations": s.vpn_locations,
         "socks": s.socks,
-        "warpEngine": s.warp_engine,
         "burned": s.burned.len(),
         "autoRoute": s.auto_route,
         "warpStable": s.warp_stable,
@@ -999,11 +983,6 @@ pub async fn set_options(next: Value) -> Result<Value, String> {
         .take(500)
         .collect::<Vec<_>>()
         .join("\n");
-    let warp_engine = match next["warpEngine"].as_str() {
-        Some("client") => "client".into(),
-        Some("builtin") => "builtin".into(),
-        _ => "auto".into(),
-    };
     let mut turning_off = false;
     let mut turning_auto_off = false;
     let mut fail_closed_off = false;
@@ -1019,7 +998,6 @@ pub async fn set_options(next: Value) -> Result<Value, String> {
         s.rotate_url = rotate_url;
         s.vpn_locations = vpn_locations;
         s.socks = socks;
-        s.warp_engine = warp_engine;
         if let Some(b) = next["warpStable"].as_bool() {
             s.warp_stable = b;
         }
@@ -1268,8 +1246,8 @@ pub async fn prepare_mode() -> Result<Value, String> {
         spawn_socks_bridge(SOCKS_HTTP, false);
     }
     let url = upstream_url();
-    // A listening port is not proof WARP carries traffic: the Cloudflare app can accept TCP on
-    // 40000 while disconnected. WARP always goes through connect_warp below.
+    // A listening port is not proof WARP carries traffic: the in-process proxy binds before the
+    // WireGuard handshake completes. WARP always goes through connect_warp below.
     if mode != "WARP"
         && let Some(u) = url
         && reachable(&u).await
@@ -1442,7 +1420,7 @@ pub async fn apply_mode(next: String) -> Result<Value, String> {
 async fn tunnels_listening() -> bool {
     tokio::task::spawn_blocking(|| {
         local_listening(TOR_SOCKS)
-            || local_listening(WARP_DIRECT_PORT)
+            || local_listening(WARP_PORT)
             || local_listening(PSIPHON_HTTP)
             || local_listening(LANTERN_HTTP)
             || local_listening(LANTERN_SOCKS)
@@ -1482,11 +1460,11 @@ async fn disconnect_tunnels() {
     if local_listening(TOR_SOCKS) || local_listening(TOR_CONTROL) {
         stop_tor().await;
     }
-    if local_listening(WARP_DIRECT_PORT) || st().lock().is_ok_and(|g| g.warp_child.is_some()) {
+    if local_listening(WARP_PORT) || st().lock().is_ok_and(|g| g.warp_tunnel) {
         if let Ok(mut g) = st().lock() {
             g.warp_tunnel = false;
         }
-        warp_direct_stop().await;
+        stop_warp().await;
     }
     if local_listening(PSIPHON_HTTP) || st().lock().is_ok_and(|g| g.psiphon_child.is_some()) {
         stop_psiphon().await;
@@ -1531,7 +1509,7 @@ pub(self) fn plan_switch(previous: &str, next: &str, live: bool) -> SwitchPlan {
 /// after a saved list has to reach the new list (Settings re-selects SOCKS to apply it).
 pub(self) fn mode_port(mode: &str) -> Option<u16> {
     match mode {
-        "WARP" => Some(WARP_DIRECT_PORT),
+        "WARP" => Some(WARP_PORT),
         "TOR" => Some(TOR_SOCKS),
         "PSIPHON" => Some(psiphon::http_port()),
         "LANTERN" => Some(lantern::http_port()),
@@ -1742,13 +1720,28 @@ pub(crate) fn touch_lock() {
     }
 }
 
-/// "Rotate until it works", past the normal attempt budget: a short fixed pause between tries so
-/// back-to-back WARP registrations and probe sessions do not run Cloudflare into 429s.
-pub(crate) const FOREVER_PAUSE: Duration = Duration::from_secs(2);
+/// "Rotate until it works", past the normal attempt budget: the pause between tries grows
+/// exponentially (2s, 4s, 8s … capped at 2 min) so a long run of spent exits cannot hammer WARP
+/// registrations or probe sessions into Cloudflare 429s a few seconds apart. The first pause
+/// keeps the historical 2s so a single retry after the budget still feels instant.
+pub(crate) const FOREVER_PAUSE_BASE: Duration = Duration::from_secs(2);
+pub(crate) const FOREVER_PAUSE_MAX: Duration = Duration::from_secs(120);
 
-/// Waits `FOREVER_PAUSE`, returning at once when Stop cancels the rotation.
-pub(crate) async fn forever_pause(cancel_at: u64) {
-    let _ = cancellable_sleep(FOREVER_PAUSE, Some(cancel_at)).await;
+/// Pause before forever-try number `over + 1` (0-based count of tries already past the budget):
+/// exponential from `FOREVER_PAUSE_BASE`, capped at `FOREVER_PAUSE_MAX`. A non-limit outcome
+/// ("failed": the exit could not even be tested) waits one extra step: retrying an untestable
+/// exit at the fastest cadence just re-probes the same breakage.
+pub(crate) fn forever_pause_for(over: i64, limited: bool) -> Duration {
+    let step = over.max(0) + i64::from(!limited);
+    FOREVER_PAUSE_BASE
+        .checked_mul(1u32.checked_shl(step.min(20) as u32).unwrap_or(u32::MAX))
+        .filter(|d| *d <= FOREVER_PAUSE_MAX)
+        .unwrap_or(FOREVER_PAUSE_MAX)
+}
+
+/// Waits the backoff pause for forever-try `over + 1`, returning at once when Stop cancels.
+pub(crate) async fn forever_pause_for_try(over: i64, limited: bool, cancel_at: u64) {
+    let _ = cancellable_sleep(forever_pause_for(over, limited), Some(cancel_at)).await;
 }
 
 fn switch_lock() -> &'static tokio::sync::Mutex<()> {
@@ -1786,6 +1779,9 @@ fn save_none() {
     update_saved(|s| {
         s.mode = "NONE".into();
         s.auto_route = false;
+        // NONE is an explicit stop: an unlimited-rotation opt-in must not survive it, or the
+        // next Auto pick resurrects the loop the person just cut. Re-enabling is a fresh opt-in.
+        s.rotate_forever = false;
     });
 }
 
@@ -1950,10 +1946,8 @@ pub async fn leave_mode(previous: String, next: String) -> Result<Value, String>
     if previous == "WARP" {
         if let Ok(mut g) = st().lock() {
             g.warp_tunnel = false;
-            g.warp_client_failed = false;
         }
-        warp_direct_stop().await;
-        warp::restore_client_mode().await;
+        stop_warp().await;
     } else if previous == "TOR" {
         // Tor is worth keeping warm across a switch to another tunnel: coming back is instant
         // instead of a fresh 7 second bootstrap. Going to NONE is a disconnect, so it dies.
@@ -1975,24 +1969,20 @@ pub async fn leave_mode(previous: String, next: String) -> Result<Value, String>
     Ok(js::undefined())
 }
 
-/// Shuts down background child processes (`tor.exe`, `wireproxy.exe`) on desktop exit.
+/// Shuts down background child processes (`tor.exe`, Psiphon, Lantern) and the in-process WARP
+/// tunnel on desktop exit.
 pub fn shutdown_children() -> Result<Value, String> {
-    // Quitting on WARP through the Cloudflare app gives the person their app back the way it was.
-    // A thread of its own, because the caller may already be inside a runtime.
-    if st().lock().ok().is_some_and(|g| g.warp_client_prev.is_some()) {
-        let _ = std::thread::spawn(|| crate::watch::runtime().block_on(warp::restore_client_mode())).join();
-    }
-    let (tor, warp, psiphon, lantern) = if let Ok(mut g) = st().lock() {
+    crate::warp_tunnel::stop_active();
+    let (tor, psiphon, lantern) = if let Ok(mut g) = st().lock() {
         (
             g.tor_child.take(),
-            g.warp_child.take(),
             g.psiphon_child.take(),
             g.lantern_child.take(),
         )
     } else {
-        (None, None, None, None)
+        (None, None, None)
     };
-    for mut c in [tor, warp, psiphon, lantern].into_iter().flatten() {
+    for mut c in [tor, psiphon, lantern].into_iter().flatten() {
         if c.try_wait().ok().flatten().is_none() {
             let _ = c.kill();
             let _ = c.wait();
@@ -2128,6 +2118,7 @@ pub fn reset_for_stop() {
     stop_generation_epoch().fetch_add(1, Ordering::SeqCst);
     cancel_rotation();
     crate::watch::reset_watch_state();
+    let _ = crate::watch::clear_after_stop();
     pending_take_all();
     clear_status();
 }
@@ -2371,15 +2362,21 @@ pub(crate) async fn rotate_until_answer_from(
         let forever = load_saved().rotate_forever;
         let next_try = tries + 1;
         if forever && tries >= last_try {
-            let reason = if state == "limit" { "IP limited" } else { "IP failed" };
+            let limited = state == "limit";
+            let reason = if limited { "IP limited" } else { "IP failed" };
+            let pause = forever_pause_for(tries - last_try, limited);
             emit_rotate_progress(
                 tries,
                 budget,
                 forever,
-                format!("{reason}, waiting 2s before {}…", attempt_label(next_try, budget, forever)),
+                format!(
+                    "{reason}, waiting {}s before {}…",
+                    pause.as_secs(),
+                    attempt_label(next_try, budget, forever)
+                ),
                 net["ip"].as_str().map(ToOwned::to_owned),
             );
-            forever_pause(cancel_at).await;
+            forever_pause_for_try(tries - last_try, limited, cancel_at).await;
             if rotation_cancelled(cancel_at) {
                 continue;
             }
@@ -2629,8 +2626,8 @@ async fn auto_connect_preferring(
             None,
             None,
         );
-        // One attempt per route: connect_warp already walks endpoints and the app path already
-        // waits on 40000. Retrying a dead WARP doubled the delay before Psiphon or Lantern got a turn.
+        // One attempt per route: connect_warp already walks endpoints and waits for the proxy.
+        // Retrying a dead WARP doubled the delay before Psiphon or Lantern got a turn.
         let v = match switch_mode_inner(mode.into(), false).await {
             Ok(v) => v,
             Err(_) => continue,
@@ -2936,7 +2933,7 @@ pub fn diagnostics_logs() -> Result<Value, String> {
     let notes = if notes.is_empty() { "  (none)".into() } else { notes };
     Ok(Value::String(format!(
         "recent status:\n{notes}\nWARP log:\n{}\nTor log:\n{}",
-        tail(state_dir().join("warp-direct.log")),
+        tail(warp::log_path()),
         tail(user_data_dir().join("tor").join("tor.log"))
     )))
 }
@@ -3146,6 +3143,14 @@ pub async fn resume_session(session_id: String) -> Result<Value, String> {
     resume_session_impl(session_id).await
 }
 
+/// Resumes a session unless `cancel_at` has been invalidated by Stop/Cancel.
+pub async fn resume_session_cancellable(
+    session_id: String,
+    cancel_at: Option<u64>,
+) -> Result<Value, String> {
+    probe::resume_session_cancellable_impl(session_id, cancel_at).await
+}
+
 /// Returns `true` once if the last `resume_session` aborted because compaction hit
 /// `provider.free-limit`; the watch loop then re-queues the chat for another rotation.
 pub(crate) fn take_compact_limit_failure(session_id: &str) -> bool {
@@ -3218,16 +3223,6 @@ pub fn warp_registration_blocked() -> bool {
 /// Remaining milliseconds of Cloudflare WARP registration HTTP 429 cooldown.
 pub fn warp_registration_blocked_remaining_ms() -> u64 {
     warp::registration_blocked_remaining_ms()
-}
-
-/// Returns true when the Cloudflare WARP desktop CLI (`warp-cli`) is installed.
-pub fn warp_client_installed() -> bool {
-    warp::client_installed()
-}
-
-/// Restores the Cloudflare WARP desktop app to the mode it had before this engine switched it.
-pub async fn restore_warp_client_mode() {
-    warp::restore_client_mode().await;
 }
 
 /// Reverts trailing barren resume/"continue" attempts before sending another resume.
@@ -3305,7 +3300,7 @@ mod tests {
         assert_eq!(plan_switch("TOR", "WARP", true), SwitchPlan::Move);
         assert_eq!(plan_switch("WARP", "NONE", true), SwitchPlan::Move);
         // Local ports are the ones the engine binds; remote modes have none to probe.
-        assert_eq!(mode_port("WARP"), Some(super::WARP_DIRECT_PORT));
+        assert_eq!(mode_port("WARP"), Some(super::WARP_PORT));
         assert_eq!(mode_port("TOR"), Some(super::TOR_SOCKS));
         assert_eq!(mode_port("SOCKS"), None);
         assert_eq!(mode_port("PROXY"), None);
@@ -3633,8 +3628,24 @@ mod tests {
         super::cancel_rotation();
         let rt = tokio::runtime::Builder::new_current_thread().enable_time().build().unwrap();
         let t = std::time::Instant::now();
-        rt.block_on(super::forever_pause(tok));
-        assert!(t.elapsed() < super::FOREVER_PAUSE);
+        rt.block_on(super::forever_pause_for_try(0, true, tok));
+        assert!(t.elapsed() < super::FOREVER_PAUSE_BASE);
+    }
+
+    #[test]
+    fn forever_backoff_grows_and_caps_instead_of_a_fixed_2s_cadence() {
+        use std::time::Duration;
+        // A real limit backs off 2s, 4s, 8s … and never hammers past the 2 min cap.
+        assert_eq!(super::forever_pause_for(0, true), Duration::from_secs(2));
+        assert_eq!(super::forever_pause_for(1, true), Duration::from_secs(4));
+        assert_eq!(super::forever_pause_for(2, true), Duration::from_secs(8));
+        assert_eq!(super::forever_pause_for(5, true), Duration::from_secs(64));
+        assert_eq!(super::forever_pause_for(6, true), Duration::from_secs(120));
+        assert_eq!(super::forever_pause_for(60, true), Duration::from_secs(120));
+        // An exit that could not be tested ("failed") starts one step slower.
+        assert_eq!(super::forever_pause_for(0, false), Duration::from_secs(4));
+        assert!(super::forever_pause_for(0, false) > super::forever_pause_for(0, true));
+        assert_eq!(super::forever_pause_for(-3, true), Duration::from_secs(2));
     }
 
     #[test]

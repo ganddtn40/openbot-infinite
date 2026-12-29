@@ -101,11 +101,20 @@ export const WorkflowsPage = lazy(() =>
 export const WorkflowsCanvas = lazy(() =>
   import("./features/workflows/WorkflowsCanvas").then((module) => ({ default: module.WorkflowsCanvas })),
 );
+export const SchedulePanel = lazy(() =>
+  import("./features/schedule/SchedulePanel").then((module) => ({ default: module.SchedulePanel })),
+);
 export const ScheduleView = lazy(() =>
   import("./features/schedule/SchedulePanel").then((module) => ({ default: module.ScheduleView })),
 );
 export const TasksView = lazy(() =>
   import("./features/tasks/TasksView").then((module) => ({ default: module.TasksView })),
+);
+export const TasksPanel = lazy(() =>
+  import("./features/tasks/TasksPanel").then((module) => ({ default: module.TasksPanel })),
+);
+export const GameWindow = lazy(() =>
+  import("./features/game-studio/GameWindow").then((module) => ({ default: module.GameWindow })),
 );
 export const ServerOnboarding = lazy(() =>
   import("./features/onboarding/ServerOnboarding").then((module) => ({ default: module.ServerOnboarding })),

@@ -2,15 +2,6 @@ import { installPointerFocusGuard } from "@openbot/ui/pointer-focus";
 import { render } from "@solidjs/web";
 import { syncAppearance, syncAppFonts } from "./appearance-choice";
 import "./dev-worktree";
-import { AgentDockSurface } from "./features/agent-dock/AgentDockSurface";
-import { BrowserDockSurface } from "./features/browser/BrowserDockSurface";
-import { ComputerUseHighlightSurface } from "./features/computer-use/ComputerUseHighlightSurface";
-import { ComputerUsePermissionGuide } from "./features/computer-use/ComputerUsePermissionGuide";
-import { ComputerUsePermissionHelp, permissionFromQuery } from "./features/computer-use/ComputerUsePermissionHelp";
-import { ChatChartProvider } from "./features/conversation/chat-chart";
-import { DynamicIslandSurface } from "./features/dynamic-island/DynamicIslandSurface";
-import { ScreenAskSurface } from "./features/screen-ask/ScreenAskSurface";
-import { SelectionSpeechPopup } from "./features/speech/SelectionSpeechPopup";
 import { I18nProvider } from "./i18n-context";
 import { syncLogoColor } from "./logo-color";
 import { markSoftwareRendering } from "./software-rendering";
@@ -31,40 +22,76 @@ if (surface) document.documentElement.dataset.surface = surface;
 if (surface === "dynamic-island") syncAppFonts();
 else syncAppearance({ sweep: false });
 syncLogoColor();
-render(() => {
-  if (surface === "dynamic-island")
-    return (
+
+// Each helper window only loads the surface it renders; preloading every overlay surface cost ~60 extra chunks per window.
+async function loadSurface() {
+  if (surface === "dynamic-island") {
+    const { DynamicIslandSurface } = await import("./features/dynamic-island/DynamicIslandSurface");
+    return () => (
       <I18nProvider waitForLanguage>
         <DynamicIslandSurface />
       </I18nProvider>
     );
-  if (surface === "browser-dock")
-    return (
+  }
+  if (surface === "browser-dock") {
+    const { BrowserDockSurface } = await import("./features/browser/BrowserDockSurface");
+    return () => (
       <I18nProvider waitForLanguage>
         <BrowserDockSurface />
       </I18nProvider>
     );
-  if (surface === "agent-dock" || surface === "screen-ask")
-    return (
+  }
+  if (surface === "agent-dock") {
+    const [{ ChatChartProvider }, { AgentDockSurface }] = await Promise.all([
+      import("./features/conversation/chat-chart"),
+      import("./features/agent-dock/AgentDockSurface"),
+    ]);
+    return () => (
       <I18nProvider waitForLanguage>
-        <ChatChartProvider>{surface === "screen-ask" ? <ScreenAskSurface /> : <AgentDockSurface />}</ChatChartProvider>
+        <ChatChartProvider>
+          <AgentDockSurface />
+        </ChatChartProvider>
       </I18nProvider>
     );
-  if (surface === "selection-speech")
-    return (
+  }
+  if (surface === "screen-ask") {
+    const [{ ChatChartProvider }, { ScreenAskSurface }] = await Promise.all([
+      import("./features/conversation/chat-chart"),
+      import("./features/screen-ask/ScreenAskSurface"),
+    ]);
+    return () => (
+      <I18nProvider waitForLanguage>
+        <ChatChartProvider>
+          <ScreenAskSurface />
+        </ChatChartProvider>
+      </I18nProvider>
+    );
+  }
+  if (surface === "selection-speech") {
+    const { SelectionSpeechPopup } = await import("./features/speech/SelectionSpeechPopup");
+    return () => (
       <I18nProvider waitForLanguage>
         <SelectionSpeechPopup />
       </I18nProvider>
     );
-  if (surface === "computer-use-highlight")
-    return (
+  }
+  if (surface === "computer-use-highlight") {
+    const { ComputerUseHighlightSurface } = await import("./features/computer-use/ComputerUseHighlightSurface");
+    return () => (
       <I18nProvider waitForLanguage>
         <ComputerUseHighlightSurface />
       </I18nProvider>
     );
-  if (surface === "computer-use-permission-guide") return <ComputerUsePermissionGuide />;
-  if (surface === "computer-use-permission-help")
-    return (
+  }
+  if (surface === "computer-use-permission-guide") {
+    const { ComputerUsePermissionGuide } = await import("./features/computer-use/ComputerUsePermissionGuide");
+    return () => <ComputerUsePermissionGuide />;
+  }
+  if (surface === "computer-use-permission-help") {
+    const { ComputerUsePermissionHelp, permissionFromQuery } = await import(
+      "./features/computer-use/ComputerUsePermissionHelp"
+    );
+    return () => (
       <I18nProvider waitForLanguage>
         <ComputerUsePermissionHelp
           permission={permissionFromQuery(window.location.search)}
@@ -73,5 +100,9 @@ render(() => {
         />
       </I18nProvider>
     );
+  }
   throw new Error(`Unknown helper surface: ${String(surface)}.`);
-}, root);
+}
+
+const Surface = await loadSurface();
+render(Surface, root);

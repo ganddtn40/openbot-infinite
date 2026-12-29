@@ -1,4 +1,5 @@
 import type { InfiniteMode, InfiniteStatus } from "@openbot/contracts/ipc";
+import type { AppTextKey } from "@openbot/i18n";
 
 export const INFINITE_MODE_KEYS = {
   AUTO: "infinite.mode.auto",
@@ -13,6 +14,12 @@ export const INFINITE_MODE_KEYS = {
   URNETWORK: "infinite.mode.urnetwork",
   NONE: "infinite.mode.none",
 } as const satisfies Record<InfiniteMode, string>;
+
+const MODE_LABEL_KEYS: Readonly<Record<string, AppTextKey>> = INFINITE_MODE_KEYS;
+
+export function infiniteModeKey(value: string): AppTextKey | null {
+  return Object.hasOwn(MODE_LABEL_KEYS, value) ? (MODE_LABEL_KEYS[value] ?? null) : null;
+}
 
 export const INFINITE_EXTRA_MODES: readonly InfiniteMode[] = [
   "WARP",
@@ -39,7 +46,7 @@ export const INFINITE_STATUS_KEYS = {
 export type InfiniteStatusKind = keyof typeof INFINITE_STATUS_KEYS;
 
 export const INFINITE_ROUTE_KEYS = {
-  wireproxy: "infinite.route.wireproxy",
+  warp: "infinite.route.warp",
   tor: "infinite.route.tor",
   psiphon: "infinite.route.psiphon",
   lantern: "infinite.route.lantern",
@@ -50,7 +57,7 @@ export const INFINITE_ROUTE_KEYS = {
 export type InfiniteRouteKind = keyof typeof INFINITE_ROUTE_KEYS;
 
 export const INFINITE_ROUTES = [
-  "wireproxy",
+  "warp",
   "tor",
   "psiphon",
   "lantern",

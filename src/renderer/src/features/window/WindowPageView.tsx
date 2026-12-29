@@ -1,5 +1,5 @@
 import { useText } from "@openbot/ui/text";
-import { Match, Show, Switch } from "solid-js";
+import { Loading, Match, Show, Switch } from "solid-js";
 import { LatePage } from "../../LateScreen";
 import {
   AgentUsagePanel,
@@ -8,12 +8,12 @@ import {
   EmailPage,
   GameStudioPage,
   LibraryPanel,
+  SchedulePanel,
   TablesPage,
   WorkflowsPage,
 } from "../../lazy-views";
 import { SkillsMarketplace } from "../../WorkspaceOverlays";
 import type { FollowUpSearch } from "../follow-ups/FollowUps";
-import { SchedulePanel } from "../schedule/SchedulePanel";
 import { useServers } from "../servers/servers-context";
 import { UsageMachine } from "../usage/UsageMachine";
 import { useUsage } from "../usage/usage-context";
@@ -62,7 +62,9 @@ export function WindowPageView(props: { followUps: FollowUpSearch | undefined })
               }
             >
               <Match when={usage.state.view === "schedule"}>
-                <SchedulePanel serverId={serverId()} hostName={hostName(serverId())} onBack={usage.closeUsage} />
+                <Loading fallback={null}>
+                  <SchedulePanel serverId={serverId()} hostName={hostName(serverId())} onBack={usage.closeUsage} />
+                </Loading>
               </Match>
               <Match when={usage.state.view === "workflows"}>
                 <LatePage onClose={usage.closeUsage}>

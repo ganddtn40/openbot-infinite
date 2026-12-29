@@ -30,9 +30,6 @@ export const INFINITE_MODES = [
 ] as const;
 export type InfiniteMode = (typeof INFINITE_MODES)[number];
 
-export const INFINITE_WARP_ENGINES = ["auto", "builtin", "client"] as const;
-export type InfiniteWarpEngine = (typeof INFINITE_WARP_ENGINES)[number];
-
 export const INFINITE_AGENTS_MAX_CONTENT = 750_000;
 export const INFINITE_AGENTS_MAX_PRESETS = 20;
 export const INFINITE_AGENTS_MAX_NAME = 80;
@@ -52,7 +49,6 @@ export interface InfiniteEngineOptions {
   rotateUrl: string;
   vpnLocations: string;
   socks: string;
-  warpEngine: InfiniteWarpEngine;
   burned: number;
   autoRoute: boolean;
   warpStable: boolean;
@@ -65,7 +61,7 @@ export interface InfiniteEngineOptions {
 export type InfiniteOptionsPatch = Partial<Omit<InfiniteEngineOptions, "burned" | "autoRoute">>;
 
 export interface InfiniteRoutes {
-  wireproxy: boolean;
+  warp: boolean;
   tor: boolean;
   psiphon: boolean;
   lantern: boolean;
@@ -83,7 +79,6 @@ export interface InfiniteStatus {
   recovering: boolean;
   burned: number;
   warp: boolean;
-  warp_direct: boolean;
   tor: boolean;
   routes: InfiniteRoutes;
   gate: string;
@@ -231,7 +226,6 @@ const OPTION_KEYS = [
   "rotateUrl",
   "vpnLocations",
   "socks",
-  "warpEngine",
   "warpStable",
   "failClosed",
   "chainProxiesViaWarp",
@@ -240,10 +234,6 @@ const OPTION_KEYS = [
 ] as const;
 
 const OPTION_KEY_SET: readonly string[] = OPTION_KEYS;
-
-function isWarpEngine(value: unknown): value is InfiniteWarpEngine {
-  return isOneOf(INFINITE_WARP_ENGINES, value);
-}
 
 function isCountRecord(value: unknown): boolean {
   return (
@@ -266,7 +256,6 @@ export function isInfiniteEngineOptions(value: unknown): value is InfiniteEngine
     isBoundedString(value.rotateUrl, URL_LIMIT) &&
     isBoundedString(value.vpnLocations, TEXT_LIMIT) &&
     isBoundedString(value.socks, TEXT_LIMIT) &&
-    isWarpEngine(value.warpEngine) &&
     isCount(value.burned) &&
     isBoolean(value.autoRoute) &&
     isBoolean(value.warpStable) &&
@@ -308,10 +297,6 @@ export function decodeInfiniteOptionsPatch(value: unknown): InfiniteOptionsPatch
     if (!isBoundedString(value.socks, TEXT_LIMIT)) throw new Error("Invalid Infinite options.");
     patch.socks = value.socks;
   }
-  if (value.warpEngine !== undefined) {
-    if (!isWarpEngine(value.warpEngine)) throw new Error("Invalid Infinite options.");
-    patch.warpEngine = value.warpEngine;
-  }
   for (const key of ["warpStable", "failClosed", "chainProxiesViaWarp", "rotateForever", "autoResumeGoal"] as const) {
     const entry = value[key];
     if (entry === undefined) continue;
@@ -333,10 +318,9 @@ export function isInfiniteStatus(value: unknown): value is InfiniteStatus {
     isBoolean(value.recovering) &&
     isCount(value.burned) &&
     isBoolean(value.warp) &&
-    isBoolean(value.warp_direct) &&
     isBoolean(value.tor) &&
     isDynamicRecord(routes) &&
-    isBoolean(routes.wireproxy) &&
+    isBoolean(routes.warp) &&
     isBoolean(routes.tor) &&
     isBoolean(routes.psiphon) &&
     isBoolean(routes.lantern) &&

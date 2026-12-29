@@ -1,103 +1,47 @@
 #![forbid(unsafe_code)]
 
-use super::net::{drop_gate_tunnels, on_path, parse_trace_field, run_clean_async};
-use super::{TRACE, WARP_DIRECT_PORT, WARP_PORT, load_saved, st, state_dir, warp_stable};
+use super::net::{drop_gate_tunnels, parse_trace_field, run_clean_async};
+use super::{TRACE, WARP_PORT, load_saved, st, state_dir, warp_stable};
 use base64::{Engine, engine::general_purpose::STANDARD};
 use serde_json::Value;
 use std::io::{Read, Write};
 use std::net::{IpAddr, Ipv4Addr, TcpStream};
 use std::sync::atomic::{AtomicU64, Ordering};
-#[cfg(target_os = "windows")]
-use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-fn warp_builtin_live(tracked: bool) -> bool {
-    tracked || super::local_listening(WARP_DIRECT_PORT)
-}
-
-/// The port WARP is actually using right now. After a restart the in-memory `warp_tunnel` flag is
-/// false even when the bundled wireproxy is still listening on 40001, so the listener is the
-/// tie-breaker instead of reporting the Cloudflare app's port 40000.
+/// The in-process WARP tunnel always listens on port 40001.
 pub(super) fn warp_live_port() -> u16 {
-    let tracked = st().lock().ok().is_some_and(|g| g.warp_tunnel);
-    if warp_builtin_live(tracked) {
-        WARP_DIRECT_PORT
-    } else {
-        WARP_PORT
-    }
+    WARP_PORT
 }
 
 pub(super) fn warp_proxy() -> String {
     format!("http://127.0.0.1:{}", warp_live_port())
 }
 
-fn warp_exe() -> String {
-    if cfg!(target_os = "windows") {
-        return r"C:\Program Files\Cloudflare\Cloudflare WARP\warp-cli.exe".into();
-    }
-    if cfg!(target_os = "macos") {
-        for c in [
-            "/Applications/Cloudflare WARP.app/Contents/MacOS/warp-cli",
-            "/Applications/Cloudflare WARP.app/Contents/Resources/warp-cli",
-            "/usr/local/bin/warp-cli",
-            "/opt/homebrew/bin/warp-cli",
-        ] {
-            if Path::new(c).exists() {
-                return c.into();
-            }
+const WARP_STATE_FILE: &str = "warp.json";
+const WARP_CONF_FILE: &str = "warp.conf";
+const WARP_LOG_FILE: &str = "warp.log";
+
+/// Current WARP log path, shared with diagnostics.
+pub(super) fn log_path() -> PathBuf {
+    state_dir().join(WARP_LOG_FILE)
+}
+
+/// Moves profile/config/log files left by older builds under their deprecated `warp-direct.*`
+/// names once, so an existing WARP registration survives the upgrade.
+fn migrate_legacy_state() {
+    for (old, new) in [
+        ("warp-direct.json", WARP_STATE_FILE),
+        ("warp-direct.conf", WARP_CONF_FILE),
+        ("warp-direct.log", WARP_LOG_FILE),
+    ] {
+        let old_f = state_dir().join(old);
+        let new_f = state_dir().join(new);
+        if old_f.exists() && !new_f.exists() {
+            let _ = std::fs::rename(old_f, new_f);
         }
     }
-    on_path("warp-cli")
-}
-
-pub(super) fn client_installed() -> bool {
-    let exe = warp_exe();
-    !exe.is_empty() && Path::new(&exe).exists()
-}
-
-pub(super) async fn run_warp(args: &[&str]) -> (bool, String) {
-    let exe = warp_exe();
-    let mut full = vec!["--accept-tos"];
-    full.extend_from_slice(args);
-    let direct = run_clean_async(&exe, &full, 20_000).await;
-    if direct.0 || !cfg!(target_os = "linux") {
-        return direct;
-    }
-    let mut s_args = vec!["-n", exe.as_str()];
-    s_args.extend_from_slice(&full);
-    let elev = run_clean_async("sudo", &s_args, 20_000).await;
-    if elev.0 { elev } else { direct }
-}
-
-pub(super) fn warp_tunnel_path() -> PathBuf {
-    let arch = if cfg!(target_arch = "aarch64") {
-        "arm64"
-    } else {
-        "x64"
-    };
-    let name = if cfg!(target_os = "windows") {
-        "wireproxy.exe".to_string()
-    } else if cfg!(target_os = "linux") {
-        format!("wireproxy-linux-{arch}")
-    } else {
-        format!("wireproxy-darwin-{arch}")
-    };
-    for dir in crate::host::resource_dirs() {
-        let p = dir.join("bin").join(&name);
-        if p.exists() {
-            return p;
-        }
-    }
-    // Same courtesy Tor already gets: a `wireproxy` the user installed (package manager, PATH entry)
-    // is a valid tunnel. Without this, a build whose `resources` directory is missing had no way to
-    // find one at all, and the WARP button answered "not available" with a working binary on PATH.
-    let found = on_path(&name);
-    if Path::new(&found).exists() {
-        return PathBuf::from(found);
-    }
-    PathBuf::from("resources").join("bin").join(name)
 }
 
 fn iso_now() -> String {
@@ -121,76 +65,10 @@ fn iso_now() -> String {
     format!("{yr:04}-{mo:02}-{d:02}T{h:02}:{m:02}:{s:02}.000Z")
 }
 
-/// Image name (lower case) of the process with this PID, from `tasklist`. Windows only.
-fn process_image(pid: &str) -> Option<String> {
-    let filter = format!("PID eq {pid}");
-    let mut cmd = Command::new("tasklist");
-    cmd.args(["/FI", filter.as_str(), "/FO", "CSV", "/NH"]);
-    #[cfg(target_os = "windows")]
-    cmd.creation_flags(0x0800_0000);
-    let out = cmd.output().ok()?;
-    let text = String::from_utf8_lossy(&out.stdout).into_owned();
-    let first = text.lines().next()?.trim().trim_start_matches('"').to_string();
-    let name = first.split('"').next()?.to_ascii_lowercase();
-    if name.is_empty() { None } else { Some(name) }
-}
-
-/// Frees `port` by killing the process listening on it, but only when its image name contains one
-/// of `names` (`tor`, `wireproxy`). Whatever else holds the port is somebody else's program and is
-/// left alone; the caller then fails to bind and says so instead of killing it.
-pub(crate) fn kill_lingering(port: u16, names: &[&str]) {
-    if cfg!(target_os = "windows") {
-        let mut cmd = Command::new("netstat");
-        cmd.args(["-ano", "-p", "tcp"]);
-        #[cfg(target_os = "windows")]
-        cmd.creation_flags(0x0800_0000);
-        if let Ok(out) = cmd.output() {
-            let needle = format!("127.0.0.1:{port}");
-            for line in String::from_utf8_lossy(&out.stdout).lines() {
-                if line.contains(&needle)
-                    && line.contains("LISTENING")
-                    && let Some(pid) = line.split_whitespace().last()
-                    && pid != "0"
-                    && process_image(pid).is_some_and(|image| names.iter().any(|n| image.contains(*n)))
-                {
-                    let mut k = Command::new("taskkill");
-                    k.args(["/PID", pid, "/F", "/T"]);
-                    #[cfg(target_os = "windows")]
-                    k.creation_flags(0x0800_0000);
-                    let _ = k.output();
-                }
-            }
-        }
-    } else if let Ok(out) = Command::new("lsof")
-        .args(["-ti", &format!("tcp:{port}"), "-sTCP:LISTEN"])
-        .output()
-    {
-        for pid in String::from_utf8_lossy(&out.stdout).split_whitespace() {
-            let image = Command::new("ps")
-                .args(["-p", pid, "-o", "comm="])
-                .output()
-                .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_ascii_lowercase())
-                .unwrap_or_default();
-            if !image.is_empty() && names.iter().any(|n| image.contains(*n)) {
-                let _ = Command::new("kill").args(["-9", pid]).output();
-            }
-        }
-    }
-}
-
-pub(super) async fn warp_direct_stop() {
-    let child = st().lock().ok().and_then(|mut g| g.warp_child.take());
-    tokio::task::spawn_blocking(move || {
-        if let Some(mut c) = child
-            && c.try_wait().ok().flatten().is_none()
-        {
-            let _ = c.kill();
-            let _ = c.wait();
-        }
-        kill_lingering(WARP_DIRECT_PORT, &["wireproxy"]);
-    })
-    .await
-    .ok();
+pub(super) async fn stop_warp() {
+    tokio::task::spawn_blocking(crate::warp_tunnel::stop_active)
+        .await
+        .ok();
     if warp_stable() {
         drop_gate_tunnels();
     }
@@ -219,10 +97,10 @@ pub(crate) fn ready_probe(port: u16, timeout_ms: u64) -> bool {
 }
 
 fn read_warp_log() -> String {
-    std::fs::read_to_string(state_dir().join("warp-direct.log")).unwrap_or_default()
+    std::fs::read_to_string(log_path()).unwrap_or_default()
 }
 
-/// The last lines of wireproxy's log without its `DEBUG:` and timestamp prefixes, for messages.
+/// The last lines of the tunnel log without its `DEBUG:` and timestamp prefixes, for messages.
 fn tail_warp_log() -> String {
     let log = read_warp_log();
     let lines: Vec<_> = log.trim().lines().map(clean_log_line).collect();
@@ -271,7 +149,7 @@ const LEGACY_WARP_ENDPOINTS: [&str; 4] = [
 
 const DEFAULT_WARP_HOST: &str = "engage.cloudflareclient.com:2408";
 
-pub(crate) fn build_wireproxy_conf(
+pub(crate) fn build_warp_conf(
     addr_line: &str,
     private_key: &str,
     peer_key: &str,
@@ -428,7 +306,6 @@ async fn verify_tunnel_trace(
 }
 
 async fn try_profile_endpoints(
-    exe: &Path,
     conf_f: &Path,
     log_f: &Path,
     state_f: &Path,
@@ -450,18 +327,18 @@ async fn try_profile_endpoints(
     }
     for ep in &endpoints {
         if super::is_cancelled(cancel_at) {
-            warp_direct_stop().await;
+            stop_warp().await;
             return Err("Stopped.".into());
         }
-        let conf = build_wireproxy_conf(&addr_line, pk, peer, ep, port, stable);
-        let _ = std::fs::write(conf_f, conf);
-        match spawn_warp_tunnel(exe, conf_f, log_f, port, cancel_at).await {
+        let conf = build_warp_conf(&addr_line, pk, peer, ep, port, stable);
+        let _ = std::fs::write(conf_f, &conf);
+        match spawn_warp_tunnel(&conf, log_f, port, cancel_at).await {
             Ok(()) => match verify_tunnel_trace(port, cancel_at).await {
                 Ok(found) => {
                     if stable {
                         remember_endpoint(ep);
                         // Persist only verified working profiles so a dud registration never
-                        // poisons warp-direct.json across restarts or rotations.
+                        // poisons warp.json across restarts or rotations.
                         let mut verified = profile.clone();
                         verified["endpoint"] = Value::String(ep.clone());
                         write_state_profile(state_f, &verified);
@@ -478,17 +355,17 @@ async fn try_profile_endpoints(
                     return Ok(found);
                 }
                 Err(msg) => {
-                    warp_direct_stop().await;
+                    stop_warp().await;
                     if super::is_cancelled(cancel_at) || msg == "Stopped." {
                         return Err("Stopped.".into());
                     }
                 }
             },
             Err(Some(e)) => {
-                warp_direct_stop().await;
+                stop_warp().await;
                 return Err(e);
             }
-            Err(None) => warp_direct_stop().await,
+            Err(None) => stop_warp().await,
         }
     }
     Err(format!(
@@ -520,7 +397,7 @@ fn write_state_profile(state_f: &Path, profile: &Value) {
     );
 }
 
-pub(super) async fn warp_direct_start(
+pub(super) async fn start_warp(
     port: u16,
     force_new: bool,
     cancel_at: Option<u64>,
@@ -528,15 +405,12 @@ pub(super) async fn warp_direct_start(
     if super::is_cancelled(cancel_at) {
         return Err("Stopped.".into());
     }
-    let exe = warp_tunnel_path();
-    if !exe.exists() {
-        return Err("The WARP tunnel (wireproxy) is missing from this build.".into());
-    }
     let stable = warp_stable();
-    let state_f = state_dir().join("warp-direct.json");
+    let state_f = state_dir().join(WARP_STATE_FILE);
     let _ = std::fs::create_dir_all(state_dir());
-    let conf_f = state_dir().join("warp-direct.conf");
-    let log_f = state_dir().join("warp-direct.log");
+    migrate_legacy_state();
+    let conf_f = state_dir().join(WARP_CONF_FILE);
+    let log_f = log_path();
 
     if stable {
         let prev_profile = read_cached_profile(&state_f);
@@ -548,15 +422,14 @@ pub(super) async fn warp_direct_start(
             .or_else(remembered_endpoint);
 
         if force_new {
-            // Register BEFORE stopping the live tunnel or replacing warp-direct.json: a 429 or
+            // Register BEFORE stopping the live tunnel or replacing warp.json: a 429 or
             // outage on /reg keeps the working tunnel alive instead of failing 18120 with 502.
             let fresh = seed_endpoint(register_warp_profile().await?, preferred_ep.as_deref());
             if super::is_cancelled(cancel_at) {
                 return Err("Stopped.".into());
             }
-            warp_direct_stop().await;
+            stop_warp().await;
             match try_profile_endpoints(
-                &exe,
                 &conf_f,
                 &log_f,
                 &state_f,
@@ -580,7 +453,6 @@ pub(super) async fn warp_direct_start(
                         }
                         let backup = seed_endpoint(backup, preferred_ep.as_deref());
                         if let Ok(found) = try_profile_endpoints(
-                            &exe,
                             &conf_f,
                             &log_f,
                             &state_f,
@@ -600,7 +472,6 @@ pub(super) async fn warp_direct_start(
                     if let Some(prev) = prev_profile
                         && !super::is_cancelled(cancel_at)
                         && try_profile_endpoints(
-                            &exe,
                             &conf_f,
                             &log_f,
                             &state_f,
@@ -625,7 +496,7 @@ pub(super) async fn warp_direct_start(
             }
         }
 
-        warp_direct_stop().await;
+        stop_warp().await;
         let used_cached = prev_profile.is_some();
         let profile = match prev_profile {
             Some(p) => p,
@@ -637,7 +508,6 @@ pub(super) async fn warp_direct_start(
             Some(5)
         };
         return match try_profile_endpoints(
-            &exe,
             &conf_f,
             &log_f,
             &state_f,
@@ -658,7 +528,7 @@ pub(super) async fn warp_direct_start(
                 {
                     let fresh = seed_endpoint(fresh, preferred_ep.as_deref());
                     if let Ok(found) = try_profile_endpoints(
-                        &exe, &conf_f, &log_f, &state_f, port, &fresh, Some(4), cancel_at,
+                        &conf_f, &log_f, &state_f, port, &fresh, Some(4), cancel_at,
                     )
                     .await
                     {
@@ -669,7 +539,7 @@ pub(super) async fn warp_direct_start(
                     && !registration_blocked()
                     && !super::is_cancelled(cancel_at)
                     && let Ok(found) = try_profile_endpoints(
-                        &exe, &conf_f, &log_f, &state_f, port, &profile, Some(4), cancel_at,
+                        &conf_f, &log_f, &state_f, port, &profile, Some(4), cancel_at,
                     )
                     .await
                 {
@@ -682,17 +552,17 @@ pub(super) async fn warp_direct_start(
 
     let prev_profile = read_cached_profile(&state_f);
     if force_new {
-        // Register BEFORE dropping active tunnels, stopping wireproxy, or replacing
-        // warp-direct.json: an HTTP 429 or outage on /reg keeps the live tunnel serving
+        // Register BEFORE dropping active tunnels or replacing warp.json: an HTTP 429 or
+        // outage on /reg keeps the live tunnel serving
         // instead of failing the gate with 502 Bad Gateway for the entire cooldown.
         let fresh = register_warp_profile().await?;
         if super::is_cancelled(cancel_at) {
             return Err("Stopped.".into());
         }
         drop_gate_tunnels();
-        warp_direct_stop().await;
+        stop_warp().await;
         return match try_profile_endpoints(
-            &exe, &conf_f, &log_f, &state_f, port, &fresh, None, cancel_at,
+            &conf_f, &log_f, &state_f, port, &fresh, None, cancel_at,
         )
         .await
         {
@@ -707,7 +577,7 @@ pub(super) async fn warp_direct_start(
                 if let Some(prev) = prev_profile
                     && !super::is_cancelled(cancel_at)
                     && try_profile_endpoints(
-                        &exe, &conf_f, &log_f, &state_f, port, &prev, None, cancel_at,
+                        &conf_f, &log_f, &state_f, port, &prev, None, cancel_at,
                     )
                     .await
                     .is_ok()
@@ -724,7 +594,7 @@ pub(super) async fn warp_direct_start(
         };
     }
 
-    warp_direct_stop().await;
+    stop_warp().await;
     let profile = match prev_profile {
         Some(p) => p,
         None => {
@@ -733,240 +603,110 @@ pub(super) async fn warp_direct_start(
             p
         }
     };
-    try_profile_endpoints(&exe, &conf_f, &log_f, &state_f, port, &profile, None, cancel_at).await
+    try_profile_endpoints(&conf_f, &log_f, &state_f, port, &profile, None, cancel_at).await
 }
 
-/// Starts wireproxy with `conf_f` and waits until its HTTP port carries a request.
+/// Starts the in-process WARP tunnel with `conf` and waits until its HTTP port carries a request.
 /// `Err(None)`: Cloudflare never answered the handshake, so another endpoint may work.
 /// `Err(Some(_))`: a failure a different endpoint would not fix.
 async fn spawn_warp_tunnel(
-    exe: &std::path::Path,
-    conf_f: &std::path::Path,
-    log_f: &std::path::Path,
+    conf: &str,
+    log_f: &Path,
     port: u16,
     cancel_at: Option<u64>,
 ) -> Result<(), Option<String>> {
-    // A second try only when the port was taken: a tunnel left over from another start (or another
-    // copy of the app starting WARP at the same moment) is put down, and this one binds again.
-    'start: for attempt in 0..2 {
-        let _ = std::fs::write(log_f, "");
-        let log_out = std::fs::OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open(log_f)
-            .ok();
-        let mut cmd = Command::new(exe);
-        cmd.args(["-c", &conf_f.to_string_lossy()])
-            .stdin(Stdio::null());
-        if let Some(f) = log_out
-            && let Ok(f2) = f.try_clone()
-        {
-            cmd.stdout(Stdio::from(f)).stderr(Stdio::from(f2));
-        } else {
-            cmd.stdout(Stdio::null()).stderr(Stdio::null());
+    if let Err(e) = crate::warp_tunnel::start(conf, log_f) {
+        if port_taken(&e) {
+            return Err(Some(port_taken_message(port)));
         }
-        #[cfg(target_os = "windows")]
-        cmd.creation_flags(0x0800_0000);
-        let child = cmd.spawn().map_err(|e| Some(e.to_string()))?;
-        if let Ok(mut g) = st().lock() {
-            g.warp_child = Some(child);
-        }
+        return Err(Some(format!("The WARP tunnel stopped as soon as it started: {e}")));
+    }
 
-        let started = Instant::now();
-        let stable = warp_stable();
-        let handshake_deadline = started + Duration::from_millis(5_500);
-        let deadline = started + Duration::from_secs(if stable { 10 } else { 25 });
-        while Instant::now() < deadline {
-            if super::is_cancelled(cancel_at) {
-                return Err(Some("Stopped.".into()));
-            }
-            let alive = st()
-                .lock()
-                .ok()
-                .and_then(|mut g| {
-                    g.warp_child
-                        .as_mut()
-                        .map(|c| c.try_wait().ok().flatten().is_none())
-                })
-                .unwrap_or(false);
-            if !alive {
-                let said = tail_warp_log();
-                if attempt == 0 && port_taken(&said) {
-                    let _ = tokio::task::spawn_blocking(move || kill_lingering(port, &["wireproxy"])).await;
-                    tokio::time::sleep(Duration::from_millis(500)).await;
-                    continue 'start;
-                }
-                if port_taken(&said) {
-                    return Err(Some(format!(
-                        "Port {port} is used by another program (another copy of this app?). Close it or pick another mode."
-                    )));
-                }
-                return Err(Some(format!("The WARP tunnel stopped as soon as it started: {said}")));
-            }
-            let log = read_warp_log();
-            // wireproxy logs "Handshake did not complete after 5 seconds" on the first miss;
-            // bail quickly so blocked UDP ports fail over without wasting the full deadline.
-            if started.elapsed() > Duration::from_secs(if stable { 5 } else { 8 })
-                && handshake_unanswered(&log)
-            {
-                return Err(None);
-            }
-            if stable {
-                // Wait for the handshake response before sending ready_probe so early CONNECT
-                // requests do not jam wireproxy's DNS resolver into 5s i/o timeouts.
-                if !log.contains("Received handshake response") {
-                    if Instant::now() >= handshake_deadline {
-                        return Err(None);
-                    }
-                    tokio::time::sleep(Duration::from_millis(100)).await;
-                    continue;
-                }
-                if started.elapsed() > Duration::from_secs(7) && log.contains("i/o timeout") {
-                    return Err(None);
-                }
-            }
-            let left = deadline
-                .saturating_duration_since(Instant::now())
-                .as_millis() as u64;
-            if tokio::task::spawn_blocking(move || ready_probe(port, left.clamp(250, 2_000)))
-                .await
-                .unwrap_or(false)
-            {
-                return Ok(());
-            }
-            tokio::time::sleep(Duration::from_millis(100)).await;
+    let started = Instant::now();
+    let stable = warp_stable();
+    let handshake_deadline = started + Duration::from_millis(5_500);
+    let deadline = started + Duration::from_secs(if stable { 10 } else { 25 });
+    while Instant::now() < deadline {
+        if super::is_cancelled(cancel_at) {
+            return Err(Some("Stopped.".into()));
         }
-        if !read_warp_log().contains("Received handshake response") {
+        if !crate::warp_tunnel::active_alive() {
+            let said = tail_warp_log();
+            if port_taken(&said) {
+                return Err(Some(port_taken_message(port)));
+            }
+            return Err(Some(format!("The WARP tunnel stopped as soon as it started: {said}")));
+        }
+        let log = read_warp_log();
+        // The tunnel logs "Handshake did not complete after 5 seconds" on the first miss;
+        // bail quickly so blocked UDP ports fail over without wasting the full deadline.
+        if started.elapsed() > Duration::from_secs(if stable { 5 } else { 8 })
+            && handshake_unanswered(&log)
+        {
             return Err(None);
         }
         if stable {
-            return Err(None);
+            // Wait for the handshake response before sending ready_probe so early CONNECT
+            // requests do not hit DNS before the WireGuard session is up.
+            if !log.contains("Received handshake response") {
+                if Instant::now() >= handshake_deadline {
+                    return Err(None);
+                }
+                tokio::time::sleep(Duration::from_millis(100)).await;
+                continue;
+            }
+            if started.elapsed() > Duration::from_secs(7) && log.contains("i/o timeout") {
+                return Err(None);
+            }
         }
-        return Err(Some(format!(
-            "The WARP tunnel did not answer in time: {}",
-            tail_warp_log()
-        )));
+        let left = deadline
+            .saturating_duration_since(Instant::now())
+            .as_millis() as u64;
+        if tokio::task::spawn_blocking(move || ready_probe(port, left.clamp(250, 2_000)))
+            .await
+            .unwrap_or(false)
+        {
+            return Ok(());
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
     }
-    Err(Some("The WARP tunnel could not start.".into()))
+    if !read_warp_log().contains("Received handshake response") {
+        return Err(None);
+    }
+    if stable {
+        return Err(None);
+    }
+    Err(Some(format!(
+        "The WARP tunnel did not answer in time: {}",
+        tail_warp_log()
+    )))
+}
+
+fn port_taken_message(port: u16) -> String {
+    format!(
+        "Port {port} is used by another program (another copy of this app?). Close it or pick another mode."
+    )
 }
 
 pub(crate) fn handshake_unanswered(log: &str) -> bool {
     log.contains("Handshake did not complete") && !log.contains("Received handshake response")
 }
 
-/// wireproxy's own words when its HTTP port is held: Go's Unix text, and Windows' WSAEADDRINUSE.
+/// The tunnel's own words when its HTTP port is held: Unix EADDRINUSE, and Windows' WSAEADDRINUSE.
 pub(super) fn port_taken(log: &str) -> bool {
-    log.contains("address already in use") || log.contains("Only one usage of each socket address")
+    let l = log.to_ascii_lowercase();
+    l.contains("address already in use") || l.contains("only one usage of each socket address")
 }
 
-fn warp_engine() -> String {
-    if std::env::var("OPENCODE_INFINITE_WARP").ok().as_deref() == Some("direct") {
-        return "builtin".into();
-    }
-    load_saved().warp_engine
-}
-
-/// Parses `warp-cli status`. The command exits 0 even for "Disconnected", so the status line
-/// itself is the only proof the Cloudflare app is up and carrying traffic.
-pub(crate) fn warp_status_connected(status: &str) -> bool {
-    status.lines().any(|line| {
-        let l = line.trim().to_ascii_lowercase();
-        l.strip_prefix("status update:")
-            .is_some_and(|v| v.trim() == "connected")
-            || l == "connected"
-    })
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum WarpEngineChoice {
-    Client,
-    Builtin,
-}
-
-/// Picks the WARP engine without touching the system. "Automatic" uses a connected Cloudflare app,
-/// falls back to the bundled tunnel whenever one exists (a disconnected app listening on 40000 must
-/// not stall startup first), and keeps `warpStable`'s built-in preference after a failed app try.
-/// An explicit engine is never silently swapped for the other one.
-pub(crate) fn warp_engine_choice(
-    engine: &str,
-    prefer_client: bool,
-    client_failed: bool,
-    stable: bool,
-    builtin_available: bool,
-    status_ok: bool,
-    client_connected: bool,
-) -> WarpEngineChoice {
-    match engine {
-        "builtin" => WarpEngineChoice::Builtin,
-        "client" => WarpEngineChoice::Client,
-        _ => {
-            if prefer_client {
-                return WarpEngineChoice::Client;
-            }
-            if stable && client_failed && builtin_available {
-                return WarpEngineChoice::Builtin;
-            }
-            if status_ok && client_connected {
-                return WarpEngineChoice::Client;
-            }
-            if builtin_available {
-                WarpEngineChoice::Builtin
-            } else {
-                WarpEngineChoice::Client
-            }
-        }
-    }
-}
-
-/// The engine the person picked is the one used. "Built in" is always the bundled tunnel, even with
-/// the Cloudflare app installed and connected; only "Automatic" lets the app (or a rotation that
-/// asked for it) take over.
-async fn should_warp_direct() -> bool {
-    let engine = warp_engine();
-    if engine == "builtin" {
-        return true;
-    }
-    if engine == "client" {
-        return false;
-    }
-    let (prefer_client, client_failed) = st()
-        .lock()
-        .map(|g| (g.prefer_warp_client, g.warp_client_failed))
-        .unwrap_or((false, false));
-    let builtin_available = warp_tunnel_path().exists();
-    if !prefer_client && (!warp_stable() || !client_failed || !builtin_available) {
-        let (status_ok, status) = run_warp(&["status"]).await;
-        warp_engine_choice(
-            &engine,
-            prefer_client,
-            client_failed,
-            warp_stable(),
-            builtin_available,
-            status_ok,
-            warp_status_connected(&status),
-        ) == WarpEngineChoice::Builtin
-    } else {
-        warp_engine_choice(
-            &engine,
-            prefer_client,
-            client_failed,
-            warp_stable(),
-            builtin_available,
-            false,
-            false,
-        ) == WarpEngineChoice::Builtin
-    }
-}
-
-/// Starts the bundled tunnel and waits for its first answer.
+/// Starts the built-in tunnel and waits for its first answer.
 async fn connect_builtin(force_new: bool, cancel_at: Option<u64>) -> (Value, Option<String>) {
     if super::is_cancelled(cancel_at) {
         return (serde_json::json!({ "ok": false, "stopped": true, "message": "Stopped." }), None);
     }
-    let found = match warp_direct_start(WARP_DIRECT_PORT, force_new, cancel_at).await {
+    let found = match start_warp(WARP_PORT, force_new, cancel_at).await {
         Ok(f) => f,
         Err(e) => {
-            if !super::local_listening(WARP_DIRECT_PORT)
+            if !super::local_listening(WARP_PORT)
                 && let Ok(mut g) = st().lock()
             {
                 g.warp_tunnel = false;
@@ -989,7 +729,7 @@ async fn connect_builtin(force_new: bool, cancel_at: Option<u64>) -> (Value, Opt
         if let Ok(mut g) = st().lock() {
             g.warp_tunnel = false;
         }
-        warp_direct_stop().await;
+        stop_warp().await;
         return (serde_json::json!({ "ok": false, "stopped": true, "message": "Stopped." }), None);
     }
     match verified {
@@ -1002,30 +742,13 @@ async fn connect_builtin(force_new: bool, cancel_at: Option<u64>) -> (Value, Opt
             if let Ok(mut g) = st().lock() {
                 g.warp_tunnel = false;
             }
-            warp_direct_stop().await;
+            stop_warp().await;
             (
                 serde_json::json!({ "ok": false, "message": "The built-in WARP tunnel started but does not answer." }),
                 None,
             )
         }
     }
-}
-
-/// The Cloudflare app failed (no registration, it will not run as a proxy on 40000, or it does not
-/// answer). Under "Automatic" the bundled tunnel takes over instead of WARP failing outright.
-async fn client_failed(res: Value, cancel_at: Option<u64>) -> (Value, Option<String>) {
-    if warp_engine() == "client" || !warp_tunnel_path().exists() {
-        return (res, None);
-    }
-    if let Ok(mut g) = st().lock() {
-        g.prefer_warp_client = false;
-        g.warp_client_failed = true;
-    }
-    run_warp(&["disconnect"]).await;
-    // The Stop token goes through: the fallback is a registration plus up to twelve endpoint
-    // attempts, and a Stop pressed while the Cloudflare app was failing used to be ignored for all
-    // of it.
-    connect_builtin(false, cancel_at).await
 }
 
 /// The trace says the request went through WARP: `warp=on`, `warp=plus` (WARP+), anything but `off`.
@@ -1064,132 +787,7 @@ async fn wait_warp_proxy(cancel_at: Option<u64>) -> Option<(String, Option<Strin
 }
 
 pub(super) async fn connect_warp() -> (Value, Option<String>) {
-    connect_warp_cancellable(None).await
-}
-
-async fn connect_warp_cancellable(cancel_at: Option<u64>) -> (Value, Option<String>) {
-    if super::is_cancelled(cancel_at) {
-        return (serde_json::json!({ "ok": false, "stopped": true, "message": "Stopped." }), None);
-    }
-    if should_warp_direct().await {
-        return connect_builtin(false, cancel_at).await;
-    }
-    // The bundled tunnel is put down so the app's proxy on 40000 is what answers.
-    warp_direct_stop().await;
-    if let Ok(mut g) = st().lock() {
-        g.warp_tunnel = false;
-    }
-    if !run_warp(&["status"]).await.0 {
-        return (
-            serde_json::json!({ "ok": false, "message": "WARP is not available: the Cloudflare app is not installed and the built-in tunnel is missing." }),
-            None,
-        );
-    }
-    let mut reg_ok = run_warp(&["registration", "show"]).await.0;
-    if !reg_ok {
-        // A refused registration means the IP is already on Cloudflare's limiter: retrying sooner
-        // than the window only re-triggers it (six fresh keys in 42 seconds is what burned the
-        // user's machine into a permanent 429). Two attempts, ten seconds apart, then the bundled
-        // tunnel or the next engine mode takes over.
-        if registration_blocked() {
-            return client_failed(serde_json::json!({
-                "ok": false,
-                "message": "Cloudflare is refusing new WARP registrations from this network right now (HTTP 429). The built-in tunnel or another mode takes over; try Change IP again later."
-            }), cancel_at).await;
-        }
-        for wait_ms in [0u64, 10_000] {
-            if wait_ms > 0
-                && super::cancellable_sleep(Duration::from_millis(wait_ms), cancel_at).await
-            {
-                return (serde_json::json!({ "ok": false, "stopped": true, "message": "Stopped." }), None);
-            }
-            let (new_ok, new_out) = run_warp(&["registration", "new"]).await;
-            if new_ok {
-                reg_ok = true;
-                break;
-            }
-            if registration_refused(&new_out) {
-                mark_registration_blocked();
-                break;
-            }
-        }
-    }
-    if !reg_ok {
-        return client_failed(serde_json::json!({ "ok": false, "message": "Could not create a WARP registration (Cloudflare is refusing new ones for now)." }), cancel_at).await;
-    }
-    remember_client_mode().await;
-    run_warp(&["mode", "proxy"]).await;
-    let port_s = WARP_PORT.to_string();
-    run_warp(&["proxy", "port", &port_s]).await;
-    if !run_warp(&["connect"]).await.0 {
-        return client_failed(serde_json::json!({ "ok": false, "message": "warp-cli connect failed." }), cancel_at).await;
-    }
-    match wait_warp_proxy(cancel_at).await {
-        Some((ip, loc)) => (
-            serde_json::json!({ "ok": true, "ip": ip, "message": "WARP active" }),
-            loc,
-        ),
-        None if super::is_cancelled(cancel_at) => (
-            serde_json::json!({ "ok": false, "stopped": true, "message": "Stopped." }),
-            None,
-        ),
-        None => {
-            client_failed(serde_json::json!({ "ok": false, "message": "WARP does not answer on 127.0.0.1:40000." }), cancel_at).await
-        }
-    }
-}
-
-/// The app's mode before it was put in proxy mode, as a `warp-cli mode` argument, from the
-/// `Mode:` line of `warp-cli settings`. None when it already is a proxy or the name is unknown.
-fn client_mode_arg(settings: &str) -> Option<&'static str> {
-    let line = settings.lines().find(|l| l.contains("Mode:"))?;
-    let name = line.split("Mode:").nth(1)?.split_whitespace().next()?;
-    match name {
-        "Warp" => Some("warp"),
-        "DnsOverHttps" => Some("doh"),
-        "WarpWithDnsOverHttps" => Some("warp+doh"),
-        "DnsOverTls" => Some("dot"),
-        "WarpWithDnsOverTls" => Some("warp+dot"),
-        "TunnelOnly" => Some("tunnel_only"),
-        _ => None,
-    }
-}
-
-/// Notes the app's mode and connection once, before the first `mode proxy`, so leaving WARP can
-/// give the person their app back the way it was.
-async fn remember_client_mode() {
-    if st().lock().ok().is_some_and(|g| g.warp_client_prev.is_some()) {
-        return;
-    }
-    let (_, settings) = run_warp(&["settings"]).await;
-    let Some(mode) = client_mode_arg(&settings) else {
-        return;
-    };
-    let connected = warp_status_connected(&run_warp(&["status"]).await.1);
-    if let Ok(mut g) = st().lock() {
-        g.warp_client_prev = Some((mode.to_string(), connected));
-    }
-}
-
-/// Puts the Cloudflare app back in the mode it had before this app switched it to proxy mode.
-pub(super) async fn restore_client_mode() {
-    let Some((mode, connected)) = st().lock().ok().and_then(|mut g| g.warp_client_prev.take())
-    else {
-        return;
-    };
-    if !connected {
-        run_warp(&["disconnect"]).await;
-    }
-    run_warp(&["mode", &mode]).await;
-}
-
-/// Only a free registration is thrown away to get a new address. WARP+ and Teams (or an output
-/// this does not recognise) are the person's enrollment, so those rotate by reconnecting.
-fn registration_is_free(show: &str) -> bool {
-    show.lines().any(|l| {
-        let l = l.to_ascii_lowercase();
-        l.contains("account type") && l.contains("free")
-    })
+    connect_builtin(false, None).await
 }
 
 /// Cloudflare rate-limits new device registrations per exit IP (HTTP 429 on `ConsumerRegistration`).
@@ -1232,18 +830,6 @@ fn mark_registration_blocked() {
     REG_BLOCKED_UNTIL.store(now_ms() + REG_BLOCK_MS, Ordering::Relaxed);
 }
 
-/// The shapes a refusal takes: warp-cli's API error text (including the generic IPC line it emits
-/// for HTTP 429: "Failed to communicate with the WARP API.") and the bundled tunnel's own register
-/// error ("Cloudflare refused the WARP registration (HTTP 429).").
-fn registration_refused(out: &str) -> bool {
-    let l = out.to_ascii_lowercase();
-    l.contains("429")
-        || l.contains("rate limit")
-        || l.contains("too many requests")
-        || l.contains("exceeded")
-        || l.contains("failed to communicate with the warp api")
-}
-
 pub(super) async fn new_warp_registration() -> (Value, Option<String>) {
     new_warp_registration_cancellable(None).await
 }
@@ -1252,47 +838,25 @@ async fn new_warp_registration_cancellable(cancel_at: Option<u64>) -> (Value, Op
     if super::is_cancelled(cancel_at) {
         return (serde_json::json!({ "ok": false, "stopped": true, "message": "Stopped." }), None);
     }
-    if should_warp_direct().await {
-        if registration_blocked() {
-            // Keep a live wireproxy tunnel running instead of tearing it down and probing
-            // endpoints for tens of seconds just to report HTTP 429 cooldown.
-            let alive = tokio::task::spawn_blocking(|| super::local_listening(WARP_DIRECT_PORT))
-                .await
-                .unwrap_or(false);
-            if alive {
-                if let Ok(mut g) = st().lock() {
-                    g.warp_tunnel = true;
-                }
-                return (
-                    serde_json::json!({
-                        "ok": false,
-                        "rateLimited": true,
-                        "message": registration_blocked_message(),
-                    }),
-                    None,
-                );
-            }
-            let (mut res, loc) = connect_builtin(false, cancel_at).await;
-            if res["stopped"].as_bool() != Some(true) {
-                res["ok"] = Value::Bool(false);
-                res["rateLimited"] = Value::Bool(true);
-                res["message"] = Value::String(registration_blocked_message());
-            }
-            return (res, loc);
-        }
-        return connect_builtin(true, cancel_at).await;
-    }
-    warp_direct_stop().await;
-    if let Ok(mut g) = st().lock() {
-        g.warp_tunnel = false;
-    }
-    run_warp(&["disconnect"]).await;
-    drop_gate_tunnels();
-    // Deleting the registration to mint a new one is exactly the call Cloudflare rate-limits, and
-    // the machine ends up with no registration at all when it is refused. While the block is
-    // fresh, keep a cached wireproxy profile alive without calling the registration API, and mark
-    // the rotation rate-limited so loops stop hammering WARP and Auto moves on to Psiphon/Lantern.
     if registration_blocked() {
+        // Keep a live tunnel running instead of tearing it down and probing endpoints for tens of
+        // seconds just to report the HTTP 429 cooldown.
+        let alive = tokio::task::spawn_blocking(|| super::local_listening(WARP_PORT))
+            .await
+            .unwrap_or(false);
+        if alive {
+            if let Ok(mut g) = st().lock() {
+                g.warp_tunnel = true;
+            }
+            return (
+                serde_json::json!({
+                    "ok": false,
+                    "rateLimited": true,
+                    "message": registration_blocked_message(),
+                }),
+                None,
+            );
+        }
         let (mut res, loc) = connect_builtin(false, cancel_at).await;
         if res["stopped"].as_bool() != Some(true) {
             res["ok"] = Value::Bool(false);
@@ -1301,25 +865,7 @@ async fn new_warp_registration_cancellable(cancel_at: Option<u64>) -> (Value, Op
         }
         return (res, loc);
     }
-    if registration_is_free(&run_warp(&["registration", "show"]).await.1) {
-        run_warp(&["registration", "delete"]).await;
-        for _ in 0..15 {
-            if super::is_cancelled(cancel_at) {
-                return (serde_json::json!({ "ok": false, "stopped": true, "message": "Stopped." }), None);
-            }
-            if !run_warp(&["registration", "show"]).await.0 {
-                break;
-            }
-            tokio::time::sleep(Duration::from_millis(100)).await;
-        }
-    }
-    let (mut res, loc) = connect_warp_cancellable(cancel_at).await;
-    if registration_blocked() && res["stopped"].as_bool() != Some(true) {
-        res["ok"] = Value::Bool(false);
-        res["rateLimited"] = Value::Bool(true);
-        res["message"] = Value::String(registration_blocked_message());
-    }
-    (res, loc)
+    connect_builtin(true, cancel_at).await
 }
 
 pub(super) async fn rotate_warp_cancellable(cancel_at: Option<u64>) -> Value {
@@ -1369,69 +915,9 @@ pub(super) async fn rotate_warp_cancellable(cancel_at: Option<u64>) -> Value {
 #[cfg(test)]
 mod tests {
     use super::{
-        WARP_ENDPOINTS, WarpEngineChoice, build_wireproxy_conf, clean_log_line, client_mode_arg,
-        endpoint_candidates, handshake_unanswered, registration_blocked, registration_is_free,
-        registration_refused, warp_engine_choice, warp_status_connected, warp_traced,
+        WARP_ENDPOINTS, build_warp_conf, clean_log_line, endpoint_candidates,
+        handshake_unanswered, registration_blocked, warp_traced,
     };
-
-    #[test]
-    fn warp_status_requires_a_real_connected_line() {
-        assert!(warp_status_connected("Status update: Connected\n"));
-        assert!(warp_status_connected("Connected"));
-        assert!(!warp_status_connected("Status update: Disconnected\nReason: Manual Disconnection\n"));
-        assert!(!warp_status_connected("Status update: Connecting\n"));
-        assert!(!warp_status_connected(""));
-    }
-
-    #[test]
-    fn automatic_warp_skips_a_disconnected_app_when_builtin_exists() {
-        use WarpEngineChoice::{Builtin, Client};
-        // The Cloudflare app answers TCP on 40000 while Disconnected; Auto must pick the bundled
-        // tunnel instead of waiting 30 s on a dead client proxy.
-        assert_eq!(
-            warp_engine_choice("auto", false, false, true, true, true, false),
-            Builtin
-        );
-        assert_eq!(
-            warp_engine_choice("auto", false, false, true, true, true, true),
-            Client
-        );
-        // No wireproxy in the build: the app is still worth trying.
-        assert_eq!(
-            warp_engine_choice("auto", false, false, true, false, true, false),
-            Client
-        );
-        // warpStable remembers a failed app and sticks to the bundled tunnel.
-        assert_eq!(
-            warp_engine_choice("auto", false, true, true, true, true, true),
-            Builtin
-        );
-        // A rotation hand-off still lets the app try.
-        assert_eq!(
-            warp_engine_choice("auto", true, false, false, true, true, false),
-            Client
-        );
-        // Explicit choices are never silently swapped.
-        assert_eq!(
-            warp_engine_choice("client", false, true, true, true, false, false),
-            Client
-        );
-        assert_eq!(
-            warp_engine_choice("builtin", true, false, true, false, true, true),
-            Builtin
-        );
-    }
-
-    #[test]
-    fn a_refused_registration_is_recognised_in_both_error_shapes() {
-        assert!(registration_refused("Cloudflare refused the WARP registration (HTTP 429)."));
-        assert!(registration_refused("Error: API returned rate limit response"));
-        assert!(registration_refused("too many requests"));
-        assert!(registration_refused("Failed to communicate with the WARP API."));
-        assert!(!registration_refused("Cloudflare refused the WARP registration (HTTP 500)."));
-        assert!(!registration_refused("Unable to reach the Cloudflare API."));
-        assert!(!registration_refused(""));
-    }
 
     #[test]
     fn registration_blocked_message_reports_rounded_minutes() {
@@ -1463,22 +949,6 @@ mod tests {
     }
 
     #[test]
-    fn only_free_registrations_are_deleted() {
-        assert!(registration_is_free("Account type: Free\nDevice ID: x"));
-        assert!(!registration_is_free("Account type: Unlimited\nDevice ID: x"));
-        assert!(!registration_is_free("Account type: Team\nOrganization: acme"));
-        assert!(!registration_is_free(""));
-    }
-
-    #[test]
-    fn the_app_mode_maps_back_to_a_cli_argument() {
-        assert_eq!(client_mode_arg("(user set)\tMode: Warp"), Some("warp"));
-        assert_eq!(client_mode_arg("Mode: WarpWithDnsOverHttps"), Some("warp+doh"));
-        assert_eq!(client_mode_arg("Mode: WarpProxy on port 40000"), None);
-        assert_eq!(client_mode_arg("nothing here"), None);
-    }
-
-    #[test]
     fn log_lines_lose_debug_and_timestamp() {
         assert_eq!(
             clean_log_line("DEBUG: 2026/12/04 15:49:53 peer(bmXO…fgyo) - Handshake did not complete after 5 seconds, retrying (try 2)"),
@@ -1500,8 +970,8 @@ mod tests {
     }
 
     #[test]
-    fn wireproxy_conf_sets_safe_mtu_and_keepalive() {
-        let conf = build_wireproxy_conf("172.16.0.2/32, 2606:4700::2/128", "priv", "peer", "162.159.193.1:500", 40001, true);
+    fn warp_conf_sets_safe_mtu_and_keepalive() {
+        let conf = build_warp_conf("172.16.0.2/32, 2606:4700::2/128", "priv", "peer", "162.159.193.1:500", 40001, true);
         assert!(conf.contains("MTU = 1280"));
         assert!(conf.contains("PersistentKeepalive = 15"));
         assert!(conf.contains("Endpoint = 162.159.193.1:500"));
@@ -1527,7 +997,7 @@ mod tests {
 
     #[test]
     fn hardening_off_keeps_previous_endpoints_and_no_mtu() {
-        let conf = build_wireproxy_conf("172.16.0.2/32", "priv", "peer", "162.159.192.1:500", 40001, false);
+        let conf = build_warp_conf("172.16.0.2/32", "priv", "peer", "162.159.192.1:500", 40001, false);
         assert!(!conf.contains("MTU"));
         assert!(!conf.contains("PersistentKeepalive"));
         assert_eq!(endpoint_candidates("", false).len(), 4);

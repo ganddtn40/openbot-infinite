@@ -1,26 +1,13 @@
-﻿import type {
-  InfiniteEngineOptions,
-  InfiniteOptionsPatch,
-  InfiniteStatus,
-  InfiniteWarpEngine,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+﻿import type { InfiniteEngineOptions, InfiniteOptionsPatch, InfiniteStatus } from "@openbot/contracts/ipc";
 import { Button, Input, Switch, Textarea } from "@openbot/ui";
 import { useText } from "@openbot/ui/text";
-import { createSignal, createStore, For, Show } from "solid-js";
+import { createSignal, createStore, Show } from "solid-js";
 import { actionToast } from "../../action-toast";
 import type { InfiniteApi } from "./infinite-port";
 
-const WARP_ENGINES: readonly InfiniteWarpEngine[] = ["auto", "builtin", "client"];
 const ATTEMPTS_MIN = 15;
 const ATTEMPTS_MAX = 50;
 const ATTEMPTS_DEFAULT = 15;
-
-const WARP_ENGINE_KEYS = {
-  auto: "infinite.warpEngine.auto",
-  builtin: "infinite.warpEngine.builtin",
-  client: "infinite.warpEngine.client",
-} as const satisfies Record<InfiniteWarpEngine, AppTextKey>;
 
 interface SettingsDraft {
   auto: boolean;
@@ -31,7 +18,6 @@ interface SettingsDraft {
   rotateUrl: string;
   vpnLocations: string;
   socks: string;
-  warpEngine: InfiniteWarpEngine;
   warpStable: boolean;
   failClosed: boolean;
   chainProxiesViaWarp: boolean;
@@ -58,7 +44,6 @@ function draftFrom(options: InfiniteEngineOptions | undefined): SettingsDraft {
     rotateUrl: options?.rotateUrl ?? "",
     vpnLocations: options?.vpnLocations ?? "",
     socks: options?.socks ?? "",
-    warpEngine: options?.warpEngine ?? "auto",
     warpStable: options?.warpStable ?? false,
     failClosed: options?.failClosed ?? false,
     chainProxiesViaWarp: options?.chainProxiesViaWarp ?? false,
@@ -78,8 +63,6 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
   const [draft, setDraft] = createStore<SettingsDraft>(draftFrom(props.snapshot?.options));
   const [busy, setBusy] = createSignal<string | null>(null);
   const isDisabled = () => busy() !== null;
-  const engineVariant = (engine: InfiniteWarpEngine) => (draft.warpEngine === engine ? "default" : "ghost");
-  const isEngine = (engine: InfiniteWarpEngine) => draft.warpEngine === engine;
 
   function applyOptions(options: InfiniteEngineOptions): void {
     const next = draftFrom(options);
@@ -92,7 +75,6 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
       state.rotateUrl = next.rotateUrl;
       state.vpnLocations = next.vpnLocations;
       state.socks = next.socks;
-      state.warpEngine = next.warpEngine;
       state.warpStable = next.warpStable;
       state.failClosed = next.failClosed;
       state.chainProxiesViaWarp = next.chainProxiesViaWarp;
@@ -131,29 +113,6 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
     }
   }
 
-  async function persistWarpEngine(engine: InfiniteWarpEngine): Promise<void> {
-    if (busy() || !props.snapshot || draft.warpEngine === engine) return;
-    const previous = props.snapshot.options.warpEngine;
-    setDraft((state) => {
-      state.warpEngine = engine;
-    });
-    setBusy("warpEngine");
-    try {
-      const next = await props.api.setOptions({ warpEngine: engine });
-      setDraft((state) => {
-        state.warpEngine = next.warpEngine;
-      });
-      props.onChanged();
-    } catch (caught) {
-      setDraft((state) => {
-        state.warpEngine = previous;
-      });
-      actionToast.error(errorMessage(caught, t("infinite.actionFailed")));
-    } finally {
-      setBusy(null);
-    }
-  }
-
   async function save(): Promise<void> {
     if (busy() || !props.snapshot) return;
     const attempts = draft.rotateForever ? props.snapshot.options.attempts : Number.parseInt(draft.attempts, 10);
@@ -171,7 +130,6 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
         rotateUrl: draft.rotateUrl.trim(),
         vpnLocations: draft.vpnLocations,
         socks: draft.socks,
-        warpEngine: draft.warpEngine,
         warpStable: draft.warpStable,
         failClosed: draft.failClosed,
         chainProxiesViaWarp: draft.chainProxiesViaWarp,
@@ -331,25 +289,6 @@ export function InfiniteSettingsSection(props: InfiniteSettingsSectionProps) {
               }
             />
           </label>
-          <div class="infinite-field">
-            <span class="infinite-field-label">{t("infinite.option.warpEngine")}</span>
-            <div class="infinite-chips">
-              <For each={WARP_ENGINES}>
-                {(engine) => (
-                  <Button
-                    type="button"
-                    size="xs"
-                    variant={engineVariant(engine)}
-                    aria-pressed={isEngine(engine) ? "true" : "false"}
-                    disabled={isDisabled()}
-                    onClick={() => void persistWarpEngine(engine)}
-                  >
-                    {t(WARP_ENGINE_KEYS[engine])}
-                  </Button>
-                )}
-              </For>
-            </div>
-          </div>
           <div class="infinite-field-row">
             <span>{t("infinite.option.warpStable")}</span>
             <Switch

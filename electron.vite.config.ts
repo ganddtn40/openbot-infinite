@@ -26,6 +26,7 @@ const bundledLicenses = thirdPartyLicenses(resolve("."));
 const devWatch = { exclude: ["**/node_modules/**"] };
 
 const benchBuild = process.env.OPENBOT_BENCH_BUILD === "1";
+const productionMinify = benchBuild ? false : ("oxc" as const);
 const perfProbesDefine = { __OPENBOT_PERF_PROBES__: JSON.stringify(benchBuild) };
 
 const SIGNALS_CHUNK = "signals";
@@ -52,6 +53,7 @@ export default defineConfig({
     ],
     build: {
       watch: devWatch,
+      minify: productionMinify,
       rollupOptions: {
         external: ["jimp", "sharp", "audio-decode", "link-preview-js", "x11"],
         input: {
@@ -76,6 +78,7 @@ export default defineConfig({
     plugins: [externalizeDepsPlugin({ exclude: ["@openbot/contracts"] }), bundledLicenses()],
     build: {
       watch: devWatch,
+      minify: productionMinify,
       rollupOptions: {
         input: {
           index: resolve("src/preload/index.ts"),
@@ -128,7 +131,7 @@ export default defineConfig({
         },
         ...(benchBuild ? { output: benchRendererOutput } : {}),
       },
-      ...(benchBuild ? { minify: false } : {}),
+      minify: productionMinify,
     },
   },
 });

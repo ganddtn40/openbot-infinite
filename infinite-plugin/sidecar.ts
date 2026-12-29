@@ -50,7 +50,6 @@ export type EngineOptions = {
   rotateUrl: string
   vpnLocations: string
   socks: string
-  warpEngine: string
   burned: number
   autoRoute: boolean
   warpStable: boolean
@@ -70,10 +69,9 @@ export type Status = {
   rotating: boolean
   recovering: boolean
   warp: boolean
-  warp_direct: boolean
   tor: boolean
   routes?: {
-    wireproxy?: boolean
+    warp?: boolean
     tor?: boolean
     psiphon?: boolean
     lantern?: boolean

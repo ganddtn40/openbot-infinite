@@ -416,7 +416,6 @@ async fn handle(
     if req.method == "POST" && req.path == "/stop" {
         respond(&mut sock, 200, &json!({ "ok": true, "message": "stopping" })).await?;
         let _ = infinite_core::engine::shutdown_children();
-        infinite_core::engine::restore_warp_client_mode().await;
         let _ = infinite_core::engine::cut_to_none().await;
         tokio::time::sleep(Duration::from_millis(50)).await;
         std::process::exit(0);

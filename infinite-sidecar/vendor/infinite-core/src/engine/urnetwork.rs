@@ -289,14 +289,14 @@ async fn connect_urnetwork(reuse: bool) -> Value {
         let mut cleared = load_saved();
         cleared.urn_proxy.clear();
         cleared.urn_client.clear();
-        save_saved(&cleared);
+        let _ = save_saved(&cleared);
         return json!({ "ok": false, "message": "URnetwork proxy did not answer." });
     };
 
     let mut next = load_saved();
     next.urn_proxy = proxy;
     next.urn_client = client_id;
-    save_saved(&next);
+    let _ = save_saved(&next);
     json!({ "ok": true, "ip": ip, "message": "URnetwork connected" })
 }
 

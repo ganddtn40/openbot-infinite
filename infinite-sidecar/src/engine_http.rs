@@ -2,7 +2,7 @@
 
 use infinite_core::engine as eng;
 use infinite_core::providers;
-use infinite_core::{agents_md, host, vpn_clients, warp_direct};
+use infinite_core::{agents_md, host, vpn_clients};
 use serde_json::{json, Value};
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -558,10 +558,6 @@ async fn status(state: &State) -> Value {
         .and_then(|v| v.as_str().map(ToOwned::to_owned))
         .unwrap_or_default();
     let proxy = eng::upstream_url();
-    let warp_direct_ready = warp_direct::available()
-        .ok()
-        .and_then(|v| v.as_bool())
-        .unwrap_or(false);
     let last = state.last.lock().ok().and_then(|g| g.clone());
     let message = status_message(last.as_ref(), &eng::status_note());
     let blocked = eng::auto_blocked();
@@ -582,11 +578,10 @@ async fn status(state: &State) -> Value {
         "rotating": rotating,
         "recovering": recovering,
         "burned": burned,
-        "warp": eng::warp_client_installed(),
-        "warp_direct": warp_direct_ready,
+        "warp": true,
         "tor": eng::get_mode().ok().and_then(|v| v.as_str().map(|s| s == "TOR")).unwrap_or(false),
         "routes": {
-            "wireproxy": warp_direct_ready,
+            "warp": true,
             "tor": eng::tor_installed(),
             "psiphon": eng::psiphon_installed(),
             "lantern": eng::lantern_installed(),

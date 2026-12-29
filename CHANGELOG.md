@@ -2,6 +2,28 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.9] - 2026-12-29
+
+### Added
+
+- Infinite engine parity with upstream OpenCode Infinite: built-in WARP tunnel, bundled Tor and
+  Psiphon tunnel core, refreshed status routes, and the scene, look and egress fixes from upstream.
+- Infinite bar and panel polish: route readiness chips, localized route names in status and
+  history, full IP tooltip, and a clearer "Refresh models on save" switch.
+
+### Changed
+
+- Lighter production build: Oxc minification, lazy helper surfaces, lazy game and task panels, a
+  30-second token poll with a 3-second status poll, and lazy browser relay and schedule panels.
+- The Infinite Providers tab clears Refresh models after a successful save.
+
+### Fixed
+
+- A stale "(done)" rotation note no longer appears in the status panel while Infinite is ready.
+- The Gate URL no longer wraps mid-address in the status facts grid.
+- A failed token poll no longer marks the Infinite bar offline when the engine is reachable.
+- Removed stale WireProxy/WARP-engine keys from the translation backlog.
+
 ## [0.0.8] - 2026-12-29
 
 ### Fixed

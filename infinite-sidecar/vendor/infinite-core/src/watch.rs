@@ -138,7 +138,7 @@ pub fn set_limit_recovery_hook(hook: Arc<dyn Fn(&Value) + Send + Sync>) {
 pub fn request_limit_recovery(session_id: &str) -> bool {
     let stop_gen = stop_generation();
     let cancel_at = rotate_cancel_token();
-    if session_id.is_empty() || stop_changed(stop_gen) || is_stopped() {
+    if session_id.is_empty() || stop_changed(stop_gen) || is_stopped() || stop_quiet_active() {
         return false;
     }
     let Some(trigger) = LIMIT_TRIGGER.get() else {
@@ -174,7 +174,12 @@ struct WatchState {
     /// Identifier of the one live delayed-retry timer, so a timer that exits after Stop cannot
     /// clear the marker of a newer timer scheduled by a later explicit action.
     retry_token: u64,
+    /// Suppresses late failure events briefly after an explicit user Stop/Cancel.
+    stopped_until_ms: f64,
 }
+
+/// Quiet window after Stop/Cancel during which late failure events cannot restart auto-resume.
+const STOP_QUIET_MS: f64 = 15_000.0;
 
 /// How long a failed rotation waits before it is tried again for chats still waiting.
 const LIMIT_RETRY_MS: u64 = 180_000;
@@ -206,6 +211,7 @@ fn wst() -> &'static Mutex<WatchState> {
             retry_scheduled: false,
             attempt_base: 0,
             retry_token: 0,
+            stopped_until_ms: 0.0,
         })
     })
 }
@@ -233,6 +239,25 @@ fn reset_watch_fields(g: &mut WatchState) {
 /// shared Stop path in `engine::reset_for_stop`; the bumped cancel token and stop generation make
 /// any in-flight `retry_later` / limit-swap / trigger task abort on its next check so resetting
 /// `retry_scheduled` cannot let a stale timer slip through.
+fn stop_quiet_active() -> bool {
+    now_ms() < wst_lock().stopped_until_ms
+}
+
+/// Clears all queued auto-resume sessions, retry timers/counters, and suppresses late failure
+/// events briefly after an explicit user Stop/Cancel. Returns the number of drained sessions.
+pub fn clear_after_stop() -> usize {
+    let drained = pending_take_all().len();
+    reset_watch_fields(&mut wst_lock());
+    wst_lock().stopped_until_ms = now_ms() + STOP_QUIET_MS;
+    limit_retry_sessions()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .clear();
+    LIMIT_SWAP_TOKEN.store(0, Ordering::Release);
+    active_changed().notify_waiters();
+    drained
+}
+
 pub fn reset_watch_state() {
     reset_watch_fields(&mut wst_lock());
     limit_retry_sessions()
@@ -787,6 +812,7 @@ pub fn start_background_watch(
                                 let stop_gen = stop_generation();
                                 let cancel_at = rotate_cancel_token();
                                 if !stop_changed(stop_gen)
+                                    && !stop_quiet_active()
                                     && mark_limit_waiting_session_gated(&sid, stop_gen)
                                 {
                                     // The host does not emit `session.retry.scheduled` for a free-limit
@@ -826,6 +852,7 @@ pub fn start_background_watch(
                                         && !locked
                                         && !cooling
                                         && !warp_blocked
+                                        && !stop_quiet_active()
                                         && now - g.swapped_at >= 3_000.0
                                         && LIMIT_SWAP_TOKEN
                                             .compare_exchange(0, swap_token, Ordering::AcqRel, Ordering::Acquire)
@@ -1629,13 +1656,16 @@ async fn trigger_rotate_async(
     if mode != "WARP" && mode != "PROXY" {
         restart_sidecar();
     }
-    for sid in pending_take_all() {
+    let pending = pending_take_all();
+    let mut need_retry_ms: Option<u64> = None;
+    for (idx, sid) in pending.iter().enumerate() {
         if stop_changed(stop_gen) {
             break;
         }
         // A restarted sidecar publishes a new address and password a moment later, and a chat that
-        // never woke must stay queued: nothing else triggers another rotation for it.
+        // never woke must stay queued and scheduled for retry: nothing else triggers another wakeup.
         let mut woke = false;
+        let mut hit_compact_limit = false;
         for _ in 0..3 {
             if stop_changed(stop_gen) {
                 break;
@@ -1647,24 +1677,8 @@ async fn trigger_rotate_async(
                 woke = true;
                 break;
             }
-            // The resume stopped because compaction failed on the free limit: the IP was burned
-            // by that compaction attempt, so keep the chat queued and rotate again shortly instead
-            // of dropping it as if resume had simply failed.
-            if super::engine::take_compact_limit_failure(&sid) {
-                if !stop_changed(stop_gen) {
-                    let _ = pending_insert_for(&sid, stop_gen);
-                    let _ = mark_limit_waiting_session_gated(&sid, stop_gen);
-                    spawn_retry_later(
-                        Arc::clone(&sidecar_url),
-                        Arc::clone(&restart_sidecar),
-                        Arc::clone(&on_update),
-                        Arc::clone(&_command_cli),
-                        rotate_cancel_token(),
-                        stop_gen,
-                        1_500,
-                    );
-                }
-                woke = true;
+            if super::engine::take_compact_limit_failure(sid) {
+                hit_compact_limit = true;
                 break;
             }
             for _ in 0..8 {
@@ -1674,9 +1688,36 @@ async fn trigger_rotate_async(
                 tokio::time::sleep(Duration::from_millis(250)).await;
             }
         }
-        if !woke && !stop_changed(stop_gen) {
-            let _ = pending_insert_for(&sid, stop_gen);
+        if hit_compact_limit {
+            if !stop_changed(stop_gen) {
+                // Re-queue this session AND every remaining session in this batch, then rotate IP
+                // right away instead of waking the remaining chats onto the same burned IP.
+                for rem_sid in &pending[idx..] {
+                    let _ = pending_insert_for(rem_sid, stop_gen);
+                    let _ = mark_limit_waiting_session_gated(rem_sid, stop_gen);
+                }
+                need_retry_ms = Some(1_500);
+            }
+            break;
         }
+        if !woke && !stop_changed(stop_gen) {
+            let _ = pending_insert_for(sid, stop_gen);
+            need_retry_ms.get_or_insert(10_000);
+        }
+    }
+    if let Some(delay_ms) = need_retry_ms
+        && !stop_changed(stop_gen)
+        && !pending_is_empty()
+    {
+        spawn_retry_later(
+            Arc::clone(&sidecar_url),
+            Arc::clone(&restart_sidecar),
+            Arc::clone(&on_update),
+            Arc::clone(&_command_cli),
+            rotate_cancel_token(),
+            stop_gen,
+            delay_ms,
+        );
     }
 }
 
@@ -1842,6 +1883,7 @@ mod tests {
             retry_scheduled: true,
             attempt_base: 5,
             retry_token: 11,
+            stopped_until_ms: 0.0,
         };
         super::reset_watch_fields(&mut g);
         assert_eq!(g.last, 0.0);
@@ -1867,6 +1909,7 @@ mod tests {
             retry_scheduled: true,
             attempt_base: 0,
             retry_token: 7,
+            stopped_until_ms: 0.0,
         };
         super::clear_retry_scheduled(&mut g, 6);
         assert!(g.retry_scheduled);

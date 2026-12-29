@@ -29,6 +29,63 @@ pub(super) fn on_path(name: &str) -> String {
     name.to_string()
 }
 
+/// Image name (lower case) of the process with this PID, from `tasklist`. Windows only.
+fn process_image(pid: &str) -> Option<String> {
+    let filter = format!("PID eq {pid}");
+    let mut cmd = Command::new("tasklist");
+    cmd.args(["/FI", filter.as_str(), "/FO", "CSV", "/NH"]);
+    #[cfg(target_os = "windows")]
+    cmd.creation_flags(0x0800_0000);
+    let out = cmd.output().ok()?;
+    let text = String::from_utf8_lossy(&out.stdout).into_owned();
+    let first = text.lines().next()?.trim().trim_start_matches('"').to_string();
+    let name = first.split('"').next()?.to_ascii_lowercase();
+    if name.is_empty() { None } else { Some(name) }
+}
+
+/// Frees `port` by killing the process listening on it, but only when its image name contains one
+/// of `names` (`tor.exe`, `psiphon`, `lantern-radiance`). Whatever else holds the port is somebody
+/// else's program and is left alone; the caller then fails to bind and says so instead of killing it.
+pub(crate) fn kill_lingering(port: u16, names: &[&str]) {
+    if cfg!(target_os = "windows") {
+        let mut cmd = Command::new("netstat");
+        cmd.args(["-ano", "-p", "tcp"]);
+        #[cfg(target_os = "windows")]
+        cmd.creation_flags(0x0800_0000);
+        if let Ok(out) = cmd.output() {
+            let needle = format!("127.0.0.1:{port}");
+            for line in String::from_utf8_lossy(&out.stdout).lines() {
+                if line.contains(&needle)
+                    && line.contains("LISTENING")
+                    && let Some(pid) = line.split_whitespace().last()
+                    && pid != "0"
+                    && process_image(pid).is_some_and(|image| names.iter().any(|n| image.contains(*n)))
+                {
+                    let mut k = Command::new("taskkill");
+                    k.args(["/PID", pid, "/F", "/T"]);
+                    #[cfg(target_os = "windows")]
+                    k.creation_flags(0x0800_0000);
+                    let _ = k.output();
+                }
+            }
+        }
+    } else if let Ok(out) = Command::new("lsof")
+        .args(["-ti", &format!("tcp:{port}"), "-sTCP:LISTEN"])
+        .output()
+    {
+        for pid in String::from_utf8_lossy(&out.stdout).split_whitespace() {
+            let image = Command::new("ps")
+                .args(["-p", pid, "-o", "comm="])
+                .output()
+                .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_ascii_lowercase())
+                .unwrap_or_default();
+            if !image.is_empty() && names.iter().any(|n| image.contains(*n)) {
+                let _ = Command::new("kill").args(["-9", pid]).output();
+            }
+        }
+    }
+}
+
 pub(super) fn run_clean(file: &str, args: &[&str], timeout_ms: u64) -> (bool, String) {
     let mut cmd = Command::new(file);
     cmd.args(args)

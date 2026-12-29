@@ -1,7 +1,8 @@
 #![forbid(unsafe_code)]
 
-use super::net::{drop_tunnels, on_path, parse_trace_field, run_clean_async, spawn_socks_bridge};
-use super::warp::kill_lingering;
+use super::net::{
+    drop_tunnels, kill_lingering, on_path, parse_trace_field, run_clean_async, spawn_socks_bridge,
+};
 use super::{
     LISTS, SOCKS_HTTP, TOR_CONTROL, TOR_HTTP, TOR_SOCKS, TRACE, fetch_list, format_socks,
     is_burned, load_saved, now_ms, parse_socks, pinned, proxy_key, save_saved, st, state_dir,
@@ -506,7 +507,7 @@ fn unburn_list(list: &[String]) {
     if s.burned.is_empty() {
         s.burned_at = 0.0;
     }
-    save_saved(&s);
+    let _ = save_saved(&s);
 }
 
 pub(super) async fn refill_pool() {
@@ -653,7 +654,7 @@ pub(super) async fn pick_proxy() -> Value {
         }
         let mut cur = load_saved();
         cur.proxy = Some(p.clone());
-        save_saved(&cur);
+        let _ = save_saved(&cur);
         refill_pool_if_proxy();
         let msg = if own.is_empty() {
             format!("Proxy {p}")
@@ -729,7 +730,7 @@ pub(super) async fn rotate_socks() -> Value {
     for entry in order.into_iter().take(20) {
         let mut cur = load_saved();
         cur.socks_current = Some(format_socks(&entry));
-        save_saved(&cur);
+        let _ = save_saved(&cur);
         let (ok, out) =
             run_clean_async("curl", &["-s", "-m", "8", "-x", &url, super::TRACE], 10_000).await;
         if ok
@@ -737,7 +738,7 @@ pub(super) async fn rotate_socks() -> Value {
             && !is_burned(&ip)
         {
             drop_tunnels(SOCKS_HTTP);
-            save_saved(&cur);
+            let _ = save_saved(&cur);
             return serde_json::json!({
                 "ok": true,
                 "ip": ip,
@@ -749,7 +750,7 @@ pub(super) async fn rotate_socks() -> Value {
     // must not stay selected.
     let mut cur = load_saved();
     cur.socks_current = before;
-    save_saved(&cur);
+    let _ = save_saved(&cur);
     serde_json::json!({ "ok": false, "message": format!("None of the last {checked} SOCKS5 servers answered.") })
 }
 

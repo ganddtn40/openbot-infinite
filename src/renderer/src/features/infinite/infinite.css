@@ -15,10 +15,10 @@
 
 .infinite-bar-row {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: var(--openbot-space-2);
+  gap: var(--openbot-space-1-5) var(--openbot-space-2);
   min-width: 0;
 }
 
@@ -35,12 +35,11 @@
 .infinite-bar-actions {
   display: flex;
   flex: 1 1 auto;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--openbot-space-0-5);
+  gap: var(--openbot-space-1);
   min-width: 0;
-  overflow: hidden;
 }
 
 .infinite-bar-actions > button {
@@ -88,13 +87,13 @@
 }
 
 @container (max-width: 960px) {
-  .infinite-bar-row,
   .infinite-bar-actions {
-    flex-wrap: wrap;
+    justify-content: flex-start;
   }
 
-  .infinite-bar-actions {
-    overflow: visible;
+  .infinite-bar-tokens {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
   }
 
   .infinite-bar-ip {
@@ -155,7 +154,7 @@
   flex-wrap: wrap;
   align-self: flex-start;
   gap: 2px;
-  margin: 0 var(--openbot-space-4);
+  margin: var(--openbot-space-1) var(--openbot-space-4) 0;
   padding: 2px;
   border-radius: var(--openbot-radius-md);
   background: var(--openbot-bg-surface);
@@ -209,7 +208,7 @@
 
 .infinite-facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: var(--openbot-space-1-5);
   margin: 0;
 }
@@ -222,6 +221,10 @@
   padding: var(--openbot-space-1-5) var(--openbot-space-2);
   border-radius: var(--openbot-radius-md);
   background: var(--openbot-bg-surface);
+}
+
+.infinite-fact-wide {
+  grid-column: 1 / -1;
 }
 
 .infinite-fact dt {
@@ -255,10 +258,9 @@
   font-size: var(--openbot-text-xs);
 }
 
-.infinite-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--openbot-space-1);
+.infinite-chip[data-ready="false"] {
+  background: var(--openbot-bg-surface);
+  color: var(--openbot-text-muted);
 }
 
 .infinite-button-row {
@@ -293,10 +295,10 @@
 
 .infinite-history-row {
   display: grid;
-  grid-template-columns: 140px 80px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(104px, max-content) minmax(56px, max-content) minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--openbot-space-2);
-  padding: var(--openbot-space-1) var(--openbot-space-2);
+  padding: var(--openbot-space-1-5) var(--openbot-space-2);
   border-radius: var(--openbot-radius-sm);
   background: var(--openbot-bg-surface);
   font-size: var(--openbot-text-xs);
@@ -362,6 +364,11 @@
 
 .infinite-preset-save {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   gap: var(--openbot-space-2);
+}
+
+.infinite-preset-save .infinite-field {
+  flex: 1 1 180px;
 }

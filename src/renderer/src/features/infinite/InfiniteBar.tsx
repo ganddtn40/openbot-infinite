@@ -14,6 +14,8 @@ import {
 import { infinitePort } from "./infinite-port";
 
 const POLL_MS = 3_000;
+// /tokens reconciles the token store against SQLite, so the always-visible bar does not need it every status tick.
+const TOKENS_POLL_MS = 30_000;
 
 export function InfiniteBar() {
   const api = infinitePort();
@@ -29,15 +31,22 @@ export function InfiniteBar() {
   const [tab, setTab] = createSignal<InfiniteTab>("status");
   let polling = false;
   let disposed = false;
+  let lastTokensAt = 0;
 
-  const refresh = async (): Promise<void> => {
+  const refresh = async (forceTokens = false): Promise<void> => {
     if (polling) return;
     polling = true;
     try {
-      const [nextStatus, nextTokens] = await Promise.all([api.snapshot(), api.tokens()]);
+      const wantTokens = forceTokens || tokens() === null || Date.now() - lastTokensAt >= TOKENS_POLL_MS;
+      const [statusResult, tokensResult] = await Promise.allSettled([
+        api.snapshot(),
+        wantTokens ? api.tokens() : Promise.resolve(null),
+      ]);
+      if (statusResult.status === "rejected") throw statusResult.reason;
       if (disposed) return;
-      setSnapshot(nextStatus);
-      setTokens(nextTokens);
+      setSnapshot(statusResult.value);
+      if (wantTokens) lastTokensAt = Date.now();
+      if (tokensResult.status === "fulfilled" && tokensResult.value) setTokens(tokensResult.value);
       setFailed(false);
       setLoadError(null);
     } catch (caught) {
@@ -56,7 +65,7 @@ export function InfiniteBar() {
     disposed = true;
     clearInterval(timer);
   });
-  void refresh();
+  void refresh(true);
 
   const isReady = () => snapshot() !== null;
   const isBlocked = () => !isReady() || busy() !== null;
@@ -78,6 +87,7 @@ export function InfiniteBar() {
   function openPanel(next: InfiniteTab): void {
     setTab(next);
     setPanelOpen(true);
+    void refresh(true);
   }
 
   const run = async (key: string, action: () => Promise<boolean>): Promise<void> => {
@@ -160,7 +170,9 @@ export function InfiniteBar() {
                 <TriangleAlert aria-hidden="true" />
               </Show>
               <span>{statusLabel()}</span>
-              <span class="infinite-bar-ip">{ipLabel()}</span>
+              <span class="infinite-bar-ip" title={ipLabel()}>
+                {ipLabel()}
+              </span>
             </Button>
             <Button
               type="button"

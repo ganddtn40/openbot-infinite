@@ -8,6 +8,7 @@ import {
   INFINITE_ROUTE_KEYS,
   INFINITE_ROUTES,
   INFINITE_STATUS_KEYS,
+  infiniteModeKey,
   infiniteStatusKind,
   repairInfiniteText,
 } from "./infinite-labels";
@@ -18,10 +19,6 @@ interface InfiniteStatusSectionProps {
   snapshot: InfiniteStatus | null;
   tokens: InfiniteTokens | null;
   onChanged: () => void;
-}
-
-function routeNames(status: InfiniteStatus) {
-  return INFINITE_ROUTES.filter((route) => status.routes[route]);
 }
 
 export function InfiniteStatusSection(props: InfiniteStatusSectionProps) {
@@ -90,6 +87,17 @@ export function InfiniteStatusSection(props: InfiniteStatusSectionProps) {
 
   const recoveryText = (value: number | null) =>
     value === null ? t("infinite.tokens.recoveryNone") : t("infinite.tokens.recoveryMs", { ms: format.number(value) });
+  const modeLabel = (value: string) => {
+    const key = infiniteModeKey(value);
+    return key ? t(key) : value;
+  };
+  const visibleMessage = (status: InfiniteStatus) => {
+    const message = status.message.trim();
+    if (!message) return "";
+    // Persisted "(done)" notes from older rotations stay in the status slot after a restart.
+    if (infiniteStatusKind(status, false) === "ready" && message.endsWith("(done)")) return "";
+    return repairInfiniteText(message);
+  };
 
   return (
     <div class="infinite-section">
@@ -97,8 +105,8 @@ export function InfiniteStatusSection(props: InfiniteStatusSectionProps) {
         {(status) => (
           <>
             <h3 class="infinite-heading">{t("infinite.status.heading")}</h3>
-            <Show when={status().message.trim().length > 0}>
-              <p class="infinite-message">{repairInfiniteText(status().message)}</p>
+            <Show when={visibleMessage(status()).length > 0}>
+              <p class="infinite-message">{visibleMessage(status())}</p>
             </Show>
             <dl class="infinite-facts">
               <div class="infinite-fact">
@@ -111,7 +119,7 @@ export function InfiniteStatusSection(props: InfiniteStatusSectionProps) {
               </div>
               <div class="infinite-fact">
                 <dt>{t("infinite.route.label")}</dt>
-                <dd>{status().active || t("infinite.route.none")}</dd>
+                <dd>{status().active ? modeLabel(status().active) : t("infinite.route.none")}</dd>
               </div>
               <div class="infinite-fact">
                 <dt>{t("infinite.proxy.label")}</dt>
@@ -121,21 +129,20 @@ export function InfiniteStatusSection(props: InfiniteStatusSectionProps) {
                 <dt>{t("infinite.burned.label")}</dt>
                 <dd>{format.number(status().burned)}</dd>
               </div>
-              <div class="infinite-fact">
+              <div class="infinite-fact infinite-fact-wide">
                 <dt>{t("infinite.gate.label")}</dt>
                 <dd class="infinite-mono">{status().gate}</dd>
               </div>
             </dl>
             <div class="infinite-routes">
               <span class="infinite-routes-label">{t("infinite.routes.label")}</span>
-              <Show
-                when={routeNames(status()).length > 0}
-                fallback={<span class="infinite-muted">{t("infinite.routes.none")}</span>}
-              >
-                <For each={routeNames(status())}>
-                  {(route) => <span class="infinite-chip">{t(INFINITE_ROUTE_KEYS[route])}</span>}
-                </For>
-              </Show>
+              <For each={INFINITE_ROUTES}>
+                {(route) => (
+                  <span class="infinite-chip" data-ready={status().routes[route] ? "true" : "false"}>
+                    {t(INFINITE_ROUTE_KEYS[route])}
+                  </span>
+                )}
+              </For>
             </div>
             <div class="infinite-button-row">
               <Button
@@ -278,7 +285,7 @@ export function InfiniteStatusSection(props: InfiniteStatusSectionProps) {
                   <span class="infinite-history-time">
                     {format.date(item.at, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                   </span>
-                  <span class="infinite-history-mode">{item.mode}</span>
+                  <span class="infinite-history-mode">{modeLabel(item.mode)}</span>
                   <span class="infinite-history-ip">{item.ip ?? ""}</span>
                   <span class="infinite-history-status">
                     {item.ok ? t("infinite.history.ok") : t("infinite.history.failed")}

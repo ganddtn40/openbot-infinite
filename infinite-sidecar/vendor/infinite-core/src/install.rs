@@ -19,12 +19,6 @@ struct ToolSpec {
 
 fn spec_for(tool: &str) -> Result<ToolSpec, String> {
     match tool {
-        "WARP" => Ok(ToolSpec {
-            exe: r"C:\Program Files\Cloudflare\Cloudflare WARP\warp-cli.exe",
-            service: "CloudflareWARP",
-            file: "warp.msi",
-            publisher: "Cloudflare, Inc.",
-        }),
         "WIREGUARD" => Ok(ToolSpec {
             exe: r"C:\Program Files\WireGuard\wireguard.exe",
             service: "",
@@ -124,7 +118,6 @@ async fn wireguard_url() -> Result<String, String> {
 
 async fn tool_url(tool: &str) -> Result<String, String> {
     match tool {
-        "WARP" => Ok("https://downloads.cloudflareclient.com/v1/download/windows/ga".to_string()),
         "WIREGUARD" => wireguard_url().await,
         _ => Err(format!("TypeError: unknown tool {tool}")),
     }
@@ -132,7 +125,7 @@ async fn tool_url(tool: &str) -> Result<String, String> {
 
 /// The common name as a whole attribute, quoted or not. A plain `contains` accepted any subject
 /// whose CN merely started with the company name, so a certificate issued for a different entity
-/// called `Cloudflare, Inc …` passed the check.
+/// called `WireGuard LLC …` passed the check.
 fn has_cn(subject: &str, name: &str) -> bool {
     for needle in [format!("CN={name}"), format!("CN=\"{name}\"")] {
         let mut from = 0;
@@ -156,7 +149,6 @@ fn has_cn(subject: &str, name: &str) -> bool {
 
 fn check_signer(tool: &str, subject: &str) -> bool {
     match tool {
-        "WARP" => has_cn(subject, "Cloudflare, Inc"),
         "WIREGUARD" => has_cn(subject, "WireGuard LLC"),
         _ => false,
     }
@@ -267,11 +259,7 @@ pub async fn install(
     let status = parts.next().unwrap_or("");
     let subject = parts.next().unwrap_or("");
     if !sig_ok || status != "Valid" || !check_signer(&tool, subject) {
-        let who = if tool == "WARP" {
-            "Cloudflare"
-        } else {
-            "WireGuard LLC"
-        };
+        let who = "WireGuard LLC";
         return Ok(serde_json::json!({
             "ok": false,
             "message": format!("The downloaded file is not signed by {who}; nothing was installed.")
@@ -317,20 +305,17 @@ mod tests {
 
     #[test]
     fn signer_must_be_the_whole_common_name() {
-        assert!(check_signer("WARP", r#"CN="Cloudflare, Inc", O="Cloudflare, Inc.", C=US"#));
-        assert!(check_signer("WARP", "CN=Cloudflare, Inc, O=Cloudflare, C=US"));
         assert!(check_signer("WIREGUARD", "CN=WireGuard LLC, O=WireGuard LLC, C=US"));
         // Right prefix, different entity.
-        assert!(!check_signer("WARP", "CN=Cloudflare, Inc Malware"));
-        assert!(!check_signer("WARP", "CN=Cloudflare, Income"));
         assert!(!check_signer("WIREGUARD", "CN=WireGuard LLCX"));
-        assert!(!check_signer("WARP", "CN=Someone Else"));
+        assert!(!check_signer("WIREGUARD", "CN=Someone Else"));
     }
 
     #[test]
     fn refuses_unconfirmed_install() {
         let res =
-            futures::executor::block_on(install("WARP".into(), serde_json::json!(false))).unwrap();
+            futures::executor::block_on(install("WIREGUARD".into(), serde_json::json!(false)))
+                .unwrap();
         assert_eq!(res["ok"], false);
     }
 }

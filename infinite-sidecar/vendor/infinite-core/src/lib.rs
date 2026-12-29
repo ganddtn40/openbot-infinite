@@ -14,7 +14,7 @@ pub mod js_shim;
 pub mod providers;
 pub mod secret_vault;
 pub mod vpn_clients;
-pub mod warp_direct;
+pub mod warp_tunnel;
 pub mod watch;
 pub mod wireguard_conf;
 

@@ -1,5 +1,36 @@
 [
   {
+    "version": "0.0.9",
+    "date": "2026-12-29",
+    "notices": [
+      "Openbot Infinite 0.0.9 aligns the built-in Infinite engine with OpenCode Infinite, polishes the Infinite bar and panel, and makes the app lighter and faster."
+    ],
+    "groups": [
+      {
+        "type": "added",
+        "items": [
+          "Infinite engine parity with upstream OpenCode Infinite: built-in WARP tunnel, bundled Tor and Psiphon tunnel core, refreshed status routes, and the latest engine fixes.",
+          "Infinite panel route readiness chips, localized route names in status and history, a full IP tooltip on the Infinite bar, and a clearer \"Refresh models on save\" switch."
+        ]
+      },
+      {
+        "type": "changed",
+        "items": [
+          "Lighter production build: Oxc minification, lazy helper surfaces, lazy game and task panels, lazy browser relay and schedule panels, and a faster token poll that leaves status polling at 3 seconds.",
+          "The Infinite Providers tab resets Refresh models after a successful save."
+        ]
+      },
+      {
+        "type": "fixed",
+        "items": [
+          "A stale \"(done)\" rotation note no longer appears in the status panel while Infinite is ready.",
+          "The Gate URL no longer wraps mid-address in the status facts grid.",
+          "A failed token poll no longer marks the Infinite bar offline when the engine is reachable."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.8",
     "date": "2026-12-29",
     "notices": ["This update delivers the 0.0.7 fixes to existing 0.0.7 installs through the in-app updater."],
