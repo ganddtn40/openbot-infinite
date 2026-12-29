@@ -102,6 +102,14 @@ The output is in `dist/`.
 Openbot Infinite keeps workspace data on your computer. See [PRIVACY.md](PRIVACY.md) for what is stored
 and what can leave the computer.
 
+## Community
+
+- **Questions, ideas and announcements**: [Discussions](https://github.com/ganddtn40/openbot-infinite/discussions)
+- **Bug reports and feature requests**: [Issues](https://github.com/ganddtn40/openbot-infinite/issues/new/choose)
+- **Contributing**: [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Security issues**: report privately through [SECURITY.md](SECURITY.md) — never in a public issue
+- **Code of Conduct**: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+
 ## Credits
 
 - **Creator**: Lune

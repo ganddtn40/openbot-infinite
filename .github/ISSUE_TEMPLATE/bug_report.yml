@@ -1,0 +1,86 @@
+name: Bug report
+description: Report reproducible incorrect behavior in Openbot Infinite.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Openbot Infinite.
+        Do not include API keys, tokens, personal profile data or private conversations.
+        Report security vulnerabilities privately via https://github.com/ganddtn40/openbot-infinite/security/advisories/new.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps in order.
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Openbot Infinite version
+      placeholder: "0.0.11"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation type
+      options:
+        - Installer (Setup.exe)
+        - Portable ZIP
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2 x64"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Infinite bar or panel
+        - Infinite engine / tunnel / IP rotation
+        - Auto JB
+        - Chat / agents / channels
+        - Providers / models
+        - Marketplace
+        - Embedded browser / Computer Use
+        - Settings / UI
+        - Installer / update
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Redact secrets and personal data before posting. Logs may be in %APPDATA%\\Openbot Infinite\\logs.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and Discussions for this problem.
+          required: true
+        - label: I removed secrets, tokens and personal data from this report.
+          required: true
+        - label: This is not a security vulnerability (those go through private vulnerability reporting).
+          required: true
