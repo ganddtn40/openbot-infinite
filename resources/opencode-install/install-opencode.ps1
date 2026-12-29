@@ -8,12 +8,12 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$Version = '2.4.5'
+$Version = '2.6.7'
 $Target = 'win32-x64'
 $ExecutableName = 'opencode.exe'
-$ArchiveUrl = 'https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-2.4.5.tgz'
-$ArchiveSha256 = 'ff0db34450e5f956b02398b6715d7a5ee64ec7a82fa5b8e0242426d9df7fd026'
-$BinarySha256 = '860f7170dc786f96d56538b6983da4fd1c5b52bece8e2ecc302a5fd94760d3c6'
+$ArchiveUrl = 'https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-2.6.7.tgz'
+$ArchiveSha256 = 'fa41f9ba7a8499cf438d10b076385dc5bbfb844d85cc0f32c9332f2af3a8616e'
+$BinarySha256 = '0cdf1fac4df2697fee155a193063796b4c5fa95ab52afa68599c948c88f3482e'
 $LicenseUrl = 'https://registry.npmjs.org/opencode-ai/-/opencode-ai-1.19.6.tgz'
 $LicenseSha256 = '625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b'
 

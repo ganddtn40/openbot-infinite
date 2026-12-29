@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.0.15",
+    "date": "2026-12-30",
+    "notices": [
+      "Openbot Infinite 0.0.15 pins the OpenCode runtime to 2.6.7 so OpenCode Infinite works reliably, and automatically replaces existing 2.7.0 installs."
+    ],
+    "groups": [
+      {
+        "type": "fixed",
+        "items": [
+          "OpenCode is pinned to 2.6.7 instead of updating to npm latest; existing 2.7.0 copies are automatically replaced with 2.6.7 and cleaned up."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.14",
     "date": "2026-12-29",
     "notices": [

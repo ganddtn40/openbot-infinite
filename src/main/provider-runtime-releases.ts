@@ -8,7 +8,6 @@ import {
   cursorPackageUrl,
   kimiAssetName,
   kimiTag,
-  OPENCODE_CLI_PACKAGE,
   providerRuntimeDescriptor,
   type RuntimeSpec,
   type RuntimeTarget,
@@ -257,26 +256,10 @@ const LATEST_RELEASES: Record<
     );
     return { ...pinned, ...artifact, version: cliVersion, packageVersion: sdkVersion, source: "latest" };
   }),
-  opencode: Effect.fn("ProviderRelease.opencode")(function* ({
-    target,
-    lock,
-    fetch,
-  }: LatestReleaseContext): Effect.fn.Return<RuntimeSpec, ProviderRuntimeFailure> {
-    const pinned = providerRuntimeDescriptor("opencode").spec(target, lock);
-    const umbrella = yield* fetchJsonEffect(fetch, `${lock.opencode.registry}/${OPENCODE_CLI_PACKAGE}/latest`);
-    const version = isString(umbrella.version) && VERSION.test(umbrella.version) ? umbrella.version : null;
-    if (!version)
-      return yield* new ProviderRuntimeFailure({
-        cause: new Error(sourceText("error.provider.releaseNoDownload", { name: OPENCODE_CLI_PACKAGE })),
-      });
-    const artifact = yield* npmArtifactEffect(
-      fetch,
-      lock.opencode.registry,
-      lock.opencode.artifacts[target].package,
-      version,
-    );
-    return { ...pinned, ...artifact, version: artifact.packageVersion, source: "latest" };
-  }),
+  opencode: Effect.fn("ProviderRelease.opencode")(({ target, lock }: LatestReleaseContext) =>
+    // Pinned to the lock: OpenCode 2.7.0 breaks the bundled Infinite plugin, so never track npm latest.
+    Effect.succeed(providerRuntimeDescriptor("opencode").spec(target, lock)),
+  ),
   grok: Effect.fn("ProviderRelease.grok")(function* ({
     target,
     lock,

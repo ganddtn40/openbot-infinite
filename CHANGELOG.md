@@ -2,6 +2,14 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.15] - 2026-12-30
+
+### Fixed
+
+- Openbot Infinite now pins the managed OpenCode runtime to 2.6.7 instead of tracking npm latest.
+  Existing installations on OpenCode 2.7.0 are automatically replaced with 2.6.7, and the stale
+  2.7.0 copy is removed, so OpenCode Infinite keeps working with the bundled plugin.
+
 ## [0.0.14] - 2026-12-29
 
 ### Fixed

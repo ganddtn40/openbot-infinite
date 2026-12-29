@@ -92,6 +92,10 @@ type LockManagedProviderId = "antigravity";
 function isLockManagedProvider(runtime: ManagedRuntimeId): runtime is LockManagedProviderId {
   return runtime === "antigravity";
 }
+// OpenCode must stay on the lock version: 2.7.0 breaks the bundled Infinite plugin.
+function pinsExactVersion(runtime: ManagedRuntimeId): boolean {
+  return runtime === "opencode";
+}
 const FREE_SPACE_HEADROOM = 100_000_000;
 const DISK_FULL_OUTPUT = /no space left on device|not enough space on the disk/iu;
 const STORAGE_LIMIT_OUTPUT = /dis[ck] quota exceeded/iu;
@@ -558,7 +562,9 @@ export class ProviderRuntimeManager extends EventEmitter<ProviderRuntimeManagerE
       this.#declined.get(provider) !== offered &&
       (phase === "ready" || phase === "not-downloaded") &&
       version !== null &&
-      (olderVersion(version, offered) || (version !== offered && this.#isBlocked(provider, version))) &&
+      (olderVersion(version, offered) ||
+        (pinsExactVersion(provider) && version !== offered) ||
+        (version !== offered && this.#isBlocked(provider, version))) &&
       !this.#systemVersions.has(provider) &&
       !configuredCliPath(provider) &&
       this.#isProviderOn(provider)
@@ -613,7 +619,7 @@ export class ProviderRuntimeManager extends EventEmitter<ProviderRuntimeManagerE
 
   #targetSpec(runtime: ManagedRuntimeId, target: RuntimeTarget): RuntimeSpec {
     const pinned = this.#pinnedSpec(runtime, target);
-    if (isManagedToolRuntime(runtime)) return pinned;
+    if (isManagedToolRuntime(runtime) || pinsExactVersion(runtime)) return pinned;
     const latest = this.#latest.get(runtime);
     if (
       !latest ||
@@ -956,15 +962,18 @@ export class ProviderRuntimeManager extends EventEmitter<ProviderRuntimeManagerE
       if (this.#statuses[runtime].phase === "ready" && executable && !(yield* pathExists(executable)))
         this.#setStatus(runtime, yield* this.#inspectEffect(runtime));
       const current = this.#statuses[runtime];
+      const exactReplacement = pinsExactVersion(runtime) && current.version !== spec.version;
       if (
         !repair &&
         current.version &&
         !olderVersion(current.version, spec.version) &&
-        !(current.version !== spec.version && this.#isBlocked(runtime, current.version))
+        !(current.version !== spec.version && this.#isBlocked(runtime, current.version)) &&
+        !exactReplacement
       ) {
         if (current.phase !== "ready") this.#setStatus(runtime, yield* this.#inspectEffect(runtime));
         const { phase, version } = this.#statuses[runtime];
-        if (phase === "ready" && version && !olderVersion(version, spec.version)) return this.getStatus();
+        if (phase === "ready" && version && !olderVersion(version, spec.version) && !exactReplacement)
+          return this.getStatus();
       }
 
       const controller = new AbortController();
@@ -1161,7 +1170,11 @@ export class ProviderRuntimeManager extends EventEmitter<ProviderRuntimeManagerE
       const versions = entries
         .filter((entry) => entry.isDirectory() && isVersion(entry.name))
         .map((entry) => entry.name)
-        .sort((a, b) => compareReleases(b, a) || Number(b === pinned.version) - Number(a === pinned.version));
+        .sort((a, b) =>
+          pinsExactVersion(pinned.runtime)
+            ? Number(b === pinned.version) - Number(a === pinned.version) || compareReleases(b, a)
+            : compareReleases(b, a) || Number(b === pinned.version) - Number(a === pinned.version),
+        );
       let rejected: string | null = null;
       for (const version of versions) {
         const spec = installedSpec(pinned, version, this.#lock);
@@ -1947,7 +1960,9 @@ export class ProviderRuntimeManager extends EventEmitter<ProviderRuntimeManagerE
       const active = this.#statuses[spec.runtime].version;
       const keep = new Set(
         active
-          ? [active, backup, ...versions.filter((version) => !olderVersion(version, active))]
+          ? pinsExactVersion(spec.runtime)
+            ? [active, backup, spec.version]
+            : [active, backup, ...versions.filter((version) => !olderVersion(version, active))]
           : [spec.version, ...versions.sort((a, b) => compareReleases(b, a)).slice(0, 1)],
       );
       const paths = versions
