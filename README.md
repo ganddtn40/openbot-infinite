@@ -20,6 +20,11 @@
 > it can change files, run commands and use the network. Open **Permissions** in the agent settings to
 > limit an agent to **Workspace only** or **Ask first**.
 
+> [!WARNING]
+> OpenBot Infinite features are still under active development, so you may run into bugs or errors.
+> Sorry for the inconvenience. Please report any problems through the
+> [feedback page](https://openbot-infinite-feedback.vercel.app/).
+
 ![Openbot Infinite preview](build/preview.gif)
 
 ## What works
