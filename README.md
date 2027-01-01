@@ -129,4 +129,4 @@ Thanks to all [contributors](https://github.com/ganddtn40/openbot-infinite/graph
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE). See [NOTICE](NOTICE) for third-party components.
+[MIT](LICENSE) — free to use, modify, and distribute, including commercially. See [NOTICE](NOTICE) for third-party components, which remain under their own licenses.
