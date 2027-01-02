@@ -51,63 +51,74 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Check Rust toolchain
-        shell: bash
         run: |
           cargo --version
           rustc --version
 
       - name: Install dependencies
-        shell: bash
         run: bun install --frozen-lockfile
 
       - name: Prepare voice runtime
-        shell: bash
         run: bun run voice:prepare-runtime
 
       - name: Prepare remote desktop runtime
-        shell: bash
         run: bun scripts/prepare-remote-desktop-runtime.ts ${{ matrix.platform }} ${{ matrix.arch }}
 
       - name: Verify remote desktop runtime
-        shell: bash
         run: bun run verify:remote-desktop-runtime ${{ matrix.verify_flag }}
 
       - name: Install CUA driver
-        shell: bash
         run: bun scripts/install-cua-driver.ts ${{ matrix.platform }} ${{ matrix.arch }}
 
       - name: Build app
-        shell: bash
         run: bun run build
 
       - name: Package Windows
         if: matrix.platform == 'win32'
-        shell: bash
         run: bun x electron-builder --win nsis --x64 --publish never
 
       - name: Package Linux
         if: matrix.platform == 'linux'
-        shell: bash
         run: bun x electron-builder --linux AppImage --x64 --publish never
 
       - name: Package macOS
         if: matrix.platform == 'darwin'
-        shell: bash
         run: bun x electron-builder --mac --arm64 --publish never --config.mac.identity=null --config.mac.notarize=false --config.mac.hardenedRuntime=false
 
-      - name: Generate SHA256 sums
+      - name: Generate SHA256 sums (Windows)
+        if: matrix.platform == 'win32'
+        shell: pwsh
+        run: |
+          $lines = Get-ChildItem dist -File | Where-Object { $_.Extension -in '.exe', '.zip' } | Sort-Object Name | ForEach-Object {
+            "$((Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant())  $($_.Name)"
+          }
+          if ($lines.Count -eq 0) { Write-Error "No release binaries found in dist"; exit 1 }
+          $lines | Set-Content -Encoding ascii dist/SHA256SUMS-windows.txt
+          Get-Content dist/SHA256SUMS-windows.txt
+
+      - name: Generate SHA256 sums (Linux)
+        if: matrix.platform == 'linux'
         shell: bash
         run: |
-          node -e '
-          const fs = require("fs");
-          const crypto = require("crypto");
-          process.chdir("dist");
-          const binaries = fs.readdirSync(".").filter((name) => /\.(exe|AppImage|dmg|zip)$/i.test(name)).sort();
-          if (binaries.length === 0) { console.error("No release binaries found in dist"); process.exit(1); }
-          const lines = binaries.map((name) => crypto.createHash("sha256").update(fs.readFileSync(name)).digest("hex") + "  " + name);
-          fs.writeFileSync("SHA256SUMS-${{ matrix.suffix }}.txt", lines.join("\n") + "\n");
-          console.log(lines.join("\n"));
-          '
+          set -euo pipefail
+          cd dist
+          shopt -s nullglob
+          files=(*.AppImage)
+          if [ "${#files[@]}" -eq 0 ]; then echo "No AppImage found" >&2; exit 1; fi
+          sha256sum "${files[@]}" > SHA256SUMS-linux.txt
+          cat SHA256SUMS-linux.txt
+
+      - name: Generate SHA256 sums (macOS)
+        if: matrix.platform == 'darwin'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          shopt -s nullglob
+          files=(*.dmg *.zip)
+          if [ "${#files[@]}" -eq 0 ]; then echo "No macOS artifacts found" >&2; exit 1; fi
+          shasum -a 256 "${files[@]}" > SHA256SUMS-macos.txt
+          cat SHA256SUMS-macos.txt
 
       - name: Upload Windows artifacts
         if: matrix.platform == 'win32'
