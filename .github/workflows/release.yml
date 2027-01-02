@@ -1,4 +1,4 @@
-name: Release unsigned builds
+name: Release builds
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Build unsigned ${{ matrix.suffix }}
+    name: Build ${{ matrix.suffix }}
     strategy:
       fail-fast: false
       matrix:
@@ -164,6 +164,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
       - name: Download build outputs
         uses: actions/download-artifact@v4
         with:
@@ -174,28 +177,44 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: "0.0.17"
         run: |
           set -euo pipefail
-          tag="${GITHUB_REF_TYPE:-}"
-          if [ "$tag" = "tag" ]; then
+          if [ "${GITHUB_REF_TYPE:-}" = "tag" ]; then
             release_tag="$GITHUB_REF_NAME"
           else
-            release_tag="v$VERSION"
+            release_tag="v$(node -p "require('./package.json').version")"
           fi
+          version="${release_tag#v}"
           ls -la assets
+          {
+            if [ -f .github/RELEASE_NOTES.md ]; then
+              cat .github/RELEASE_NOTES.md
+              echo
+            else
+              echo "## What's new"
+              echo
+              echo "See [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/main/CHANGELOG.md) for details."
+              echo
+            fi
+            cat <<EOF | sed 's/^ \{10\}//'
+          New here? Openbot Infinite is a free, open-source, multi-agent AI coding workspace with unlimited free models built in — no API key needed. See the [README](https://github.com/$GITHUB_REPOSITORY#readme) for what it does.
+
+          ## Download
+
+          | System | File |
+          | --- | --- |
+          | Windows 10+ (x64) | \`Openbot-Infinite-$version-Setup.exe\`, or \`Openbot-Infinite-$version-Portable.zip\` (unzip and run, no installation) |
+          | macOS (Apple Silicon) | \`.dmg\` or \`.zip\` |
+          | Linux (x64) | \`.AppImage\` (\`chmod +x\` it, then run) |
+
+          ## Verify your download
+
+          Builds are currently unsigned, so Windows SmartScreen and macOS Gatekeeper warn on first launch — on Windows choose **More info → Run anyway**, on macOS right-click the app and choose **Open**. To verify a download, compare its SHA-256 hash with the \`SHA256SUMS-*.txt\` assets below (\`Get-FileHash <file> -Algorithm SHA256\` on Windows, \`sha256sum\` on Linux, \`shasum -a 256\` on macOS). macOS builds are arm64 only.
+          EOF
+          } > release-notes.md
           if ! gh release view "$release_tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$release_tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "Openbot Infinite v$VERSION (unsigned)" \
-              --notes "Unsigned builds of Openbot Infinite $VERSION. This release restores the Infinite bar and settings panel styles in the main window, and the helper stylesheet used by the Dynamic Island, Agent Dock, Browser Dock and other overlay windows.
-          
-          These artifacts are not code-signed or notarized. Windows SmartScreen and macOS Gatekeeper will warn on first launch.
-          
-          Verify downloads against the SHA256SUMS-*.txt assets before installing:
-          - Windows: Get-FileHash -Algorithm SHA256 <file>
-          - Linux: sha256sum <file>
-          - macOS: shasum -a 256 <file>
-          
-          Windows and macOS auto-update manifests (latest.yml, latest-mac.yml) reference the unsigned installers; macOS builds are arm64 only."
+              --title "Openbot Infinite $release_tag" \
+              --notes-file release-notes.md
           fi
           gh release upload "$release_tag" assets/* --repo "$GITHUB_REPOSITORY" --clobber
