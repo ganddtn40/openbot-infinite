@@ -1,0 +1,187 @@
+name: Release unsigned builds
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build unsigned ${{ matrix.suffix }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: win32
+            arch: x64
+            suffix: windows
+            verify_flag: --windows
+          - os: ubuntu-24.04
+            platform: linux
+            arch: x64
+            suffix: linux
+            verify_flag: --linux
+          - os: macos-15
+            platform: darwin
+            arch: arm64
+            suffix: macos
+            verify_flag: ""
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check Rust toolchain
+        shell: bash
+        run: |
+          cargo --version
+          rustc --version
+
+      - name: Install dependencies
+        shell: bash
+        run: bun install --frozen-lockfile
+
+      - name: Prepare voice runtime
+        shell: bash
+        run: bun run voice:prepare-runtime
+
+      - name: Prepare remote desktop runtime
+        shell: bash
+        run: bun scripts/prepare-remote-desktop-runtime.ts ${{ matrix.platform }} ${{ matrix.arch }}
+
+      - name: Verify remote desktop runtime
+        shell: bash
+        run: bun run verify:remote-desktop-runtime ${{ matrix.verify_flag }}
+
+      - name: Install CUA driver
+        shell: bash
+        run: bun scripts/install-cua-driver.ts ${{ matrix.platform }} ${{ matrix.arch }}
+
+      - name: Build app
+        shell: bash
+        run: bun run build
+
+      - name: Package Windows
+        if: matrix.platform == 'win32'
+        shell: bash
+        run: bun x electron-builder --win nsis --x64 --publish never
+
+      - name: Package Linux
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: bun x electron-builder --linux AppImage --x64 --publish never
+
+      - name: Package macOS
+        if: matrix.platform == 'darwin'
+        shell: bash
+        run: bun x electron-builder --mac --arm64 --publish never --config.mac.identity=null --config.mac.notarize=false --config.mac.hardenedRuntime=false
+
+      - name: Generate SHA256 sums
+        shell: bash
+        run: |
+          node -e '
+          const fs = require("fs");
+          const crypto = require("crypto");
+          process.chdir("dist");
+          const binaries = fs.readdirSync(".").filter((name) => /\.(exe|AppImage|dmg|zip)$/i.test(name)).sort();
+          if (binaries.length === 0) { console.error("No release binaries found in dist"); process.exit(1); }
+          const lines = binaries.map((name) => crypto.createHash("sha256").update(fs.readFileSync(name)).digest("hex") + "  " + name);
+          fs.writeFileSync("SHA256SUMS-${{ matrix.suffix }}.txt", lines.join("\n") + "\n");
+          console.log(lines.join("\n"));
+          '
+
+      - name: Upload Windows artifacts
+        if: matrix.platform == 'win32'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: |
+            dist/*.exe
+            dist/*.exe.blockmap
+            dist/latest.yml
+            dist/SHA256SUMS-windows.txt
+          if-no-files-found: error
+
+      - name: Upload Linux artifacts
+        if: matrix.platform == 'linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          path: |
+            dist/*.AppImage
+            dist/latest-linux.yml
+            dist/SHA256SUMS-linux.txt
+          if-no-files-found: error
+
+      - name: Upload macOS artifacts
+        if: matrix.platform == 'darwin'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-macos
+          path: |
+            dist/*.dmg
+            dist/*.zip
+            dist/*.blockmap
+            dist/latest-mac.yml
+            dist/SHA256SUMS-macos.txt
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build outputs
+        uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+
+      - name: Create or update release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: "0.0.16"
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_TYPE:-}"
+          if [ "$tag" = "tag" ]; then
+            release_tag="$GITHUB_REF_NAME"
+          else
+            release_tag="v$VERSION"
+          fi
+          ls -la assets
+          if ! gh release view "$release_tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$release_tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Openbot Infinite v$VERSION (unsigned)" \
+              --notes "Unsigned builds of Openbot Infinite $VERSION, merging upstream Openbot v0.97.0 through v0.99.0 and OpenCode Infinite plugin v1.3.0.
+          
+          These artifacts are not code-signed or notarized. Windows SmartScreen and macOS Gatekeeper will warn on first launch.
+          
+          Verify downloads against the SHA256SUMS-*.txt assets before installing:
+          - Windows: Get-FileHash -Algorithm SHA256 <file>
+          - Linux: sha256sum <file>
+          - macOS: shasum -a 256 <file>
+          
+          Windows and macOS auto-update manifests (latest.yml, latest-mac.yml) reference the unsigned installers; macOS builds are arm64 only."
+          fi
+          gh release upload "$release_tag" assets/* --repo "$GITHUB_REPOSITORY" --clobber
