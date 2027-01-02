@@ -5,27 +5,36 @@
 </h1>
 
 <p align="center">
-  <strong>Your AI workspace, with OpenCode Infinite built in.</strong><br>
-  Run agents, manage providers and keep work moving in one local-first Windows desktop app.
+  <strong>The free, open-source AI coding workspace that keeps going when free models hit their limit.</strong><br>
+  Multi-agent desktop app with OpenCode Infinite built in — unlimited free-model sessions, no API key needed to start.
 </p>
 
 <p align="center">
-  <a href="https://github.com/ganddtn40/openbot-infinite/releases/latest"><strong>Download</strong></a>
+  <a href="https://github.com/ganddtn40/openbot-infinite/releases/latest"><img src="https://img.shields.io/github/v/release/ganddtn40/openbot-infinite?label=latest%20release" alt="Latest release"></a>
+  <a href="https://github.com/ganddtn40/openbot-infinite/releases"><img src="https://img.shields.io/github/downloads/ganddtn40/openbot-infinite/total" alt="Downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-blue" alt="Windows, macOS, Linux">
+</p>
+
+<p align="center">
+  <a href="https://github.com/ganddtn40/openbot-infinite/releases/latest"><strong>Download for Windows, macOS &amp; Linux</strong></a>
   &nbsp;·&nbsp;
   <a href="https://openbot-infinite-feedback.vercel.app/">Report a bug or send feedback</a>
 </p>
 
-> [!NOTE]
-> Openbot Infinite works on your computer with your user account. By default an agent has full access:
-> it can change files, run commands and use the network. Open **Permissions** in the agent settings to
-> limit an agent to **Workspace only** or **Ask first**.
-
-> [!WARNING]
-> OpenBot Infinite features are still under active development, so you may run into bugs or errors.
-> Sorry for the inconvenience. Please report any problems through the
-> [feedback page](https://openbot-infinite-feedback.vercel.app/).
-
 ![Openbot Infinite preview](build/preview.gif)
+
+## Why Openbot Infinite
+
+Free AI models are great — until you hit the usage limit in the middle of a task. Openbot Infinite is built around that moment: when a free-tier limit hits, the built-in Infinite engine rotates the connection and resumes the same chat automatically, so your agents keep working instead of stopping.
+
+- **100% free to start** — built-in OpenCode Infinite free models, no API key and no subscription required. Bring your own providers if you want.
+- **No limits, no interruptions** — Auto JB and IP rotation recover from free-tier limits and resume the interrupted turn on their own.
+- **Multi-agent work** — agents, channels, threads, routines and workflows, with per-agent model and reasoning settings, shared channel chats, delegation, and stop / resume / reassign controls.
+- **Marketplace** — browse and install community agents and skills.
+- **Embedded browser + Computer Use** — a persistent browser agents can open, inspect and control, plus optional screen control on Windows.
+- **Local-first** — workspaces, conversations, attachments, settings and browser data stay on your computer.
+- **17 languages** — English, Bahasa Indonesia, Arabic, German, Spanish, French, Hebrew, Italian, Japanese, Korean, Dutch, Polish, Portuguese, Russian, Thai, Turkish and Chinese.
 
 ## What works
 
@@ -53,20 +62,59 @@
 
 ## Install
 
-Openbot Infinite supports Windows 10 or newer on x64 systems. Unsigned Linux x64 (AppImage) and
-macOS arm64 (DMG/ZIP) builds are published on the same release.
+Download the latest build for your system from
+[**Releases**](https://github.com/ganddtn40/openbot-infinite/releases/latest):
 
-1. Open [Releases](https://github.com/ganddtn40/openbot-infinite/releases/latest).
-2. Download `Openbot-Infinite-0.0.17-Setup.exe` to install the app, or
-   `Openbot-Infinite-0.0.17-Portable.zip`, unzip it and run `Openbot Infinite.exe` without
-   installation.
-3. Start **Openbot Infinite**.
+| System | File |
+| --- | --- |
+| Windows 10+ (x64) | `Openbot-Infinite-<version>-Setup.exe`, or `Openbot-Infinite-<version>-Portable.zip` (unzip and run `Openbot Infinite.exe`, no installation) |
+| macOS (Apple Silicon) | `.dmg` or `.zip` |
+| Linux (x64) | `.AppImage` (`chmod +x` it, then run) |
 
-Builds are currently unsigned, so Windows SmartScreen can show a prompt and a few VirusTotal
-engines flag the installer heuristically. Compare `Get-FileHash <file> -Algorithm SHA256` with the
-`SHA256SUMS-windows.txt` asset on the release to verify a download.
+The Windows installer also downloads and installs the pinned OpenCode runtime (about 131 MB) during
+setup, so the free Infinite models are ready on first start.
 
-The installer downloads and installs the pinned OpenCode 2.6.7 runtime (about 131 MB) during setup, so OpenCode Infinite models are ready on first start. The installer and the app use the Openbot Infinite icon.
+> [!NOTE]
+> Builds are currently unsigned, so Windows SmartScreen and macOS Gatekeeper warn on first launch —
+> on Windows choose **More info → Run anyway**, on macOS right-click the app and choose **Open**.
+> A few VirusTotal engines also flag the installer heuristically. To verify a download, compare its
+> SHA-256 hash with the `SHA256SUMS-*.txt` asset on the release, e.g. on Windows:
+> `Get-FileHash <file> -Algorithm SHA256`.
+
+## FAQ
+
+**Is it really free?**
+Yes. The built-in OpenCode Infinite models are free and need no API key. You can also connect your
+own providers and models if you prefer.
+
+**What happens when I hit a free-model limit?**
+Auto JB moves to the next available session and the Infinite engine rotates the exit IP; the
+interrupted turn is held, requeued and resumed automatically in the same chat.
+
+**How is this different from OpenCode?**
+OpenCode is the engine; Openbot Infinite is a full desktop workspace around it — multi-agent
+channels, a marketplace of agents and skills, an embedded browser, routines and workflows — with
+the Infinite free-model engine built in, so there is nothing extra to install.
+
+**Is my data sent anywhere?**
+Workspace data stays on your computer. Model providers, pages the browser visits and plugins you
+install use the network. See [PRIVACY.md](PRIVACY.md) for details.
+
+**Which systems are supported?**
+Windows 10 or newer (x64) is the primary target; unsigned Linux x64 (AppImage) and macOS arm64
+(DMG/ZIP) builds are published on the same release.
+
+## Good to know
+
+> [!NOTE]
+> Openbot Infinite works on your computer with your user account. By default an agent has full access:
+> it can change files, run commands and use the network. Open **Permissions** in the agent settings to
+> limit an agent to **Workspace only** or **Ask first**.
+
+> [!WARNING]
+> Openbot Infinite is under active development, so you may run into bugs or errors.
+> Please report any problems through the
+> [feedback page](https://openbot-infinite-feedback.vercel.app/) — reports directly shape the next release.
 
 ## Build from source
 
@@ -131,3 +179,9 @@ Thanks to all [contributors](https://github.com/ganddtn40/openbot-infinite/graph
 ## License
 
 [MIT](LICENSE) — free to use, modify, and distribute, including commercially. See [NOTICE](NOTICE) for third-party components, which remain under their own licenses.
+
+---
+
+<p align="center">
+  If Openbot Infinite saves you from a usage limit, consider leaving a ⭐ — it helps more people find the project.
+</p>
