@@ -75,7 +75,9 @@ jobs:
 
       - name: Package Windows
         if: matrix.platform == 'win32'
-        run: bun x electron-builder --win nsis --x64 --publish never
+        run: |
+          bun x electron-builder --win nsis --x64 --publish never
+          bun x electron-builder --win zip --x64 --publish never '--config.artifactName=Openbot-Infinite-${version}-Portable.${ext}'
 
       - name: Package Linux
         if: matrix.platform == 'linux'
@@ -128,6 +130,7 @@ jobs:
           path: |
             dist/*.exe
             dist/*.exe.blockmap
+            dist/Openbot-Infinite-*-Portable.zip
             dist/latest.yml
             dist/SHA256SUMS-windows.txt
           if-no-files-found: error
