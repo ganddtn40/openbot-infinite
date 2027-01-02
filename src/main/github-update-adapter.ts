@@ -4,25 +4,34 @@ import { EventEmitter } from "node:events";
 import { mkdir, open, rename, rm } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { isNewerRelease, isValidSemver } from "@openbot/contracts/release-version";
+import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
 import type { ProgressInfo, UpdateInfo } from "electron-updater";
+import { parse } from "yaml";
 import type { UpdateAdapter, UpdateCancellationToken, UpdateCheckOutcome } from "./update-service";
 
 const logger = createOpenBotLogger("update");
 
 export const GITHUB_UPDATE_REPO = "ganddtn40/openbot-infinite";
-const RELEASES_LATEST_URL = `https://api.github.com/repos/${GITHUB_UPDATE_REPO}/releases/latest`;
 const USER_AGENT = "Openbot-Infinite-Updater";
 const REQUEST_TIMEOUT_MS = 30_000;
 const PROGRESS_INTERVAL_MS = 200;
-
-type ReleaseFields = Map<string, unknown>;
 
 interface ReleaseAsset {
   readonly name: string;
   readonly size: number;
   readonly url: string;
-  readonly digest: string | null;
+  readonly sha512: string;
+}
+
+interface ReleaseManifest {
+  readonly version: string;
+  readonly files: readonly {
+    readonly url: string;
+    readonly sha512: string;
+    readonly size: number;
+  }[];
+  readonly releaseDate?: string;
 }
 
 interface PendingUpdate {
@@ -30,20 +39,17 @@ interface PendingUpdate {
   readonly asset: ReleaseAsset;
 }
 
+type FetchRequest = (input: string, init?: RequestInit) => Promise<Response>;
+
 export interface GithubReleaseUpdaterOptions {
   readonly currentVersion: string;
   readonly cacheDirectory: string;
   readonly repo?: string;
-  readonly fetch?: typeof fetch;
+  readonly fetch?: FetchRequest;
 }
 
 function codedError(message: string, code: string, statusCode?: number): Error {
   return Object.assign(new Error(message), statusCode === undefined ? { code } : { code, statusCode });
-}
-
-function fieldsOf(value: unknown): ReleaseFields | null {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
-  return new Map<string, unknown>(Object.entries(value));
 }
 
 function networkErrorCode(error: unknown): string {
@@ -59,44 +65,49 @@ function networkError(error: unknown): Error {
   return codedError(`GitHub release check failed: ${message}`, networkErrorCode(error));
 }
 
-function releaseVersion(tag: string): string | null {
-  const version = tag.trim().replace(/^v/iu, "");
-  return isValidSemver(version) ? version : null;
-}
-
-function selectSetupAsset(release: ReleaseFields, version: string): ReleaseAsset | null {
-  const rawAssets = release.get("assets");
-  if (!Array.isArray(rawAssets)) return null;
-  const expected = `openbot-infinite-${version}-setup.exe`;
-  let fallback: ReleaseAsset | null = null;
-  for (const raw of rawAssets) {
-    const fields = fieldsOf(raw);
-    if (!fields) continue;
-    const nameValue = fields.get("name");
-    const sizeValue = fields.get("size");
-    const urlValue = fields.get("browser_download_url");
-    const digestValue = fields.get("digest");
-    const name = typeof nameValue === "string" ? nameValue : "";
-    const size = typeof sizeValue === "number" && Number.isFinite(sizeValue) ? sizeValue : 0;
-    const url = typeof urlValue === "string" ? urlValue : "";
-    if (!name || basename(name) !== name || !name.toLowerCase().endsWith("-setup.exe") || size <= 0) continue;
-    try {
-      const parsed = new URL(url);
-      if (parsed.protocol !== "https:" || (parsed.hostname !== "github.com" && parsed.hostname !== "www.github.com"))
-        continue;
-    } catch {
+function parseReleaseManifest(raw: string): ReleaseManifest | null {
+  let value: unknown;
+  try {
+    value = parse(raw);
+  } catch {
+    throw codedError("Release manifest is not valid YAML.", "ERR_UPDATER_INVALID_RELEASE_FEED");
+  }
+  if (!isDynamicRecord(value) || typeof value.version !== "string" || !isValidSemver(value.version)) {
+    throw codedError("Release manifest has no valid version.", "ERR_UPDATER_INVALID_RELEASE_FEED");
+  }
+  if (!Array.isArray(value.files)) {
+    throw codedError("Release manifest has no files.", "ERR_UPDATER_INVALID_RELEASE_FEED");
+  }
+  const files: ReleaseManifest["files"][number][] = [];
+  for (const raw of value.files) {
+    if (!isDynamicRecord(raw)) continue;
+    const entry: DynamicRecord = raw;
+    const { url, sha512, size } = entry;
+    if (typeof url !== "string" || typeof sha512 !== "string" || typeof size !== "number" || !Number.isFinite(size)) {
       continue;
     }
-    const asset: ReleaseAsset = {
-      name,
-      size,
-      url,
-      digest: typeof digestValue === "string" && digestValue.startsWith("sha256:") ? digestValue.slice(7) : null,
-    };
-    if (name.toLowerCase() === expected) return asset;
-    fallback ??= asset;
+    if (!url || basename(url) !== url || size <= 0 || !/^[A-Za-z0-9+/]+={0,2}$/u.test(sha512)) continue;
+    files.push({ url, sha512, size });
   }
-  return fallback;
+  return {
+    version: value.version,
+    files,
+    ...(typeof value.releaseDate === "string" ? { releaseDate: value.releaseDate } : {}),
+  };
+}
+
+function selectSetupAsset(manifest: ReleaseManifest, repo: string): ReleaseAsset | null {
+  const expected = `openbot-infinite-${manifest.version}-setup.exe`;
+  for (const file of manifest.files) {
+    if (file.url.toLowerCase() !== expected || !file.url.toLowerCase().endsWith("-setup.exe")) continue;
+    return {
+      name: file.url,
+      size: file.size,
+      url: `https://github.com/${repo}/releases/download/v${manifest.version}/${encodeURIComponent(file.url)}`,
+      sha512: file.sha512,
+    };
+  }
+  return null;
 }
 
 function abortError(): Error {
@@ -114,8 +125,9 @@ class GithubReleaseUpdater extends EventEmitter implements UpdateAdapter {
 
   readonly #currentVersion: string;
   readonly #cacheDirectory: string;
-  readonly #releasesUrl: string;
-  readonly #fetch: typeof fetch;
+  readonly #repo: string;
+  readonly #manifestUrl: string;
+  readonly #fetch: FetchRequest;
   #pending: PendingUpdate | null = null;
   #downloadedFile: string | null = null;
   #abortDownload: AbortController | null = null;
@@ -126,45 +138,36 @@ class GithubReleaseUpdater extends EventEmitter implements UpdateAdapter {
     super();
     this.#currentVersion = options.currentVersion;
     this.#cacheDirectory = options.cacheDirectory;
-    this.#releasesUrl =
-      options.repo === undefined ? RELEASES_LATEST_URL : `https://api.github.com/repos/${options.repo}/releases/latest`;
+    this.#repo = options.repo ?? GITHUB_UPDATE_REPO;
+    this.#manifestUrl = `https://github.com/${this.#repo}/releases/latest/download/latest.yml`;
     this.#fetch = options.fetch ?? fetch;
   }
 
   async checkForUpdates(): Promise<UpdateCheckOutcome | null> {
     this.emit("checking-for-update");
-    const release = await this.#fetchLatestRelease();
-    if (release === null) {
+    const manifest = await this.#fetchLatestRelease();
+    if (manifest === null) {
       return { isUpdateAvailable: false, updateInfo: this.#noUpdateInfo() };
     }
-    const tagValue = release.get("tag_name");
-    const tag = typeof tagValue === "string" ? tagValue : "";
-    const version = releaseVersion(tag);
-    if (!version) {
-      throw codedError(`Release tag ${tag || "(empty)"} is not a SemVer version.`, "ERR_UPDATER_INVALID_RELEASE_FEED");
-    }
-    const asset = selectSetupAsset(release, version);
-    const bodyValue = release.get("body");
-    const releaseNotes = typeof bodyValue === "string" ? bodyValue : null;
-    const publishedValue = release.get("published_at");
-    const releaseDate = typeof publishedValue === "string" ? publishedValue : new Date().toISOString();
-    const nameValue = release.get("name");
-    const releaseName = typeof nameValue === "string" && nameValue.trim() ? nameValue : tag;
+    const { version } = manifest;
+    const asset = selectSetupAsset(manifest, this.#repo);
+    const releaseName = `v${version}`;
+    const releaseDate = manifest.releaseDate ?? new Date().toISOString();
     if (!isNewerRelease(version, this.#currentVersion)) {
       this.#pending = null;
       this.emit("update-not-available", this.#noUpdateInfo());
       return { isUpdateAvailable: false, updateInfo: this.#noUpdateInfo() };
     }
     if (!asset) {
-      throw codedError(`Release ${tag} has no Windows Setup executable.`, "ERR_UPDATER_INVALID_RELEASE_FEED");
+      throw codedError(`Release ${releaseName} has no Windows Setup executable.`, "ERR_UPDATER_INVALID_RELEASE_FEED");
     }
     const info: UpdateInfo = {
       version,
-      files: [{ url: asset.url, sha512: "", size: asset.size }],
+      files: [{ url: asset.url, sha512: asset.sha512, size: asset.size }],
       path: asset.url,
-      sha512: "",
+      sha512: asset.sha512,
       releaseName,
-      releaseNotes,
+      releaseNotes: null,
       releaseDate,
     };
     this.#pending = { info, asset };
@@ -210,7 +213,7 @@ class GithubReleaseUpdater extends EventEmitter implements UpdateAdapter {
       );
     }
 
-    const hash = createHash("sha256");
+    const hash = createHash("sha512");
     let transferred = 0;
     let lastEmitAt = 0;
     let lastEmitBytes = 0;
@@ -265,10 +268,10 @@ class GithubReleaseUpdater extends EventEmitter implements UpdateAdapter {
         "ERR_UPDATER_DOWNLOAD",
       );
     }
-    const digest = hash.digest("hex");
-    if (asset.digest && asset.digest.toLowerCase() !== digest) {
+    const digest = hash.digest("base64");
+    if (asset.sha512 !== digest) {
       await rm(partial, { force: true });
-      throw codedError("Update download failed its SHA-256 digest check.", "ERR_UPDATER_DOWNLOAD");
+      throw codedError("Update download failed its SHA-512 digest check.", "ERR_UPDATER_DOWNLOAD");
     }
     emitProgress(true);
     await rm(destination, { force: true });
@@ -326,15 +329,11 @@ class GithubReleaseUpdater extends EventEmitter implements UpdateAdapter {
     return { version: this.#currentVersion, files: [], path: "", sha512: "", releaseDate: new Date(0).toISOString() };
   }
 
-  async #fetchLatestRelease(): Promise<ReleaseFields | null> {
+  async #fetchLatestRelease(): Promise<ReleaseManifest | null> {
     let response: Response;
     try {
-      response = await this.#fetch(this.#releasesUrl, {
-        headers: {
-          "User-Agent": USER_AGENT,
-          Accept: "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2022-11-28",
-        },
+      response = await this.#fetch(this.#manifestUrl, {
+        headers: { "User-Agent": USER_AGENT, Accept: "application/octet-stream" },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
     } catch (error) {
@@ -342,18 +341,14 @@ class GithubReleaseUpdater extends EventEmitter implements UpdateAdapter {
     }
     if (response.status === 404) return null;
     if (!response.ok) {
-      const message = `GitHub releases returned HTTP ${response.status}.`;
-      throw codedError(message, "ERR_UPDATER_HTTP_ERROR", response.status);
+      throw codedError(
+        `GitHub release manifest returned HTTP ${response.status}.`,
+        "ERR_UPDATER_HTTP_ERROR",
+        response.status,
+      );
     }
-    let body: unknown;
-    try {
-      body = await response.json();
-    } catch {
-      throw codedError("GitHub releases returned invalid JSON.", "ERR_UPDATER_INVALID_RELEASE_FEED");
-    }
-    const release = fieldsOf(body);
-    if (!release) throw codedError("GitHub release payload is not an object.", "ERR_UPDATER_INVALID_RELEASE_FEED");
-    if (release.get("draft") === true || release.get("prerelease") === true) return null;
-    return release;
+    const raw = await response.text();
+    if (raw.length > 65_536) throw codedError("Release manifest is too large.", "ERR_UPDATER_INVALID_RELEASE_FEED");
+    return parseReleaseManifest(raw);
   }
 }

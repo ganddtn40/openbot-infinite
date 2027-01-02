@@ -2,6 +2,12 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.19] - 2027-01-02
+
+### Fixed
+
+- Windows auto-update checks no longer use the rate-limited GitHub REST API. The updater reads the release `latest.yml` manifest from the GitHub release download URL, builds the installer URL from it, and verifies the downloaded installer against its SHA-512 digest from the manifest. This fixes the repeated `403` / `check_failed` state seen after installing 0.0.18 from shared or busy IPs.
+
 ## [0.0.18] - 2027-01-02
 
 ### Fixed

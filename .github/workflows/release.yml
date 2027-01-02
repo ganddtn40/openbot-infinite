@@ -174,7 +174,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: "0.0.18"
+          VERSION: "0.0.19"
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_TYPE:-}"
@@ -187,7 +187,7 @@ jobs:
           if ! gh release view "$release_tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$release_tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
               --title "Openbot Infinite v$VERSION (unsigned)" \
-              --notes "Unsigned builds of Openbot Infinite $VERSION. This release fixes OpenCode free-limit recovery so the exit IP rotates, the usage-limit hold clears, and the held turn resumes on the same model. It also retires stale detached sidecars on launch and lets WARP rebind its proxy port after TIME_WAIT.
+              --notes "Unsigned builds of Openbot Infinite $VERSION. This release fixes Windows auto-update checks that hit GitHub API HTTP 403 rate limits by reading the release latest.yml manifest and verifying the installer SHA-512 digest. It also includes the 0.0.18 OpenCode free-limit rotation recovery fixes: ACP-mode sidecar startup, stale sidecar retirement, WARP proxy port rebinding after TIME_WAIT, and the watch rotation marker.
           
           These artifacts are not code-signed or notarized. Windows SmartScreen and macOS Gatekeeper will warn on first launch.
           

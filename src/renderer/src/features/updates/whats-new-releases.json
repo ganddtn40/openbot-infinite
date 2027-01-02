@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.0.19",
+    "date": "2027-01-02",
+    "notices": [
+      "Openbot Infinite 0.0.19 fixes Windows auto-update checks that failed with GitHub API HTTP 403 rate limits."
+    ],
+    "groups": [
+      {
+        "type": "fixed",
+        "items": [
+          "Windows update checks now read the release latest.yml manifest instead of the rate-limited GitHub REST API.",
+          "The installer download is verified against the SHA-512 digest from latest.yml."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.18",
     "date": "2027-01-02",
     "notices": [
