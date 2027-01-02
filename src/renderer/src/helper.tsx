@@ -5,6 +5,7 @@ import "./dev-worktree";
 import { I18nProvider } from "./i18n-context";
 import { syncLogoColor } from "./logo-color";
 import { markSoftwareRendering } from "./software-rendering";
+import "./styles/helper.css";
 
 const root = document.getElementById("root");
 
