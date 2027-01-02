@@ -17,7 +17,7 @@ export const messages = {
   "mobile.browser.siteData.body":
     "Dadurch wirst du von {site} abgemeldet, und die Cookies und gespeicherten Daten der Website in diesem Browserprofil werden gelöscht. Andere Websites bleiben angemeldet. Die geöffneten Seiten von {site} werden neu geladen.",
   "mobile.browser.siteData.confirm": "Daten löschen",
-  "mobile.browser.siteData.failed": "OpenBot konnte die Websitedaten nicht löschen.",
+  "mobile.browser.siteData.failed": "Openbot Infinite konnte die Websitedaten nicht löschen.",
   "mobile.browser.previousPage": "Vorherige Seite",
   "mobile.browser.nextPage": "Nächste Seite",
   "mobile.browser.share": "Teilen",
@@ -57,13 +57,16 @@ export const messages = {
   "mobile.browser.status.offline": "Der Server ist nicht verbunden.",
   "mobile.browser.status.noTab": "{name} hat keinen Browser-Tab geöffnet.",
   "mobile.browser.status.unsupported":
-    "Dieser Server kann seinen Browser nicht auf einem Telefon zeigen. Aktualisiere OpenBot auf diesem Server.",
+    "Dieser Server kann seinen Browser nicht auf einem Telefon zeigen. Aktualisiere Openbot Infinite auf diesem Server.",
   "mobile.browser.status.off": "Der Browser ist in dieser Version der App nicht verfügbar.",
   "mobile.browser.notice.copied": "Auf dein Telefon kopiert.",
   "mobile.browser.notice.nothingSelected": "Auf der Seite ist nichts ausgewählt.",
   "mobile.browser.notice.copyFailed": "Von der Seite konnte nicht kopiert werden.",
   "mobile.browser.notice.copyTooLarge": "Die Auswahl ist zu lang zum Kopieren.",
   "mobile.browser.notice.clipboardEmpty": "Deine Zwischenablage ist leer.",
+  "mobile.browser.appLink.title": "App nicht geöffnet",
+  "mobile.browser.appLink.description":
+    "Diese Seite wollte eine App öffnen, aber der Openbot Infinite-Browser kann keine Apps öffnen. Wenn du auf der Seite im Browser fortfahren kannst, nutze diese Option. Beginne sonst noch einmal auf einem Gerät mit dieser App.",
   "mobile.browser.notice.pasteFailed": "Deine Zwischenablage konnte nicht gelesen werden.",
   "mobile.browser.notice.handBackFailed": "Der Browser konnte nicht zurückgegeben werden. Versuche es erneut.",
   "mobile.browser.notice.navigateFailed": "Die Seite hat nicht reagiert. Versuche es erneut.",
@@ -111,9 +114,11 @@ export const messages = {
   "mobile.browser.location.answerFailed": "Die Standortanfrage konnte nicht beantwortet werden.",
   "mobile.browser.httpSignIn.title": "Bei {site} anmelden",
   "mobile.browser.httpSignIn.description": "Diese Website fragt nach ihrem eigenen Benutzernamen und Passwort.",
+  "mobile.browser.httpSignIn.notSecure":
+    "Diese Website fragt über eine nicht sichere Verbindung nach ihrem eigenen Benutzernamen und Passwort. Melde dich nur bei einem Gerät in deinem eigenen Netzwerk an.",
   "mobile.browser.httpSignIn.refused": "Die Website hat diesen Benutzernamen oder dieses Passwort nicht angenommen.",
   "mobile.browser.httpSignIn.username": "Benutzername",
   "mobile.browser.httpSignIn.password": "Passwort",
   "mobile.browser.httpSignIn.submit": "Anmelden",
-  "mobile.browser.httpSignIn.failed": "OpenBot konnte die Anmeldung nicht senden.",
+  "mobile.browser.httpSignIn.failed": "Openbot Infinite konnte die Anmeldung nicht senden.",
 } as const satisfies PartialTranslation<typeof source>;

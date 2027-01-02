@@ -25,6 +25,7 @@ export const messages = {
   "mobile.agent.appearance.style": "Avatar stili",
   "mobile.agent.appearance.stylePlush": "Peluş",
   "mobile.agent.appearance.styleFlat": "Düz",
+  "mobile.agent.appearance.look": "Görünüm",
   "mobile.agent.appearance.styleHeading": "Stil",
   "mobile.agent.appearance.shape": "Şekil",
   "mobile.agent.appearance.shapeOption": "Şekil {number}",
@@ -61,7 +62,7 @@ export const messages = {
   "mobile.agent.menu.deleteTitle": "{name} silmek istiyor musunuz?",
   "mobile.agent.menu.deleteBody": "Ajan bu sunucudan çıkarılır.",
   "mobile.agent.menu.deleteBodyWithProviderHistory":
-    "Bu işlem ajanı ve OpenBot konuşmasını uygulamadan kaldırır. Kuyruğu, belleği, rutinleri ve çalışma alanı silinir. Bağlı CLI sağlayıcısının sakladığı sohbet geçmişi de silinir. Codex sohbetlerini yalnızca arşivler ve sağlayıcı geçmişinin bir kısmı kalabilir.",
+    "Bu işlem ajanı ve Openbot Infinite konuşmasını uygulamadan kaldırır. Kuyruğu, belleği, rutinleri ve çalışma alanı silinir. Bağlı CLI sağlayıcısının sakladığı sohbet geçmişi de silinir. Codex sohbetlerini yalnızca arşivler ve sağlayıcı geçmişinin bir kısmı kalabilir.",
   "mobile.agent.menu.markRead": "Okundu işaretle",
   "mobile.agent.menu.markUnread": "Okunmadı işaretle",
   "mobile.agent.menu.mute": "Sessize al",
@@ -81,6 +82,10 @@ export const messages = {
     one: "{count} adet dosya",
     other: "{count} adet dosya",
   },
+  "mobile.agent.files.fileCountMore": {
+    one: "{count}+ adet dosya",
+    other: "{count}+ adet dosya",
+  },
   "mobile.agent.files.messageCount": {
     one: "{count} adet mesaj",
     other: "{count} adet mesaj",
@@ -96,14 +101,13 @@ export const messages = {
   "mobile.agent.files.deleteBody": "“{name}” diskten silinir. Dosyayı gösteren mesajlar, dosya olmadan sohbette kalır.",
   "mobile.agent.files.keep": "Vazgeç",
   "mobile.agent.files.deleteFailed": "Dosya silinirken bir sorun çıktı",
-  "mobile.agent.files.deleteFailedBody": "Bu dosya OpenBot tarafından silinemedi.",
+  "mobile.agent.files.deleteFailedBody": "Bu dosya Openbot Infinite tarafından silinemedi.",
   "mobile.agent.files.downloading": "İndirme sürüyor…",
   "mobile.agent.files.removeNamed": "{name} kaldır",
   "mobile.agent.files.deleteNamed": "{name} sil",
   "mobile.agent.photo.openFailed": "Bu fotoğraf açılamıyor. Yeniden deneyin.",
   "mobile.agent.photo.change": "Başka fotoğraf seç",
   "mobile.agent.photo.add": "Fotoğraf seç",
-  "mobile.agent.photo.remove": "Fotoğrafı sil",
   "mobile.agent.usage.oneYear": "Bir yıl",
   "mobile.agent.usage.custom": "Özel",
   "mobile.agent.usage.days": {
@@ -155,14 +159,16 @@ export const messages = {
   "mobile.agent.info.addMemory": "Bellek ekle",
   "mobile.agent.info.routinePaused": "Ara verildi",
   "mobile.agent.info.noRoutines": "Şimdilik rutin yok.",
+  "mobile.agent.info.webhooksForAdmins": "Webhook rutinlerini yalnızca sunucu sahibi veya bir yönetici görür.",
   "mobile.agent.info.addRoutine": "Yeni rutin ekle",
-  "mobile.agent.info.skillsUnsupported": "Bu ana makine becerileri desteklemiyor. Ana makinede OpenBot'u güncelleyin.",
+  "mobile.agent.info.skillsUnsupported":
+    "Bu ana makine becerileri desteklemiyor. Ana makinede Openbot Infinite'u güncelleyin.",
   "mobile.agent.info.noSkills": "Şimdilik beceri yok.",
   "mobile.agent.info.skillsManaged": "Bu ajanın becerilerini ana makine yönetir.",
   "mobile.agent.info.skillsAddInMarketplace":
     "Bu ajanla bir beceri oluşturmak için + düğmesini kullanın. Diğer becerileri Pazaryeri'nden ekleyin.",
   "mobile.agent.info.filesUnsupported":
-    "Bu ana makinede dosya yönetimi desteklenmiyor. Ana makinede OpenBot'u güncelleyin.",
+    "Bu ana makinede dosya yönetimi desteklenmiyor. Ana makinede Openbot Infinite'u güncelleyin.",
   "mobile.agent.info.memoryGone": "Bu bellek artık mevcut değil.",
   "mobile.agent.info.routineGone": "Bu rutin artık kullanılamıyor.",
   "mobile.agent.skill.workspaceFolder": "Çalışma klasörü",
@@ -174,7 +180,7 @@ export const messages = {
   "mobile.agent.skill.uninstall": "Kaldır",
   "mobile.agent.skill.uninstallNamed": "{name} kaldır",
   "mobile.agent.skill.uninstallTitle": "{name} becerisini kaldırmak istiyor musunuz?",
-  "mobile.agent.skill.uninstallBody": "OpenBot bu beceriyi ajandan kaldırır. Sohbet geçmişi korunur.",
+  "mobile.agent.skill.uninstallBody": "Openbot Infinite bu beceriyi ajandan kaldırır. Sohbet geçmişi korunur.",
   "mobile.agent.skill.uninstallModifiedBody":
     "Bu becerinin ajan çalışma alanında yerel değişiklikleri var. Kaldırma bu dosyaları siler. Sohbet geçmişi kalır.",
   "mobile.agent.skill.uninstalling": "Kaldırma sürüyor…",
@@ -187,12 +193,12 @@ export const messages = {
   "mobile.agent.skill.updateFailed": "{name} güncellenemedi.",
   "mobile.agent.skill.replaceTitle": "{name} içindeki yerel değişiklikler değiştirilsin mi?",
   "mobile.agent.skill.replaceBody":
-    "Bu beceri ajan çalışma alanında yerel değişikliklere sahip. OpenBot bunları v{version} ile değiştirecek. Düzenlemelerin kaybolacak. Sohbet geçmişi kalır.",
+    "Bu beceri ajan çalışma alanında yerel değişikliklere sahip. Openbot Infinite bunları v{version} ile değiştirecek. Düzenlemelerin kaybolacak. Sohbet geçmişi kalır.",
   "mobile.agent.skill.replace": "Değiştir",
   "mobile.agent.skill.enableFailed": "{name} etkinleştirilemedi.",
   "mobile.agent.skill.disableFailed": "{name} devre dışı bırakılamadı.",
   "mobile.agent.skill.manageUnsupported":
-    "Bu ana makine becerileri değiştiremiyor. Ana makinedeki OpenBot'u güncelleyin.",
+    "Bu ana makine becerileri değiştiremiyor. Ana makinedeki Openbot Infinite'u güncelleyin.",
   "mobile.agent.discard.title": "Değişiklikler silinsin mi?",
   "mobile.agent.discard.body": "Yaptığınız değişiklikler kaydedilmedi.",
   "mobile.agent.discard.keepEditing": "Düzenlemeyi sürdür",
@@ -235,7 +241,7 @@ export const messages = {
   "mobile.agent.record.addEventFilter": "Filtre ekle",
   "mobile.agent.record.removeEventFilter": "Filtreyi kaldır",
   "mobile.agent.record.eventsUnsupported":
-    "Bu ana makine olay rutinlerini desteklemiyor. Ana makinedeki OpenBot'u güncelleyin.",
+    "Bu ana makine olay rutinlerini desteklemiyor. Ana makinedeki Openbot Infinite'u güncelleyin.",
   "mobile.agent.webhook.url": "Uç nokta",
   "mobile.agent.webhook.urlNew": "Uç noktasını ve imzalama gizli anahtarını almak için rutini kaydedin.",
   "mobile.agent.webhook.urlPending": "Ana makine uç noktayı henüz oluşturmadı. Bu rutini daha sonra tekrar açın.",
@@ -243,13 +249,15 @@ export const messages = {
   "mobile.agent.webhook.secret": "İmzalama gizli anahtarı",
   "mobile.agent.webhook.secretHidden": "İmzalama gizli anahtarı, gizli",
   "mobile.agent.webhook.secretOnce": "Bu gizli anahtarı şimdi kopyalayın. Tekrar gösterilmez.",
+  "mobile.agent.webhook.secretUnreadable":
+    "Openbot Infinite bu rutinin imzalama gizli anahtarını okuyamıyor, bu yüzden her isteği reddediyor. Gizli anahtarı yeniden oluşturun ve yenisini gönderene verin.",
   "mobile.agent.webhook.copySecret": "Gizli anahtarı kopyala",
   "mobile.agent.webhook.secretUrl": "Gizli anahtarlı URL",
   "mobile.agent.webhook.copySecretUrl": "Gizli anahtarlı URL’yi kopyala",
   "mobile.agent.webhook.secretUrlHint":
-    "Bu URL'yi OpenBot imzasını oluşturamayan bir göndericiye verin, örneğin Tally veya Gumroad. Her JSON gövdesini veya bir form gövdesini kabul eder.",
+    "Bu URL'yi Openbot Infinite imzasını oluşturamayan bir göndericiye verin, örneğin Tally veya Gumroad. Her JSON gövdesini veya bir form gövdesini kabul eder.",
   "mobile.agent.webhook.copyFailed": "Kopyalanamadı. Tekrar deneyin.",
-  "mobile.agent.webhook.rotate": "İmzalama gizli anahtarını yeniden oluştur",
+  "mobile.agent.webhook.newSecret": "Yeni anahtar",
   "mobile.agent.webhook.events": "Olaylar",
   "mobile.agent.webhook.filterEvents": "Olayları filtrele",
   "mobile.agent.webhook.eventsAll": "Tüm olaylar",
@@ -269,6 +277,16 @@ export const messages = {
   "mobile.agent.webhook.giveConfirm": "Ver",
   "mobile.agent.webhook.giveFailed": "İmzalama gizli anahtarı ajana verilemedi. Tekrar deneyin.",
   "mobile.agent.webhook.given": "{name} yeni imzalama gizli anahtarını aldı.",
+  "mobile.agent.webhook.verifyNotion": "Notion webhook doğrula",
+  "mobile.agent.webhook.notionWaiting":
+    "Notion bekleniyor… Yukarıdaki uç noktayla Notion içinde webhook aboneliğini oluşturun.",
+  "mobile.agent.webhook.notionReady":
+    "Doğrulamak için bu belirteci Notion’a yapıştırın. Openbot Infinite bunu imzalama sırrı olarak kaydetti.",
+  "mobile.agent.webhook.notionToken": "Notion doğrulama belirteci",
+  "mobile.agent.webhook.copyNotionToken": "Doğrulama belirtecini kopyala",
+  "mobile.agent.webhook.notionFailed": "Notion doğrulaması başlatılamadı.",
+  "mobile.agent.webhook.notionExpired": "Doğrulama zaman aşımına uğradı. Notion’ı beklemek için tekrar başlatın.",
+  "mobile.agent.webhook.notionCancel": "Doğrulamayı iptal et",
   "mobile.agent.webhook.activity": "Etkinlik",
   "mobile.agent.webhook.activityFailed": "Etkinlik yüklenemedi. Tekrar deneyin.",
   "mobile.agent.webhook.activity.ignored": "Yok sayıldı",
@@ -327,16 +345,17 @@ export const messages = {
   "mobile.agent.record.minute": "Dakikası",
   "mobile.agent.record.timeZone": "Zaman dilimi",
   "mobile.agent.record.missedPolicy": "Planlanan zamanda sunucu kapalıysa",
+  "mobile.agent.record.missedPolicyBusy": "Planlanan zamanda sunucu kapalı veya meşgulse",
   "mobile.agent.record.missedPolicy.skip": "Bu çalıştırmayı atla",
   "mobile.agent.record.missedPolicy.runOnce": "Sunucu geri geldiğinde bir kez çalıştır",
   "mobile.agent.record.checkScript": "Kontrol betiği",
   "mobile.agent.record.checkScript.help":
-    "OpenBot, planlanan her çalıştırmadan önce bu betiği ajanın betik klasöründen çalıştırır. Betik yeni bir şey bulmazsa çalıştırma model olmadan biter.",
+    "Openbot Infinite, planlanan her çalıştırmadan önce bu betiği ajanın betik klasöründen çalıştırır. Betik yeni bir şey bulmazsa çalıştırma model olmadan biter.",
   "mobile.agent.record.checkScript.remove": "Betiği kaldır",
   "mobile.agent.record.checkScript.removeFailed": "Kontrol betiği kaldırılmadı. Tekrar deneyin.",
   "mobile.agent.record.endTime": "Bitiş zamanı",
   "mobile.agent.record.endTime.help":
-    "Bu zamanda OpenBot rutini durdurur ve sohbete bir güncelleme gönderir. Görev bittiğinde ajan rutini daha erken bitirebilir.",
+    "Bu zamanda Openbot Infinite rutini durdurur ve sohbete bir güncelleme gönderir. Görev bittiğinde ajan rutini daha erken bitirebilir.",
   "mobile.agent.record.endTime.set": "Bitiş zamanı ayarla",
   "mobile.agent.record.endTime.remove": "Bitiş zamanını kaldır",
   "mobile.agent.record.endTime.passed": "Bitiş zamanı gelecekte olmalıdır.",
@@ -354,7 +373,7 @@ export const messages = {
   "mobile.agent.record.resultDestination.createFailed":
     "Rutin kaydedildi ama mesajlaşma yeri kaydedilmedi. Yeri yeniden seçmek için rutini açın.",
   "mobile.agent.record.resultDestinationUnsupported":
-    "Bu sunucu rutin yanıtlarını bir mesajlaşma yerine gönderemiyor. Sunucudaki OpenBot'u güncelleyin.",
+    "Bu sunucu rutin yanıtlarını bir mesajlaşma yerine gönderemiyor. Sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.agent.record.enabled": "Açık",
   "mobile.agent.record.routine": "Rutin",
   "mobile.agent.record.testStarting": "Başlıyor…",
@@ -370,8 +389,11 @@ export const messages = {
   "mobile.agent.permissions.title": "İzinler",
   "mobile.agent.advanced.title": "Gelişmiş",
   "mobile.agent.runtime.unavailable": "Mevcut değil",
-  "mobile.agent.runtime.updateToUse": "{name} kullanmak için OpenBot'u güncelleyin",
-  "mobile.agent.runtime.hostDefault": "Ana makine varsayılanı",
+  "mobile.agent.runtime.updateToUse": "{name} kullanmak için Openbot Infinite'u güncelleyin",
+  "mobile.agent.runtime.hostDefault": "Sunucu varsayılanı",
+  "mobile.agent.runtime.useHostDefault": "Sunucu varsayılanını kullan",
+  "mobile.agent.runtime.hostDefaultUnknown":
+    "Sunucunun varsayılanını burada görmek için sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.agent.runtime.provider": "Sağlayıcı",
   "mobile.agent.runtime.customProvider": "Kendi ayarım",
   "mobile.agent.runtime.account": "Hesap",
@@ -405,7 +427,7 @@ export const messages = {
   "mobile.agent.runtime.usageLimitWindow": "{window} sınırı",
   "mobile.agent.runtime.usageLimitResets": "{limit} · {time} tarihinde sıfırlanır",
   "mobile.agent.runtime.pendingWait":
-    "Bu model, ajanın yan konular dahil mevcut işi bitince başlar. O zamana kadar yeni mesajlar bekler.",
+    "Bu model, ajanın yan konular dahil mevcut işi bitince başlar. O zamana kadar yeni mesajlar bekler. Arka plan işi sırasında bunları mevcut model yanıtlar.",
   "mobile.agent.runtime.keepCurrent": "Mevcut model kalsın",
   "mobile.agent.access.title": "Erişim izni",
   "mobile.agent.access.label": "Ajanın erişimi",
@@ -432,6 +454,12 @@ export const messages = {
   "mobile.agent.host.automation": "Yerel betikler",
   "mobile.agent.host.automationFooter":
     "Ana makinedeki betiklerin mesaj göndermesine, rutinleri çalıştırmasına, soruları yanıtlamasına ve onay isteklerini kabul etmesine veya reddetmesine izin verin",
+  "mobile.agent.host.automationOff": "Kapalı",
+  "mobile.agent.host.automationView": "Salt okunur",
+  "mobile.agent.host.automationFull": "Tam",
+  "mobile.agent.host.automationFooterOff": "Yerel komut dosyaları bu ajanı göremez veya kontrol edemez.",
+  "mobile.agent.host.automationFooterView":
+    "Yerel komut dosyaları bu ajanın adını, avatarını ve durumunu okuyabilir. Mesaj gönderemez, rutin çalıştıramaz veya onay veremez.",
   "mobile.agent.host.failed": "Bu ayar değiştirilemedi.",
   "mobile.agent.host.unsupported": "Bu ana makine bu ayarları uzak bir cihazdan değiştiremez.",
   "mobile.agent.backupModels.title": "Yedek modeller",
@@ -463,6 +491,18 @@ export const messages = {
   "mobile.agent.backupModels.withProvider": "{model} · {provider}",
   "mobile.agent.backupModels.note":
     "Bir kullanım sınırı {name} işe başladıktan sonra onu durdurursa, {name} aynı işe sıradaki ilk kullanılabilir modelle devam eder. Sınır bittiğinde veya bir sağlayıcı hatasından 10 dakika sonra {model} modeline geri döner.",
+  "mobile.agent.backupModels.copy": "{model} kullanan ajanlara kopyala",
+  "mobile.agent.backupModels.copyTitle": {
+    one: "{count} ajana kopyalansın mı?",
+    other: "{count} ajana kopyalansın mı?",
+  },
+  "mobile.agent.backupModels.copyDescription":
+    "Bu işlem, bu ajanların yedek modellerini {name} listesiyle değiştirir. Kendi modelleri değişmez.",
+  "mobile.agent.backupModels.copyConfirm": "Listeyi kopyala",
+  "mobile.agent.backupModels.copyReading": "Ajanlar kontrol ediliyor…",
+  "mobile.agent.backupModels.copyNone": "{model} kullanan başka hiçbir ajanın bu listeye ihtiyacı yok.",
+  "mobile.agent.backupModels.copyUnread": "{names} kontrol edilemedi.",
+  "mobile.agent.backupModels.copyFailed": "{names} için kopyalanamadı: {reason}",
   "mobile.agent.busyMessage.label": "Çalışırken",
   "mobile.agent.busyMessage.footer":
     "Ajan çalışırken sizden veya başka bir ajandan gelen bir mesajın ne olacağı. Kuyruk, mesajı tur bitene kadar tutar. Yönlendir, mesajı tur sırasında ajana verir. Ajan başka bir ajanın isteği üzerinde çalışırken mesajınız kuyrukta bekler.",
@@ -477,6 +517,14 @@ export const messages = {
   "mobile.agent.taskLimit.default": "Varsayılan ({count})",
   "mobile.agent.taskLimit.oneTurn":
     "{provider} aynı anda tek tur çalıştırır. Bu ajanın mesaj dizileri birbirini bekler.",
+  "mobile.agent.browserComputer.label": "Bilgisayarım üzerinden gezin",
+  "mobile.agent.browserComputer.memberLabel": "Bir üyenin bilgisayarı üzerinden gezin",
+  "mobile.agent.browserComputer.online": "{computer} çevrim içi. Bu sunucudaki tüm ajanlar onun üzerinden gezinir.",
+  "mobile.agent.browserComputer.offline":
+    "{computer} çevrim dışı. Yeniden çevrim içi olana kadar ajanlar web'de sunucudan gezinir.",
+  "mobile.agent.browserComputer.desktopOnly":
+    "Ajanlar web'de sunucudan gezinir. Bunun yerine bilgisayarınızı kullanmak için bu ayarı Openbot Infinite masaüstü uygulamasında açın.",
+  "mobile.agent.browserComputer.failed": "Tarayıcı bağlantısı değiştirilemedi.",
   "mobile.agent.browserProfile.label": "Tarayıcı profili",
   "mobile.agent.browserProfile.shared": "Ortak",
   "mobile.agent.browserProfile.own": "Yalnızca bu ajan",
@@ -487,15 +535,19 @@ export const messages = {
     "Her profil kendi oturumlarını ve çerezlerini tutar. Bir değişiklik ajanın açık sekmelerini kapatır.",
   "mobile.agent.browserProfile.movedNote":
     "Sitelerdeki oturumlar eski profilde kalır. Ajanın bu sitelerde yeniden oturum açması gerekir.",
-  "mobile.agent.browserProfile.saveFailed": "OpenBot ajanın tarayıcı profilini değiştiremedi.",
+  "mobile.agent.browserProfile.saveFailed": "Openbot Infinite ajanın tarayıcı profilini değiştiremedi.",
   "mobile.agent.emailSend.label": "E-postaları sormadan gönder",
   "mobile.agent.emailSend.footer":
     "Ajan, onay kartı olmadan hesaplarınızdan e-posta gönderir. Gönderilen her e-postayı sohbette görürsünüz.",
+  "mobile.agent.autoContinue.label": "Bitmemiş işe devam et",
+  "mobile.agent.autoContinue.footer":
+    "Bir yanıttan sonra Openbot Infinite isteğin tamamlanıp tamamlanmadığını kontrol eder ve ajanı yeniden başlatabilir. Kapalıyken ajan yanıtından sonra durur.",
+  "mobile.agent.compactionSize.provider": "Sağlayıcıyla aynı",
   "mobile.agent.planCard.label": "Uzun görevlerden önce planı göster",
   "mobile.agent.planCard.footer":
     "Uzun bir görevden önce ajan planını gösterir. 10 sn sonra veya Başlat'a bastığınızda başlar.",
   "mobile.agent.memorySource.title": "Bellek",
-  "mobile.agent.memorySource.openbot": "OpenBot",
+  "mobile.agent.memorySource.openbot": "Openbot Infinite",
   "mobile.agent.memorySource.off": "Kapalı",
   "mobile.agent.memorySource.account": "{name} hesabı",
   "mobile.agent.memorySource.server": "{name} sunucusu",
@@ -509,10 +561,10 @@ export const messages = {
   "mobile.agent.memorySource.useCloud": "Bulutu kullan",
   "mobile.agent.memorySource.signInTitle": "{agent} için {name} oturumu aç",
   "mobile.agent.memorySource.signInDescription":
-    "{agent}, belleklerini {name} hesabınıza kaydeder ve orada bulur. Her ajan kendi oturumunu kullanır. OpenBot'un kaydettiği bellekler kalır.",
+    "{agent}, belleklerini {name} hesabınıza kaydeder ve orada bulur. Her ajan kendi oturumunu kullanır. Openbot Infinite'un kaydettiği bellekler kalır.",
   "mobile.agent.memorySource.connectTitle": "{agent} için {name} bağla",
   "mobile.agent.memorySource.connectDescription":
-    "{agent}, belleklerini {name} içine kaydeder ve orada bulur. Bulutu veya yerel sunucunuzu seçin. OpenBot'un kaydettiği bellekler kalır.",
+    "{agent}, belleklerini {name} içine kaydeder ve orada bulur. Bulutu veya yerel sunucunuzu seçin. Openbot Infinite'un kaydettiği bellekler kalır.",
   "mobile.agent.memorySource.serverAddress": "Sunucu adresi",
   "mobile.agent.memorySource.apiKey": "API anahtarı (isteğe bağlı)",
   "mobile.agent.memorySource.apiKeyPlaceholder": "Gerekmiyorsa boş bırakın",
@@ -522,7 +574,7 @@ export const messages = {
   "mobile.agent.memorySource.bankPlaceholder": "Bu ajan için varsayılan",
   "mobile.agent.memorySource.urlInvalid": "Bir http:// veya https:// sunucu adresi girin.",
   "mobile.agent.memorySource.bankInvalid": "Daha kısa bir bellek bankası adı girin.",
-  "mobile.agent.builtinMemory.label": "OpenBot belleği",
+  "mobile.agent.builtinMemory.label": "Openbot Infinite belleği",
   "mobile.agent.builtinMemory.footer":
     "Ajan kendi belleklerini kaydeder ve okur. Yalnızca Mem0 gibi bir bellek uygulaması kullanmak için kapatın. Kayıtlı bellekler kalır.",
   "mobile.agent.workspace.title": "Çalışma alanı klasörü",
@@ -541,14 +593,14 @@ export const messages = {
   "mobile.agent.voice.loadFailed": "Ses yüklenemedi.",
   "mobile.agent.voice.saveFailed": "Ses değiştirilemedi. Yeniden deneyin.",
   "mobile.agent.voice.unsupported":
-    "Bu ana bilgisayar ajan seslerini desteklemiyor. Ana bilgisayardaki OpenBot’u güncelleyin.",
+    "Bu ana bilgisayar ajan seslerini desteklemiyor. Ana bilgisayardaki Openbot Infinite’u güncelleyin.",
   "mobile.agent.notificationLevel.title": "Şunun hakkında bildir",
   "mobile.agent.notificationLevel.server": "Sunucu ayarı",
   "mobile.agent.notificationLevel.serverValue": "Sunucu ayarı ({level})",
   "mobile.agent.notificationLevel.footer":
     "“Şunun hakkında bildir” yalnızca senin içindir ve tüm cihazlarında geçerlidir.",
   "mobile.agent.notificationLevel.unsupported":
-    "Bu sunucu bir ajan için kendi bildirim düzeyini saklayamıyor. OpenBot’u onu çalıştıran bilgisayarda güncelle.",
+    "Bu sunucu bir ajan için kendi bildirim düzeyini saklayamıyor. Openbot Infinite’u onu çalıştıran bilgisayarda güncelle.",
   "mobile.agent.newChat.title": "Yeni sohbet",
   "mobile.agent.newChat.starting": "Yeni sohbet başlatılıyor…",
   "mobile.agent.newChat.footer":
@@ -570,7 +622,7 @@ export const messages = {
     "Henüz tablo yok. Bir görev turlar arasında kayıtlara ihtiyaç duyduğunda ajan bunu kendisi oluşturur ve her ajan kullanabilir.",
   "mobile.agent.tables.note":
     "Bu ana makinedeki tüm ajanlar bu tabloları paylaşır. Silinen bir tablo her ajan için kaybolur.",
-  "mobile.agent.tables.madeOutside": "OpenBot dışında oluşturuldu · herhangi bir ajan silebilir",
+  "mobile.agent.tables.madeOutside": "Openbot Infinite dışında oluşturuldu · herhangi bir ajan silebilir",
   "mobile.agent.tables.keptBy": "{name} tarafından tutuluyor",
   "mobile.agent.tables.keptByDeleted": "Artık var olmayan bir ajan tarafından tutuluyor",
   "mobile.agent.tables.notCounted": "Sayılmadı",
@@ -580,7 +632,7 @@ export const messages = {
   "mobile.agent.tables.deleteBody": "Tablo her ajan için silinir. Kayıtlar kurtarılamaz.",
   "mobile.agent.tables.keep": "Koru",
   "mobile.agent.tables.deleteFailed": "Tablo silinemedi",
-  "mobile.agent.tables.deleteFailedBody": "OpenBot bu tabloyu silemedi.",
+  "mobile.agent.tables.deleteFailedBody": "Openbot Infinite bu tabloyu silemedi.",
   "mobile.agent.tables.unsupported": "Bu ana makine tablolarını uzak bir cihazda gösteremez.",
   "mobile.agent.publish.title": "Yayımla",
   "mobile.agent.publish.loading": "Yükleniyor…",
@@ -709,11 +761,11 @@ export const messages = {
   "mobile.agent.attention.open": "Konuşmayı aç",
   "mobile.agent.attention.showInThreads": "Mesaj dizilerinde göster",
   "mobile.agent.attention.pictures": "Görseller: {total}",
-  "mobile.agent.add.failed": "OpenBot bu ajanı oluşturamıyor.",
+  "mobile.agent.add.failed": "Openbot Infinite bu ajanı oluşturamıyor.",
   "mobile.agent.add.create": "Ajanı oluştur",
   "mobile.agent.add.creating": "Oluşturma sürüyor…",
   "mobile.agent.form.name": "İsim",
-  "mobile.agent.add.namePlaceholder": "Ajanınıza bir ad verin",
+  "mobile.agent.add.namePlaceholder": "Seyahat planlayıcı",
   "mobile.agent.add.descriptionLabel": "Bu ajan ne konuda yardım etmeli?",
   "mobile.agent.add.descriptionPlaceholder":
     "Gezi planlasın, seçenekleri karşılaştırsın veya günlük işlerde yardım etsin.",
@@ -722,9 +774,19 @@ export const messages = {
   "mobile.agent.add.providerSetupManage": "Ayarlamak için Sağlayıcılar’ı açın ve ajanı yeniden oluşturun.",
   "mobile.agent.add.providerSetupAsk": "Sunucu sahibinden ayarlamasını isteyin ve yeniden deneyin.",
   "mobile.agent.add.openProviders": "Sağlayıcılar’ı aç",
+  "mobile.agent.add.connecting":
+    "{server} sunucusuna bağlanılıyor. Bağlantı kurulunca Openbot Infinite ajanı oluşturacak.",
+  "mobile.agent.add.otherProvider": "{unavailable} bu sunucuda hazır değil. Bu ajan {provider} kullanacak.",
+  "mobile.agent.add.noProviderReady":
+    "Bu sunucuda hazır bir sağlayıcı yok. Birinde oturum açın veya ücretsiz bir model kullanın.",
+  "mobile.agent.add.noProviderReadyAsk":
+    "Bu sunucuda hazır bir sağlayıcı yok. Sunucu sahibinden bir sağlayıcı ayarlamasını isteyin.",
+  "mobile.agent.add.useFreeModel": "Ücretsiz model kullan",
+  "mobile.agent.add.useOther": "{provider} kullan",
+  "mobile.agent.add.useOtherHint": "Bu ajan için şimdi {provider} kullanabilirsiniz.",
   "mobile.agent.edit.loading": "Ajan getiriliyor…",
   "mobile.agent.edit.gone": "Bu ajan artık bu ana makinede kullanılamıyor.",
-  "mobile.agent.edit.failed": "OpenBot bu ajanı güncelleyemiyor.",
+  "mobile.agent.edit.failed": "Openbot Infinite bu ajanı güncelleyemiyor.",
   "mobile.agent.edit.appearance": "Görünümü değiştir",
   "mobile.agent.edit.title": "Unvan",
   "mobile.agent.edit.titlePlaceholder": "Ajanınızın ne yaptığını anlatın",
@@ -756,7 +818,7 @@ export const messages = {
   "mobile.agent.home.serversFailedBody": "Masaüstü uygulamasının çalıştığından emin olun ve tekrar deneyin.",
   "mobile.agent.home.noServers": "Ulaşılabilir sunucu yok",
   "mobile.agent.home.noServersBody":
-    "Bilgisayarınızda OpenBot'u bu hesapla açın ve Sunucu ayarları → Üyeler bölümünde “Bu sunucuyu yayımla” seçeneğini açın. Ya da uzak bir sunucuya katılın.",
+    "Bilgisayarınızda Openbot Infinite'u bu hesapla açın ve Sunucunun ayarları → Katılımcılar bölümünde “Bu sunucuyu yayınla” seçeneğini açın. Ya da uzak bir sunucuya katılın.",
   "mobile.agent.home.chooseServer": "Sunucu seçin",
   "mobile.agent.home.openServers": "Sunucu listesini aç",
   "mobile.agent.home.noChatOpen": "Açık sohbet yok",
@@ -765,7 +827,7 @@ export const messages = {
   "mobile.agent.home.waiting": "Bağlantı kurulması bekleniyor",
   "mobile.agent.home.waitingBody": "Bu sunucu bağlandığında ajan listesi yüklenir.",
   "mobile.agent.home.waitingOwnerBody":
-    "{name} sunucusunun bilgisayarının açık olduğundan ve üzerinde OpenBot'un açık olduğundan emin olun. Bu sunucu OpenBot masaüstü uygulamasında çalışıyorsa Sunucu ayarları → Üyeler bölümünde “Bu sunucuyu yayımla” seçeneğinin açık olduğunu da kontrol edin.",
+    "{name} sunucusunun bilgisayarının açık olduğundan ve üzerinde Openbot Infinite'un açık olduğundan emin olun. Bu sunucu Openbot Infinite masaüstü uygulamasında çalışıyorsa Sunucunun ayarları → Katılımcılar bölümünde “Bu sunucuyu yayınla” seçeneğinin açık olduğunu da kontrol edin.",
   "mobile.agent.home.noAgents": "Bu sunucuda hiç ajan yok",
   "mobile.agent.home.noAgentsBody": "Telefonunuzdan iş yapmaya başlamak için bir ajan ekleyin.",
   "mobile.agent.home.chatOptions": "Sohbetle ilgili seçenekler",
@@ -812,7 +874,7 @@ export const messages = {
   "mobile.agent.folders.inShared": "{folder} klasörü paylaşılan klasörde olduğu için {agent} onu zaten değiştirebilir",
   "mobile.agent.folders.inFolder": "{folder} klasörü, zaten eklenmiş olan {parent} klasörünün içinde",
   "mobile.agent.folders.protected":
-    "{folder} klasörü eklenemez: OpenBot verilerini veya diğer ajanların dosyalarını içeriyor",
+    "{folder} klasörü eklenemez: Openbot Infinite verilerini veya diğer ajanların dosyalarını içeriyor",
   "mobile.agent.folders.wholeDrive": "{folder} bir sürücünün tamamı. İçindeki bir klasörü ekle",
   "mobile.agent.folders.missing": "{folder} ana bilgisayarda bir klasör değil",
   "mobile.agent.folders.limit": {
@@ -860,6 +922,12 @@ export const messages = {
   "mobile.agent.fastMode.confirmBody":
     "Claude daha hızlı yanıt verir, ancak her token daha pahalıdır. Claude aboneliğinde hızlı mod, planınızda kullanım kalsa bile her zaman kullanım kredisi harcar.",
   "mobile.agent.fastMode.confirm": "Aç",
+  "mobile.agent.daybreak.title": "Daybreak",
+  "mobile.agent.daybreak.footer":
+    "Bu hesap için desteklenen modellerde OpenAI Daybreak kullanır. Değişiklik sonraki turdan itibaren geçerli olur.",
+  "mobile.agent.daybreak.standard": "Standart",
+  "mobile.agent.daybreak.daybreakBlue": "Daybreak Blue",
+  "mobile.agent.daybreak.daybreakRed": "Daybreak Red",
   "mobile.agent.compact.title": "Bağlamı sıkıştır",
   "mobile.agent.compact.compacting": "Sıkıştırma başlatılıyor…",
   "mobile.agent.compact.footer": "Sağlayıcı bu sohbetin bağlamını kısaltır. Mesajlar kalır.",
@@ -872,7 +940,7 @@ export const messages = {
   "mobile.agent.deleteHistory.footer": "Bu sohbetin mesajları silinir ve ajan onları unutur. Kurulumu kalır.",
   "mobile.agent.deleteHistory.confirmTitle": "{name} ile sohbet geçmişi silinsin mi?",
   "mobile.agent.deleteHistory.confirmBody":
-    "Bu sohbetin tüm mesajları ve dosyaları OpenBot'tan silinir ve ajan onları unutur. Bu işlem geri alınamaz. Yan konular, talimatlar, model, araçlar, anılar, çalışma alanı ve tarayıcı değişmez. OpenBot, CLI sağlayıcısının sakladığı geçmişi de siler. Bir kısmı kalabilir: Codex sohbetlerini yalnızca arşivler, bazı sağlayıcılar kendi geçmişini silemez ve eski sürümlü bir sunucu bu geçmişi saklar.",
+    "Bu sohbetin tüm mesajları ve dosyaları Openbot Infinite'tan silinir ve ajan onları unutur. Bu işlem geri alınamaz. Yan konular, talimatlar, model, araçlar, anılar, çalışma alanı ve tarayıcı değişmez. Openbot Infinite, CLI sağlayıcısının sakladığı geçmişi de siler. Bir kısmı kalabilir: Codex sohbetlerini yalnızca arşivler, bazı sağlayıcılar kendi geçmişini silemez ve eski sürümlü bir sunucu bu geçmişi saklar.",
   "mobile.agent.deleteHistory.confirm": "Geçmişi sil",
   "mobile.agent.deleteHistory.failed": "Geçmiş silinemedi",
   "mobile.agent.deleteHistory.failedBody": "Ana makine geçmişi silemedi.",

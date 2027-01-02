@@ -23,10 +23,11 @@ export const messages = {
   "mobile.workspace.error.leaveOwnServer": "يمكن مغادرة الخوادم البعيدة المنضم إليها فقط.",
   "mobile.workspace.error.removeOwnedServerOnly": "يمكن للمالك فقط إزالة هذا الخادم.",
   "mobile.workspace.error.agentNotOnHost": "الوكيل غير موجود على هذا المضيف.",
-  "mobile.workspace.error.filesUnsupported": "لا يدعم هذا المضيف إدارة الملفات. حدّث OpenBot على المضيف.",
+  "mobile.workspace.error.filesUnsupported": "لا يدعم هذا المضيف إدارة الملفات. حدّث Openbot Infinite على المضيف.",
   "mobile.workspace.error.agentUnavailableOnHost": "الوكيل غير متاح على هذا المضيف.",
   "mobile.workspace.error.agentUnavailable": "الوكيل غير متاح.",
-  "mobile.workspace.error.formUnavailable": "هذا النموذج لم يعد متاحًا.",
+  "mobile.workspace.error.formUnavailable":
+    "هذا النموذج مغلق. إذا كان الوكيل لا يزال بحاجة إلى إجابتك، فأرسلها كرسالة.",
   "mobile.workspace.error.approvalInactive": "هذا الطلب لا ينتظر الآن. أجاب عنه جهاز آخر، أو توقفت المهمة.",
   "mobile.workspace.error.approvalOffline": "اتصل بالخادم للرد على هذا الطلب.",
   "mobile.workspace.alert.preferencesTitle": "تعذّر حفظ تفضيلات الدردشة",

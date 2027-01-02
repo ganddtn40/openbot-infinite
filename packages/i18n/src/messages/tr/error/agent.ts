@@ -12,7 +12,7 @@ export const messages = {
   "error.agent.toolRequestInvalid":
     "Geçersiz araç keşfi bağımsız değişkenleri. Bildirilen şemayı ve özgün nitelikli araç adını kullanın.",
   "error.agent.mcpTaskToolsOff":
-    "Araç çalışmadı. Başka bir sunucunun veya bir uygulamanın gönderdiği görevde OpenBot araçları kapalıdır. Yalnızca, gönderenin erişimi izin verdiğinde devretme çalışır. Bu görevde başka OpenBot araçlarını denemeyin. Yanıtınızı metin olarak verin.",
+    "Araç çalışmadı. Başka bir sunucunun veya bir uygulamanın gönderdiği görevde Openbot Infinite araçları kapalıdır. Yalnızca, gönderenin erişimi izin verdiğinde devretme çalışır. Bu görevde başka Openbot Infinite araçlarını denemeyin. Yanıtınızı metin olarak verin.",
   "error.agent.toolCallArgumentsNotObject":
     "Araç çalışmadı. tool_call içinde arguments metin değil, bir JSON nesnesi olmalı. Çağrıyı arguments bir nesne olacak şekilde yeniden gönderin.",
   "error.agent.toolCallDiscoveryTool":
@@ -28,7 +28,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "Araç çalışmadı. {name}, {paths} konumunda bir nesne veya liste bekliyor, ancak bu liste öğelerinin her biri null olarak geldi. Çağrıyı yeniden gönderin ve bu öğelerin her birini JSON'unu içeren bir dize olarak verin.",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe, {names} adında bir OpenBot aracı bulamadı. Yalnızca openbot.tool_search'ün listelediği OpenBot ve tarayıcı araçlarını açıklar, MCP araçlarını açıklamaz.",
+    "tool_describe, {names} adında bir Openbot Infinite aracı bulamadı. Yalnızca openbot.tool_search'ün listelediği Openbot Infinite ve tarayıcı araçlarını açıklar, MCP araçlarını açıklamaz.",
   "error.agent.toolDescribeDiscoveryNames":
     "{names} araçlarını doğrudan çağır. tool_describe arama araçlarını açıklamaz.",
   "error.agent.routineScheduleArgumentsInvalid":
@@ -51,12 +51,12 @@ export const messages = {
   "error.agent.instructionsTooLarge":
     "Talimat dosyası burada açılamayacak kadar büyük. Bir metin düzenleyicide kısaltın.",
   "error.agent.instructionsOutside":
-    "Talimat dosyası ajanın çalışma alanı dışındaki bir yeri gösteriyor, bu yüzden OpenBot onu açmıyor.",
+    "Talimat dosyası ajanın çalışma alanı dışındaki bir yeri gösteriyor, bu yüzden Openbot Infinite onu açmıyor.",
   "error.agent.instructionsReadFailed": "Talimat dosyası okunamadı.",
   "error.agent.instructionsSaveFailed": "Talimat dosyası kaydedilemedi.",
   "error.agent.profileGenerationBusy": "Profil oluşturma meşgul. Birazdan tekrar deneyin.",
   "error.agent.routineHiddenText":
-    "Bu rutinde e-posta adresleri veya anahtarlar gibi betiklerin göremediği bölümler var ve bu değişiklik onları silerdi. Metni gerçek değerlerle gönderin veya rutini OpenBot'ta değiştirin.",
+    "Bu rutinde e-posta adresleri veya anahtarlar gibi betiklerin göremediği bölümler var ve bu değişiklik onları silerdi. Metni gerçek değerlerle gönderin veya rutini Openbot Infinite'ta değiştirin.",
   "error.agent.instructionsChanged":
     "Ajan talimat dosyasını değiştirdi. Son değişikliğiniz kaydedilmedi. Lütfen tekrar yapın.",
   "error.agent.initialMessageRequired": "İlk mesaj gerekli.",
@@ -82,6 +82,8 @@ export const messages = {
     'Seçilen ajan modeli "{model}" kullanılamıyor: {provider} bu modeli listelemiyor. {provider} bu model için şu değerleri listeliyor: {models}.',
   "error.agent.modelProviderMismatch": "Seçilen model bu sağlayıcıya ait değil.",
   "error.agent.modelNotListed": "“{model}” modeli kullanılamıyor. Kullanılabilir modeller: {models}.",
+  "error.agent.modelOnOtherAccounts":
+    "{reason} Bunu çalıştırabilen bağlı hesaplar: {accounts}. Birini kullanmak için start_task aracını o hesabın provider ve providerAccountId değerleriyle yeniden çağırın.",
   "error.agent.modelEndpointLoading": "“{model}” modeli henüz kullanılamıyor. {reason} Sonra yeniden deneyin.",
   "error.agent.endpointLoading": "{runner}, bu uç noktanın son değişikliğini geçerli görevi bitince okur.",
   "error.agent.endpointWaitsForAgents":
@@ -100,7 +102,7 @@ export const messages = {
   "error.agent.reasoningEffortNotConfigurable":
     '"{model}" modelinin akıl yürütme eforu ayarı yok, bu yüzden eforunu değiştiremezsiniz.',
   "error.agent.reasoningEffortsPending":
-    'OpenBot, "{model}" modelinin akıl yürütme eforlarını henüz okumadı. Modeli şimdi efor olmadan ayarlayın, eforu birkaç dakika sonra yeniden ayarlayın.',
+    'Openbot Infinite, "{model}" modelinin akıl yürütme eforlarını henüz okumadı. Modeli şimdi efor olmadan ayarlayın, eforu birkaç dakika sonra yeniden ayarlayın.',
   "error.agent.providerNotConnected": "{provider} bağlı değil. Sunucu ayarları → Sağlayıcılar bölümünden bağlayın.",
   "error.agent.noStartingModelInSettings":
     "{provider} için kullanılabilir model yok ve oturum açılmış diğer sağlayıcılarda da yok. Bir sağlayıcıda oturum açın veya Sunucu ayarları → Sağlayıcılar bölümünden varsayılan sağlayıcıyı değiştirin.",
@@ -113,9 +115,16 @@ export const messages = {
   "error.agent.waitBeforeClearContext": "Yeni sohbet başlatmadan önce etkin turun ve kuyruğun bitmesini bekleyin.",
   "error.agent.stopBeforeClearContext":
     "Ajan çalışıyor veya kuyruğunda bekleyen mesajlar var. Ajanı durdurup bekleyen mesajları kaldırın ya da bitmesini bekleyin. Ardından yeni bir sohbet başlatın.",
+  "error.agent.compactWhileWorking": "Ajan çalışıyor. Bağlamı sıkıştırmak için bitmesini bekleyin veya ajanı durdurun.",
+  "error.agent.stopBeforeCompactContext":
+    "Ajan çalışıyor veya bağlamını sıkıştırıyor ya da kuyruğunda bekleyen mesajlar var. Ajanı durdurup bekleyen mesajları kaldırın ya da bitmesini bekleyin. Ardından bağlamı sıkıştırın.",
   "error.agent.waitBeforeCompactContext": "Bağlamı sıkıştırmadan önce etkin turun ve kuyruğun bitmesini bekleyin.",
   "error.agent.waitBeforeDeleteHistory": "Geçmişi silmeden önce etkin turun ve kuyruğun bitmesini bekleyin.",
   "error.agent.compactContextUnavailable": "Bu ajan bağlamını şu anda sıkıştıramaz.",
+  "error.agent.endpointReloadWaits":
+    "{provider}, çalışan görevler bitince yeniden başlatılır. Ardından yeniden deneyin.",
+  "error.agent.compactProviderUnavailable":
+    "Bu ajanın sağlayıcısı şu anda çalışmıyor. Sağlayıcıları yenileyin, ardından bağlamı yeniden sıkıştırın.",
   "error.agent.unknown": "Tanınmayan ajan: {id}",
   "error.agent.onlyUserWidensSettings":
     "Bir ajana Tam erişim vermeyi veya Bilgisayar Kullanımı'nı açmayı yalnızca kullanıcı yapabilir. Kullanıcıdan bunu ajanın ayarlarında değiştirmesini isteyin.",
@@ -124,40 +133,42 @@ export const messages = {
   "error.agent.hostLimit": "Bir ana makinede en fazla {limit} ajan olabilir.",
   "error.agent.changedWhileDuplicating": "Ajan çoğaltılırken değişti. Tekrar deneyin.",
   "error.agent.duplicatedAgentGone": "Çoğaltılan ajan artık yok.",
-  "error.agent.stateCorrupt": "Ajan durumu bozuk veya daha yeni bir OpenBot sürümünden; üzerine yazılmayacak.",
+  "error.agent.stateCorrupt": "Ajan durumu bozuk veya daha yeni bir Openbot Infinite sürümünden; üzerine yazılmayacak.",
   "error.agent.oldRoleField":
-    "Depolanan ajan profilleri eski rol alanını kullanıyor; OpenBot'u açmadan önce verileri güncelleyin.",
+    "Depolanan ajan profilleri eski rol alanını kullanıyor; Openbot Infinite'u açmadan önce verileri güncelleyin.",
   "error.agent.duplicateIds": "Ajan durumunda yinelenen ajan kimlikleri var; üzerine yazılmayacak.",
-  "error.agent.copyNameFailed": "OpenBot, ajan kopyası için benzersiz bir ad üretemedi.",
+  "error.agent.copyNameFailed": "Openbot Infinite, ajan kopyası için benzersiz bir ad üretemedi.",
   "error.agent.endpointRemoved": "Bu ajanın kullandığı uç nokta silindi. Ajan için başka bir model seçin.",
   "error.agent.turnStalled":
-    "{provider} yanıt vermeyi bıraktı, bu yüzden OpenBot bu turu bitirdi. Mesajı yeniden gönderin veya başka bir model seçin.",
+    "{provider} yanıt vermeyi bıraktı, bu yüzden Openbot Infinite bu turu bitirdi. Mesajı yeniden gönderin veya başka bir model seçin.",
   "error.agent.endpointUnreachable":
-    "Bu ajanı çalıştıran bilgisayar {provider} ile bağlantı kuramıyor, bu yüzden OpenBot bu turu bitirdi. {provider} çalıştığından ve bu bilgisayarın ona erişebildiğinden emin olun veya başka bir model seçin.",
+    "Bu ajanı çalıştıran bilgisayar {provider} ile bağlantı kuramıyor, bu yüzden Openbot Infinite bu turu bitirdi. {provider} çalıştığından ve bu bilgisayarın ona erişebildiğinden emin olun veya başka bir model seçin.",
   "error.agent.stepStalled":
-    "“{detail}” adımı uzun süre ilerlemedi, bu yüzden OpenBot bu turu bitirdi. Mesajı yeniden gönderin.",
+    "“{detail}” adımı uzun süre ilerlemedi, bu yüzden Openbot Infinite bu turu bitirdi. Mesajı yeniden gönderin.",
   "error.agent.promptCancelled": "{provider} bu mesajı başlamadan önce iptal etti. Mesajı yeniden gönderin.",
   "error.agent.toolLoopStopped":
-    "{provider} başarısız bir adımı birçok kez tekrarladı, bu yüzden OpenBot bu turu durdurdu. Mesajı yeniden gönderin veya başka bir model seçin.",
+    "{provider} başarısız bir adımı birçok kez tekrarladı, bu yüzden Openbot Infinite bu turu durdurdu. Mesajı yeniden gönderin veya başka bir model seçin.",
   "error.agent.repeatedStepStopped":
-    "{provider} aynı adımı birçok kez tekrarladı, bu yüzden OpenBot bu turu durdurdu. Mesajı yeniden gönderin veya başka bir model seçin.",
+    "{provider} aynı adımı birçok kez tekrarladı, bu yüzden Openbot Infinite bu turu durdurdu. Mesajı yeniden gönderin veya başka bir model seçin.",
   "error.agent.repetitionStopped":
-    "{provider} aynı metni tekrar tekrar yazdı, bu yüzden OpenBot bu turu durdurdu. Mesajı yeniden gönderin veya başka bir model seçin.",
+    "{provider} aynı metni tekrar tekrar yazdı, bu yüzden Openbot Infinite bu turu durdurdu. Mesajı yeniden gönderin veya başka bir model seçin.",
   "error.agent.answerCutOff": "Ajan yanıtını bitirmeden durdu, bu yüzden yanıt eksik. Mesajı yeniden gönderin.",
   "error.agent.routineProviderStopped":
     "Bu rutin, {provider} beklenmedik şekilde durduğu için durdu. İşi tamamlanmamış olabilir. Ajandan işi bitirmesini isteyin veya rutini yeniden çalıştırın.",
   "error.agent.routineRestarted":
-    "Bu rutin, OpenBot yeniden başladığı için durdu. İşi tamamlanmamış olabilir. Ajandan işi bitirmesini isteyin veya rutini yeniden çalıştırın.",
+    "Bu rutin, Openbot Infinite yeniden başladığı için durdu. İşi tamamlanmamış olabilir. Ajandan işi bitirmesini isteyin veya rutini yeniden çalıştırın.",
   "error.agent.compactionConnectionLost":
     "Ajan bağlamını sıkıştırırken bağlantı kesildi, bu yüzden görev durdu. İnternet bağlantınızı kontrol edin, ardından devam etmek için bir mesaj gönderin.",
   "error.agent.compactionConnectionLostAddress":
     "Ajan bağlamını sıkıştırırken bağlantı kesildi, bu yüzden görev durdu. İnternet bağlantınızı kontrol edin. {provider} ayarlarında Değişkenler altındaki {variable} değerinin model hizmetinizin API adresi olduğundan da emin olun (çoğu zaman /v1 ile biter). Ardından bir mesaj gönderin.",
+  "error.agent.offlineRunsAgain":
+    "Bu bilgisayarın internet bağlantısı olmadığı için {provider} yanıt veremedi. Bağlantı geri geldiğinde mesaj yeniden çalışır.",
   "error.agent.compactionLoopStopped":
-    "{provider} bağlamı tekrar tekrar sıkıştırdı ve her seferinde devam edemeyecek kadar dolu kaldı, bu yüzden OpenBot bu turu durdurdu. Daha büyük bağlam penceresi olan bir model seçin. Siz veya ajan {provider} uygulamasının ne zaman sıkıştırdığını değiştirdiyseniz, bu değişikliği geri alın.",
+    "{provider} bağlamı tekrar tekrar sıkıştırdı ve her seferinde devam edemeyecek kadar dolu kaldı, bu yüzden Openbot Infinite bu turu durdurdu. Daha büyük bağlam penceresi olan bir model seçin. Siz veya ajan {provider} uygulamasının ne zaman sıkıştırdığını değiştirdiyseniz, bu değişikliği geri alın.",
   "error.agent.compactionLoopFreshSession":
-    "{provider} bağlamı tekrar tekrar sıkıştırdı ve her seferinde devam edemeyecek kadar dolu kaldı, bu yüzden OpenBot bu turu durdurdu. Bir sonraki mesajınız bu sohbette yeni bir {provider} oturumu başlatır. Ajan önceki çalışmasının bazı ayrıntılarını unutabilir, bu yüzden önemli olanı tekrarlayın.",
+    "{provider} bağlamı tekrar tekrar sıkıştırdı ve her seferinde devam edemeyecek kadar dolu kaldı, bu yüzden Openbot Infinite bu turu durdurdu. Bir sonraki mesajınız bu sohbette yeni bir {provider} oturumu başlatır. Ajan önceki çalışmasının bazı ayrıntılarını unutabilir, bu yüzden önemli olanı tekrarlayın.",
   "error.agent.compactionRepeatStopped":
-    "{provider} bu sohbeti tek bir turda tekrar tekrar kısaltmak zorunda kaldı, çünkü bir dosya veya bir araç sonucu modelin bağlam penceresine sığmıyor. OpenBot bu turu durdurdu. Ajandan dosyanın daha küçük bir bölümünü okumasını isteyin veya daha büyük bağlam penceresi olan bir model seçin.",
+    "{provider} bu sohbeti tek bir turda tekrar tekrar kısaltmak zorunda kaldı, çünkü bir dosya veya bir araç sonucu modelin bağlam penceresine sığmıyor. Openbot Infinite bu turu durdurdu. Ajandan dosyanın daha küçük bir bölümünü okumasını isteyin veya daha büyük bağlam penceresi olan bir model seçin.",
   "error.agent.selectedGone": "Seçilen ajan artık yok.",
   "error.agent.profileEndpointsChanged": "Bu oluşturulurken özel uç noktalar değişti. Tekrar deneyin.",
   "error.agent.profileInvalid": "Sağlayıcı geçersiz bir profil döndürdü. İsteminizi düzenlemeyi deneyin.",
@@ -171,32 +182,34 @@ export const messages = {
   "error.agent.profileNotStarted": "Profil oluşturma sağlayıcı tarafından başlatılamadı.",
   "error.agent.deletionBusy": "Ajan silme işlemi zaten sürüyor.",
   "error.agent.stopBeforeDelete": "Silmeden önce ajanı durdurun ve sıradaki mesajlarını iptal edin.",
-  "error.agent.setupGuideProtected": "OpenBot ajanını gizleyebilir veya taşıyabilirsiniz. Silemezsiniz.",
+  "error.agent.setupGuideProtected": "Openbot Infinite ajanını gizleyebilir veya taşıyabilirsiniz. Silemezsiniz.",
   "error.agent.deleteIncomplete": "Ajan verileri tamamen kaldırılamadı. Ajanı silmeyi yeniden deneyin.",
   "error.agent.deleteDataDamaged":
-    "Bu ajanın çalıştığı bilgisayardaki OpenBot verileri hasarlı, bu yüzden ajan silinemedi. Yeniden denemek işe yaramaz. Bu ajanın bazı dosyaları zaten silinmiş olabilir. O bilgisayardaki OpenBot veri klasörünün bir kopyasını saklayın.",
+    "Bu ajanın çalıştığı bilgisayardaki Openbot Infinite verileri hasarlı, bu yüzden ajan silinemedi. Yeniden denemek işe yaramaz. Bu ajanın bazı dosyaları zaten silinmiş olabilir. O bilgisayardaki Openbot Infinite veri klasörünün bir kopyasını saklayın.",
   "error.agent.deleteRepairLater":
-    "Bu ajanın çalıştığı bilgisayardaki OpenBot verileri hasarlı ve OpenBot bunları şu anda onaramadı. Ajan silinmedi, ancak bazı dosyaları zaten silinmiş olabilir. Bilgisayarda boş disk alanı olduğundan ve bilgisayarın yoğun olmadığından emin olun, sonra ajanı daha sonra tekrar silin.",
+    "Bu ajanın çalıştığı bilgisayardaki Openbot Infinite verileri hasarlı ve Openbot Infinite bunları şu anda onaramadı. Ajan silinmedi, ancak bazı dosyaları zaten silinmiş olabilir. Bilgisayarda boş disk alanı olduğundan ve bilgisayarın yoğun olmadığından emin olun, sonra ajanı daha sonra tekrar silin.",
   "error.agent.deleteFolderInUse":
-    "Başka bir ajanın işi bu ajanın klasörünü hâlâ kullanıyor. Bu iş bittiğinde veya OpenBot'u yeniden başlattıktan sonra ajanı tekrar silin.",
+    "Başka bir ajanın işi bu ajanın klasörünü hâlâ kullanıyor. Bu iş bittiğinde veya Openbot Infinite'u yeniden başlattıktan sonra ajanı tekrar silin.",
   "error.agent.deleteFolderLocked":
     "Başka bir program, örneğin ajanın başlattığı bir program, bu ajanın klasörünü hâlâ kullanıyor. O programı kapatın veya bu ajanın çalıştığı bilgisayarı yeniden başlatın, sonra ajanı tekrar silin.",
   "error.agent.deleteFolderNoPermission":
-    "OpenBot'un bu ajanın klasöründeki bazı dosyaları kaldırma izni yok. Bu ajanın çalıştığı bilgisayarın yöneticisinden bu dosyaları kaldırmasını isteyin, sonra ajanı tekrar silin.",
+    "Openbot Infinite'un bu ajanın klasöründeki bazı dosyaları kaldırma izni yok. Bu ajanın çalıştığı bilgisayarın yöneticisinden bu dosyaları kaldırmasını isteyin, sonra ajanı tekrar silin.",
+  "error.agent.deleteFolderPartlyRefused":
+    "Openbot Infinite'un bu ajanın klasöründeki bazı dosyaları kaldırma izni yok. Ajan silinmedi, ancak bazı dosyaları zaten silinmiş olabilir. Bu ajanın çalıştığı bilgisayarın yöneticisinden kalan dosyaları kaldırmasını isteyin, sonra ajanı tekrar silin.",
   "error.agent.deletedFolderHeld":
-    "Başka bir program, silinen bir ajanın klasörünü hâlâ kullanıyor. O programı kapatın; OpenBot klasörü kendiliğinden kaldırır.",
+    "Başka bir program, silinen bir ajanın klasörünü hâlâ kullanıyor. O programı kapatın; Openbot Infinite klasörü kendiliğinden kaldırır.",
   "error.agent.deletedFolderRefused":
-    "Windows, silinen bir ajanın bazı dosyalarının kaldırılmasını reddetti. Ajanın başlattığı programları kapatın veya bilgisayarını yeniden başlatın; OpenBot dosyaları kendiliğinden kaldırır. OpenBot'un Agents klasöründe dosya kalırsa yöneticiden bunları kaldırmasını isteyin.",
+    "Windows, silinen bir ajanın bazı dosyalarının kaldırılmasını reddetti. Ajanın başlattığı programları kapatın veya bilgisayarını yeniden başlatın; Openbot Infinite dosyaları kendiliğinden kaldırır. Openbot Infinite'un Agents klasöründe dosya kalırsa yöneticiden bunları kaldırmasını isteyin.",
   "error.agent.deleteWhenFolderFree":
-    "OpenBot'taki başka bir iş bu ajanın klasörünü hâlâ kullanıyor. Bu iş bittiğinde OpenBot bu ajanı siler. OpenBot daha önce kapanır veya yeniden başlarsa bu ajanı yeniden silin.",
+    "Openbot Infinite'taki başka bir iş bu ajanın klasörünü hâlâ kullanıyor. Bu iş bittiğinde Openbot Infinite bu ajanı siler. Openbot Infinite daha önce kapanır veya yeniden başlarsa bu ajanı yeniden silin.",
   "error.agent.duplicationBusy": "Bu ajan zaten çoğaltılıyor.",
   "error.agent.waitBeforeDuplicate": "Çoğaltmadan önce ajanın bitmesini bekleyin ve kuyruğunu temizleyin.",
   "error.agent.saveOtherAgent": "Bu kaydetme işlemi başka bir ajana ait.",
   "error.agent.savedGone": "Kaydedilen ajan artık yok.",
   "error.agent.storedProfileUnreadable":
-    "Kayıtlı bir ajan profilinde okunamayan bir “{field}” değeri var; OpenBot'u başlatmadan önce verileri güncelleyin.",
+    "Kayıtlı bir ajan profilinde okunamayan bir “{field}” değeri var; Openbot Infinite'u başlatmadan önce verileri güncelleyin.",
   "error.agent.storedProfileUnreadableId":
-    "Kayıtlı {id} ajan profilinde okunamayan bir “{field}” değeri var; OpenBot'u başlatmadan önce verileri güncelleyin.",
+    "Kayıtlı {id} ajan profilinde okunamayan bir “{field}” değeri var; Openbot Infinite'u başlatmadan önce verileri güncelleyin.",
   "error.agent.queueEditRejected": "Kuyruktaki düzenleme kabul edilmedi: {reason}",
   "error.agent.computerUseLocalOnly":
     "Bilgisayar Kullanımını yalnızca ajanı çalıştıran bilgisayardan değiştirebilirsiniz.",
@@ -214,7 +227,7 @@ export const messages = {
     "{provider} web aramasını reddetti. Bu ağı engelliyor olabilir: bazı hizmetler VPN'leri, proxy'leri veya bazı ülkeleri engeller. Hesabın arama izni de olmayabilir. VPN'i kapatın veya başka bir ağ kullanın, sonra yeniden arayın. Yine başarısız olursa {provider} hesabını kontrol edin.",
   "error.agent.webSearchProviderBusy": "{provider} meşgul. Birkaç dakika bekleyin, sonra yeniden arayın.",
   "error.agent.webSearchOffline":
-    "OpenBot web araması için {provider} hizmetine bağlanamadı. İnternet bağlantısını kontrol edin, sonra yeniden arayın.",
+    "Openbot Infinite web araması için {provider} hizmetine bağlanamadı. İnternet bağlantısını kontrol edin, sonra yeniden arayın.",
   "error.agent.webSearchUnavailable": "{provider} web aramasını yapamadı.",
   "error.agent.busyMessageModeLocalOnly":
     "Ajan çalışırken mesajların ne yapacağı yalnızca ajanı çalıştıran bilgisayarda ayarlanabilir.",
@@ -224,13 +237,13 @@ export const messages = {
   "error.agent.backupModelsWorkspaceOnly":
     "Şu anda hiçbir yedek model devralamaz: Windows ve Linux'ta bu ajanın yedek modelleri Yalnızca çalışma alanı ile çalışmaz. Şimdi devam etmek için ajan ayarlarında İzinler'i Tam erişim olarak değiştirin, Claude veya ChatGPT'den bir yedek model ekleyin ya da sınırın sıfırlanmasını bekleyin.",
   "error.agent.backupModelsProviderPaused":
-    "Şu anda hiçbir yedek model devralamaz: bir yedek modelin sağlayıcısı art arda birkaç kez başlamadı. OpenBot onu yeniden başlatmayı deniyor. Başladığında mesajınızı yeniden gönderin. Başlamazsa sağlayıcıları yenileyin veya sıfırlamayı bekleyin.",
+    "Şu anda hiçbir yedek model devralamaz: bir yedek modelin sağlayıcısı art arda birkaç kez başlamadı. Openbot Infinite onu yeniden başlatmayı deniyor. Başladığında mesajınızı yeniden gönderin. Başlamazsa sağlayıcıları yenileyin veya sıfırlamayı bekleyin.",
   "error.agent.backupNoteAtLimit":
     "{detail}\n\nHiçbir yedek model devralmadı: her biri sınırında veya kısa süre önce başarısız oldu. Ajan ayarlarında başka bir sağlayıcıdan bir model ekleyin.",
   "error.agent.backupNoteWorkspaceOnly":
     "{detail}\n\nHiçbir yedek model devralmadı: bir yedek model burada Yalnızca çalışma alanı ile çalışmaz. Ajan ayarlarında Claude veya ChatGPT'den bir yedek model ekleyin.",
   "error.agent.backupNoteProviderPaused":
-    "{detail}\n\nHiçbir yedek model devralmadı: bir yedek modelin sağlayıcısı art arda birkaç kez başlamadı. OpenBot onu yeniden başlatmayı deniyor.",
+    "{detail}\n\nHiçbir yedek model devralmadı: bir yedek modelin sağlayıcısı art arda birkaç kez başlamadı. Openbot Infinite onu yeniden başlatmayı deniyor.",
   "error.agent.backupNoteStarting":
     "{detail}\n\nHiçbir yedek model devralmadı: bir yedek modelin sağlayıcısı hâlâ başlatılıyordu. Birazdan yeniden deneyin.",
   "error.agent.backupNoteSignIn":
@@ -240,12 +253,16 @@ export const messages = {
     "{detail}\n\nHiçbir yedek model devralmadı: şu anda hiçbiri kullanılamıyor. Ajan ayarlarında Yedek modeller bölümünü kontrol edin.",
   "error.agent.taskLimitLocalOnly": "Görev limiti yalnızca ajanı çalıştıran bilgisayarda ayarlanabilir.",
   "error.agent.localScriptsOff": "Bu ajan yerel betiklere izin vermiyor.",
+  "error.agent.localScriptsViewOnly":
+    "Bu ajan yerel komut dosyalarının yalnızca adını, avatarını ve durumunu görmesine izin verir.",
   "error.agent.localScriptsRateLimited":
     "Yerel betikler son bir saatte bu ajana {limit} mesaj veya rutin isteği gönderdi. Daha sonra tekrar deneyin.",
   "error.agent.automationOff": "Bu ajan, rutinlerini çalıştırması için yerel betiklere izin vermiyor.",
   "error.agent.automationPayloadTooLong": "Yük {limit} karakterden uzun.",
   "error.agent.automationRateLimited":
     "Yerel betikler bu ajanın rutinlerini son bir saatte {limit} kez çalıştırdı. Daha sonra tekrar deneyin.",
+  "error.agent.workspaceOnlyNeedsMac":
+    "Bu sağlayıcıda “Sadece çalışma alanı” yalnızca macOS'ta kullanılabilir. Ajan ayarlarında “Önce sor” veya “Tam erişim” seçeneğini belirleyin.",
   "error.agent.workspaceOnlyMacOnly":
     "Yalnızca çalışma alanı seçeneği bu sağlayıcı için yalnızca macOS'ta kullanılabilir. Ajan ayarlarında Tam erişim'i seçin.",
   "error.agent.lowMemory":
@@ -255,11 +272,11 @@ export const messages = {
   "error.agent.lowMemoryComputer":
     "Bu bilgisayarın belleği azaldı. Mesajınız kuyrukta bekler ve bellek boşaldığında başlar. Bellek açmak için kullanmadığınız uygulamaları kapatın.",
   "error.agent.workspaceOnlyToolMissing":
-    "Yalnızca çalışma alanı seçeneği için OpenBot'un bulamadığı {tool} gerekiyor. Onu yükleyin veya ajan ayarlarında Tam erişim'i seçin.",
+    "Yalnızca çalışma alanı seçeneği için Openbot Infinite'un bulamadığı {tool} gerekiyor. Onu yükleyin veya ajan ayarlarında Tam erişim'i seçin.",
   "error.agent.codexSandboxUnavailable":
     "“Yalnızca çalışma alanı” Codex korumalı alanına ihtiyaç duyar, ancak Codex bu bilgisayarda onu başlatamıyor, bu yüzden ajanın komutları başarısız oluyor. Ajan ayarlarından Önce sor'u veya Tam erişim'i seçin.",
   "error.agent.codexSandboxFolderRefused":
-    "“Sadece çalışma alanı”, “{folder}” klasörünü kullanamıyor: Windows, Codex'in onu korumasına izin vermedi. OpenBot klasörü dışarıda bıraktı, bu yüzden mesajınızı yeniden gönderin. Ajanın orada dosya değiştirmesi için ajan ayarlarında “Önce sor” veya “Tam erişim” seçin.",
+    "“Sadece çalışma alanı”, “{folder}” klasörünü kullanamıyor: Windows, Codex'in onu korumasına izin vermedi. Openbot Infinite klasörü dışarıda bıraktı, bu yüzden mesajınızı yeniden gönderin. Ajanın orada dosya değiştirmesi için ajan ayarlarında “Önce sor” veya “Tam erişim” seçin.",
   "error.agent.codexSandboxFoldersFailed":
     "“Sadece çalışma alanı” bu ajanın klasörlerini hazırlayamadı, bu yüzden komutları başarısız oluyor. Ajan ayarlarında bu bilgisayarın diskinde olmayan klasörleri kaldırın veya “Önce sor” ya da “Tam erişim” seçin.",
   "error.agent.codexSandboxLinkRefused":
@@ -283,7 +300,7 @@ export const messages = {
     "Ekran yakalama bir Slack, Discord ya da Telegram konuşmasında çalışmaz, çünkü dosyalarını başka kişiler de alır.",
   "error.agent.screenCaptureDeclined": "Kullanıcı bu ekran yakalamaya izin vermedi. Hiçbir şey yakalanmadı.",
   "error.agent.creditMediaDeclined": "Kullanıcı bu oluşturmaya izin vermedi. Hiç kredi harcanmadı.",
-  "error.agent.creditMediaNotSaved": "Dosya oluşturuldu, ancak OpenBot onu sohbete kaydedemedi.",
+  "error.agent.creditMediaNotSaved": "Dosya oluşturuldu, ancak Openbot Infinite onu sohbete kaydedemedi.",
   "error.agent.mcpToolDeclined": "Kullanıcı bu MCP aracı çağrısına izin vermedi. Araç çalışmadı.",
   "error.agent.mcpServerNotForAgent":
     "{name} uygulaması bu ajan için açık değil. Kullanıcı, onu kullanabilecek ajanları Pazar yeri, Uygulama listesi, {name}, Ajanlar bölümünde seçebilir.",
@@ -294,19 +311,32 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "Bölge tek bir ekranın içinde değil. list_capture_sources sonucundaki tek bir ekranın sınırları içinde kalan masaüstü noktaları kullanın.",
   "error.agent.screenCapturePermissionMissing":
-    "OpenBot'un Ekran Kaydı izni yok. Kullanıcıdan Sistem Ayarları > Gizlilik ve Güvenlik > Ekran ve Sistem Sesi Kaydı bölümünü açmasını, OpenBot'u etkinleştirmesini, sonra OpenBot'tan çıkıp yeniden açmasını isteyin.",
+    "Openbot Infinite'un Ekran Kaydı izni yok. Kullanıcıdan Sistem Ayarları > Gizlilik ve Güvenlik > Ekran ve Sistem Sesi Kaydı bölümünü açmasını, Openbot Infinite'u etkinleştirmesini, sonra Openbot Infinite'tan çıkıp yeniden açmasını isteyin.",
+  "error.agent.screenPermissionForUser":
+    "Sistem Ayarları’nda Openbot Infinite’a ekran kaydı izni verin. Ardından Openbot Infinite’u kapatıp yeniden açın.",
   "error.agent.screenCaptureListPermission":
-    "OpenBot'un henüz Ekran Kaydı izni yok, bu yüzden pencereleri listeleyemez. Bir ekranı yakalamak için capture_screen'i target screen ile çağırın. Kullanıcı önce yakalamayı onaylar, sonra macOS kullanıcıdan izin isteyebilir.",
+    "Openbot Infinite'un henüz Ekran Kaydı izni yok, bu yüzden pencereleri listeleyemez. Bir ekranı yakalamak için capture_screen'i target screen ile çağırın. Kullanıcı önce yakalamayı onaylar, sonra macOS kullanıcıdan izin isteyebilir.",
   "error.agent.screenCaptureEmptyWindows":
     "Windows boş bir görüntü verdi. Kullanıcıdan bilgisayarın kilidini açmasını ve korumalı içeriği kapatmasını isteyin. Bir kuruluş ilkesi de ekran yakalamayı engelleyebilir.",
   "error.agent.screenCaptureFailed": "Ekran yakalama başarısız oldu. Tekrar deneyin.",
   "error.agent.screenCaptureDenied":
-    "Masaüstünüz OpenBot'un ekran görüntüsü almasına izin vermedi. Masaüstünüzün gizlilik ayarlarında OpenBot için ekran görüntülerine izin verin, sonra tekrar deneyin.",
+    "Masaüstünüz Openbot Infinite'un ekran görüntüsü almasına izin vermedi. Masaüstünüzün gizlilik ayarlarında Openbot Infinite için ekran görüntülerine izin verin, sonra tekrar deneyin.",
   "error.agent.screenCaptureMonitorUnknown":
-    "OpenBot, sistemin hangi monitörü yakaladığını belirleyemiyor. Bunun yerine sohbete bir ekran görüntüsü ekleyin.",
+    "Openbot Infinite, sistemin hangi monitörü yakaladığını belirleyemiyor. Bunun yerine sohbete bir ekran görüntüsü ekleyin.",
   "error.agent.terminalNoAgent": "Bu ajanın klasörü bu bilgisayarda değil.",
   "error.agent.terminalFailed": "Terminal başlatılamadı.",
   "error.agent.retryUnavailable": "Bu tur şu anda yeniden denenemez.",
+  "error.agent.retryAfterWork": "Ajan bu turda zaten bazı işler yaptı. Durdurun, sonra mesajı yeniden gönderin.",
+  "error.agent.retryWorksAgain": "Ajan yeniden çalışıyor. Mesaj tekrar gönderilmedi.",
   "error.agent.retryModelUnavailable": "Bu model şu anda bu ajan için kullanılamıyor.",
   "error.agent.memorySourceAccount": "Önce bu ajan için bellek uygulamasında oturum açın.",
+  "error.agent.subagentTimedOut": "Alt ajan zaman aşımına uğradı.",
+  "error.agent.subagentStartFailed": "Alt ajan dizisi başlatılamadı.",
+  "error.agent.subagentDisconnected": "Alt ajan sağlayıcısının bağlantısı kesildi.",
+  "error.agent.subagentFailed": "Alt ajan başarısız oldu.",
+  "error.agent.subagentReadOnlyUnavailable":
+    "{provider} bu bilgisayarda araç kullanan salt okunur bir görevi yapamaz. Alt ajan için bir ChatGPT veya Claude modeli kullanın, onu araçlar olmadan başlatın ya da görevi ajanın kendisine bırakın.",
+  "error.agent.subagentReadOnlyToolsRequired":
+    "{provider} bu bilgisayarda araç kullanan salt okunur bir görevi yapamaz. Alt ajan için bir ChatGPT veya Claude modeli kullanın ya da görevi ajanın kendisine bırakın.",
+  "error.agent.subagentNoAnswer": "Alt ajan yanıt vermeden bitti. İşin bir kısmını zaten yapmış olabilir.",
 } as const satisfies PartialTranslation<typeof source>;

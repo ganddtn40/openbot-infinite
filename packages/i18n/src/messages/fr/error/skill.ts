@@ -32,7 +32,7 @@ export const messages = {
     "Cette compétence a des modifications locales. Confirmez la suppression pour les effacer.",
   "error.skill.notFound": "Compétence introuvable.",
   "error.skill.folderSkillToggle":
-    "OpenBot n’a pas installé cette compétence et ne peut donc pas l’activer ni la désactiver. Modifiez-la ou retirez-la dans {location}.",
+    "Openbot Infinite n’a pas installé cette compétence et ne peut donc pas l’activer ni la désactiver. Modifiez-la ou retirez-la dans {location}.",
   "error.skill.disableModified":
     "Cette compétence a des modifications locales. Enregistrez ou harmonisez les deux copies des fournisseurs avant de la désactiver.",
   "error.skill.disableDifferentChanges":
@@ -48,6 +48,10 @@ export const messages = {
     "L’enregistrement d’installation de cette compétence est endommagé. Réparez la compétence ou supprimez-la.",
   "error.skill.installPathSymlink":
     "Les chemins d’installation des compétences ne peuvent pas contenir de liens symboliques.",
+  "error.skill.installPathLinked":
+    "Openbot Infinite ne peut pas modifier cette compétence, car {path} dans le dossier de l’agent est un lien. Si vous n’avez pas besoin de ce lien, remplacez-le par une copie des fichiers vers lesquels il pointe, puis réessayez.",
+  "error.skill.agentFolderLinkBroken":
+    "Openbot Infinite ne peut pas modifier cette compétence, car le dossier de l’agent est un lien qui n’ouvre aucun dossier. Restaurez le dossier vers lequel il pointe, puis réessayez.",
   "error.skill.duplicateSlug": "Deux compétences s’appellent « {slug} ». Renommez l’une d’elles avant la publication.",
   "error.skill.publishNeedsRepair": "{name} a des modifications locales ou doit être réparée avant la publication.",
   "error.skill.publishUntracked":
@@ -58,11 +62,15 @@ export const messages = {
   "error.skill.ownCopyOlder":
     "La compétence propre {slug} de cet agent est une révision plus ancienne de cette compétence. Remplacez ses fichiers par cette révision, puis ajoutez de nouveau la compétence.",
   "error.skill.managedSlug":
-    "OpenBot donne à chaque agent sa propre compétence {slug}. Donnez un autre nom à cette compétence.",
+    "Openbot Infinite donne à chaque agent sa propre compétence {slug}. Donnez un autre nom à cette compétence.",
+  "error.skill.managedReadOnly":
+    "La compétence intégrée {slug} est en lecture seule. Pour ajouter des règles personnelles, ouvrez Instructions dans les paramètres de l’agent.",
   "error.skill.templateMarkdownTooLarge": "{name} : SKILL.md dépasse 64 Ko. Raccourcissez-le avant la publication.",
   "error.skill.localNoRevisions": "La compétence locale n’a aucune révision publiée.",
   "error.skill.localNotFound":
     "Cette compétence locale n’existe pas. Vérifiez son ID dans la liste des compétences locales.",
+  "error.skill.localIdNear":
+    "Aucune compétence locale n’a l’ID {id}. La compétence {name} a l’ID {nearId}, presque identique. S’il s’agit de cette compétence, réessayez avec son ID.",
   "error.skill.localRevisionNotFound":
     "Cette compétence locale n’a pas de révision {revision}. Sa dernière révision est {latest}.",
   "error.skill.localRevisionDamaged":
@@ -83,13 +91,13 @@ export const messages = {
   "error.skill.pathSymlink": "Les chemins des compétences ne peuvent pas contenir de liens symboliques.",
   "error.skill.folderNotRead": "{provider} ne lit pas {folder}. Copiez ce dossier dans {target}.",
   "error.skill.githubLinkInvalid": "Collez un lien vers un dépôt ou un dossier GitHub.",
-  "error.skill.githubNotFound": "OpenBot ne peut pas ouvrir {repository}. Le dépôt est privé ou n'existe pas.",
+  "error.skill.githubNotFound": "Openbot Infinite ne peut pas ouvrir {repository}. Le dépôt est privé ou n'existe pas.",
   "error.skill.githubNoSkills": "Il n'y a pas de SKILL.md dans {folder}.",
-  "error.skill.githubUnavailable": "OpenBot ne peut pas lire GitHub pour le moment. Réessayez plus tard.",
+  "error.skill.githubUnavailable": "Openbot Infinite ne peut pas lire GitHub pour le moment. Réessayez plus tard.",
   "error.skill.githubRateLimited":
-    "GitHub limite la fréquence à laquelle OpenBot peut le lire sans compte. Réessayez dans une heure.",
+    "GitHub limite la fréquence à laquelle Openbot Infinite peut le lire sans compte. Réessayez dans une heure.",
   "error.skill.githubTooLarge":
-    "OpenBot ne peut pas lire tous les fichiers de {repository}. Le dépôt est trop volumineux.",
+    "Openbot Infinite ne peut pas lire tous les fichiers de {repository}. Le dépôt est trop volumineux.",
   "error.skill.githubHostTooOld": "Mettez à jour ce serveur pour ajouter des compétences depuis GitHub.",
   "error.skill.publishGithub":
     "{name} vient de GitHub. Vous pouvez publier uniquement les compétences que vous avez créées.",

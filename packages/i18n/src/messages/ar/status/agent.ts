@@ -6,6 +6,14 @@ export const messages = {
   "status.agent.followUpsFailedReason": "فشل فحص في GitHub على آخر عملية إيداع.",
   "status.agent.followUpsMeetingReason": "مع {people}",
   "status.agent.mcpToolApproval": "استخدام تطبيق {app}: {tool}",
+  "status.agent.choiceLimit": {
+    zero: "لا تختر أي خيار.",
+    one: "اختر خيارًا واحدًا فقط.",
+    two: "اختر خيارين كحد أقصى.",
+    few: "اختر حتى {count} خيارات.",
+    many: "اختر حتى {count} خيارًا.",
+    other: "اختر حتى {count} خيار.",
+  },
   "status.agent.mcpConsentAllowOnce": "السماح مرة واحدة",
   "status.agent.mcpConsentAllowOnceDetail": "السماح بهذا الطلب من {name}.",
   "status.agent.mcpConsentAllowAlways": "السماح دائمًا",
@@ -13,6 +21,9 @@ export const messages = {
   "status.agent.mcpConsentAllowAlwaysToolDetail": "لا تسأل مرة أخرى عن هذه الأداة. قد تسأل أدوات {name} الأخرى.",
   "status.agent.mcpConsentDecline": "عدم السماح",
   "status.agent.mcpConsentDeclineDetail": "يبقى الوصول محظورًا.",
+  "status.agent.appConsentQuestion": "هل تريد السماح لـ {name} باستخدام تطبيق {app}؟",
+  "status.agent.appConsentAllowOnceDetail": "هذه المرة فقط.",
+  "status.agent.appConsentDeclineDetail": "لن يحدث ذلك.",
   "status.agent.claudeWriteOutside": "الكتابة إلى {path}، خارج مساحة عمل الوكيل والمجلد المشترك والمجلدات المؤقتة.",
   "status.agent.contextCleared": "تم مسح السياق. تبدأ دردشة جديدة هنا.",
   "status.agent.instructionsChanged": "حدّث تعليماته",
@@ -30,10 +41,35 @@ export const messages = {
   "status.agent.routineSkippedRunWaitsUsageLimit": "تشغيل متخطى: ينتظر التشغيل السابق انتهاء حد الاستخدام",
   "status.agent.routineSkippedRunWaitsSignIn": "تشغيل متخطى: ينتظر التشغيل السابق تسجيل الدخول إلى المزوّد",
   "status.agent.routineSkippedRunWaitsComputer":
-    "تشغيل متخطى: ينتظر التشغيل السابق سعة متاحة على الكمبيوتر الذي يشغّل OpenBot",
+    "تشغيل متخطى: ينتظر التشغيل السابق سعة متاحة على الكمبيوتر الذي يشغّل Openbot Infinite",
   "status.agent.routineSkippedRunWaitsProvider": "تشغيل متخطى: ينتظر التشغيل السابق بدء المزوّد",
   "status.agent.routineSkippedUsageLimit": "تشغيل متخطى: تم بلوغ حد الاستخدام",
-  "status.agent.routineSkippedNotRunning": "تشغيل متخطى: لم يكن OpenBot قيد التشغيل",
+  "status.agent.routineSkippedTooLate": "تشغيل متخطى: حان الموعد التالي قبل أن يبدأ هذا التشغيل",
+  "status.agent.routineSkippedNotRunning": "تشغيل متخطى: لم يكن Openbot Infinite قيد التشغيل",
+  "status.agent.routineSkippedFailures":
+    "تشغيل متخطى: فشلت عمليات التشغيل الأخيرة، لذلك يشغّل Openbot Infinite هذه المهمة الدورية بوتيرة أقل",
+  "status.agent.routinePausedNotice":
+    "أوقف Openbot Infinite المهمة الدورية «{name}» مؤقتًا لأن عمليات تشغيلها استمرت في الفشل.",
+  "status.agent.routinePausedAlert": "أوقف Openbot Infinite مهمة دورية مؤقتًا لأن عمليات تشغيلها استمرت في الفشل.",
+  "status.agent.routinePausedHold":
+    "أوقف Openbot Infinite هذه المهمة الدورية مؤقتًا لأن عمليات تشغيلها استمرت في الفشل.",
+  "status.agent.routineSlowedHold":
+    "يشغّل Openbot Infinite هذه المهمة الدورية بوتيرة أقل لأن عمليات تشغيلها الأخيرة فشلت.",
+  "status.agent.routineSlowedNext": "التشغيل التالي: {time}.",
+  "status.agent.routineCauseSignIn": "تحتاج إلى تسجيل الدخول إلى مزوّد الذكاء الاصطناعي مرة أخرى.",
+  "status.agent.routineCauseBilling": "لا يوجد رصيد أو خطة نشطة في حساب مزوّد الذكاء الاصطناعي.",
+  "status.agent.routineCauseModel": "نموذج الذكاء الاصطناعي غير متاح.",
+  "status.agent.routineCauseTemporary": "لم يستجب مزوّد الذكاء الاصطناعي، أو تم بلوغ حد استخدامه.",
+  "status.agent.routineCauseReported": "أبلغ الوكيل أنه لم يتمكن من إكمال المهمة.",
+  "status.agent.routineCauseOther": "يعرض سجل التشغيل آخر خطأ.",
+  "status.agent.routineFixSignIn": "سجّل الدخول وسيعيد Openbot Infinite تشغيل المهمة الدورية.",
+  "status.agent.routineFixModel": "اختر مزوّدًا أو نموذجًا آخر وسيعيد Openbot Infinite تشغيل المهمة الدورية.",
+  "status.agent.routineFixOpen": "افتح المهمة الدورية وأصلح المشكلة ثم أعد تفعيلها.",
+  "status.agent.routineFixResume": "أعد تفعيل المهمة الدورية عندما يعمل المزوّد.",
+  "status.agent.routineActionSignIn": "تسجيل الدخول",
+  "status.agent.routineActionModel": "تغيير النموذج",
+  "status.agent.routineActionOpen": "فتح المهمة الدورية",
+  "status.agent.routineActionResume": "إعادة التفعيل",
   "status.agent.modelSwitchedForError": "خطأ في المزوّد. تم التبديل إلى {model}.",
   "status.agent.modelSwitchedForErrorReason": "تم التبديل إلى {model} بعد خطأ في المزوّد: {reason}",
   "status.agent.modelSwitchCauseOutputLimit": "كان رد النموذج أطول من حد الإخراج ثلاث مرات.",
@@ -48,9 +84,13 @@ export const messages = {
   "status.agent.modelSwitchCauseGeminiSignInRefused": "لم تقبل Google تسجيل الدخول إلى Gemini لهذا الطلب.",
   "status.agent.modelSwitchCauseGeminiKeyRefused": "رفض Gemini مفتاح API المحفوظ.",
   "status.agent.modelSwitchCauseGeminiVerification": "يجب أن يتحقق Google من حسابك قبل أن يتمكن Gemini من الرد.",
+  "status.agent.modelSwitchCauseGeminiLocation":
+    "لا تسمح Google بتشغيل Gemini من الموقع الشبكي للكمبيوتر الذي يشغّل هذا الوكيل.",
   "status.agent.modelSwitchedForNoAnswer": "أنهى {previous} الدور بدون إجابة. تم التبديل إلى {model}.",
   "status.agent.modelSwitchedForSpentBalance":
     "لم يتبق رصيد في {previous}. تم التبديل إلى {model}. لاستخدامه مرة أخرى، أضف رصيدًا ثم اختره.",
+  "status.agent.modelSwitchedForSpentKey":
+    "لم يتبق رصيد في مفتاح Gemini API المحفوظ. تم التبديل إلى {model}. يُستخدم المفتاح بدلًا من خطة Google. أضف رصيدًا إلى المفتاح، أو أزل المفتاح في الإعدادات لاستخدام خطة Google. ثم اختر {previous} مرة أخرى.",
   "status.agent.modelSwitchedForDisabledAccount":
     "عطّلت Google حساب Google هذا لاستخدام Gemini. تم التبديل إلى {model}. لطلب تفعيل الحساب مرة أخرى من Google: {link}",
   "status.agent.modelSwitchedForNoLicense":
@@ -75,8 +115,10 @@ export const messages = {
   "status.agent.creditMediaChannel":
     "تظهر النتيجة في القناة {channel}، ويمكن لكل عضو في هذا الخادم يقرأ القناة رؤيتها.",
   "status.agent.creditsHoldBalance": "يستهلك ذلك {credits} من الأرصدة، والرصيد الحالي {balance} من الأرصدة.",
+  "status.agent.creditsHoldPaidOnly":
+    "يستهلك ذلك {credits} من الأرصدة، والرصيد الحالي {balance} من الأرصدة. الأرصدة المجانية ({free}) لا تغطي تكلفة {model}.",
   "status.agent.creditsHoldAgentsOff": "لا يمكن للوكلاء على هذا الخادم استخدام الأرصدة.",
-  "status.agent.screenCapturePermissionNext": "قد يطلب منك macOS بعد ذلك السماح لـ OpenBot بـ «تسجيل الشاشة».",
+  "status.agent.screenCapturePermissionNext": "قد يطلب منك macOS بعد ذلك السماح لـ Openbot Infinite بـ «تسجيل الشاشة».",
   "status.agent.screenCaptureDisplay": "التقاط الشاشة {name} وإرسال الصورة إلى نموذج الوكيل.",
   "status.agent.screenCaptureWindow": "التقاط النافذة {name} وإرسال الصورة إلى نموذج الوكيل.",
   "status.agent.screenCaptureRegion":
@@ -94,25 +136,25 @@ export const messages = {
   "status.agent.sendIdea": "يصبح هذا مشكلة عامة على GitHub. لا يظهر اسمك.",
   "status.agent.feedbackRecentErrors": "الأخطاء الأخيرة في المحادثة:",
   "status.agent.feedbackSameAs": "يُضاف إلى المشكلة #{issue}",
-  "status.agent.feedbackKnown": "أُرسل إلى فريق OpenBot: {title}\nسبق الإبلاغ عنه",
-  "status.agent.feedbackKnownIssue": "أُرسل إلى فريق OpenBot: {title}\nمتابَع بالفعل في المشكلة #{issue}",
-  "status.agent.feedbackDone": "أُرسل إلى فريق OpenBot: {title}\nتم",
-  "status.agent.feedbackDoneVersion": "أُرسل إلى فريق OpenBot: {title}\nتم في OpenBot {version}",
-  "status.agent.feedbackSent": "أُرسل إلى فريق OpenBot: {title}",
+  "status.agent.feedbackKnown": "أُرسل إلى فريق Openbot Infinite: {title}\nسبق الإبلاغ عنه",
+  "status.agent.feedbackKnownIssue": "أُرسل إلى فريق Openbot Infinite: {title}\nمتابَع بالفعل في المشكلة #{issue}",
+  "status.agent.feedbackDone": "أُرسل إلى فريق Openbot Infinite: {title}\nتم",
+  "status.agent.feedbackDoneVersion": "أُرسل إلى فريق Openbot Infinite: {title}\nتم في Openbot Infinite {version}",
+  "status.agent.feedbackSent": "أُرسل إلى فريق Openbot Infinite: {title}",
   "status.agent.feedbackWithdrawn": "أُزيل من GitHub: {title}",
   "status.agent.feedbackWithdrawCommand": "إزالة البلاغ #{issue} من GitHub",
   "status.agent.feedbackWithdrawReason":
     "لن يتمكن أحد من رؤية هذا البلاغ على GitHub بعد الآن. لا يمكنك التراجع عن ذلك. لتصحيحه، يمكن للوكيل إرسال بلاغ مصحَّح.",
   "status.agent.feedbackWithdrawing": "جارٍ إزالة بلاغك من GitHub…",
   "status.agent.serverInstallCommand":
-    "إنشاء أمر لمرة واحدة يثبّت OpenBot على كمبيوتر آخر كالخادم {name} ويسجّل دخوله إلى حسابك. يشغّله الوكيل هناك.",
+    "إنشاء أمر لمرة واحدة يثبّت Openbot Infinite على كمبيوتر آخر كالخادم {name} ويسجّل دخوله إلى حسابك. يشغّله الوكيل هناك.",
   "status.agent.serverInstallCard": "أمر التثبيت للخادم {name}",
   "status.agent.browserProfileNamed":
     "انقل {agents} إلى ملف تعريف المتصفح {profile}. يحصلون على تسجيلات الدخول وملفات تعريف الارتباط الخاصة به. تُغلق علاماتهم المفتوحة.",
-  "status.agent.commitCoAuthorOff": "إيقاف إضافة OpenBot كمؤلف مشارك في إيداعات جميع الوكلاء.",
-  "status.agent.commitCoAuthorOn": "إضافة OpenBot مجددًا كمؤلف مشارك في إيداعات جميع الوكلاء.",
+  "status.agent.commitCoAuthorOff": "إيقاف إضافة Openbot Infinite كمؤلف مشارك في إيداعات جميع الوكلاء.",
+  "status.agent.commitCoAuthorOn": "إضافة Openbot Infinite مجددًا كمؤلف مشارك في إيداعات جميع الوكلاء.",
   "status.agent.whatsappReadOnly":
-    "جعل {place} للقراءة فقط على رقم WhatsApp {number}. يواصل OpenBot قراءته، لكنه لا ينشر ولا يرد فيه بعد الآن.",
+    "جعل {place} للقراءة فقط على رقم WhatsApp {number}. يواصل Openbot Infinite قراءته، لكنه لا ينشر ولا يرد فيه بعد الآن.",
   "status.agent.browserProfileNew":
     "أنشئ ملف تعريف المتصفح الجديد {profile} وانقل {agents} إليه. لا يحتوي على أي تسجيل دخول. تُغلق علاماتهم المفتوحة.",
   "status.agent.browserProfileShared":
@@ -120,7 +162,9 @@ export const messages = {
   "status.agent.browserProfileOwn": "امنح كل واحد من {agents} ملف تعريف متصفح خاصًا به. تُغلق علاماتهم المفتوحة.",
   "status.agent.addFolders": "السماح لـ {agent} بتغيير الملفات في {folders}.",
   "status.agent.newAgentFolders": "إنشاء الوكيل {agent} والسماح له بتغيير الملفات في {folders}.",
-  "status.agent.feedbackSending": "جارٍ إرسال ملاحظاتك إلى فريق OpenBot…",
+  "status.agent.feedbackSending": "جارٍ إرسال ملاحظاتك إلى فريق Openbot Infinite…",
+  "status.agent.workflowCreate": "إنشاء سير العمل {title} بالخطوات المدرجة.",
+  "status.agent.workflowChange": "تغيير سير العمل {title} كما هو مدرج.",
   "status.agent.workflowDelete": "احذف سير العمل {title} مع عمليات تشغيله وإصداراته. تتوقف خطواته المفتوحة.",
   "status.agent.deleteAgents": "احذف {agents} مع محادثاتهم وملفاتهم. لا يمكنك التراجع عن ذلك.",
   "status.agent.deleteAgentsWithProviderHistory":
@@ -130,8 +174,8 @@ export const messages = {
   "status.agent.vaultCardFillFrames": "حقول البطاقة موجودة في إطارات من {origins}.",
   "status.agent.linkCardFill":
     "تعبئة بطاقة Link لمرة واحدة {card} في {site}. وافقت على هذا الدفع في Link لصالح {merchant}.",
-  "status.agent.nearSignatureReceived": "تلقّى OpenBot التوقيع. يمكنك إغلاق علامة التبويب هذه.",
-  "status.agent.nearSignatureUnknown": "لا ينتظر OpenBot هذا التوقيع. ابدأه من جديد في OpenBot.",
+  "status.agent.nearSignatureReceived": "تلقّى Openbot Infinite التوقيع. يمكنك إغلاق علامة التبويب هذه.",
+  "status.agent.nearSignatureUnknown": "لا ينتظر Openbot Infinite هذا التوقيع. ابدأه من جديد في Openbot Infinite.",
   "status.agent.nearPayment":
     "دفع {amount} {symbol} إلى {recipient} من محفظة العملات المشفرة، لصالح {domain}: {reason}",
   "status.agent.nearPaymentSending": "جارٍ دفع {amount} لـ {domain}: {reason}",
@@ -139,12 +183,12 @@ export const messages = {
   "status.agent.nearPaymentNotPaid": "لم يُدفع: {amount} لـ {domain}: {reason}",
   "status.agent.nearPaymentUncertain": "غير مؤكد: {amount} لـ {domain}: {reason}",
   "status.agent.nearSummaryCreate":
-    "يمكن لكل الوكلاء دفع ما يصل إلى {amount} USD يوميًا. يمكنك تغيير ذلك لاحقًا في OpenBot.",
-  "status.agent.nearSummaryGrant": "السماح لتطبيق OpenBot هذا بالدفع من المحفظة لمدة {days} يومًا، ضمن قواعدك.",
+    "يمكن لكل الوكلاء دفع ما يصل إلى {amount} USD يوميًا. يمكنك تغيير ذلك لاحقًا في Openbot Infinite.",
+  "status.agent.nearSummaryGrant": "السماح لتطبيق Openbot Infinite هذا بالدفع من المحفظة لمدة {days} يومًا، ضمن قواعدك.",
   "status.agent.nearSummaryBudget": "تغيير الميزانية اليومية للمحفظة إلى {amount} USD.",
   "status.agent.nearSummaryAutoPay":
-    "السماح لـ OpenBot بالدفع دون توقيعك عندما تسمح بذلك قاعدة دفع. أما الدفعات الأخرى فتظل تسألك في الدردشة.",
-  "status.agent.nearSummaryManualPay": "لم تعد هناك قواعد دفع. سيطلب OpenBot توقيعك لكل دفعة مرة أخرى.",
+    "السماح لـ Openbot Infinite بالدفع دون توقيعك عندما تسمح بذلك قاعدة دفع. أما الدفعات الأخرى فتظل تسألك في الدردشة.",
+  "status.agent.nearSummaryManualPay": "لم تعد هناك قواعد دفع. سيطلب Openbot Infinite توقيعك لكل دفعة مرة أخرى.",
   "status.agent.nearSummaryPayment": "الموافقة على دفع {amount} إلى {recipient}.",
   "status.agent.nearSummaryFreeze": "لا يمكن للوكلاء الدفع من هذه المحفظة حتى تستأنف الدفعات.",
   "status.agent.nearSummaryUnfreeze": "يمكن للوكلاء الدفع من هذه المحفظة مرة أخرى، ضمن قواعدك.",
@@ -161,6 +205,9 @@ export const messages = {
   "status.agent.meetStepOpen": "جارٍ فتح الاجتماع.",
   "status.agent.meetStepName": "جارٍ إدخال اسم الضيف {guest}.",
   "status.agent.meetStepRequest": "جارٍ طلب الوصول إلى Google Meet باسم {guest}.",
+  "status.agent.meetRefused": "رفض Google Meet الضيف ولم يذكر السبب. اختر “Reconnect” للمحاولة مرة أخرى.",
+  "status.agent.meetRecorded":
+    "يسجّل Google Meet هذه المكالمة أو يحوّلها إلى نص، لذا لا يمكن للوكيل الانضمام. اطلب من المضيف إيقاف التسجيل أو التحويل إلى نص، ثم اختر “Reconnect”.",
   "status.agent.meetNotStarted": "لم تبدأ مكالمة Google Meet. حاول مرة أخرى بعد بضع دقائق.",
   "status.agent.meetStoppedAt": "توقف Google Meet عند هذه الخطوة: {detail}",
   "status.agent.meetStoppedWaiting": "توقف Google Meet أثناء انتظار {guest} للانضمام.",
@@ -172,6 +219,8 @@ export const messages = {
   "status.agent.browserPaying": "جارٍ إرسال الدفعة…",
   "status.agent.browserReviewing": "جارٍ مراجعة صفحة الويب…",
   "status.agent.sharedComputerWaiting": "في انتظار {computer}. إذا ظهر طلب عليه، فاسمح بالإجراء هناك.",
+  "status.agent.nextStepWaiting": "في انتظار الخطوة التالية…",
+  "status.agent.thinkingAgain": "جارٍ التفكير في الأمر…",
   "status.agent.memoriesSearching": "جارٍ البحث في ذكرياته…",
   "status.agent.chatsSearching": "جارٍ البحث في دردشاته السابقة…",
   "status.agent.memoriesSearched": {
@@ -232,9 +281,9 @@ export const messages = {
   "status.agent.memoryChangesWithConflicts":
     "الذاكرة: حُفظ {saved}، وحُدّث {updated}، ونُسي {forgotten}، ولم يتغير {notChanged} لأن سلسلة أخرى غيّرته أولًا.",
   "status.agent.mcpServerAdd":
-    "إضافة خادم MCP {name}: {target}. يحصل كل وكيل على هذا الخادم على أدواته. يتصل OpenBot به لاختباره.",
+    "إضافة خادم MCP {name}: {target}. يحصل كل وكيل على هذا الخادم على أدواته. يتصل Openbot Infinite به لاختباره.",
   "status.agent.mcpServerChange":
-    "تغيير خادم MCP {name} إلى {target}. يحصل كل وكيل على هذا الخادم على أدواته. يتصل OpenBot به لاختباره.",
+    "تغيير خادم MCP {name} إلى {target}. يحصل كل وكيل على هذا الخادم على أدواته. يتصل Openbot Infinite به لاختباره.",
   "status.agent.mcpServerHeaders": "ويغيّر أيضًا هذه الترويسات: {names}.",
   "status.agent.mcpServerEnable": "تشغيل خادم MCP {name} لكل وكيل على هذا الخادم.",
   "status.agent.mcpServerDisable": "إيقاف خادم MCP {name} لكل وكيل على هذا الخادم.",
@@ -244,6 +293,7 @@ export const messages = {
   "status.agent.teammateAnswered": "أجاب {name} عن هذا السؤال.",
   "status.agent.uiBlockClosedByMessage": "أُغلق برسالة جديدة",
   "status.agent.emailClosedByMessage": "لم تُرسل الرسالة الإلكترونية. أُغلق برسالة جديدة.",
+  "status.agent.emailNotSent": "لم يرسل Openbot Infinite هذه الرسالة الإلكترونية. {reason}",
   "status.agent.vaultAdded": "تم الحفظ في الخزنة: {name}",
   "status.agent.vaultUpdated": "تم التغيير في الخزنة: {name}",
   "status.agent.vaultDeleted": "تم الحذف من الخزنة: {name}",
@@ -262,6 +312,9 @@ export const messages = {
   "status.agent.health.submit": "إرسال",
   "status.agent.health.shared": "تمت مشاركة البيانات الصحية",
   "status.agent.health.saved": "تم الحفظ في «صحتي»",
+  "status.agent.health.lateDenied": "غير مسموح به في «صحتي»: {entries}",
+  "status.agent.health.lateFailed": "لم يتم الحفظ في «صحتي»: {entries}",
+  "status.agent.health.lateTyped": "كتبتُ إجابة في البطاقة. اسألني عنها في هذه الدردشة.",
   "status.agent.vaultExpiryHint": "MM/YY",
   "status.agent.vaultField.website": "موقع الويب",
   "status.agent.vaultField.username": "اسم المستخدم أو البريد الإلكتروني",
@@ -291,10 +344,11 @@ export const messages = {
   "status.agent.turnStoppedMedia":
     "توقف الوكيل، لكن الفيديوهات والصور التي بدأها (العدد: {files}) لا تتوقف. تستهلك {credits} من الأرصدة وتظهر في هذه المحادثة عندما تصبح جاهزة.",
   "status.agent.turnStoppedMediaNotMade": "توقف الوكيل. لم يتم إنشاء فيديو أو صورة بدأها ولم تُستهلك أي أرصدة.",
-  "status.agent.turnStoppedMediaMissing": "توقف الوكيل. تعذر على OpenBot الحصول على فيديو أو صورة بدأها. {reason}",
-  "status.agent.turnStoppedMediaPart": "{detail} لم يحصل OpenBot على فيديو آخر أو صورة أخرى بدأها.",
-  "status.agent.restartStopped": "أُعيد تشغيل OpenBot قبل أن ينتهي الوكيل. أرسل رسالة للمتابعة.",
-  "status.agent.restartContinues": "أُعيد تشغيل OpenBot قبل أن ينتهي الوكيل. يتابع الوكيل.",
+  "status.agent.turnStoppedMediaMissing":
+    "توقف الوكيل. تعذر على Openbot Infinite الحصول على فيديو أو صورة بدأها. {reason}",
+  "status.agent.turnStoppedMediaPart": "{detail} لم يحصل Openbot Infinite على فيديو آخر أو صورة أخرى بدأها.",
+  "status.agent.restartStopped": "أُعيد تشغيل Openbot Infinite قبل أن ينتهي الوكيل. أرسل رسالة للمتابعة.",
+  "status.agent.restartContinues": "أُعيد تشغيل Openbot Infinite قبل أن ينتهي الوكيل. يتابع الوكيل.",
   "status.agent.continuationLimitReached":
     "توقف الوكيل قبل أن ينتهي الطلب. لا يمكنه المتابعة وحده مرة أخرى. أرسل رسالة للمتابعة.",
   "status.agent.compactionContinues": "توقف الاتصال أثناء ضغط الوكيل لسياقه. يتابع الوكيل.",
@@ -327,6 +381,12 @@ export const messages = {
   "status.agent.gmailSend.cancel": "عدم الإرسال",
   "status.agent.gmailSend.sendAlways": "إرسال وعدم السؤال مرة أخرى",
   "status.agent.gmailSend.automaticTitle": "جارٍ إرسال هذه الرسالة",
+  "status.agent.emailSend.signature": "التوقيع",
+  "status.agent.emailSend.noSignature": "لا يوجد. ليس لصندوق البريد هذا توقيع افتراضي.",
+  "status.agent.emailSend.signatureUnread": "لا يوجد. تعذّر على Openbot Infinite قراءة التوقيعات.",
+  "status.agent.emailSend.original": "الرسالة الأصلية",
+  "status.agent.emailSend.originalNewPeople": "غير مضمّنة. أحد المستلمين ليس في الرسالة الأصلية.",
+  "status.agent.emailSend.originalTooLong": "غير مضمّنة. لا توجد مساحة كافية لها.",
   "status.agent.questionLateSkipped": "تخطّيت هذا السؤال.",
   "status.agent.channelAssignedTo": "تم الإسناد إلى {name}.",
   "status.agent.channelContinuedWith": "يتابع {name} العمل الحالي.",

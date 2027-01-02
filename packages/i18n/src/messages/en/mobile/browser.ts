@@ -16,7 +16,7 @@ export const messages = defineMessages("mobile.browser", {
   "mobile.browser.siteData.body":
     "This signs out of {site} and deletes its cookies and saved data in this browser profile. Other sites stay signed in. The open pages of {site} load again.",
   "mobile.browser.siteData.confirm": "Clear data",
-  "mobile.browser.siteData.failed": "OpenBot could not clear the site data.",
+  "mobile.browser.siteData.failed": "Openbot Infinite could not clear the site data.",
   "mobile.browser.previousPage": "Previous page",
   "mobile.browser.nextPage": "Next page",
   "mobile.browser.share": "Share",
@@ -55,13 +55,17 @@ export const messages = defineMessages("mobile.browser", {
   "mobile.browser.status.ended": "The live view ended.",
   "mobile.browser.status.offline": "The server is not connected.",
   "mobile.browser.status.noTab": "{name} has no browser tab open.",
-  "mobile.browser.status.unsupported": "This server cannot show its browser on a phone. Update OpenBot on this server.",
+  "mobile.browser.status.unsupported":
+    "This server cannot show its browser on a phone. Update Openbot Infinite on this server.",
   "mobile.browser.status.off": "The browser is not available in this version of the app.",
   "mobile.browser.notice.copied": "Copied to your phone.",
   "mobile.browser.notice.nothingSelected": "Nothing is selected on the page.",
   "mobile.browser.notice.copyFailed": "Could not copy from the page.",
   "mobile.browser.notice.copyTooLarge": "The selection is too long to copy.",
   "mobile.browser.notice.clipboardEmpty": "Your clipboard is empty.",
+  "mobile.browser.appLink.title": "App not opened",
+  "mobile.browser.appLink.description":
+    "This page tried to open an app, but the Openbot Infinite browser cannot open apps. If the page has an option to continue in the browser, use it. Otherwise, start again on a device that has the app.",
   "mobile.browser.notice.pasteFailed": "Could not read your clipboard.",
   "mobile.browser.notice.handBackFailed": "Could not hand the browser back. Try again.",
   "mobile.browser.notice.navigateFailed": "The page did not respond. Try again.",
@@ -108,9 +112,11 @@ export const messages = defineMessages("mobile.browser", {
   "mobile.browser.location.answerFailed": "Could not answer the location request.",
   "mobile.browser.httpSignIn.title": "Sign in to {site}",
   "mobile.browser.httpSignIn.description": "This site asks for its own username and password.",
+  "mobile.browser.httpSignIn.notSecure":
+    "This site asks for its own username and password over a connection that is not secure. Sign in only to a device on your own network.",
   "mobile.browser.httpSignIn.refused": "The site did not accept this username or password.",
   "mobile.browser.httpSignIn.username": "Username",
   "mobile.browser.httpSignIn.password": "Password",
   "mobile.browser.httpSignIn.submit": "Sign in",
-  "mobile.browser.httpSignIn.failed": "OpenBot could not send the sign-in.",
+  "mobile.browser.httpSignIn.failed": "Openbot Infinite could not send the sign-in.",
 });

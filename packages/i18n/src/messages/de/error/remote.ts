@@ -23,14 +23,14 @@ export const messages = {
   "error.remote.macosUpdateRequired":
     "Remote-Desktop benötigt auf dem Host macOS {version} oder neuer. Aktualisiere macOS auf dem Host und versuche es dann erneut.",
   "error.remote.runtimeMissing":
-    "Die Sunshine- und Moonlight-Web-Laufzeit fehlt oder wird auf diesem Host nicht unterstützt. Installiere die vollständige OpenBot-Version auf einem Mac, einem Windows-x64-Host oder einem Linux-x64-Host und starte OpenBot neu.",
+    "Die Sunshine- und Moonlight-Web-Laufzeit fehlt oder wird auf diesem Host nicht unterstützt. Installiere die vollständige Openbot Infinite-Version auf einem Mac, einem Windows-x64-Host oder einem Linux-x64-Host und starte Openbot Infinite neu.",
   "error.remote.testActive": "Ein Remote-Desktop-Test ist aktiv. Versuche es nach seinem Abschluss erneut.",
   "error.remote.screenRecordingDenied":
-    "Der Host hat OpenBot keine Bildschirmaufnahme erlaubt. Erlaube die Bildschirmaufnahme auf dem Host und versuche es erneut.",
+    "Der Host hat Openbot Infinite keine Bildschirmaufnahme erlaubt. Erlaube die Bildschirmaufnahme auf dem Host und versuche es erneut.",
   "error.remote.windowsSessionDisconnected":
     "Die Windows-Sitzung auf dem Host ist getrennt und hat keinen Bildschirm zum Teilen. Melde dich am Bildschirm des Hosts bei Windows an und versuche es erneut.",
   "error.remote.windowsCaptureDenied":
-    "Windows auf dem Host lässt OpenBot den Bildschirm nicht aufzeichnen. Entsperre Windows am Bildschirm des Hosts, schließe alle Administrator-Abfragen und versuche es erneut. Wenn das Problem bleibt, starte den Host neu.",
+    "Windows auf dem Host lässt Openbot Infinite den Bildschirm nicht aufzeichnen. Entsperre Windows am Bildschirm des Hosts, schließe alle Administrator-Abfragen und versuche es erneut. Wenn das Problem bleibt, starte den Host neu.",
   "error.remote.macScreenLocked":
     "Der Mac ist gesperrt und kann seinen Bildschirm nicht teilen. Entsperre den Mac an seinem Bildschirm und versuche es erneut.",
   "error.remote.streamTooSlowLowerQuality":
@@ -51,7 +51,7 @@ export const messages = {
   "error.remote.moonlightStartFailed":
     "Moonlight Web wurde auf dem Host nicht gestartet. Prüfe die Remote-Desktop-Protokolle auf dem Host und versuche es erneut.",
   "error.remote.pairingFailed":
-    "Moonlight konnte auf dem Host nicht mit Sunshine gekoppelt werden. Versuche es erneut. Falls das Problem weiter auftritt, starte OpenBot auf dem Host neu.",
+    "Moonlight konnte auf dem Host nicht mit Sunshine gekoppelt werden. Versuche es erneut. Falls das Problem weiter auftritt, starte Openbot Infinite auf dem Host neu.",
   "error.remote.runtimeStartFailed":
     "Die Remote-Desktop-Laufzeit wurde auf dem Host nicht gestartet. Prüfe die Remote-Desktop-Protokolle auf dem Host und versuche es erneut.",
   "error.remote.hostUnreachable": "Der Host ist nicht erreichbar.",
@@ -59,7 +59,7 @@ export const messages = {
   "error.remote.invalidData": "Der Host hat ungültige Daten zurückgegeben.",
   "error.remote.unsafeData": "Der Host hat Daten zurückgegeben, die diese App nicht sicher verwenden konnte.",
   "error.remote.requestFailedStatus": "Die Anfrage an den Remote-Server ist fehlgeschlagen ({status}).",
-  "error.remote.appUpdateRequired": "Aktualisiere diese OpenBot-App, bevor du dich mit dem Host verbindest.",
+  "error.remote.appUpdateRequired": "Aktualisiere diese Openbot Infinite-App, bevor du dich mit dem Host verbindest.",
   "error.remote.identityNotVerified": "Die Serveridentität konnte nicht überprüft werden.",
   "error.remote.webRtcUnavailable": "Der WebRTC-Transport ist nicht verfügbar.",
   "error.remote.invalidCompatibility": "Der Host hat ungültige Kompatibilitätsinformationen zurückgegeben.",
@@ -78,11 +78,11 @@ export const messages = {
   "error.remote.inviteIdentityChanged": "Die Identität des Einladungshosts wurde während der Annahme geändert.",
   "error.remote.localServerRemove": "Der lokale Server kann nicht entfernt werden.",
   "error.remote.localServerTrashFailed":
-    "OpenBot kann die Dateien dieses Servers nicht in den Papierkorb verschieben. Schließe die Programme, die diese Dateien verwenden, oder starte den Computer neu. Versuche es dann erneut.",
+    "Openbot Infinite kann die Dateien dieses Servers nicht in den Papierkorb verschieben. Schließe die Programme, die diese Dateien verwenden, oder starte den Computer neu. Versuche es dann erneut.",
   "error.remote.desktopSetupHostUpdate":
-    "Aktualisiere OpenBot auf dem Host, um die Remote-Desktop-Einrichtung zu prüfen.",
+    "Aktualisiere Openbot Infinite auf dem Host, um die Remote-Desktop-Einrichtung zu prüfen.",
   "error.remote.desktopTestHostUpdate":
-    "Aktualisiere OpenBot auf dem Host, um die Remote-Desktop-Einrichtung zu testen.",
+    "Aktualisiere Openbot Infinite auf dem Host, um die Remote-Desktop-Einrichtung zu testen.",
   "error.remote.viewerProxyUnavailable": "Der lokale Proxy der Fernanzeige ist nicht verfügbar.",
   "error.remote.viewerTransportInvalid": "Der Transport der Fernanzeige ist ungültig.",
   "error.remote.viewerProxyNoPort": "Der lokale Proxy der Fernanzeige hat keinen Port erhalten.",
@@ -100,15 +100,15 @@ export const messages = {
   "error.remote.requestTimeout": "Die Zeit für die entfernte Anfrage ist abgelaufen.",
   "error.remote.requestFailed": "Die entfernte Anfrage ist fehlgeschlagen.",
   "error.remote.hostKeyMissing":
-    "OpenBot kann diesen Server nicht prüfen, weil sein Sicherheitsschlüssel fehlt oder sich geändert hat. Bitte den Serverbesitzer, den Server zu prüfen.",
+    "Openbot Infinite kann diesen Server nicht prüfen, weil sein Sicherheitsschlüssel fehlt oder sich geändert hat. Bitte den Serverbesitzer, den Server zu prüfen.",
   "error.remote.connectionNotStarted":
-    "OpenBot konnte die Verbindung zu diesem Server nicht starten. Wenn das weiter passiert, beende OpenBot und öffne es erneut.",
+    "Openbot Infinite konnte die Verbindung zu diesem Server nicht starten. Wenn das weiter passiert, beende Openbot Infinite und öffne es erneut.",
   "error.remote.connectionServiceUnreachable":
-    "Dieser Computer erreicht den Verbindungsdienst von OpenBot nicht. Prüfe seine Internetverbindung. OpenBot verbindet sich automatisch wieder.",
+    "Dieser Computer erreicht den Verbindungsdienst von Openbot Infinite nicht. Prüfe seine Internetverbindung. Openbot Infinite verbindet sich automatisch wieder.",
   "error.remote.deviceConnectionServiceUnreachable":
-    "Dieses Gerät erreicht den Verbindungsdienst von OpenBot nicht. Prüfe seine Internetverbindung und das VPN. OpenBot verbindet sich automatisch wieder.",
+    "Dieses Gerät erreicht den Verbindungsdienst von Openbot Infinite nicht. Prüfe seine Internetverbindung und das VPN. Openbot Infinite verbindet sich automatisch wieder.",
   "error.remote.serverAnswerTimeout":
-    "Der Server hat nicht rechtzeitig geantwortet. OpenBot verbindet sich automatisch wieder.",
+    "Der Server hat nicht rechtzeitig geantwortet. Openbot Infinite verbindet sich automatisch wieder.",
   "error.remote.signInConnectionClosed":
     "Die Verbindung zum Server wurde bei der Anmeldung getrennt. Wenn das wieder passiert, prüfe Datum und Uhrzeit auf dem Server und auf diesem Gerät.",
   "error.remote.connectionCancelled": "Die entfernte Verbindung wurde abgebrochen.",
@@ -135,6 +135,8 @@ export const messages = {
   "error.remote.tooManyStreams": "Es sind zu viele Host-Streams geöffnet.",
   "error.remote.streamSocketFailed": "Der Socket des Host-Streams ist fehlgeschlagen.",
   "error.remote.signalRecoveryFailed": "Die Wiederherstellung von Remote Signal ist fehlgeschlagen.",
+  "error.remote.hostConnectionServiceTimeout":
+    "Dieser Computer konnte sich nicht rechtzeitig mit dem Verbindungsdienst von Openbot Infinite verbinden. Prüfe seine Internetverbindung, das VPN oder den Proxy und versuche es dann erneut.",
   "error.remote.signalTimeout": "Die Zeit für die Remote-Signal-Verbindung ist abgelaufen.",
   "error.remote.serverConnectionReplaced": "Die Serververbindung wurde ersetzt.",
   "error.remote.selectedServerOffline": "Der gewählte Server ist offline.",
@@ -165,12 +167,12 @@ export const messages = {
   "error.remote.permanentInviteNoEmail": "Dauerhafte Einladungen können nicht per E-Mail gesendet werden.",
   "error.remote.selfHostedInviteNoEmail":
     "Eine Einladung von einem selbst gehosteten Kontodienst kann nicht per E-Mail gesendet werden. Kopiere den Link.",
-  "error.remote.inviteOtherService": "Diese Einladung gehört zu einem anderen OpenBot-Dienst.",
+  "error.remote.inviteOtherService": "Diese Einladung gehört zu einem anderen Openbot Infinite-Dienst.",
   "error.remote.inviteFingerprintMismatch":
     "Die Identität des Einladungshosts stimmt nicht mit seinem Fingerabdruck überein.",
   "error.remote.inviteHostKeyMissing": "Der Schlüssel des Einladungshosts fehlt.",
   "error.remote.inviteKeyConflict": "Die Einladung steht im Konflikt mit dem vertrauenswürdigen Host-Schlüssel.",
-  "error.remote.serviceRequestFailed": "Die Anfrage an den OpenBot-Dienst ist fehlgeschlagen.",
+  "error.remote.serviceRequestFailed": "Die Anfrage an den Openbot Infinite-Dienst ist fehlgeschlagen.",
   "error.remote.downloadTimeout": "Die Zeit für den Anhangsdownload ist abgelaufen. Versuche es erneut.",
   "error.remote.attachmentConnectionClosed": "Die Anhangsverbindung wurde geschlossen.",
   "error.remote.tooManyDownloads": "Zu viele Anhangsdownloads.",
@@ -193,13 +195,14 @@ export const messages = {
   "error.remote.accountSessionEnded": "Die Kontositzung wurde beendet.",
   "error.remote.hostOffline": "Der Host ist offline.",
   "error.remote.ownerSignedOutHere":
-    "Dieser Server läuft auf diesem Computer. Er läuft nur, solange sein Inhaberkonto hier in OpenBot angemeldet ist. Melde dich mit dem Inhaberkonto an, um ihn zu öffnen.",
+    "Dieser Server läuft auf diesem Computer. Er läuft nur, solange sein Inhaberkonto hier in Openbot Infinite angemeldet ist. Melde dich mit dem Inhaberkonto an, um ihn zu öffnen.",
   "error.remote.sessionEnded": "Die entfernte Sitzung wurde beendet.",
   "error.remote.ticketInvalidOrExpired": "Das entfernte Ticket ist ungültig oder abgelaufen.",
   "error.remote.signalInvalidMessage": "Signal hat eine ungültige Nachricht zurückgegeben.",
   "error.remote.sessionInvalid": "Die entfernte Sitzung ist ungültig.",
   "error.remote.ticketInvalid": "Das Verbindungsticket ist ungültig.",
-  "error.remote.mobileUpdateRequired": "Aktualisiere OpenBot Mobile oder die Desktop-App, bevor du dich verbindest.",
+  "error.remote.mobileUpdateRequired":
+    "Aktualisiere Openbot Infinite Mobile oder die Desktop-App, bevor du dich verbindest.",
   "error.remote.connectionStepFailed": "Dieser Verbindungsschritt konnte nicht abgeschlossen werden.",
   "error.remote.signalNotConnected": "Signal ist nicht verbunden.",
   "error.remote.signalFrameUnreadable": "Signal hat einen Frame gesendet, den diese Gegenstelle nicht lesen kann.",
@@ -208,9 +211,10 @@ export const messages = {
   "error.remote.hostBusy": "Der Host ist mit einer anderen Verbindung beschäftigt. Versuche es gleich noch einmal.",
   "error.remote.signalPermissionDenied":
     "Dein Konto hat keinen Zugriff auf diesen Host. Bitte den Eigentümer um Zugriff.",
-  "error.remote.signalRateLimited": "Zu viele Verbindungsversuche. OpenBot versucht es in {seconds} Sekunden erneut.",
+  "error.remote.signalRateLimited":
+    "Zu viele Verbindungsversuche. Openbot Infinite versucht es in {seconds} Sekunden erneut.",
   "error.remote.signalProtocolError":
-    "Signal und diese App verwenden kein gemeinsames Verbindungsprotokoll. Aktualisiere OpenBot und versuche es erneut.",
+    "Signal und diese App verwenden kein gemeinsames Verbindungsprotokoll. Aktualisiere Openbot Infinite und versuche es erneut.",
   "error.remote.signalRefused": "Signal hat die Verbindung abgelehnt.",
   "error.remote.signalClosed": "Die Verbindung zu Signal wurde geschlossen, bevor der Host geantwortet hat.",
   "error.remote.relayUnavailable":
@@ -218,35 +222,40 @@ export const messages = {
   "error.remote.iceFailed":
     "Es konnte keine direkte Verbindung zum Host hergestellt werden. Eine Firewall, ein VPN oder ein Proxy kann sie blockieren.",
   "error.remote.hostPrivateNetwork":
-    "Der Host bietet nur Adressen im privaten Netzwerk an (Tailscale oder dasselbe WLAN), und dieses Gerät erreicht sie nicht. Verbinde dieses Gerät mit diesem Netzwerk. Wenn der Host Privates Netzwerk nutzt, stelle auf dem Host Mobilverbindung > Wie Geräte sich verbinden auf Über OpenBot.",
+    "Der Host bietet nur Adressen im privaten Netzwerk an (Tailscale oder dasselbe WLAN), und dieses Gerät erreicht sie nicht. Verbinde dieses Gerät mit diesem Netzwerk. Wenn der Host Privates Netzwerk nutzt, stelle auf dem Host Mobilverbindung > Wie Geräte sich verbinden auf Über Openbot Infinite.",
   "error.remote.iceDisconnected": "Die direkte Verbindung zum Host wurde unterbrochen.",
   "error.remote.webrtcBlocked":
-    "Dieses Gerät blockiert die Verbindung, die OpenBot braucht. Wenn der Blockierungsmodus aktiv ist, schalte ihn für OpenBot aus unter Einstellungen > Datenschutz & Sicherheit > Blockierungsmodus.",
-  "error.remote.directoryUnreachable": "OpenBot konnte den OpenBot-Dienst nicht erreichen. Prüfe deine Verbindung.",
-  "error.remote.directoryTimeout": "Der OpenBot-Dienst hat nicht rechtzeitig geantwortet. Versuche es erneut.",
+    "Dieses Gerät blockiert die Verbindung, die Openbot Infinite braucht. Wenn der Blockierungsmodus aktiv ist, schalte ihn für Openbot Infinite aus unter Einstellungen > Datenschutz & Sicherheit > Blockierungsmodus.",
+  "error.remote.directoryUnreachable":
+    "Openbot Infinite konnte den Openbot Infinite-Dienst nicht erreichen. Prüfe deine Verbindung.",
+  "error.remote.directoryTimeout": "Der Openbot Infinite-Dienst hat nicht rechtzeitig geantwortet. Versuche es erneut.",
   "error.remote.inviteAlreadyUsed": "Diese Einladung wurde bereits verwendet. Bitte um eine neue Einladung.",
   "error.remote.inviteNotFound": "Diese Einladung existiert nicht oder ist abgelaufen. Bitte um eine neue Einladung.",
-  "error.remote.licenseUsersFull":
-    "Die Lizenz des Serverbesitzers hat keinen freien Benutzer. Bitte den Besitzer, der Lizenz einen Benutzer hinzuzufügen.",
   "error.remote.memberLimitReached":
     "Dieser Host hat sein Mitgliederlimit erreicht. Bitte den Eigentümer, Platz zu schaffen.",
-  "error.remote.hostNotRegistered": "Dieser Host ist nicht mehr beim OpenBot-Dienst registriert.",
+  "error.remote.organizationLicenseNeeded":
+    "Dieser Server gehört zu einer Organisation. Bitte einen Administrator der Organisation, diese Person einzuladen.",
+  "error.remote.organizationLicensesFull":
+    "Alle Lizenzen der Organisation sind vergeben. Bitte den Inhaber, eine Lizenz hinzuzufügen.",
+  "error.remote.organizationMembersOnly":
+    "Dieser Server gehört zu einer Organisation. Bitte den Inhaber oder einen Administrator um eine Lizenz, um beizutreten.",
+  "error.remote.hostNotRegistered": "Dieser Host ist nicht mehr beim Openbot Infinite-Dienst registriert.",
   "error.remote.membershipEnded":
     "Du bist kein Mitglied dieses Hosts mehr. Bitte den Eigentümer um eine neue Einladung.",
   "error.remote.membershipChanged":
     "Jemand hat dieses Mitglied gleichzeitig geändert. Lade die Mitglieder neu und versuche es erneut.",
   "error.remote.accountSessionInactive": "Deine Anmeldung ist nicht mehr aktiv. Melde dich erneut an.",
   "error.remote.hostOtherAccount": "Dieser Host gehört zu einem anderen Konto.",
-  "error.remote.remoteNotConfigured": "Remote-Verbindungen sind für diesen OpenBot-Dienst nicht eingerichtet.",
+  "error.remote.remoteNotConfigured": "Remote-Verbindungen sind für diesen Openbot Infinite-Dienst nicht eingerichtet.",
   "error.remote.hostRefused": "Der Host hat die Anfrage abgelehnt ({status}).",
   "error.remote.formUnavailable": "Dieses Formular ist nicht mehr verfügbar.",
   "error.remote.hostedServerRemoval": "Lösche einen gehosteten Server unter „Abrechnung“.",
   "error.remote.hostInUseElsewhere":
-    "Eine andere Kopie von OpenBot verwendet diesen Server gerade. Beende OpenBot auf dem anderen Computer oder versuche es in 10 Minuten erneut.",
+    "Eine andere Kopie von Openbot Infinite verwendet diesen Server gerade. Beende Openbot Infinite auf dem anderen Computer oder versuche es in 10 Minuten erneut.",
   "error.remote.hostRemoved": "Der Eigentümer hat diesen Server aus dem Konto entfernt.",
   "error.remote.ownerTransferSelf":
     "Dieser Server gehört bereits dir. Gib die E-Mail-Adresse des neuen Eigentümers ein.",
-  "error.remote.ownerTransferHosted": "Ein Server, den OpenBot hostet, kann den Eigentümer nicht wechseln.",
+  "error.remote.ownerTransferHosted": "Ein Server, den Openbot Infinite hostet, kann den Eigentümer nicht wechseln.",
   "error.remote.ownerTransferInvalid":
     "Diese Eigentumsübertragung ist nicht mehr verfügbar. Bitte den Eigentümer, sie erneut zu senden.",
   "error.remote.channelsUnsupported": "Aktualisiere diesen Desktop-Server, um Kanäle zu verwenden.",
@@ -254,17 +263,17 @@ export const messages = {
     "Die Nachricht wurde gesendet, aber der Chatverlauf konnte nicht aktualisiert werden.",
   "error.remote.taskHistoryRefreshFailed":
     "Die Aufgabe wurde geändert, aber der Chatverlauf konnte nicht aktualisiert werden.",
-  "error.remote.serverNotLoaded": "OpenBot konnte den Server nicht laden. Versuche es erneut.",
+  "error.remote.serverNotLoaded": "Openbot Infinite konnte den Server nicht laden. Versuche es erneut.",
   "error.remote.localServerNotStarted":
-    "Der Server auf diesem Computer wurde nicht gestartet. Versuche es erneut. Wenn er nicht startet, starte OpenBot auf diesem Computer neu.",
+    "Der Server auf diesem Computer wurde nicht gestartet. Versuche es erneut. Wenn er nicht startet, starte Openbot Infinite auf diesem Computer neu.",
   "error.remote.localServerDatabaseDamaged":
-    "Die Daten dieses Servers sind beschädigt, daher kann der Server nicht starten. OpenBot hat die Daten nicht geändert oder gelöscht. Deine anderen Server funktionieren weiter. Wähle Hilfe > Problem melden, um Hilfe zu bekommen.",
+    "Die Daten dieses Servers sind beschädigt, daher kann der Server nicht starten. Openbot Infinite hat die Daten nicht geändert oder gelöscht. Deine anderen Server funktionieren weiter. Wähle Hilfe > Problem melden, um Hilfe zu bekommen.",
   "error.remote.restoreConflict":
-    "Einige Serverdateien fehlen oder wurden geändert. OpenBot kann den Server nicht sicher wiederherstellen.",
+    "Einige Serverdateien fehlen oder wurden geändert. Openbot Infinite kann den Server nicht sicher wiederherstellen.",
   "error.remote.localServerShared":
-    "Ein anderes Konto nutzt diesen lokalen Arbeitsbereich. OpenBot kann ihn mit diesem Konto nicht löschen.",
+    "Ein anderes Konto nutzt diesen lokalen Arbeitsbereich. Openbot Infinite kann ihn mit diesem Konto nicht löschen.",
   "error.remote.localServerCleanupPending":
-    "OpenBot konnte nicht alle Serverdateien verschieben und versucht es beim nächsten Start erneut.",
+    "Openbot Infinite konnte nicht alle Serverdateien verschieben und versucht es beim nächsten Start erneut.",
   "error.remote.localServerBusy":
     "Warte, bis die Agenten, Workflows und Dateiübertragungen auf diesem Computer fertig sind. Versuche es dann erneut.",
   "error.remote.localServerAccountRemovalFailed":

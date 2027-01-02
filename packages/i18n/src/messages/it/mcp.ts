@@ -25,8 +25,10 @@ export const messages = {
   "mcp.local.docs": "Istruzioni di configurazione",
   "mcp.signIn.description":
     "Accedi al tuo account {name}. Openbot Infinite ottiene gli strumenti che quell'account può raggiungere, e nessuna password.",
+  "mcp.signIn.preparing": "Preparazione dell'accesso…",
   "mcp.signIn.waiting": "Attendo il browser…",
   "mcp.signIn.continue": "Prosegui su {name}",
+  "mcp.signIn.connectAgain": "Ricollega",
   "mcp.signIn.pageDescription": "Questa pagina è aperta nel browser su {host}. Accedi da lì.",
   "mcp.signIn.copyHint": "Se la pagina non si carica, copia il link e aprilo in un altro browser.",
   "mcp.signIn.copyLink": "Copia link",
@@ -118,14 +120,14 @@ export const messages = {
   "mcp.panel.signInAppNeeded":
     "Il server di accesso non può registrare Openbot Infinite come app. Per accedere, aggiungi un’app di accesso nella sezione App per l’accesso.",
   "mcp.panel.signInAppNeededTools": {
-    one: "Il server risponde e ha {count} tool. Il suo server di accesso non può registrare OpenBot come app. Per accedere, aggiungi un’app di accesso nella sezione App per l’accesso.",
+    one: "Il server risponde e ha {count} tool. Il suo server di accesso non può registrare Openbot Infinite come app. Per accedere, aggiungi un’app di accesso nella sezione App per l’accesso.",
     other:
-      "Il server risponde e ha {count} tool. Il suo server di accesso non può registrare OpenBot come app. Per accedere, aggiungi un’app di accesso nella sezione App per l’accesso.",
+      "Il server risponde e ha {count} tool. Il suo server di accesso non può registrare Openbot Infinite come app. Per accedere, aggiungi un’app di accesso nella sezione App per l’accesso.",
   },
   "mcp.panel.signInWaiting": {
-    one: "Completa l’accesso nel browser. OpenBot smette di aspettare dopo {count} minuto.",
-    many: "Completa l’accesso nel browser. OpenBot smette di aspettare dopo {count} di minuti.",
-    other: "Completa l’accesso nel browser. OpenBot smette di aspettare dopo {count} minuti.",
+    one: "Completa l’accesso nel browser. Openbot Infinite smette di aspettare dopo {count} minuto.",
+    many: "Completa l’accesso nel browser. Openbot Infinite smette di aspettare dopo {count} di minuti.",
+    other: "Completa l’accesso nel browser. Openbot Infinite smette di aspettare dopo {count} minuti.",
   },
   "mcp.panel.addSignInApp": "Aggiungi un'app di accesso",
   "mcp.panel.appTitle": "App per l’accesso",
@@ -164,6 +166,10 @@ export const messages = {
     "Se il browser non torna a Openbot Infinite, copia l’indirizzo che mostra e incollalo qui.",
   "mcp.signIn.relayPasteRequired":
     "Openbot Infinite non riesce a ottenere l'accesso dal browser da solo. Quando hai finito, copia l'indirizzo che mostra il browser e incollalo qui.",
+  "mcp.signIn.relayStepAllow": "Accedi e consenti l’accesso.",
+  "mcp.signIn.relayStepNotLoaded": "L'ultima pagina non si carica. È corretto.",
+  "mcp.signIn.relayStepCopy": "Fai clic sulla barra degli indirizzi e copia l’indirizzo completo.",
+  "mcp.signIn.relayStepPaste": "Torna su Openbot Infinite e incolla l'indirizzo qui sotto.",
   "mcp.signIn.relayAddress": "Indirizzo mostrato dal browser",
   "mcp.signIn.relaySend": "Manda",
   "mcp.panel.callbackUrlRelayed":

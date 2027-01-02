@@ -3,8 +3,8 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} ليس JSON صالحًا.",
-  "error.import.notAgentExport": "{manifest} ليس تصديرًا لوكيل OpenBot.",
-  "error.import.newerExportSkill": "أُنشئ هذا التصدير بمهارة تصدير أحدث. حدّث OpenBot وحاول مرة أخرى.",
+  "error.import.notAgentExport": "{manifest} ليس تصديرًا لوكيل Openbot Infinite.",
+  "error.import.newerExportSkill": "أُنشئ هذا التصدير بمهارة تصدير أحدث. حدّث Openbot Infinite وحاول مرة أخرى.",
   "error.import.noAgents": "لا يحتوي التصدير على وكلاء.",
   "error.import.tooManyAgents": "يحتوي التصدير على أكثر من {limit} وكيل.",
   "error.import.tooManyChannels": "يحتوي التصدير على أكثر من {limit} قناة.",
@@ -23,7 +23,7 @@ export const messages = {
   },
   "error.import.memoryLimit": "{name}: تُستورد أول {limit} من الذكريات فقط.",
   "error.import.memoryInclusionReset":
-    "{name}: تعذّر على OpenBot استعادة الذكريات المستخدمة في كل محادثة، لذلك اختارها من جديد.",
+    "{name}: تعذّر على Openbot Infinite استعادة الذكريات المستخدمة في كل محادثة، لذلك اختارها من جديد.",
   "error.import.manifestMissing": "يجب أن يحتوي التصدير على {manifest}.",
   "error.import.skillFolderMissing": "{name}: لا يحتوي مجلد المهارة {skill} على SKILL.md.",
   "error.import.avatarSkipped": "{name}: تُتخطى الصورة الرمزية لأنها ليست PNG أو JPEG أو WebP بحجم أقل من 512 KB.",
@@ -69,8 +69,26 @@ export const messages = {
     many: "{name}: تُركت {count} مهارة لأن أسماء مجلداتها مسارات كاملة في الكمبيوتر.",
     other: "{name}: تُركت {count} مهارة لأن أسماء مجلداتها مسارات كاملة في الكمبيوتر.",
   },
+  "error.import.agentsWithoutItems": {
+    zero: "لكل الوكلاء في التصدير مهارات أو مهام دورية.",
+    one: "يوجد وكيل واحد بلا مهارات ولا مهام دورية في التصدير ({names}). إذا كانت لديه من قبل، فأنشئ تصديرًا جديدًا واستورد ذلك الملف بدلًا منه. يضيف كل استيراد نسخة جديدة من الوكيل.",
+    two: "يوجد وكيلان بلا مهارات ولا مهام دورية في التصدير ({names}). إذا كانت لديهما من قبل، فأنشئ تصديرًا جديدًا واستورد ذلك الملف بدلًا منه. يضيف كل استيراد نسخة جديدة من الوكيل.",
+    few: "يوجد {count} وكلاء بلا مهارات ولا مهام دورية في التصدير ({names}). إذا كانت لديهم من قبل، فأنشئ تصديرًا جديدًا واستورد ذلك الملف بدلًا منه. يضيف كل استيراد نسخة جديدة من الوكيل.",
+    many: "يوجد {count} وكيلًا بلا مهارات ولا مهام دورية في التصدير ({names}). إذا كانت لديهم من قبل، فأنشئ تصديرًا جديدًا واستورد ذلك الملف بدلًا منه. يضيف كل استيراد نسخة جديدة من الوكيل.",
+    other:
+      "يوجد {count} وكيل بلا مهارات ولا مهام دورية في التصدير ({names}). إذا كانت لديهم من قبل، فأنشئ تصديرًا جديدًا واستورد ذلك الملف بدلًا منه. يضيف كل استيراد نسخة جديدة من الوكيل.",
+  },
+  "error.import.unlistedSkillsSkipped": {
+    zero: "لم تُترك أي مهارة.",
+    one: "تُركت مهارة واحدة لأنها غير مدرجة في التصدير (الوكلاء: {names}). للحصول عليها، أنشئ تصديرًا جديدًا واستورد ذلك الملف بدلًا منه.",
+    two: "تُركت مهارتان لأنهما غير مدرجتين في التصدير (الوكلاء: {names}). للحصول عليهما، أنشئ تصديرًا جديدًا واستورد ذلك الملف بدلًا منه.",
+    few: "تُركت {count} مهارات لأنها غير مدرجة في التصدير (الوكلاء: {names}). للحصول عليها، أنشئ تصديرًا جديدًا واستورد ذلك الملف بدلًا منه.",
+    many: "تُركت {count} مهارة لأنها غير مدرجة في التصدير (الوكلاء: {names}). للحصول عليها، أنشئ تصديرًا جديدًا واستورد ذلك الملف بدلًا منه.",
+    other:
+      "تُركت {count} مهارة لأنها غير مدرجة في التصدير (الوكلاء: {names}). للحصول عليها، أنشئ تصديرًا جديدًا واستورد ذلك الملف بدلًا منه.",
+  },
   "error.import.onlyFullPaths":
-    "كل أسماء الملفات في التصدير مسارات كاملة في الكمبيوتر، لذا لا يمكن استيراد أي شيء. أنشئ التصدير مرة أخرى باستخدام وكيل التصدير في OpenBot.",
+    "كل أسماء الملفات في التصدير مسارات كاملة في الكمبيوتر، لذا لا يمكن استيراد أي شيء. أنشئ التصدير مرة أخرى باستخدام وكيل التصدير في Openbot Infinite.",
   "error.import.transferChannelThreadsLeftOut": "لا تُنقل سلاسل {name}. تُنقل دردشتها الرئيسية فقط.",
   "error.import.transferFoldersLeftOut": "تُترك مجلدات مثل node_modules و.venv و.git خارج ملفات مساحة العمل.",
   "error.import.empty": "التصدير فارغ.",
@@ -79,7 +97,7 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "يحتاج التصدير إلى {size} GB من المساحة الفارغة على قرص الخادم، والمتاح {free} GB. أفرغ مساحة على الخادم، ثم اختر التصدير مرة أخرى.",
   "error.import.remoteZipTooLargeOldHost":
-    "يقبل هذا الخادم تصديرًا حتى 100 MB. حدّث OpenBot على الخادم لاستيراد تصدير أكبر.",
+    "يقبل هذا الخادم تصديرًا حتى 100 MB. حدّث Openbot Infinite على الخادم لاستيراد تصدير أكبر.",
   "error.import.skillKept":
     "{name}: لدى الخادم المهارة «{skill}» بالفعل، لذا يستخدم الوكيل تلك المهارة. اطلب من مسؤول تحديثها.",
   "error.import.skillRenamed": "{name}: اسم المهارة «{skill}» قريب جدًا من اسم مهارة أخرى، لذا حُفظت باسم «{renamed}».",
@@ -93,11 +111,11 @@ export const messages = {
   "error.import.hermesSkillCodeAdded":
     "تحتوي على شيفرة لم تكن فيها عند قراءة ملفات التعريف. اقرأها مرة أخرى للسماح بها.",
   "error.import.hermesLinkNotSaved":
-    "{name}: تعذّر على OpenBot حفظ الوكيل الذي جاء من ملف التعريف هذا، لذا يضيفه الاستيراد التالي كوكيل جديد.",
+    "{name}: تعذّر على Openbot Infinite حفظ الوكيل الذي جاء من ملف التعريف هذا، لذا يضيفه الاستيراد التالي كوكيل جديد.",
   "error.import.transferRemoteTooLarge":
     "يجب أن يكون حجم ملف النقل لخادم منضم إليه أقل من 100 MB. أوقف ملفات مساحة العمل، أو صدّر عددًا أقل من الوكلاء.",
-  "error.import.transferNotFile": "هذا الملف ليس ملف نقل OpenBot.",
-  "error.import.transferNewer": "أنشأ إصدار أحدث من OpenBot هذا الملف. حدّث OpenBot وحاول مرة أخرى.",
+  "error.import.transferNotFile": "هذا الملف ليس ملف نقل Openbot Infinite.",
+  "error.import.transferNewer": "أنشأ إصدار أحدث من Openbot Infinite هذا الملف. حدّث Openbot Infinite وحاول مرة أخرى.",
   "error.import.transferEmpty": "لا يحتوي الملف على وكلاء ولا إعدادات.",
   "error.import.transferTooLarge":
     "يجب أن يكون ملف النقل أقل من 2 GB وأقل من 50,000 ملف. أوقف ملفات مساحة العمل، أو صدّر عددًا أقل من الوكلاء.",
@@ -105,6 +123,10 @@ export const messages = {
     "يجب أن يكون ملف النقل أقل من 64 GB وأقل من 500,000 ملف. أوقف ملفات مساحة العمل، أو صدّر عددًا أقل من الوكلاء.",
   "error.import.transferHostUpdate":
     "يقبل هذا الخادم ملفات نقل أقل من 2 GB وأقل من 50,000 ملف. حدّث الخادم لإرسال ملف أكبر.",
+  "error.import.transferCopyHistoryUnavailable":
+    "لا يمكن لأحد هذين الخادمين نسخ سجل الدردشات. حدّث Openbot Infinite عليه، أو أوقف «سجل الدردشات».",
+  "error.import.transferMessagesHostUpdate":
+    "يعمل هذا الخادم بإصدار أقدم من Openbot Infinite لا يمكنه استيراد رسائل الدردشات والقنوات. للاحتفاظ بها، حدّث الخادم قبل استيراد هذا الملف.",
   "error.import.transferAgentInvalid": "الوكيل {number} في الملف غير صالح، لذا يُتخطى.",
   "error.import.transferSettingsInvalid": "إعدادات التطبيق في الملف غير صالحة، لذا لا تُستورد.",
   "error.import.transferModelMissing":
@@ -138,7 +160,7 @@ export const messages = {
   "error.import.transferRoutineFlowSkipped": "استبعد الاستيراد تدفق مهمة دورية. {reason}",
   "error.import.transferCustomAgentCommand":
     "{name}: لا تُستورد الوكلاء المخصصة لأنها تشغّل أمرًا. تحقّق من الأمر «{command}» وأضف الوكيل مرة أخرى في الإعدادات.",
-  "error.import.transferOlderSkillLimit": "يستورد إصدار أقدم من OpenBot أول {limit} مهارة فقط من كل وكيل.",
+  "error.import.transferOlderSkillLimit": "يستورد إصدار أقدم من Openbot Infinite أول {limit} مهارة فقط من كل وكيل.",
   "error.import.transferSkillLimit":
     "{name}: يحتوي الملف على أول {limit} من مهاراته البالغة {total} فقط، لأن الوكيل يمكن أن يمتلك {limit} مهارة.",
   "error.import.transferFilesGone": {
@@ -151,7 +173,7 @@ export const messages = {
   },
   "error.import.transferFileBusy":
     "يستخدم برنامج آخر «{item}»، لذا لا يمكن للتصدير قراءته. أغلق ذلك البرنامج، ثم حاول مرة أخرى.",
-  "error.import.transferFileNoAccess": "لا يملك OpenBot إذنًا لقراءة «{item}». غيّر الأذونات، ثم حاول مرة أخرى.",
+  "error.import.transferFileNoAccess": "لا يملك Openbot Infinite إذنًا لقراءة «{item}». غيّر الأذونات، ثم حاول مرة أخرى.",
   "error.import.transferFilePathLong":
     "مسار «{item}» طويل جدًا، لذا لا يمكن للتصدير قراءته. انقله أو أعد تسميته لتقصير المسار، ثم حاول مرة أخرى.",
   "error.import.transferFileUnreadable":
@@ -173,6 +195,9 @@ export const messages = {
   },
   "error.import.transferPartSkipped":
     "تعذّر استيراد بعض أجزاء الملف. الأجزاء الأخرى موجودة على هذا الخادم، لذا لا تستورد الملف مرة أخرى.",
+  "error.import.transferMessagesMissing":
+    "{name}: بعض الرسائل غير موجودة في الملف أو تتعذّر قراءتها. تُستورد الرسائل الأخرى. لا تحذف الأصل بعد.",
+  "error.import.transferMessagesTooLarge": "{name}: بعض الرسائل أكبر من أن تُنقل، لذا فهي ليست في الملف.",
   "error.import.transferStalled": "توقف الرفع لأن الخادم لم يستجب. تحقّق من الاتصال، ثم حاول مرة أخرى.",
   "error.import.transferDiskFull":
     "لا توجد مساحة خالية كافية على قرص الخادم لملف النقل. أفرغ مساحة على الخادم، ثم حاول مرة أخرى.",

@@ -28,7 +28,8 @@ export const messages = {
   "error.skill.replaceModified": "该技能有本地更改。请确认替换以继续。",
   "error.skill.removeModified": "该技能有本地更改。请确认移除以删除它们。",
   "error.skill.notFound": "找不到该技能。",
-  "error.skill.folderSkillToggle": "该技能不是由 OpenBot 安装的，因此无法启用或停用。请在 {location} 中编辑或移除。",
+  "error.skill.folderSkillToggle":
+    "该技能不是由 Openbot Infinite 安装的，因此无法启用或停用。请在 {location} 中编辑或移除。",
   "error.skill.disableModified": "该技能有本地更改。请先保存或协调两个服务商副本，再停用它。",
   "error.skill.disableDifferentChanges": "该技能有两种不同的修改。请让智能体只保留一个版本，然后再次关闭该技能。",
   "error.skill.disableNeedsRepair": "该技能需要修复后才能停用。",
@@ -39,6 +40,10 @@ export const messages = {
   "error.skill.lockInvalid": "已安装技能的记录无效。它保持不变。",
   "error.skill.recordDamaged": "此技能的安装记录已损坏。请修复或移除此技能。",
   "error.skill.installPathSymlink": "技能的安装路径不能包含符号链接。",
+  "error.skill.installPathLinked":
+    "Openbot Infinite 无法更改此技能，因为助手文件夹中的 {path} 是一个链接。如果不需要该链接，请将其替换为它所指向文件的副本，然后重试。",
+  "error.skill.agentFolderLinkBroken":
+    "Openbot Infinite 无法更改此技能，因为助手的文件夹是一个无法打开任何文件夹的链接。请恢复它所指向的文件夹，然后重试。",
   "error.skill.duplicateSlug": "有两项技能都叫“{slug}”。发布之前，请重命名其中一项。",
   "error.skill.publishNeedsRepair": "{name} 有本地更改或需要修复，之后才能发布。",
   "error.skill.publishUntracked": "{name} 安装时尚未跟踪精确版本。发布之前，请先更新或修复它。",
@@ -47,10 +52,13 @@ export const messages = {
     "此智能体已有名为 {slug} 的自有技能。请让智能体重命名或删除该技能，然后再次添加此技能。",
   "error.skill.ownCopyOlder":
     "此智能体自有的 {slug} 技能是此技能的旧修订版本。请用此修订版本替换其文件，然后再次添加此技能。",
-  "error.skill.managedSlug": "OpenBot 会为每个智能体提供自带的 {slug} 技能。请为此技能换一个名称。",
+  "error.skill.managedSlug": "Openbot Infinite 会为每个智能体提供自带的 {slug} 技能。请为此技能换一个名称。",
+  "error.skill.managedReadOnly": "内置技能 {slug} 为只读。如需添加个人规则，请在智能体设置中打开“指令”。",
   "error.skill.templateMarkdownTooLarge": "{name}：SKILL.md 超过 64 KB。发布之前请缩短它。",
   "error.skill.localNoRevisions": "本地技能没有已发布的修订。",
   "error.skill.localNotFound": "此本地技能不存在。请在本地技能列表中核对其 ID。",
+  "error.skill.localIdNear":
+    "没有 ID 为 {id} 的本地技能。技能 {name} 的 ID {nearId} 几乎相同。如果你指的是该技能，请用它的 ID 重试。",
   "error.skill.localRevisionNotFound": "此本地技能没有修订版本 {revision}。最新的修订版本是 {latest}。",
   "error.skill.localRevisionDamaged":
     "此技能的修订版本 {revision} 已损坏。请从技能文件夹重新保存。如果失败，请先复制其文件夹，卸载该技能，然后用副本重新创建。",
@@ -69,11 +77,11 @@ export const messages = {
   "error.skill.pathSymlink": "技能路径中不能含有符号链接。",
   "error.skill.folderNotRead": "{provider} 不会读取 {folder}。请把此文件夹复制到 {target}。",
   "error.skill.githubLinkInvalid": "粘贴 GitHub 仓库或文件夹的链接。",
-  "error.skill.githubNotFound": "OpenBot 无法打开 {repository}。该仓库是私有的，或者不存在。",
+  "error.skill.githubNotFound": "Openbot Infinite 无法打开 {repository}。该仓库是私有的，或者不存在。",
   "error.skill.githubNoSkills": "{folder} 中没有 SKILL.md。",
-  "error.skill.githubUnavailable": "OpenBot 现在无法读取 GitHub，请稍后再试。",
-  "error.skill.githubRateLimited": "GitHub 限制了 OpenBot 在没有账户时的读取次数，请一小时后再试。",
-  "error.skill.githubTooLarge": "OpenBot 无法读取 {repository} 的所有文件。仓库太大。",
+  "error.skill.githubUnavailable": "Openbot Infinite 现在无法读取 GitHub，请稍后再试。",
+  "error.skill.githubRateLimited": "GitHub 限制了 Openbot Infinite 在没有账户时的读取次数，请一小时后再试。",
+  "error.skill.githubTooLarge": "Openbot Infinite 无法读取 {repository} 的所有文件。仓库太大。",
   "error.skill.githubHostTooOld": "请更新此服务器，以便从 GitHub 添加技能。",
   "error.skill.publishGithub": "{name} 来自 GitHub。你只能发布自己创建的技能。",
 } as const satisfies PartialTranslation<typeof source>;

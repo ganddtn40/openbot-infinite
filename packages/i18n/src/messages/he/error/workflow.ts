@@ -6,19 +6,22 @@ export const messages = {
   "error.workflow.versionMissing": "הגרסה הזו של תהליך העבודה כבר לא קיימת.",
   "error.workflow.annotation": "אי אפשר לחבר טקסט, הערות וצורות.",
   "error.workflow.port": "שלב לא יכול לקבל סוג קלט כזה.",
-  "error.workflow.unknownValue": "ה-OpenBot הזה לא מכיר הגדרה של שלב. יש לעדכן את OpenBot ולנסות שוב.",
+  "error.workflow.unknownValue":
+    "ה-Openbot Infinite הזה לא מכיר הגדרה של שלב. יש לעדכן את Openbot Infinite ולנסות שוב.",
   "error.workflow.branch": "רק לתנאי יכולים להיות חיבורי כן ולא.",
   "error.workflow.conditionBranch": "כל חיבור היוצא מתנאי חייב להיות כן או לא.",
   "error.workflow.duplicateEdge": "שני השלבים האלה כבר מחוברים כך.",
-  "error.workflow.serverTooOld": "השרת הזה אינו תומך בתהליכי עבודה. יש לעדכן את OpenBot במחשב שמפעיל אותו.",
-  "error.workflow.newerSteps": "בתהליך העבודה הזה יש שלבים מ-OpenBot חדש יותר. יש לעדכן את OpenBot כדי לשנות אותו.",
-  "error.workflow.nodeUnsupported": "הגרסה הזו של OpenBot עדיין לא יכולה להריץ שלבי תמונה, קובץ והודעה.",
+  "error.workflow.serverTooOld": "השרת הזה אינו תומך בתהליכי עבודה. יש לעדכן את Openbot Infinite במחשב שמפעיל אותו.",
+  "error.workflow.newerSteps":
+    "בתהליך העבודה הזה יש שלבים מ-Openbot Infinite חדש יותר. יש לעדכן את Openbot Infinite כדי לשנות אותו.",
+  "error.workflow.nodeUnsupported": "הגרסה הזו של Openbot Infinite עדיין לא יכולה להריץ שלבי תמונה, קובץ והודעה.",
   "error.workflow.approvalAlone": "אי אפשר להריץ שלב אישור לבד. הרץ את תהליך העבודה, או הרץ אותו מהשלב הזה.",
-  "error.workflow.interrupted": "OpenBot נעצר בזמן שהשלב הזה רץ. יש להריץ אותו שוב.",
+  "error.workflow.interrupted": "Openbot Infinite נעצר בזמן שהשלב הזה רץ. יש להריץ אותו שוב.",
   "error.workflow.agentMissing": "יש לבחור סוכן לשלב הזה.",
-  "error.workflow.handoffFailed": "OpenBot לא הצליח לשלוח את השלב הזה לסוכן שלו.",
+  "error.workflow.handoffFailed": "Openbot Infinite לא הצליח לשלוח את השלב הזה לסוכן שלו.",
   "error.workflow.agentStepEnded": "ההודעה של הסוכן לשלב הזה הוסרה לפני שהוא ענה.",
   "error.workflow.agentStepStopped": "הסוכן נעצר לפני שענה על השלב הזה. יש להריץ את השלב שוב.",
+  "error.workflow.questionClosed": "השאלה של השלב הזה נסגרה לפני שמישהו ענה עליה. יש להריץ את השלב שוב.",
   "error.workflow.conditionUnclear": "המודל לא ענה כן או לא.",
   "error.workflow.answerInvalid": "התשובה לא כללה את השדות שהשלב הזה מבקש: {fields}. יש להריץ את השלב שוב.",
   "error.workflow.answerSetup":
@@ -42,7 +45,8 @@ export const messages = {
   "error.workflow.modelUnavailable": "המודל של השלב הזה לא זמין. יש לבחור מודל אחר לשלב הזה.",
   "error.workflow.providerNoSteps": "{provider} לא יכול להריץ שלבים של תהליך עבודה. יש לבחור מודל של ספק אחר לשלב הזה.",
   "error.workflow.providerBusy": "הספק עמוס. יש להמתין כמה דקות ואז להריץ את השלב שוב.",
-  "error.workflow.providerOffline": "ל-OpenBot אין גישה לספק. יש לבדוק את החיבור לאינטרנט ואז להריץ את השלב שוב.",
+  "error.workflow.providerOffline":
+    "ל-Openbot Infinite אין גישה לספק. יש לבדוק את החיבור לאינטרנט ואז להריץ את השלב שוב.",
   "error.workflow.providerBilling":
     "אין יתרה בחשבון, או שהתוכנית שלו לא כוללת את המודל הזה. יש לבדוק את התוכנית, או לבחור מודל אחר.",
   "error.workflow.modelRefused": "הספק לא מאפשר את המודל הזה לחשבון הזה. יש לבחור מודל אחר.",
@@ -72,7 +76,7 @@ export const messages = {
   "error.workflow.noDecision": "השלב הזה לא ממתין להחלטה.",
   "error.workflow.outputPlaceMissing": "יש לבחור מקום הודעות לפלט הזה.",
   "error.workflow.outputChannelMissing": "בחרו ערוץ לפלט הזה.",
-  "error.workflow.outputChannelFailed": "OpenBot לא הצליח לפרסם את התוצאה בערוץ. הריצו את השלב שוב.",
+  "error.workflow.outputChannelFailed": "Openbot Infinite לא הצליח לפרסם את התוצאה בערוץ. הריצו את השלב שוב.",
   "error.workflow.discordNoMessage":
     "הפלט הזה פועל על הודעת Discord שהפעילה את ההרצה. יש להפעיל את ההרצה מאזכור ב-Discord, או לבחור ״פרסום בערוץ״.",
   "error.workflow.slackNoMessage":
@@ -84,13 +88,18 @@ export const messages = {
   "error.workflow.emailNoRecipient": "יש להוסיף כתובת בשדה ״אל״.",
   "error.workflow.emailNoSubject": "יש להוסיף נושא לאימייל.",
   "error.workflow.emailMailboxGone": "תיבת הדואר של הפלט הזה הוסרה. יש לבחור תיבת דואר מחדש.",
-  "error.workflow.emailOff": "OpenBot לא יכול להתחבר לתיבת הדואר כעת. יש לבדוק את תיבת הדואר ב״דואר״, ואז לנסות שוב.",
+  "error.workflow.emailOff":
+    "Openbot Infinite לא יכול להתחבר לתיבת הדואר כעת. יש לבדוק את תיבת הדואר ב״דואר״, ואז לנסות שוב.",
   "error.workflow.emailRefused": "שרת הדואר דחה את האימייל. יש לבדוק את הכתובות ואת גודל האימייל.",
   "error.workflow.emailUncertain": "האימייל נעצר בדרך. ייתכן שהוא נשלח. יש לבדוק בתיקייה ״נשלחו״ לפני שמנסים שוב.",
+  "error.workflow.emailSecretDraft":
+    "Openbot Infinite לא שלח את האימייל כי יש בו סיסמה או מפתח שמורים. האימייל נמצא בטיוטות, ובמקום הזה כתוב [redacted]. יש לבדוק את הטיוטה ולשלוח אותה משם.",
+  "error.workflow.emailSecretNoDraft":
+    "Openbot Infinite לא שלח את האימייל כי יש בו סיסמה או מפתח שמורים. גם לא ניתן היה לשמור טיוטה. יש להסיר את הסיסמה או המפתח מתהליך העבודה ולנסות שוב.",
   "error.workflow.emailDisabled": "האימייל כבוי בשרת הזה. בעלים או מנהל יכולים להפעיל אותו בהגדרות השרת.",
   "error.workflow.outputConnectionOff": "חיבור ההודעות של הפלט הזה כבוי או הוסר. יש לבחור מקום מחדש.",
   "error.workflow.outputNotRunning": "חיבור ההודעות אינו פועל כעת. יש לנסות שוב כשיפעל.",
-  "error.workflow.outputRefused": "המקום דחה את הפרסום. יש לוודא ש-OpenBot יכול לפרסם שם.",
+  "error.workflow.outputRefused": "המקום דחה את הפרסום. יש לוודא ש-Openbot Infinite יכול לפרסם שם.",
   "error.workflow.outputUncertain": "הפרסום נעצר באמצע. ייתכן שחלק ממנו נמצא במקום. יש לבדוק שם לפני שמנסים שוב.",
   "error.workflow.tooLarge": "תהליך העבודה הזה גדול מדי לשמירה. יש להסיר חלק מהציורים או מהטקסטים הארוכים ולנסות שוב.",
   "error.workflow.tooLargeToSend": "תהליך העבודה הזה גדול מדי לשליחה למחשב אחר. יש לפתוח אותו במחשב שמפעיל את השרת.",
@@ -108,11 +117,13 @@ export const messages = {
   "error.workflow.githubChoiceMissing": "יש לבחור את התוויות או את האדם לפלט הזה.",
   "error.workflow.githubChoseNothing": "המודל לא בחר תווית או אדם מהמאגר הזה.",
   "error.workflow.githubNotConnected": "יש לחבר את GitHub במחשב שמפעיל את תהליך העבודה הזה.",
-  "error.workflow.githubNoAccess": "ל-OpenBot GitHub App אין גישה למאגר או לפריט הזה. יש לפתוח את GitHub ולתת לו גישה.",
-  "error.workflow.githubNoWrite": "OpenBot GitHub App לא יכול לשנות את המאגר הזה. יש לפתוח את GitHub ולתת לו גישה.",
+  "error.workflow.githubNoAccess":
+    "ל-Openbot Infinite GitHub App אין גישה למאגר או לפריט הזה. יש לפתוח את GitHub ולתת לו גישה.",
+  "error.workflow.githubNoWrite":
+    "Openbot Infinite GitHub App לא יכול לשנות את המאגר הזה. יש לפתוח את GitHub ולתת לו גישה.",
   "error.workflow.githubLocked": "השיחה הזו נעולה ב-GitHub.",
   "error.workflow.githubRefused": "GitHub דחה את השינוי: {detail}",
-  "error.workflow.githubUnreachable": "OpenBot לא הצליח להגיע ל-GitHub. יש להריץ את השלב שוב.",
+  "error.workflow.githubUnreachable": "Openbot Infinite לא הצליח להגיע ל-GitHub. יש להריץ את השלב שוב.",
   "error.workflow.githubUncertain":
     "השינוי נעצר באמצע. ייתכן שהוא נמצא ב-GitHub. יש לבדוק שם לפני שמריצים את השלב שוב.",
   "error.workflow.githubNoEvent": "ב-GitHub אין issue או pull request שהטריגר הזה מתחיל מהם.",
@@ -125,7 +136,7 @@ export const messages = {
     "Sunra משתמש בתמונות קלט רק עם חשבון אישי. צריך לבחור את החשבון האישי ב-Sunra או להסיר את חיבורי התמונות.",
   "error.workflow.sunraFailed": "Sunra לא הצליח ליצור את הקובץ: {reason}",
   "error.workflow.sunraTimeout":
-    "Sunra לא סיים את הקובץ בזמן. כדאי לבדוק את הפרויקט OpenBot ב-sunra.ai לפני שמריצים את השלב שוב.",
+    "Sunra לא סיים את הקובץ בזמן. כדאי לבדוק את הפרויקט Openbot Infinite ב-sunra.ai לפני שמריצים את השלב שוב.",
   "error.workflow.higgsfieldSignIn": "יש להתחבר ל-Higgsfield ב״אפליקציות״ כדי להשתמש במודלים של Higgsfield.",
   "error.workflow.higgsfieldNoCredits":
     "בחשבון Higgsfield אין מספיק קרדיטים. אפשר להוסיף קרדיטים ב-higgsfield.ai/pricing ואז להריץ את השלב שוב.",

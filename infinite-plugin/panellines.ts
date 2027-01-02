@@ -7,6 +7,7 @@ export type OptionsLite = {
   attempts?: number
   rotateForever?: boolean
   autoResumeGoal?: boolean
+  sessionIdentityRewrite?: boolean
   autoRoute?: boolean
   warpStable?: boolean
   failClosed?: boolean

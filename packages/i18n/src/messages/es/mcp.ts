@@ -25,8 +25,10 @@ export const messages = {
   "mcp.local.docs": "Guía de configuración",
   "mcp.signIn.description":
     "Inicia sesión en tu cuenta de {name}. Openbot Infinite obtiene las herramientas a las que puede acceder esa cuenta, pero no la contraseña.",
+  "mcp.signIn.preparing": "Preparando el inicio de sesión…",
   "mcp.signIn.waiting": "Esperando al navegador…",
   "mcp.signIn.continue": "Continuar en {name}",
+  "mcp.signIn.connectAgain": "Volver a conectar",
   "mcp.signIn.pageDescription": "Esta página está abierta en el navegador de {host}. Inicia sesión aquí.",
   "mcp.signIn.copyHint": "Si la página no carga, copia el enlace y ábrelo en otro navegador.",
   "mcp.signIn.copyLink": "Copiar enlace",
@@ -118,13 +120,13 @@ export const messages = {
   "mcp.panel.signInAppNeeded":
     "El servidor de inicio de sesión no puede registrar Openbot Infinite como aplicación. Para iniciar sesión, añade una app de inicio de sesión en la sección App de inicio de sesión.",
   "mcp.panel.signInAppNeededTools": {
-    one: "El servidor responde y tiene {count} herramienta. Su servidor de inicio de sesión no puede registrar OpenBot como aplicación. Para iniciar sesión, añade una app de inicio de sesión en la sección App de inicio de sesión.",
+    one: "El servidor responde y tiene {count} herramienta. Su servidor de inicio de sesión no puede registrar Openbot Infinite como aplicación. Para iniciar sesión, añade una app de inicio de sesión en la sección App de inicio de sesión.",
     other:
-      "El servidor responde y tiene {count} herramientas. Su servidor de inicio de sesión no puede registrar OpenBot como aplicación. Para iniciar sesión, añade una app de inicio de sesión en la sección App de inicio de sesión.",
+      "El servidor responde y tiene {count} herramientas. Su servidor de inicio de sesión no puede registrar Openbot Infinite como aplicación. Para iniciar sesión, añade una app de inicio de sesión en la sección App de inicio de sesión.",
   },
   "mcp.panel.signInWaiting": {
-    one: "Completa el inicio de sesión en tu navegador. OpenBot deja de esperar después de {count} minuto.",
-    other: "Completa el inicio de sesión en tu navegador. OpenBot deja de esperar después de {count} minutos.",
+    one: "Completa el inicio de sesión en tu navegador. Openbot Infinite deja de esperar después de {count} minuto.",
+    other: "Completa el inicio de sesión en tu navegador. Openbot Infinite deja de esperar después de {count} minutos.",
   },
   "mcp.panel.addSignInApp": "Añadir app de inicio de sesión",
   "mcp.panel.appTitle": "App de inicio de sesión",
@@ -164,6 +166,10 @@ export const messages = {
     "Si el navegador no vuelve a Openbot Infinite, copia la dirección que muestra y pégala aquí.",
   "mcp.signIn.relayPasteRequired":
     "Openbot Infinite no puede obtener por sí solo el inicio de sesión del navegador. Al terminar, copia la dirección que muestra el navegador y pégala aquí.",
+  "mcp.signIn.relayStepAllow": "Inicia sesión y permite el acceso.",
+  "mcp.signIn.relayStepNotLoaded": "La última página no carga. Es lo correcto.",
+  "mcp.signIn.relayStepCopy": "Haz clic en la barra de direcciones y copia la dirección completa.",
+  "mcp.signIn.relayStepPaste": "Vuelve a Openbot Infinite y pega la dirección abajo.",
   "mcp.signIn.relayAddress": "Dirección del navegador",
   "mcp.signIn.relaySend": "Enviar",
   "mcp.panel.callbackUrlRelayed":

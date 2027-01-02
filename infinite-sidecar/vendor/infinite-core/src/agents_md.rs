@@ -177,12 +177,18 @@ fn repo_dir() -> Option<PathBuf> {
         .ok()
         .and_then(|exe| exe.parent().map(|dir| dir.join("agents")))
         .filter(|dir| dir.is_dir());
-    let dev = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .parent() // crates/
-        .and_then(Path::parent) // opencode-app/
-        .and_then(Path::parent) // repository root
-        .map(|root| root.join("agents"))
-        .filter(|dir| dir.is_dir());
+    let manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    // Walk up from this crate to the repository root: the `agents/` folder lives there.
+    // In the original app layout the crate sat at `crates/infinite-core` (3 levels up);
+    // vendored under `plugin/sidecar/vendor/infinite-core` it is 5 levels up. Accept the
+    // first ancestor that actually contains an `agents/` folder so both layouts work.
+    let dev = manifest
+        .ancestors()
+        .skip(1)
+        .find_map(|root| {
+            let dir = root.join("agents");
+            dir.is_dir().then_some(dir)
+        });
     pick_repo_dir(cache, staged, dev)
 }
 

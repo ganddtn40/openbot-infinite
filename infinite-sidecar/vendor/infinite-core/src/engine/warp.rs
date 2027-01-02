@@ -128,15 +128,15 @@ pub(crate) const WARP_ENDPOINTS: [&str; 12] = [
     "162.159.192.1:2408",
     "162.159.195.1:2408",
     "162.159.192.1:4198",
-    "162.159.192.1:1701",
-    "188.114.97.1:4500",
     "162.159.192.1:4500",
-    "162.159.193.1:2408",
+    "188.114.97.1:4500",
+    "162.159.192.1:854",
+    "162.159.192.1:1701",
     "188.114.96.1:2408",
     "162.159.192.1:500",
+    "162.159.193.1:2408",
     "162.159.193.1:500",
     "162.159.193.1:4500",
-    "162.159.192.1:854",
 ];
 
 /// The four endpoints tried before the wider pool; used when the hardening is off.
@@ -451,7 +451,8 @@ pub(super) async fn start_warp(
                         if super::is_cancelled(cancel_at) {
                             return Err("Stopped.".into());
                         }
-                        let backup = seed_endpoint(backup, preferred_ep.as_deref());
+                        // Do not re-seed preferred_ep here: it was just tried and failed on fresh.
+                        let backup = seed_endpoint(backup, None);
                         if let Ok(found) = try_profile_endpoints(
                             &conf_f,
                             &log_f,
@@ -526,7 +527,8 @@ pub(super) async fn start_warp(
                 if !registration_blocked()
                     && let Ok(fresh) = register_warp_profile().await
                 {
-                    let fresh = seed_endpoint(fresh, preferred_ep.as_deref());
+                    // Avoid retrying the cached endpoint that just failed across the first pass.
+                    let fresh = seed_endpoint(fresh, None);
                     if let Ok(found) = try_profile_endpoints(
                         &conf_f, &log_f, &state_f, port, &fresh, Some(4), cancel_at,
                     )
@@ -624,7 +626,9 @@ async fn spawn_warp_tunnel(
 
     let started = Instant::now();
     let stable = warp_stable();
-    let handshake_deadline = started + Duration::from_millis(5_500);
+    // Working WARP handshakes reply in ~45-415ms; networks that blackhole ~50% of UDP 5-tuples
+    // never answer on a dead ephemeral source port, so rotate quickly instead of stalling 5.5-8s.
+    let handshake_deadline = started + Duration::from_millis(if stable { 1_500 } else { 2_200 });
     let deadline = started + Duration::from_secs(if stable { 10 } else { 25 });
     while Instant::now() < deadline {
         if super::is_cancelled(cancel_at) {
@@ -645,19 +649,17 @@ async fn spawn_warp_tunnel(
         {
             return Err(None);
         }
-        if stable {
-            // Wait for the handshake response before sending ready_probe so early CONNECT
-            // requests do not hit DNS before the WireGuard session is up.
-            if !log.contains("Received handshake response") {
-                if Instant::now() >= handshake_deadline {
-                    return Err(None);
-                }
-                tokio::time::sleep(Duration::from_millis(100)).await;
-                continue;
-            }
-            if started.elapsed() > Duration::from_secs(7) && log.contains("i/o timeout") {
+        // Wait for the handshake response before sending ready_probe even in legacy mode so
+        // early CONNECT requests do not stall in DNS/TCP dial timeouts before WireGuard is up.
+        if !log.contains("Received handshake response") {
+            if Instant::now() >= handshake_deadline {
                 return Err(None);
             }
+            tokio::time::sleep(Duration::from_millis(100)).await;
+            continue;
+        }
+        if stable && started.elapsed() > Duration::from_secs(7) && log.contains("i/o timeout") {
+            return Err(None);
         }
         let left = deadline
             .saturating_duration_since(Instant::now())
@@ -712,10 +714,21 @@ async fn connect_builtin(force_new: bool, cancel_at: Option<u64>) -> (Value, Opt
                 g.warp_tunnel = false;
             }
             let stopped = e == "Stopped." || super::is_cancelled(cancel_at);
-            return (
-                serde_json::json!({ "ok": false, "stopped": stopped, "message": e }),
-                None,
-            );
+            let blocked = registration_blocked();
+            let rate_limited = !stopped && is_registration_rate_limited(&e, blocked);
+            let mut out = serde_json::json!({
+                "ok": false,
+                "stopped": stopped,
+                "message": if rate_limited && blocked {
+                    registration_blocked_message()
+                } else {
+                    e
+                },
+            });
+            if rate_limited {
+                out["rateLimited"] = Value::Bool(true);
+            }
+            return (out, None);
         }
     };
     if let Ok(mut g) = st().lock() {
@@ -834,20 +847,31 @@ pub(super) async fn new_warp_registration() -> (Value, Option<String>) {
     new_warp_registration_cancellable(None).await
 }
 
+fn is_registration_rate_limited(err: &str, blocked: bool) -> bool {
+    blocked || err.contains("HTTP 429")
+}
+
+fn should_skip_blocked_reconnect(alive: bool, auto_route: bool) -> bool {
+    alive || auto_route
+}
+
 async fn new_warp_registration_cancellable(cancel_at: Option<u64>) -> (Value, Option<String>) {
     if super::is_cancelled(cancel_at) {
         return (serde_json::json!({ "ok": false, "stopped": true, "message": "Stopped." }), None);
     }
     if registration_blocked() {
         // Keep a live tunnel running instead of tearing it down and probing endpoints for tens of
-        // seconds just to report the HTTP 429 cooldown.
+        // seconds just to report the HTTP 429 cooldown. Under Auto, return immediately too so
+        // fallback routes run without waiting on a cached WARP reconnect.
         let alive = tokio::task::spawn_blocking(|| super::local_listening(WARP_PORT))
             .await
             .unwrap_or(false);
-        if alive {
-            if let Ok(mut g) = st().lock() {
-                g.warp_tunnel = true;
-            }
+        if alive
+            && let Ok(mut g) = st().lock()
+        {
+            g.warp_tunnel = true;
+        }
+        if should_skip_blocked_reconnect(alive, load_saved().auto_route) {
             return (
                 serde_json::json!({
                     "ok": false,
@@ -1007,5 +1031,18 @@ mod tests {
                 .map(String::as_str),
             Some("engage.cloudflareclient.com:2408")
         );
+    }
+
+    #[test]
+    fn first_http_429_and_auto_cooldown_skip_behave_properly() {
+        assert!(super::is_registration_rate_limited(
+            "Cloudflare refused the WARP registration (HTTP 429).",
+            false
+        ));
+        assert!(super::is_registration_rate_limited("other", true));
+        assert!(!super::is_registration_rate_limited("timeout", false));
+        assert!(super::should_skip_blocked_reconnect(true, false));
+        assert!(super::should_skip_blocked_reconnect(false, true));
+        assert!(!super::should_skip_blocked_reconnect(false, false));
     }
 }

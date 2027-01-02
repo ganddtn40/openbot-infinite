@@ -24,10 +24,11 @@ export const messages = {
   "mobile.workspace.error.removeOwnedServerOnly": "このサーバーを削除できるのはオーナーだけです。",
   "mobile.workspace.error.agentNotOnHost": "エージェントはこのホストにありません。",
   "mobile.workspace.error.filesUnsupported":
-    "このホストはファイル管理に対応していません。ホストの OpenBot を更新してください。",
+    "このホストはファイル管理に対応していません。ホストの Openbot Infinite を更新してください。",
   "mobile.workspace.error.agentUnavailableOnHost": "このホストではエージェントを利用できません。",
   "mobile.workspace.error.agentUnavailable": "エージェントを利用できません。",
-  "mobile.workspace.error.formUnavailable": "このフォームは利用できなくなりました。",
+  "mobile.workspace.error.formUnavailable":
+    "このフォームは終了しました。エージェントがまだ回答を必要としている場合は、メッセージで送信してください。",
   "mobile.workspace.error.approvalInactive":
     "このリクエストはもう待機していません。別のデバイスが回答したか、タスクが停止しました。",
   "mobile.workspace.error.approvalOffline": "このリクエストに回答するにはサーバーに接続してください。",

@@ -2055,14 +2055,6 @@ aside.sidebar:hover .wrapped-promo,
   animation-play-state: running, var(--wrapped-promo-play);
 }
 
-.wrapped-promo-actions {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.wrapped-promo-actions svg {
-  fill: currentColor;
-}
-
 .ui-action-menu .wrapped-menu-row::before {
   display: none;
 }

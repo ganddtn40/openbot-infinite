@@ -111,7 +111,7 @@ export const messages = {
     "Openbot Infinite mengenkripsi Brankas dengan penyimpanan rahasia sistem. Siapkan keyring, lalu buka kembali halaman ini.",
   "vault.unreadableTitle": "Openbot Infinite tidak dapat membaca Brankas",
   "vault.unreadableDescription":
-    "File Brankas ada di komputer ini, tetapi Openbot Infinite tidak dapat mendekripsinya. Hal ini dapat terjadi jika rantai kunci sistem berubah. Reset Brankas untuk memulai kembali tanpa item.",
+    "File Brankas masih ada, tetapi Openbot Infinite tidak dapat mendekripsinya. Hal ini dapat terjadi jika penyimpanan kunci sistem terkunci atau berubah. Di komputer yang menyimpan Brankas ini, buka kunci penyimpanan kunci sistem, lalu keluar dari Openbot Infinite dan buka lagi. Reset Brankas hanya jika cara itu tidak berhasil.",
   "vault.link.group": "Akun pembayaran",
   "vault.link.name": "Link",
   "vault.link.connect": "Hubungkan",
@@ -126,7 +126,7 @@ export const messages = {
   "vault.reset": "Reset Brankas",
   "vault.resetTitle": "Reset Brankas?",
   "vault.resetDescription":
-    "Openbot Infinite menghapus file Brankas dan seluruh isinya. Tindakan ini tidak dapat diurungkan.",
+    "Sebelum mereset, buka kunci penyimpanan kunci sistem, lalu keluar dari Openbot Infinite dan buka lagi. Reset menghapus file Brankas dan seluruh isinya. Tindakan ini tidak dapat diurungkan.",
   "vault.request.private": "Disimpan di Brankas Anda. {agent} tidak pernah melihatnya.",
   "vault.request.privateUnnamed": "Disimpan di Brankas Anda. Agen tidak pernah melihatnya.",
   "vault.request.addLogin": "Tambahkan data masuk",
@@ -271,7 +271,7 @@ export const messages = {
   "vault.near.disconnectTitle": "Putuskan koneksi dompet kripto?",
   "vault.near.disconnectDescription":
     "Agen tidak dapat lagi membayar dari dompet ini dan Openbot Infinite menghapus data koneksinya. Dana tetap berada di dompet di NEAR Intents.",
-  "vault.near.payment": "{amount} {symbol}",
+  "vault.near.payment": "Bayar {amount} {symbol}",
   "vault.near.overLimit": "Melebihi batas harian",
   "vault.near.approve": "Setujui",
   "vault.near.reject": "Tolak",

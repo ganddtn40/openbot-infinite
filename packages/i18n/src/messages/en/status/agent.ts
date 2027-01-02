@@ -18,6 +18,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.mcpSignInPageDeclineDetail": "The request stops.",
   "status.agent.mcpToolApproval": "Use the {app} app: {tool}",
   "status.agent.elicitationMoreOptions": "More choices: {options}. To select one, type it as your answer.",
+  "status.agent.choiceLimit": { one: "Choose only {count}.", other: "Choose up to {count}." },
   "status.agent.mcpConsentAllowOnce": "Allow once",
   "status.agent.mcpConsentAllowOnceDetail": "Allow this {name} request.",
   "status.agent.mcpConsentAllowAlways": "Always allow",
@@ -25,6 +26,9 @@ export const messages = defineMessages("status.agent", {
   "status.agent.mcpConsentAllowAlwaysToolDetail": "Don't ask again for this tool. Other {name} tools can still ask.",
   "status.agent.mcpConsentDecline": "Don't allow",
   "status.agent.mcpConsentDeclineDetail": "Keep access blocked.",
+  "status.agent.appConsentQuestion": "Allow {name} to use the {app} app?",
+  "status.agent.appConsentAllowOnceDetail": "Only this time.",
+  "status.agent.appConsentDeclineDetail": "It will not happen.",
   "status.agent.planApprovalHeader": "Plan approval",
   "status.agent.planApprovalEmpty": "The agent did not write a plan.",
   "status.agent.planApprovalDetail": "Approve the plan to let the agent build it. To change it, write what to change.",
@@ -49,10 +53,32 @@ export const messages = defineMessages("status.agent", {
   "status.agent.routineSkippedRunWaitsUsageLimit": "Skipped: the last run waits for the usage limit to end",
   "status.agent.routineSkippedRunWaitsSignIn": "Skipped: the last run waits for a sign-in to the provider",
   "status.agent.routineSkippedRunWaitsComputer":
-    "Skipped: the last run waits for free capacity on the computer that runs OpenBot",
+    "Skipped: the last run waits for free capacity on the computer that runs Openbot Infinite",
   "status.agent.routineSkippedRunWaitsProvider": "Skipped: the last run waits for the provider to start",
   "status.agent.routineSkippedUsageLimit": "Skipped: usage limit reached",
-  "status.agent.routineSkippedNotRunning": "Skipped: OpenBot was not running",
+  "status.agent.routineSkippedTooLate": "Skipped: the next time slot came before this run could start",
+  "status.agent.routineSkippedNotRunning": "Skipped: Openbot Infinite was not running",
+  "status.agent.routineSkippedFailures":
+    "Skipped: the last runs failed, so Openbot Infinite runs this routine less often",
+  "status.agent.routinePausedNotice": "Openbot Infinite paused the routine “{name}” because its runs kept failing.",
+  "status.agent.routinePausedAlert": "Openbot Infinite paused a routine because its runs kept failing.",
+  "status.agent.routinePausedHold": "Openbot Infinite paused this routine because its runs kept failing.",
+  "status.agent.routineSlowedHold": "Openbot Infinite runs this routine less often because its last runs failed.",
+  "status.agent.routineSlowedNext": "Next run: {time}.",
+  "status.agent.routineCauseSignIn": "The AI provider needs you to sign in again.",
+  "status.agent.routineCauseBilling": "The AI provider account has no credits or no active plan.",
+  "status.agent.routineCauseModel": "The AI model is not available.",
+  "status.agent.routineCauseTemporary": "The AI provider did not answer, or its usage limit was reached.",
+  "status.agent.routineCauseReported": "The agent reported that it could not finish the task.",
+  "status.agent.routineCauseOther": "The run history shows the last error.",
+  "status.agent.routineFixSignIn": "Sign in, and Openbot Infinite starts the routine again.",
+  "status.agent.routineFixModel": "Choose another provider or model, and Openbot Infinite starts the routine again.",
+  "status.agent.routineFixOpen": "Open the routine, fix the problem, and turn the routine on again.",
+  "status.agent.routineFixResume": "Turn the routine on again when the provider works.",
+  "status.agent.routineActionSignIn": "Sign in",
+  "status.agent.routineActionModel": "Change model",
+  "status.agent.routineActionOpen": "Open routine",
+  "status.agent.routineActionResume": "Turn on again",
   "status.agent.modelSwitchedForError": "Provider error. Switched to {model}.",
   "status.agent.modelSwitchedForErrorReason": "Switched to {model} after a provider error: {reason}",
   "status.agent.modelSwitchCauseOutputLimit": "The model's reply was longer than its output limit three times.",
@@ -70,9 +96,13 @@ export const messages = defineMessages("status.agent", {
   "status.agent.modelSwitchCauseGeminiSignInRefused": "Google did not accept the Gemini sign-in for this request.",
   "status.agent.modelSwitchCauseGeminiKeyRefused": "Gemini refused the saved API key.",
   "status.agent.modelSwitchCauseGeminiVerification": "Google must verify your account before Gemini can answer.",
+  "status.agent.modelSwitchCauseGeminiLocation":
+    "Google does not let Gemini work from the network location of the computer that runs this agent.",
   "status.agent.modelSwitchedForNoAnswer": "{previous} ended the turn with no answer. Switched to {model}.",
   "status.agent.modelSwitchedForSpentBalance":
     "{previous} has no credits left. Switched to {model}. To use it again, add credits and then select it.",
+  "status.agent.modelSwitchedForSpentKey":
+    "Your saved Gemini API key has no credits left. Switched to {model}. The key is used instead of your Google plan. Add credits to the key, or remove the key in Settings to use your Google plan. Then select {previous} again.",
   "status.agent.modelSwitchedForDisabledAccount":
     "Google disabled this Google account for Gemini. Switched to {model}. To ask Google to enable the account again: {link}",
   "status.agent.modelSwitchedForNoLicense":
@@ -101,8 +131,10 @@ export const messages = defineMessages("status.agent", {
   "status.agent.creditMediaLateFile": "Its file is {file}",
   "status.agent.creditMediaLateFailed": "The video or image that you started was not made. {reason}",
   "status.agent.creditsHoldBalance": "This uses {credits} credits, and the balance is {balance} credits.",
+  "status.agent.creditsHoldPaidOnly":
+    "This uses {credits} credits, and the balance is {balance} credits. {model} does not take free credits ({free}).",
   "status.agent.creditsHoldAgentsOff": "Agents on this server cannot use credits.",
-  "status.agent.screenCapturePermissionNext": "macOS can then ask you to allow Screen Recording for OpenBot.",
+  "status.agent.screenCapturePermissionNext": "macOS can then ask you to allow Screen Recording for Openbot Infinite.",
   "status.agent.screenCaptureDisplay": "Capture the display {name} and send the image to the agent's model.",
   "status.agent.screenCaptureWindow": "Capture the window {name} and send the image to the agent's model.",
   "status.agent.screenCaptureRegion":
@@ -122,36 +154,36 @@ export const messages = defineMessages("status.agent", {
   "status.agent.feedbackRecentErrors": "Recent errors in the chat:",
   "status.agent.feedbackSameAs": "Adds to issue #{issue}",
   "status.agent.feedbackError":
-    "OpenBot support asks about issue #{issue}. What error did you see? Reply here to add details.",
+    "Openbot Infinite support asks about issue #{issue}. What error did you see? Reply here to add details.",
   "status.agent.feedbackFrequency":
-    "OpenBot support asks about issue #{issue}. How often does this happen? Reply here to add details.",
+    "Openbot Infinite support asks about issue #{issue}. How often does this happen? Reply here to add details.",
   "status.agent.feedbackRecovery":
-    "OpenBot support asks about issue #{issue}. What happened when you tried to continue? Reply here to add details.",
+    "Openbot Infinite support asks about issue #{issue}. What happened when you tried to continue? Reply here to add details.",
   "status.agent.feedbackRegression":
-    "OpenBot support asks about issue #{issue}. In which version did this last work? Reply here to add details.",
+    "Openbot Infinite support asks about issue #{issue}. In which version did this last work? Reply here to add details.",
   "status.agent.feedbackSteps":
-    "OpenBot support asks about issue #{issue}. What did you do just before the problem? Reply here to add details.",
+    "Openbot Infinite support asks about issue #{issue}. What did you do just before the problem? Reply here to add details.",
   "status.agent.feedbackSurface":
-    "OpenBot support asks about issue #{issue}. Did this happen in the desktop app, on the web or on your phone? Reply here to add details.",
-  "status.agent.feedbackKnown": "Sent to the OpenBot team: {title}\nAlready reported",
-  "status.agent.feedbackKnownIssue": "Sent to the OpenBot team: {title}\nAlready tracked in issue #{issue}",
-  "status.agent.feedbackDone": "Sent to the OpenBot team: {title}\nDone",
-  "status.agent.feedbackDoneVersion": "Sent to the OpenBot team: {title}\nDone in OpenBot {version}",
-  "status.agent.feedbackSent": "Sent to the OpenBot team: {title}",
+    "Openbot Infinite support asks about issue #{issue}. Did this happen in the desktop app, on the web or on your phone? Reply here to add details.",
+  "status.agent.feedbackKnown": "Sent to the Openbot Infinite team: {title}\nAlready reported",
+  "status.agent.feedbackKnownIssue": "Sent to the Openbot Infinite team: {title}\nAlready tracked in issue #{issue}",
+  "status.agent.feedbackDone": "Sent to the Openbot Infinite team: {title}\nDone",
+  "status.agent.feedbackDoneVersion": "Sent to the Openbot Infinite team: {title}\nDone in Openbot Infinite {version}",
+  "status.agent.feedbackSent": "Sent to the Openbot Infinite team: {title}",
   "status.agent.feedbackWithdrawn": "Removed from GitHub: {title}",
   "status.agent.feedbackWithdrawCommand": "Remove report #{issue} from GitHub",
   "status.agent.feedbackWithdrawReason":
     "Everyone loses access to this report on GitHub. You cannot undo this. To fix it, the agent can send a corrected report.",
   "status.agent.feedbackWithdrawing": "Removing your report from GitHub…",
   "status.agent.serverInstallCommand":
-    "Make a one-time command that installs OpenBot on another computer as the server {name} and signs it in to your account. The agent runs it there.",
+    "Make a one-time command that installs Openbot Infinite on another computer as the server {name} and signs it in to your account. The agent runs it there.",
   "status.agent.serverInstallCard": "Install command for the server {name}",
   "status.agent.browserProfileNamed":
     "Move {agents} to the browser profile {profile}. They get its sign-ins and cookies. Their open tabs close.",
-  "status.agent.commitCoAuthorOff": "Stop adding OpenBot as a co-author to the commits of all agents.",
-  "status.agent.commitCoAuthorOn": "Add OpenBot as a co-author to the commits of all agents again.",
+  "status.agent.commitCoAuthorOff": "Stop adding Openbot Infinite as a co-author to the commits of all agents.",
+  "status.agent.commitCoAuthorOn": "Add Openbot Infinite as a co-author to the commits of all agents again.",
   "status.agent.whatsappReadOnly":
-    "Make {place} read only on the WhatsApp number {number}. OpenBot keeps reading it, but no longer posts or answers there.",
+    "Make {place} read only on the WhatsApp number {number}. Openbot Infinite keeps reading it, but no longer posts or answers there.",
   "status.agent.browserProfileNew":
     "Make the new browser profile {profile} and move {agents} to it. It has no sign-ins. Their open tabs close.",
   "status.agent.browserProfileShared":
@@ -160,7 +192,9 @@ export const messages = defineMessages("status.agent", {
   "status.agent.addFolders": "Let {agent} change files in {folders}.",
   "status.agent.newAgentFolders": "Make the agent {agent} and let it change files in {folders}.",
   "status.agent.feedbackPreparing": "Preparing your feedback…",
-  "status.agent.feedbackSending": "Sending your feedback to the OpenBot team…",
+  "status.agent.feedbackSending": "Sending your feedback to the Openbot Infinite team…",
+  "status.agent.workflowCreate": "Create the workflow {title} with the listed steps.",
+  "status.agent.workflowChange": "Change the workflow {title} as listed.",
   "status.agent.workflowDelete": "Delete the workflow {title} with its runs and versions. Its open steps stop.",
   "status.agent.deleteAgents": "Delete {agents} with their chats and files. You cannot undo this.",
   "status.agent.deleteAgentsWithProviderHistory":
@@ -170,20 +204,23 @@ export const messages = defineMessages("status.agent", {
   "status.agent.vaultCardFillFrames": "The card fields are in frames from {origins}.",
   "status.agent.linkCardFill":
     "Fill the one-time Link card {card} on {site}. You approved this payment in Link for {merchant}.",
-  "status.agent.nearSignatureReceived": "OpenBot received the signature. You can close this tab.",
-  "status.agent.nearSignatureUnknown": "OpenBot does not wait for this signature. Start it again in OpenBot.",
+  "status.agent.nearSignatureReceived": "Openbot Infinite received the signature. You can close this tab.",
+  "status.agent.nearSignatureUnknown":
+    "Openbot Infinite does not wait for this signature. Start it again in Openbot Infinite.",
   "status.agent.nearPayment": "Pay {amount} {symbol} to {recipient} from the crypto wallet, for {domain}: {reason}",
   "status.agent.nearPaymentSending": "Paying {amount} for {domain}: {reason}",
   "status.agent.nearPaymentPaid": "Paid {amount} for {domain}: {reason}",
   "status.agent.nearPaymentNotPaid": "Not paid: {amount} for {domain}: {reason}",
   "status.agent.nearPaymentUncertain": "Not confirmed: {amount} for {domain}: {reason}",
-  "status.agent.nearSummaryCreate": "All agents can pay up to {amount} USD a day. You can change it later in OpenBot.",
-  "status.agent.nearSummaryGrant": "Let this OpenBot app pay from the wallet for {days} days, within your rules.",
+  "status.agent.nearSummaryCreate":
+    "All agents can pay up to {amount} USD a day. You can change it later in Openbot Infinite.",
+  "status.agent.nearSummaryGrant":
+    "Let this Openbot Infinite app pay from the wallet for {days} days, within your rules.",
   "status.agent.nearSummaryBudget": "Change the daily budget of the wallet to {amount} USD.",
   "status.agent.nearSummaryAutoPay":
-    "Let OpenBot pay without your signature when a payment rule allows it. Other payments still ask you in the chat.",
+    "Let Openbot Infinite pay without your signature when a payment rule allows it. Other payments still ask you in the chat.",
   "status.agent.nearSummaryManualPay":
-    "No payment rule is left. OpenBot asks for your signature for each payment again.",
+    "No payment rule is left. Openbot Infinite asks for your signature for each payment again.",
   "status.agent.nearSummaryPayment": "Approve the payment of {amount} to {recipient}.",
   "status.agent.nearSummaryFreeze": "Agents cannot pay from this wallet until you resume payments.",
   "status.agent.nearSummaryUnfreeze": "Agents can pay from this wallet again, within your rules.",
@@ -227,7 +264,7 @@ export const messages = defineMessages("status.agent", {
     "The web search did not finish. Ask me again. If it fails again, check ChatGPT in Server settings → Providers.",
   "status.agent.meetSources": "Public research for “{query}”\n{text}",
   "status.agent.meetFile": "Google Meet file {id} ({mode}) — {name}",
-  "status.agent.meetFileSaved": "I saved {name} in the OpenBot meeting thread.",
+  "status.agent.meetFileSaved": "I saved {name} in the Openbot Infinite meeting thread.",
   "status.agent.meetFileLimit": "I reached the limit of 12 files for this call.",
   "status.agent.meetFileKept": "Kept Google Meet file {id} private.",
   "status.agent.meetFilePublished": "Published Google Meet file {id}.",
@@ -244,13 +281,16 @@ export const messages = defineMessages("status.agent", {
   "status.agent.meetGap": "Some speech could not be transcribed.",
   "status.agent.meetGuestBlocked":
     "Google Meet did not let {guest} ask to join. Google can block guests that it thinks are automated.",
+  "status.agent.meetRefused": "Google Meet refused the guest and did not say why. Select Reconnect to try again.",
+  "status.agent.meetRecorded":
+    "Google Meet is recording or transcribing this call, so the agent cannot join. Ask the host to stop the recording or transcription, then select Reconnect.",
   "status.agent.meetAdmitTimeout": "Nobody admitted {guest} in 3 minutes.",
   "status.agent.meetModel": "Google Meet transcription model — {modelId}",
   "status.agent.meetModelFallback": "The selected speech model is unavailable. This call now uses local Parakeet.",
   "status.agent.meetModelUnavailable":
     "This speech model is unavailable. Check the models and provider keys in Voice settings.",
   "status.agent.meetJoined":
-    "Connected to Google Meet. Say “OpenBot” or the agent’s name before a question for a reply in Meet chat. Use /meet leave to stop.",
+    "Connected to Google Meet. Say “Openbot Infinite” or the agent’s name before a question for a reply in Meet chat. Use /meet leave to stop.",
   "status.agent.meetLeaving": "Leaving Google Meet…",
   "status.agent.meetEnded": "The Google Meet transcript has ended.",
   "status.agent.meetDeclined": "Google Meet refused guest access. Ask the host to allow guests before you try again.",
@@ -258,7 +298,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.meetNotStarted": "The Google Meet call did not start. Try again in a few minutes.",
   "status.agent.meetStoppedAt": "Google Meet stopped at this step: {detail}",
   "status.agent.meetStoppedWaiting": "Google Meet stopped while {guest} waited to join.",
-  "status.agent.meetInterrupted": "OpenBot restarted during this call. Reconnect to join again.",
+  "status.agent.meetInterrupted": "Openbot Infinite restarted during this call. Reconnect to join again.",
   "status.agent.meetMissing": "This call is unavailable. Send the Google Meet link again.",
   "status.agent.meetUsage":
     "Send a Google Meet link on its own or after /meet. Use /meet leave to stop or /meet reconnect to join again.",
@@ -266,6 +306,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.meetSwitching": "Switching to {target}…",
   "status.agent.meetUpdating": "I’ll use your correction…",
   "status.agent.meetCancelled": "I’ve cancelled that request.",
+  "status.agent.meetMentionNeeded":
+    "I answered several messages in a row. For another answer, start your message with @{name}.",
   "status.agent.meetReviewing": "Reading the meeting notes…",
   "status.agent.meetThinking": "I’m working on your question…",
   "status.agent.meetSending": "Sending the reply to Meet…",
@@ -281,6 +323,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.browserPaying": "Sending the payment…",
   "status.agent.browserReviewing": "Reviewing the web page…",
   "status.agent.sharedComputerWaiting": "Waiting for {computer}. If it asks, allow the action there.",
+  "status.agent.nextStepWaiting": "Waiting before the next step…",
+  "status.agent.thinkingAgain": "Thinking it through…",
   "status.agent.memoriesSearching": "Searching its memories…",
   "status.agent.chatsSearching": "Searching its past chats…",
   "status.agent.memoriesSearched": {
@@ -330,9 +374,9 @@ export const messages = defineMessages("status.agent", {
   "status.agent.memoryChangesWithConflicts":
     "Memory: {saved} saved, {updated} updated, {forgotten} forgotten, {notChanged} not changed because another thread changed it first.",
   "status.agent.mcpServerAdd":
-    "Add the MCP server {name}: {target}. Every agent on this server gets its tools. OpenBot connects to it to test it.",
+    "Add the MCP server {name}: {target}. Every agent on this server gets its tools. Openbot Infinite connects to it to test it.",
   "status.agent.mcpServerChange":
-    "Change the MCP server {name} to {target}. Every agent on this server gets its tools. OpenBot connects to it to test it.",
+    "Change the MCP server {name} to {target}. Every agent on this server gets its tools. Openbot Infinite connects to it to test it.",
   "status.agent.mcpServerHeaders": "It also changes these headers: {names}.",
   "status.agent.mcpServerEnable": "Turn on the MCP server {name} for every agent on this server.",
   "status.agent.mcpServerDisable": "Turn off the MCP server {name} for every agent on this server.",
@@ -342,6 +386,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.teammateAnswered": "{name} answered this question.",
   "status.agent.uiBlockClosedByMessage": "Closed by a new message",
   "status.agent.emailClosedByMessage": "The email was not sent. Closed by a new message.",
+  "status.agent.emailNotSent": "Openbot Infinite did not send this email. {reason}",
   "status.agent.vaultAdded": "Saved to Vault: {name}",
   "status.agent.vaultUpdated": "Changed in Vault: {name}",
   "status.agent.vaultDeleted": "Deleted from Vault: {name}",
@@ -360,6 +405,9 @@ export const messages = defineMessages("status.agent", {
   "status.agent.health.submit": "Send",
   "status.agent.health.shared": "Health data shared",
   "status.agent.health.saved": "Saved to Apple Health",
+  "status.agent.health.lateDenied": "Not allowed in Apple Health: {entries}",
+  "status.agent.health.lateFailed": "Not saved to Apple Health: {entries}",
+  "status.agent.health.lateTyped": "I typed an answer in the card. Ask me for it in this chat.",
   "status.agent.vaultExpiryHint": "MM/YY",
   "status.agent.vaultField.website": "Website",
   "status.agent.vaultField.username": "Username or email",
@@ -391,10 +439,10 @@ export const messages = defineMessages("status.agent", {
   "status.agent.turnStoppedMediaNotMade":
     "The agent stopped. A video or image that it started was not made and used no credits.",
   "status.agent.turnStoppedMediaMissing":
-    "The agent stopped. OpenBot could not get a video or image that it started. {reason}",
-  "status.agent.turnStoppedMediaPart": "{detail} OpenBot did not get another video or image that it started.",
-  "status.agent.restartStopped": "OpenBot restarted before the agent finished. Send a message to continue.",
-  "status.agent.restartContinues": "OpenBot restarted before the agent finished. The agent continues.",
+    "The agent stopped. Openbot Infinite could not get a video or image that it started. {reason}",
+  "status.agent.turnStoppedMediaPart": "{detail} Openbot Infinite did not get another video or image that it started.",
+  "status.agent.restartStopped": "Openbot Infinite restarted before the agent finished. Send a message to continue.",
+  "status.agent.restartContinues": "Openbot Infinite restarted before the agent finished. The agent continues.",
   "status.agent.continuationLimitReached":
     "The agent stopped before the request was done. It cannot continue by itself again. Send a message to continue.",
   "status.agent.compactionContinues":
@@ -424,6 +472,12 @@ export const messages = defineMessages("status.agent", {
   "status.agent.gmailSend.cancel": "Don't send",
   "status.agent.gmailSend.sendAlways": "Send, don't ask again",
   "status.agent.gmailSend.automaticTitle": "Sending this email",
+  "status.agent.emailSend.signature": "Signature",
+  "status.agent.emailSend.noSignature": "None. This mailbox has no default signature.",
+  "status.agent.emailSend.signatureUnread": "None. Openbot Infinite could not read the signatures.",
+  "status.agent.emailSend.original": "Original message",
+  "status.agent.emailSend.originalNewPeople": "Not included. A recipient is not in the original email.",
+  "status.agent.emailSend.originalTooLong": "Not included. There is no room for it.",
   "status.agent.importedChatTitle": "Imported chat",
   "status.agent.takeoverLateCompleted":
     "I finished the browser takeover in tab {tabId}. Take a fresh snapshot and continue.",

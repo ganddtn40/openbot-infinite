@@ -17,7 +17,7 @@ export const messages = {
   "mobile.browser.siteData.body":
     "Cela vous déconnecte de {site} et supprime ses cookies et ses données enregistrées dans ce profil de navigateur. Les autres sites restent connectés. Les pages ouvertes de {site} se rechargent.",
   "mobile.browser.siteData.confirm": "Effacer les données",
-  "mobile.browser.siteData.failed": "OpenBot n’a pas pu effacer les données du site.",
+  "mobile.browser.siteData.failed": "Openbot Infinite n’a pas pu effacer les données du site.",
   "mobile.browser.previousPage": "Page précédente",
   "mobile.browser.nextPage": "Page suivante",
   "mobile.browser.share": "Partager",
@@ -57,13 +57,16 @@ export const messages = {
   "mobile.browser.status.offline": "Le serveur n’est pas connecté.",
   "mobile.browser.status.noTab": "{name} n’a aucun onglet de navigateur ouvert.",
   "mobile.browser.status.unsupported":
-    "Ce serveur ne peut pas afficher son navigateur sur un téléphone. Mettez à jour OpenBot sur ce serveur.",
+    "Ce serveur ne peut pas afficher son navigateur sur un téléphone. Mettez à jour Openbot Infinite sur ce serveur.",
   "mobile.browser.status.off": "Le navigateur n’est pas disponible dans cette version de l’app.",
   "mobile.browser.notice.copied": "Copié sur votre téléphone.",
   "mobile.browser.notice.nothingSelected": "Rien n’est sélectionné sur la page.",
   "mobile.browser.notice.copyFailed": "Impossible de copier depuis la page.",
   "mobile.browser.notice.copyTooLarge": "La sélection est trop longue pour être copiée.",
   "mobile.browser.notice.clipboardEmpty": "Votre presse-papiers est vide.",
+  "mobile.browser.appLink.title": "App non ouverte",
+  "mobile.browser.appLink.description":
+    "Cette page a essayé d’ouvrir une app, mais le navigateur d’Openbot Infinite ne peut pas ouvrir d’apps. Si la page permet de continuer dans le navigateur, choisissez cette option. Sinon, recommencez sur un appareil où l’app est installée.",
   "mobile.browser.notice.pasteFailed": "Impossible de lire votre presse-papiers.",
   "mobile.browser.notice.handBackFailed": "Impossible de rendre le navigateur. Réessayez.",
   "mobile.browser.notice.navigateFailed": "La page n’a pas répondu. Réessayez.",
@@ -111,9 +114,11 @@ export const messages = {
   "mobile.browser.location.answerFailed": "Impossible de répondre à la demande de position.",
   "mobile.browser.httpSignIn.title": "Se connecter à {site}",
   "mobile.browser.httpSignIn.description": "Ce site demande son propre nom d’utilisateur et son mot de passe.",
+  "mobile.browser.httpSignIn.notSecure":
+    "Ce site demande son propre nom d’utilisateur et son mot de passe sur une connexion non sécurisée. Connectez-vous uniquement à un appareil de votre propre réseau.",
   "mobile.browser.httpSignIn.refused": "Le site n’a pas accepté ce nom d’utilisateur ou ce mot de passe.",
   "mobile.browser.httpSignIn.username": "Nom d’utilisateur",
   "mobile.browser.httpSignIn.password": "Mot de passe",
   "mobile.browser.httpSignIn.submit": "Se connecter",
-  "mobile.browser.httpSignIn.failed": "OpenBot n’a pas pu envoyer la connexion.",
+  "mobile.browser.httpSignIn.failed": "Openbot Infinite n’a pas pu envoyer la connexion.",
 } as const satisfies PartialTranslation<typeof source>;

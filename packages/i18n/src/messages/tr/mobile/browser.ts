@@ -17,7 +17,7 @@ export const messages = {
   "mobile.browser.siteData.body":
     "Bu işlem bu tarayıcı profilinde {site} oturumunu kapatır ve sitenin çerezlerini ve kayıtlı verilerini siler. Diğer sitelerde oturum açık kalır. {site} sitesinin açık sayfaları yeniden yüklenir.",
   "mobile.browser.siteData.confirm": "Verileri temizle",
-  "mobile.browser.siteData.failed": "OpenBot site verilerini temizleyemedi.",
+  "mobile.browser.siteData.failed": "Openbot Infinite site verilerini temizleyemedi.",
   "mobile.browser.previousPage": "Önceki sayfa",
   "mobile.browser.nextPage": "Sonraki sayfa",
   "mobile.browser.share": "Paylaş",
@@ -57,13 +57,16 @@ export const messages = {
   "mobile.browser.status.offline": "Sunucu bağlı değil.",
   "mobile.browser.status.noTab": "{name} için açık tarayıcı sekmesi yok.",
   "mobile.browser.status.unsupported":
-    "Bu sunucu tarayıcısını telefonda gösteremiyor. Bu sunucudaki OpenBot'u güncelleyin.",
+    "Bu sunucu tarayıcısını telefonda gösteremiyor. Bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.browser.status.off": "Tarayıcı, uygulamanın bu sürümünde kullanılamıyor.",
   "mobile.browser.notice.copied": "Telefonunuza kopyalandı.",
   "mobile.browser.notice.nothingSelected": "Sayfada hiçbir şey seçili değil.",
   "mobile.browser.notice.copyFailed": "Sayfadan kopyalanamadı.",
   "mobile.browser.notice.copyTooLarge": "Seçim kopyalanamayacak kadar uzun.",
   "mobile.browser.notice.clipboardEmpty": "Panonuz boş.",
+  "mobile.browser.appLink.title": "Uygulama açılmadı",
+  "mobile.browser.appLink.description":
+    "Bu sayfa bir uygulama açmaya çalıştı, ancak Openbot Infinite tarayıcısı uygulama açamaz. Sayfada tarayıcıda devam etme seçeneği varsa onu kullanın. Yoksa uygulamanın bulunduğu bir cihazda yeniden başlayın.",
   "mobile.browser.notice.pasteFailed": "Panonuz okunamadı.",
   "mobile.browser.notice.handBackFailed": "Tarayıcı geri verilemedi. Tekrar deneyin.",
   "mobile.browser.notice.navigateFailed": "Sayfa yanıt vermedi. Tekrar deneyin.",
@@ -111,9 +114,11 @@ export const messages = {
   "mobile.browser.location.answerFailed": "Konum isteği yanıtlanamadı.",
   "mobile.browser.httpSignIn.title": "{site} sitesinde oturum aç",
   "mobile.browser.httpSignIn.description": "Bu site kendi kullanıcı adını ve şifresini istiyor.",
+  "mobile.browser.httpSignIn.notSecure":
+    "Bu site kendi kullanıcı adını ve şifresini güvenli olmayan bir bağlantı üzerinden istiyor. Yalnızca kendi ağınızdaki bir cihazda oturum açın.",
   "mobile.browser.httpSignIn.refused": "Site bu kullanıcı adını veya şifreyi kabul etmedi.",
   "mobile.browser.httpSignIn.username": "Kullanıcı adı",
   "mobile.browser.httpSignIn.password": "Şifre",
   "mobile.browser.httpSignIn.submit": "Oturum aç",
-  "mobile.browser.httpSignIn.failed": "OpenBot oturumu gönderemedi.",
+  "mobile.browser.httpSignIn.failed": "Openbot Infinite oturumu gönderemedi.",
 } as const satisfies PartialTranslation<typeof source>;

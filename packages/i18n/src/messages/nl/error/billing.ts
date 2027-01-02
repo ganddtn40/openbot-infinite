@@ -16,14 +16,19 @@ export const messages = {
   "error.billing.planPaymentFailed":
     "De betaling voor het nieuwe abonnement is mislukt. Werk de betaalmethode bij en probeer het opnieuw.",
   "error.billing.planQuoteExpired": "De prijs is gewijzigd. Controleer de nieuwe prijs en probeer het opnieuw.",
-  "error.billing.licenseExists": "Dit account heeft al een licentie. Wijzig in plaats daarvan de gebruikers.",
+  "error.billing.licenseExists": "Dit account heeft al een licentie. Wijzig in plaats daarvan het aantal licenties.",
   "error.billing.licenseCurrency": "De licentie moet de valuta van je andere abonnementen gebruiken.",
   "error.billing.licenseUsersInUse":
-    "De licentie kan niet minder gebruikers hebben dan het aantal mensen dat hem nu gebruikt.",
+    "Je kunt niet minder licenties hebben dan het aantal mensen met een licentie. Verwijder eerst een persoon.",
+  "error.billing.licenseSeatsFull": "Alle licenties zijn in gebruik. Voeg een licentie toe of verwijder een persoon.",
+  "error.billing.licenseRemovalIncomplete":
+    "De persoon kon niet van alle servers worden verwijderd. Probeer het opnieuw.",
+  "error.billing.organizationManagersOnly": "Alleen een beheerder van deze organisatie kan dit doen.",
+  "error.billing.organizationOwnerOnly": "Alleen de eigenaar van deze organisatie kan dit doen.",
   "error.billing.licensePaymentFailed":
     "De betaling voor de toegevoegde gebruikers is mislukt. Werk de betaalmethode bij en probeer het opnieuw.",
   "error.billing.licenseUnavailable": "Licenties zijn nu niet beschikbaar.",
-  "error.billing.googleAppsHostRequired": "Alleen een OpenBot-server kan Google-app-aanroepen kopen.",
+  "error.billing.googleAppsHostRequired": "Alleen een Openbot Infinite-server kan Google-app-aanroepen kopen.",
   "error.billing.googleAppsRequestInvalid": "Het verzoek voor Google-app-aanroepen is ongeldig.",
   "error.billing.googleAppsMonthInvalid":
     "Je kunt Google-app-aanroepen alleen voor deze maand of de vorige maand kopen.",
@@ -33,9 +38,10 @@ export const messages = {
     "De veiligheidscontrole van het model heeft de prompt of de afbeeldingen geweigerd. Die weigert vaak echte personen, bekende personages, merken, geweld en inhoud voor volwassenen. Pas ze aan en probeer het opnieuw. Er zijn geen credits gebruikt.",
   "error.billing.mediaResultInvalid":
     "Het model gaf een bestand terug dat geen afbeelding of video is. Probeer een ander model.",
+  "error.billing.licenseOneUser": "Je hebt 1 licentie. Stap over op Team om licenties toe te voegen.",
   "error.billing.noLicense": "Dit account heeft geen licentie.",
   "error.billing.countryRequired":
-    "Geef je factuurland op voordat je betaalt. Werk OpenBot bij om dit te doen en probeer het opnieuw.",
+    "Geef je factuurland op voordat je betaalt. Werk Openbot Infinite bij om dit te doen en probeer het opnieuw.",
   "error.billing.detailsInvalid":
     "Controleer het land en het btw-nummer. Het btw-nummer moet bij het gekozen land horen.",
   "error.billing.vatIdInvalid":

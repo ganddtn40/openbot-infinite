@@ -4,11 +4,13 @@ import type { messages as source } from "../../en/mobile/chat";
 export const messages = {
   "mobile.chat.dictation.microphoneOffTitle": "Mikrofon izni verilmemiş",
   "mobile.chat.dictation.microphoneOffMessage":
-    "Mesajı dikte etmek için Ayarlar'da OpenBot'un mikrofonu ve konuşma tanımayı kullanmasına izin verin.",
+    "Mesajı dikte etmek için Ayarlar'da Openbot Infinite'un mikrofonu ve konuşma tanımayı kullanmasına izin verin.",
   "mobile.chat.dictation.stopped": "Dikte durdu",
   "mobile.chat.dictation.tryAgain": "Yeniden deneyin.",
   "mobile.chat.dictation.microphoneUnavailable":
     "Mikrofon başlatılamadı. Bir arama veya başka bir uygulama mikrofonu kullanıyor olabilir. Sonlandırıp yeniden deneyin.",
+  "mobile.chat.dictation.microphoneDidNotStart":
+    "Mikrofon başlamadı. Mikrofonu kullanan veya bu telefonun sesini değiştiren diğer uygulamaları kapatıp tekrar deneyin. İşe yaramazsa telefonu yeniden başlatın.",
   "mobile.chat.dictation.unavailable": "Dikte şu anda yapılamıyor",
   "mobile.chat.dictation.languageUnsupported": "Ses tanıma, kullandığınız dili desteklemiyor.",
   "mobile.chat.dictation.serviceUnavailable": "Konuşma tanıma kapalı veya bu cihazda kullanılamıyor.",
@@ -16,6 +18,12 @@ export const messages = {
   "mobile.chat.dictation.busy": "Ses tanımayı şu an başka bir uygulama kullanıyor. Yeniden deneyin.",
   "mobile.chat.dictation.failed": "Ses tanıma çalışmadı. Yeniden deneyin.",
   "mobile.chat.dictation.noWords": "Hiçbir kelime tanınmadı. Yeniden deneyin.",
+  "mobile.chat.dictation.cancel": "Dikteyi iptal et",
+  "mobile.chat.dictation.phase.sending": "Gönderiliyor",
+  "mobile.chat.dictation.phase.waiting": "Gönderilmeyi bekliyor",
+  "mobile.chat.dictation.phase.failed": "Gönderilmedi",
+  "mobile.chat.dictation.phase.kept": "Taslak olarak saklandı",
+  "mobile.chat.dictation.phase.empty": "Hiçbir sözcük algılanmadı",
   "mobile.chat.dictation.modelLoadFailed":
     "Konuşma modeli yüklenemedi. Ayarlar > Ses bölümünde modeli kaldırıp yeniden indir.",
   "mobile.chat.dictation.elevenLabsPermission":
@@ -189,6 +197,7 @@ export const messages = {
   "mobile.chat.backdrop.undo": "Geri al",
   "mobile.chat.backdrop.dismiss": "Kapat",
   "mobile.chat.attachment.sharingUnavailable": "Dosya paylaşımı bu cihazda kullanılamıyor.",
+  "mobile.chat.attachment.missing": "Artık kullanılamıyor. Yeniden ekleyin.",
   "mobile.chat.attachment.unavailable": "Ek şu an açılamıyor. Yeniden deneyin.",
   "mobile.chat.attachment.downloadStopped": "İndirme durdu. Sunucu bağlandığında yeniden başlar.",
   "mobile.chat.attachment.openFailed": "Ek açılırken bir sorun çıktı",
@@ -225,12 +234,14 @@ export const messages = {
   "mobile.chat.attachment.unsupported":
     "{name}: görseller, MP3 ses, MOV veya MP4 video, ZIP arşivleri, PDF, Office belgeleri, EML, metin, Markdown, veri veya kaynak dosyaları seçin.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: ana makine bilgisayar {type} dosyalarını kabul etmiyor. Eklemek için oradaki OpenBot'u güncelleyin.",
+    "{name}: ana makine bilgisayar {type} dosyalarını kabul etmiyor. Eklemek için oradaki Openbot Infinite'u güncelleyin.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: ana makine bilgisayar bu dosyaları kabul etmiyor. Eklemek için oradaki OpenBot'u güncelleyin.",
+    "{name}: ana makine bilgisayar bu dosyaları kabul etmiyor. Eklemek için oradaki Openbot Infinite'u güncelleyin.",
   "mobile.chat.attachment.nameTooLong": "Adı daha kısa bir dosya seçin.",
   "mobile.chat.attachment.damaged": "Ek hasarlı. Yeniden seçin.",
   "mobile.chat.attachment.tooLarge": "{name} {limit}'tan daha büyük.",
+  "mobile.chat.attachment.totalTooLarge":
+    "Bu telefonda bir mesajdaki dosyaların toplamı {limit} olabilir. Diğer dosyaları yeni bir mesajla gönderin.",
   "mobile.chat.attachment.cameraPermission": "Fotoğraf çekmek için Ayarlar'dan kameraya erişim izni verin.",
   "mobile.chat.attachment.cameraUnavailable": "Bu cihazda kamera yok.",
   "mobile.chat.attachment.photoNotLoaded":
@@ -275,8 +286,14 @@ export const messages = {
   "mobile.chat.liveVoice.notSent": "Mesaj gönderilmedi. Yeniden konuş.",
   "mobile.chat.liveVoice.offline": "Sunucu bağlı değil. Yeniden bağlandığında konuşma devam eder.",
   "mobile.chat.liveVoice.speakFailed": "Yanıt sesli okunamadı.",
+  "mobile.chat.liveVoice.speakerDidNotStart":
+    "Hoparlör başlamadı. Bu telefonda ses çalan veya sesi değiştiren diğer uygulamaları kapatıp tekrar deneyin. İşe yaramazsa telefonu yeniden başlatın.",
   "mobile.chat.liveVoice.voiceNotReady": "Ayarlar > Ses bölümünden bir yanıt sesi seç.",
   "mobile.chat.liveVoice.voiceMissingTitle": "Yanıt sesi hazır değil",
+  "mobile.chat.liveVoice.languageTitle": "Yanlış dil mi?",
+  "mobile.chat.liveVoice.languageBody":
+    "Canlı ses sözlerinizi yanlış dilde yazdıysa konuştuğunuz dili seçin. Sonraki aramanız bu dili bekler.",
+  "mobile.chat.liveVoice.languageAction": "Dil seç",
   "mobile.chat.liveVoice.voiceModelMissing":
     "Sesli konuşma başlatmak için Ayarlar > Ses bölümünden ses modelini indirin.",
   "mobile.chat.liveVoice.languageUnsupported":
@@ -285,16 +302,17 @@ export const messages = {
   "mobile.chat.liveVoice.elevenLabsPermission":
     "ElevenLabs anahtarında bir izin eksik. Ayarlar > Ses bölümünden kontrol et.",
   "mobile.chat.liveVoice.networkNeeded": "ElevenLabs için ağ bağlantısı gerekir.",
+  "mobile.chat.liveVoice.elevenLabsTimeout": "ElevenLabs yanıt vermedi. Bağlantınızı kontrol edip tekrar deneyin.",
   "mobile.chat.liveVoice.voiceServerFailed": "Ses sunucunuz yanıtı okuyamadı. Ayarlar > Ses bölümünden kontrol edin.",
   "mobile.chat.liveVoice.gptUnsupported":
-    "Bu sunucu GPT Live Voice'u desteklemiyor. Onu çalıştıran bilgisayarda OpenBot'u güncelleyin.",
+    "Bu sunucu GPT Live Voice'u desteklemiyor. Onu çalıştıran bilgisayarda Openbot Infinite'u güncelleyin.",
   "mobile.chat.liveVoice.gptFailed": "GPT Live Voice başlatılamadı. Yeniden denemek için mikrofonun sesini açın.",
   "mobile.chat.liveVoice.gptEnded": "GPT Live Voice durdu. Yeniden başlatmak için mikrofonun sesini açın.",
   "mobile.chat.liveVoice.wordsKept": "Ajan son sözlerinizi almadı. Sözleriniz ajanın sohbetindeki mesaj kutusunda.",
   "mobile.chat.liveVoice.gptFailedTitle": "GPT Live Voice başlatılamadı",
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice durdu",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "Ayarlar'da OpenBot'un mikrofonu kullanmasına izin verin. Sonra yeniden denemek için mikrofonun sesini açın.",
+    "Ayarlar'da Openbot Infinite'un mikrofonu kullanmasına izin verin. Sonra yeniden denemek için mikrofonun sesini açın.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "GPT canlı ses bu sunucuda yok",
   "mobile.chat.liveVoice.gptCodexMissing":
     "Bu sunucuyu çalıştıran bilgisayarda ChatGPT indirilmemiş, bu yüzden GPT canlı ses başlatılamıyor. Bu sohbet bu telefonun sesini kullanır.",
@@ -350,14 +368,14 @@ export const messages = {
   "mobile.chat.sideQuestion.send": "Yan soruyu gönder",
   "mobile.chat.sideQuestion.emptyTitle": "Bu sohbet hakkında sor",
   "mobile.chat.sideQuestion.emptyBody":
-    "{name} yanıt vermek için bu sohbeti okur. Buradaki hiçbir şey sohbete eklenmez. Bu sorular ve yanıtlar geçicidir ve OpenBot bunları kaydetmez.",
+    "{name} yanıt vermek için bu sohbeti okur. Buradaki hiçbir şey sohbete eklenmez. Bu sorular ve yanıtlar geçicidir ve Openbot Infinite bunları kaydetmez.",
   "mobile.chat.sideQuestion.error": "Ajan yanıt vermedi. Sorduğun soru aşağıdaki kutuya geri kondu.",
   "mobile.chat.sideQuestion.delete": "Yan soruyu sil",
   "mobile.chat.sideQuestion.deleteTitle": "Bu yan soru silinsin mi?",
   "mobile.chat.sideQuestion.deleteBody": "Soruları ve yanıtları yalnızca bu telefonda. Geri getiremezsin.",
   "mobile.chat.sideQuestion.notFound": "Bu ajan artık sunucuda değil.",
   "mobile.chat.sideQuestion.unsupported":
-    "Bu ana bilgisayar yan soruları yanıtlayamıyor. Ana bilgisayardaki OpenBot'u güncelle.",
+    "Bu ana bilgisayar yan soruları yanıtlayamıyor. Ana bilgisayardaki Openbot Infinite'u güncelle.",
   "mobile.chat.pins.title": "Sabitlenen mesajlar",
   "mobile.chat.pins.emptyTitle": "Sabitlenen mesaj yok",
   "mobile.chat.pins.emptyBody": "Bir mesaja dokunup basılı tutun ve burada tutmak için Sabitle'ye dokunun.",
@@ -366,7 +384,8 @@ export const messages = {
   "mobile.chat.pins.unpin": "Sabitlemeyi kaldır",
   "mobile.chat.pins.failed": "Sabitleme değişmedi.",
   "mobile.chat.pins.loadFailed": "Sabitlenen mesajlar yüklenemedi.",
-  "mobile.chat.pins.unsupported": "Bu ana bilgisayar mesaj sabitleyemiyor. Ana bilgisayarda OpenBot'u güncelleyin.",
+  "mobile.chat.pins.unsupported":
+    "Bu ana bilgisayar mesaj sabitleyemiyor. Ana bilgisayarda Openbot Infinite'u güncelleyin.",
   "mobile.chat.pins.mainChat": "Ana sohbet",
   "mobile.chat.pins.thread": "Yan ileti dizisi",
   "mobile.chat.pins.pinnedBy": "Sabitleyen: {name}",
@@ -427,6 +446,7 @@ export const messages = {
   },
   "mobile.chat.message.oneFile": "Tek dosya",
   "mobile.chat.message.text": "Mesaj metni",
+  "mobile.chat.message.showFull": "Mesajın tamamını göster",
   "mobile.chat.message.addReaction": "Tepki ekle",
   "mobile.chat.message.react": "{emoji} ile tepki ver",
   "mobile.chat.message.moreEmoji": "Daha fazla emoji",
@@ -464,7 +484,6 @@ export const messages = {
   "mobile.chat.imageGallery.shareFailed": "Görseller paylaşılamadı",
   "mobile.chat.imageGallery.shareNeedsUpdate": "Birden çok görseli paylaşmak uygulamanın en son sürümünü gerektirir.",
   "mobile.chat.fileGallery.count": { one: "{count} dosya", other: "{count} dosya" },
-  "mobile.chat.fileGallery.seeAll": { one: "{count} dosyayı gör", other: "{count} dosyanın tümünü gör" },
   "mobile.chat.fileGallery.position": "{current} / {total}",
   "mobile.chat.fileGallery.options": "Dosya seçenekleri",
   "mobile.chat.fileGallery.downloadAll": "Tümünü indir",
@@ -503,28 +522,29 @@ export const messages = {
   "mobile.chat.browserSecret.ended": "Bu oturum açma isteği sona erdi. Ajandan tekrar denemesini isteyin.",
   "mobile.chat.browserSecret.oneTimeCode": "Tek kullanımlık kod",
   "mobile.chat.browserSecret.takeoverTitle": "Tarayıcıyı devralma",
-  "mobile.chat.browserSecret.takeoverBody": "Bu adımı OpenBot'u çalıştıran bilgisayardaki tarayıcıda tamamlayın.",
+  "mobile.chat.browserSecret.takeoverBody":
+    "Bu adımı Openbot Infinite'u çalıştıran bilgisayardaki tarayıcıda tamamlayın.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Bilgisayarınızda oturum açın",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "Bu site sunucudan oturum açmayı kabul etmiyor. Bu sohbeti bilgisayarınızdaki OpenBot masaüstü uygulamasında açın ve orada oturum açın.",
+    "Bu site sunucudan oturum açmayı kabul etmiyor. Bu sohbeti bilgisayarınızdaki Openbot Infinite masaüstü uygulamasında açın ve orada oturum açın.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot parolayı veya kodu girmeyi tamamlayamadı. Alanlar yeniden boş olabilir. Tüm değerleri yeniden girin, sayfadaki doğrulamaları tamamlayın ve oturum açın. Ardından “Bitirdim” seçeneğini seçmeden önce sayfayı yeniden yükleyin.",
+    "Openbot Infinite parolayı veya kodu girmeyi tamamlayamadı. Alanlar yeniden boş olabilir. Tüm değerleri yeniden girin, sayfadaki doğrulamaları tamamlayın ve oturum açın. Ardından “Bitirdim” seçeneğini seçmeden önce sayfayı yeniden yükleyin.",
   "mobile.chat.browserSecret.takeoverFailed": "İstek yerine getirilemedi.",
   "mobile.chat.browserSecret.done": "İşim bitti",
   "mobile.chat.browserSecret.submitOnce": "{origin} adresine bir kez gönderilir. Bu değer sohbete eklenmez.",
   "mobile.chat.browserSecret.submitFailed": "İstek yerine getirilemedi. Bağlantıyı gözden geçirip yeniden deneyin.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "Ajan bu sayfada bir betik çalıştırdığı için OpenBot kayıtlı oturum bilgilerinizi kullanmadı. Kullanmak için ajandan sayfayı yeniden yüklemesini ve tekrar denemesini isteyin.",
+    "Ajan bu sayfada bir betik çalıştırdığı için Openbot Infinite kayıtlı oturum bilgilerinizi kullanmadı. Kullanmak için ajandan sayfayı yeniden yüklemesini ve tekrar denemesini isteyin.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "Ajan sayfada yanlış alanı seçtiği için OpenBot kayıtlı oturum bilgilerinizi kullanmadı.",
+    "Ajan sayfada yanlış alanı seçtiği için Openbot Infinite kayıtlı oturum bilgilerinizi kullanmadı.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "Ajan bu site için kayıtlı oturum bilgilerinden birini seçmediği için OpenBot kayıtlı bir oturum bilgisi kullanmadı. Ajana hangi hesabı kullanacağını söyleyin.",
+    "Ajan bu site için kayıtlı oturum bilgilerinden birini seçmediği için Openbot Infinite kayıtlı bir oturum bilgisi kullanmadı. Ajana hangi hesabı kullanacağını söyleyin.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "Kayıtlı oturum bilgilerinizde bu site için şifre olmadığı için OpenBot bunları kullanmadı.",
+    "Kayıtlı oturum bilgilerinizde bu site için şifre olmadığı için Openbot Infinite bunları kullanmadı.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "Kayıtlı oturum bilgilerinizde kimlik doğrulayıcı anahtarı olmadığı için OpenBot bunları kullanmadı.",
+    "Kayıtlı oturum bilgilerinizde kimlik doğrulayıcı anahtarı olmadığı için Openbot Infinite bunları kullanmadı.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "Şifre yöneticiniz okunamadığı için OpenBot kayıtlı bir oturum bilgisi kullanmadı.",
+    "Şifre yöneticiniz okunamadığı için Openbot Infinite kayıtlı bir oturum bilgisi kullanmadı.",
   "mobile.chat.browserSecret.submit": "İlet",
   "mobile.chat.browserSecret.takeOver": "Kontrolü al",
   "mobile.chat.starter.title": "Önce ne üzerinde çalışalım?",
@@ -565,7 +585,14 @@ export const messages = {
   "mobile.chat.outbox.waitingForFailed": "Gönderilemeyen mesajı bekliyor",
   "mobile.chat.outbox.retryHeld": "Gönderilemeyen mesajı yeniden dene",
   "mobile.chat.outbox.failed": "Gönderilmedi",
+  "mobile.chat.outbox.expired": "Bu mesaj 24 saatten uzun süre bekledi. Şimdi gönderilsin mi?",
+  "mobile.chat.outbox.sendNow": "Şimdi gönder",
   "mobile.chat.outbox.cancelSend": "Gönderme",
+  "mobile.chat.outbox.cancelTitle": "Bu mesaj gönderilmesin mi?",
+  "mobile.chat.outbox.cancelBody":
+    "Mesaj ve dosyaları bu telefondan silinir. Ardından onu bekleyen mesajlar gönderilebilir.",
+  "mobile.chat.outbox.cancelUnconfirmedBody":
+    "Sunucu bu mesajı almış olabilir. Mesaj yalnızca bu telefondan kaldırılır. Ardından onu bekleyen mesajlar gönderilebilir.",
   "mobile.chat.outbox.menuHint": "Bu mesajın seçeneklerini gösterir.",
   "mobile.chat.outbox.unconfirmed":
     "Onaylanmadı. Sohbeti kontrol edin, ardından düzenlemek veya iptal etmek için mesaja basılı tutun.",
@@ -580,6 +607,7 @@ export const messages = {
   "mobile.chat.reply.to": "Yanıtlanan: {text}",
   "mobile.chat.reply.attachment": "Eklenti",
   "mobile.chat.reply.unavailable": "Mesaja ulaşılamıyor",
+  "mobile.chat.reply.showOriginal": "Asıl mesajı göster",
   "mobile.chat.reply.stillWorking": "Hâlâ bunun üzerinde çalışıyor",
   "mobile.chat.question.inputRequired": "Girdi gerekiyor. {question}",
   "mobile.chat.activity.waitingForAnswer": "Cevabınız bekleniyor",
@@ -603,7 +631,7 @@ export const messages = {
   "mobile.chat.approval.effect.permissions":
     "“İzin ver”, {name} ajanına {server} üzerinde bu izinleri verir. “Reddet” mevcut izinleri korur.",
   "mobile.chat.approval.partial":
-    "{server}, bu isteğin yalnızca başını telefona gönderiyor. İzin vermek için {server} üzerindeki OpenBot'u güncelleyin veya bu sohbeti OpenBot masaüstü uygulamasında açın. Burada reddedebilirsiniz.",
+    "{server}, bu isteğin yalnızca başını telefona gönderiyor. İzin vermek için {server} üzerindeki Openbot Infinite'u güncelleyin veya bu sohbeti Openbot Infinite masaüstü uygulamasında açın. Burada reddedebilirsiniz.",
   "mobile.chat.approval.loading": "Tam istek yükleniyor…",
   "mobile.chat.approval.loadFailed": "Tam istek yüklenemedi. Burada reddedebilirsiniz.",
   "mobile.chat.approval.skill.replaceTitle": "{skill} becerisi v{version} ile değiştirilsin mi?",
@@ -611,11 +639,28 @@ export const messages = {
   "mobile.chat.approval.skill.editsLost": "{files} içindeki düzenlemelerin kaybolacak.",
   "mobile.chat.approval.skill.keepEdits": "Düzenlemelerimi koru",
   "mobile.chat.approval.skill.remove": "Kaldır",
+  "mobile.chat.approval.workflow.createTitle": "{title} oluşturulsun mu?",
+  "mobile.chat.approval.workflow.changeTitle": "{title} değiştirilsin mi?",
+  "mobile.chat.approval.workflow.create": "İş akışı oluştur",
+  "mobile.chat.approval.workflow.approve": { one: "{count} değişikliği onayla", other: "{count} değişikliği onayla" },
+  "mobile.chat.approval.workflow.added": "Eklendi",
+  "mobile.chat.approval.workflow.changed": "Değişti",
+  "mobile.chat.approval.workflow.removed": "Kaldırıldı",
+  "mobile.chat.approval.workflow.before": "Önce:",
+  "mobile.chat.approval.workflow.after": "Sonra:",
+  "mobile.chat.approval.workflow.name": "Ad",
+  "mobile.chat.approval.workflow.connections": "Bağlantılar",
+  "mobile.chat.approval.workflow.layout": "Adım konumları",
+  "mobile.chat.approval.workflow.showAll": "Tüm değişiklikleri göster",
+  "mobile.chat.approval.workflow.showLess": "Daha az göster",
+  "mobile.chat.approval.workflow.schedule.hourly": "Her saat :{minute}'de",
+  "mobile.chat.approval.workflow.schedule.monthly": "Her ayın {day}. günü {time}",
+  "mobile.chat.approval.workflow.schedule.cron": "Cron {expression}",
   "mobile.chat.approval.retry": "Tekrar dene",
   "mobile.chat.approval.report.bugHeadline": "Bir hata mı buldun? Hadi düzeltelim.",
   "mobile.chat.approval.report.ideaHeadline": "Bir fikrin mi var? Hadi hayata geçirelim.",
   "mobile.chat.approval.report.dontSend": "Şimdi değil",
-  "mobile.chat.approval.report.send": "OpenBot ekibine gönder",
+  "mobile.chat.approval.report.send": "Openbot Infinite ekibine gönder",
   "mobile.chat.approval.report.phoneAdds": "Bu telefon rapora şunları ekler:",
   "mobile.chat.approval.allow": "İzin ver",
   "mobile.chat.approval.allowForRequest": "Bu istekte izin ver",
@@ -629,10 +674,17 @@ export const messages = {
   "mobile.chat.activity.thinking": "Düşünüyor",
   "mobile.chat.activity.starting": "{provider} başlatılıyor…",
   "mobile.chat.activity.waitingForProvider": "{provider} bekleniyor…",
+  "mobile.chat.activity.backgroundWork": "Arka plan işi bekleniyor…",
   "mobile.chat.providerSilent": {
     one: "{provider} {count} dakikadır bir şey göndermedi.",
     other: "{provider} {count} dakikadır bir şey göndermedi.",
   },
+  "mobile.chat.noAnswerTitle": "Henüz yanıt yok",
+  "mobile.chat.noAnswerRetry":
+    "{provider} birkaç dakikadır bir şey göndermedi. Tekrar denemek bu turu durdurur ve mesajınızı yeniden gönderir.",
+  "mobile.chat.noAnswerWorked":
+    "{provider} birkaç dakikadır bir şey göndermedi. Ajan işin bir kısmını yapmış olabileceği için tekrar denenemez. Bekleyin veya durdurun.",
+  "mobile.chat.noAnswerStop": "Durdur",
   "mobile.chat.thinking.titleLive": "Düşünüyor",
   "mobile.chat.thinking.titleDone": "{duration} düşündü",
   "mobile.chat.thinking.summary": "{duration} düşündü · {steps}",
@@ -682,6 +734,10 @@ export const messages = {
   "mobile.chat.queue.repliesEnded": "İstekler sona erdi",
   "mobile.chat.queue.providerRestart": "{provider} yeniden başlatılması bekleniyor",
   "mobile.chat.queue.signIn": "{provider} oturumu bekleniyor",
+  "mobile.chat.queue.serverBusy": "Ana makinede boş bellek bekleniyor",
+  "mobile.chat.queue.turnLimit": "Ana makinede boş bir mesaj dizisi bekleniyor",
+  "mobile.chat.queue.agentBusy": "Bu ajanın diğer işi bekleniyor",
+  "mobile.chat.queue.oneTurn": "Ajanın diğer turu bekleniyor",
   "mobile.chat.queue.usageLimit": "Kullanım sınırına ulaşıldı",
   "mobile.chat.queue.usageLimitResets": "Kullanım sınırına ulaşıldı · {time} tarihinde sıfırlanır",
   "mobile.chat.providerSignIn.title": "{provider} oturumu açık değil",
@@ -690,6 +746,7 @@ export const messages = {
   "mobile.chat.queue.replyState.working": "İşte",
   "mobile.chat.queue.replyState.replied": "Yanıtladı",
   "mobile.chat.queue.replyState.failed": "Tamamlanamadı",
+  "mobile.chat.queue.replyState.interrupted": "Yarıda kesildi",
   "mobile.chat.queue.repliesReadNext": "{name} yanıtları sırada okur.",
   "mobile.chat.queue.repliesWaitForAll": "{name}, tüm ekip arkadaşları bitirdiğinde yanıtları okur.",
   "mobile.chat.queue.repliesHide": "Bu listeyi gizle",
@@ -719,6 +776,8 @@ export const messages = {
   "mobile.chat.queue.keep": "Vazgeç",
   "mobile.chat.queue.editedElsewhere": "Bu mesajı başka bir cihaz düzenliyor.",
   "mobile.chat.queue.waitsForAgent": "Başka bir ajan bekleniyor",
+  "mobile.chat.queue.waitsForReport": "Geçerli rapordan sonra",
+  "mobile.chat.queue.waitsForReportReason": "Ajan şu anda bir rapor okuyor, bu yüzden mesaj kuyrukta bekler.",
   "mobile.chat.queue.waitsForRoutine": "Rutin bekleniyor",
   "mobile.chat.queue.waitsForRoutineReason": "Şu anda bir rutin çalışıyor, bu yüzden mesaj kuyrukta bekler.",
   "mobile.chat.queue.waitsForAgentReason":
@@ -727,7 +786,7 @@ export const messages = {
   "mobile.chat.queue.sendNowNeedsTurn": "Şimdi göndermek için çalışan bir tur gereklidir.",
   "mobile.chat.queue.stillHoldingTitle": "Mesaj hâlâ ayrılmış durumda",
   "mobile.chat.queue.stillHoldingMessage":
-    "OpenBot bu mesajı serbest bırakamadı, bu yüzden ajan onu beklemeyi sürdürüyor. Telefon yeniden bağlandıktan sonra tekrar deneyin.",
+    "Openbot Infinite bu mesajı serbest bırakamadı, bu yüzden ajan onu beklemeyi sürdürüyor. Telefon yeniden bağlandıktan sonra tekrar deneyin.",
   "mobile.chat.queue.keepEditing": "Düzenlemeyi sürdür",
   "mobile.chat.queue.leaveAnyway": "Yine de çık",
   "mobile.chat.queue.discardTitle": "Değişiklikler silinsin mi?",
@@ -737,7 +796,7 @@ export const messages = {
   "mobile.chat.queue.alreadyReceivedKept":
     "Ajan bu mesajı zaten aldı, bu yüzden değiştirilemez. Bu ekranı kapattığınızda metniniz mesaj kutusuna gider.",
   "mobile.chat.queue.holding": "Mesaj düzenlemeniz için ayrılıyor…",
-  "mobile.chat.queue.holdFailed": "OpenBot bu mesajı düzenleme için ayıramadı.",
+  "mobile.chat.queue.holdFailed": "Openbot Infinite bu mesajı düzenleme için ayıramadı.",
   "mobile.chat.queue.messageLabel": "İleti",
   "mobile.chat.queue.messagePlaceholder": "Mesajın yazısı",
   "mobile.chat.queue.save": "Sıradaki mesajı kaydet",
@@ -773,15 +832,15 @@ export const messages = {
   "mobile.chat.threads.renameSave": "Kaydet",
   "mobile.chat.threads.name": "Mesaj dizisi adı",
   "mobile.chat.threads.renameUnavailable":
-    "Bu diziyi şimdi yeniden adlandıramazsınız. Sunucuya bağlanın veya ana bilgisayardaki OpenBot'u güncelleyin.",
+    "Bu diziyi şimdi yeniden adlandıramazsınız. Sunucuya bağlanın veya ana bilgisayardaki Openbot Infinite'u güncelleyin.",
   "mobile.chat.threads.delete.action": "Sil",
   "mobile.chat.threads.delete.title": "Bu dizi silinsin mi?",
   "mobile.chat.threads.delete.body":
-    "OpenBot diziyi, mesajlarını ve dosyalarını kalıcı olarak siler. Ana sohbet değişmez.",
+    "Openbot Infinite diziyi, mesajlarını ve dosyalarını kalıcı olarak siler. Ana sohbet değişmez.",
   "mobile.chat.threads.filesUnsupported":
-    "Bu ana bilgisayar bir dizide dosya alamaz. Ana bilgisayardaki OpenBot'u güncelleyin.",
+    "Bu ana bilgisayar bir dizide dosya alamaz. Ana bilgisayardaki Openbot Infinite'u güncelleyin.",
   "mobile.chat.threads.unsupported":
-    "Bu ana bilgisayar dizileri yeniden adlandıramaz veya silemez. Ana bilgisayardaki OpenBot'u güncelleyin.",
+    "Bu ana bilgisayar dizileri yeniden adlandıramaz veya silemez. Ana bilgisayardaki Openbot Infinite'u güncelleyin.",
   "mobile.chat.threads.error.rename": "Dizi yeniden adlandırılamadı.",
   "mobile.chat.threads.error.delete": "Dizi silinemedi.",
   "mobile.chat.channelWork.working": "{channel} kanalında çalışıyor",
@@ -798,22 +857,27 @@ export const messages = {
   "mobile.chat.locationRequest.shared": "Konum paylaşıldı",
   "mobile.chat.locationRequest.declined": "Paylaşılmadı",
   "mobile.chat.locationRequest.unavailable": "Telefonun konumunu bulamadı. Tekrar dene.",
-  "mobile.chat.locationRequest.denied": "Konumunu paylaşmak için Ayarlar’da OpenBot’un konumu kullanmasına izin ver.",
+  "mobile.chat.locationRequest.denied":
+    "Konumunu paylaşmak için Ayarlar’da Openbot Infinite’un konumu kullanmasına izin ver.",
   "mobile.chat.healthRequest.appName": "Sağlık",
   "mobile.chat.healthRequest.share": "Bir kez paylaş",
   "mobile.chat.healthRequest.save": "Bir kez kaydet",
   "mobile.chat.healthRequest.alwaysAllow": "Her zaman izin ver",
+  "mobile.chat.healthRequest.alwaysAllowRoutine": "Bu rutine her zaman izin ver",
   "mobile.chat.healthRequest.decline": "Paylaşma",
   "mobile.chat.healthRequest.declineSave": "Kaydetme",
   "mobile.chat.healthRequest.alwaysAllowedRead": "Uygulamayı kullanırken bu ajan Sağlık verilerini sormadan okur.",
   "mobile.chat.healthRequest.alwaysAllowedWrite": "Uygulamayı kullanırken bu ajan Sağlık’a sormadan kaydeder.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineRead": "Bu sohbet açıkken bu rutin Sağlık verilerini sormadan okur.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineWrite": "Bu sohbet açıkken bu rutin Sağlık’a sormadan kaydeder.",
   "mobile.chat.healthRequest.askEveryTime": "Her seferinde sor",
   "mobile.chat.healthRequest.reading": "Sağlık okunuyor…",
   "mobile.chat.healthRequest.loading": "Sağlık isteği yükleniyor…",
   "mobile.chat.healthRequest.notLoaded": "Sağlık isteği yüklenmedi. Yeniden deneyin.",
   "mobile.chat.healthRequest.saving": "Sağlık’a kaydediliyor…",
   "mobile.chat.healthRequest.readPrivate": "Telefonun bu verileri toplar ve sonucu bu ajana bir kez gönderir.",
-  "mobile.chat.healthRequest.writePrivate": "OpenBot bu kayıtları bu telefondaki Sağlık uygulamasına kaydeder.",
+  "mobile.chat.healthRequest.writePrivate":
+    "Openbot Infinite bu kayıtları bu telefondaki Sağlık uygulamasına kaydeder.",
   "mobile.chat.healthRequest.shared": "Sağlık verileri paylaşıldı",
   "mobile.chat.healthRequest.saved": "Sağlık’a kaydedildi",
   "mobile.chat.healthRequest.declined": "Paylaşılmadı",
@@ -822,7 +886,7 @@ export const messages = {
   "mobile.chat.healthRequest.failed": "Sağlık yanıt vermedi. Tekrar dene.",
   "mobile.chat.healthRequest.deniedTitle": "Sağlık erişimi kapalı",
   "mobile.chat.healthRequest.denied":
-    "Bazı kayıtlar kaydedilmedi. Kaydetmek için Sağlık ayarlarında OpenBot’a izin ver.",
+    "Bazı kayıtlar kaydedilmedi. Kaydetmek için Sağlık ayarlarında Openbot Infinite’a izin ver.",
   "mobile.chat.healthRequest.openSettings": "Ayarlar’ı aç",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",
@@ -884,7 +948,7 @@ export const messages = {
   "mobile.chat.appSuggestion.undo": "Geri al",
   "mobile.chat.appSuggestion.notAllowed": "{name} uygulamasını yalnızca sunucu sahibi veya bir yönetici bağlayabilir.",
   "mobile.chat.appSuggestion.unavailable": "Bu sunucu {name} uygulamasını bağlayamaz.",
-  "mobile.chat.appSuggestion.needsMac": "{name} yalnızca OpenBot çalıştıran bir Mac'te çalışır.",
+  "mobile.chat.appSuggestion.needsMac": "{name} yalnızca Openbot Infinite çalıştıran bir Mac'te çalışır.",
   "mobile.chat.mcpSignIn.signInNamed": "{name} için oturum aç",
   "mobile.chat.mcpSignIn.signedIn": "Oturum açıldı",
   "mobile.chat.skillSuggestion.saveNamed": "{name} becerisini kaydet",

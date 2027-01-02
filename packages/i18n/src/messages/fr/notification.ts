@@ -6,10 +6,20 @@ export const messages = {
   "notification.needsApproval": "Nécessite votre approbation.",
   "notification.needsBrowserStep": "Vous devez terminer une étape dans le navigateur.",
   "notification.waitsForSignIn": "Attend la connexion à {provider}.",
+  "notification.requestReminder.one": "Attend toujours votre réponse : {request}",
+  "notification.requestReminder.many": {
+    one: "{count} demande vous attend toujours.",
+    other: "{count} demandes vous attendent toujours.",
+  },
+  "notification.requestReminder.agents": {
+    one: "{count} agent vous attend",
+    other: "{count} agents vous attendent",
+  },
   "notification.needsApprovalFor": "Nécessite votre approbation : {action}",
   "notification.finished": "Travail terminé.",
   "notification.workflowApproval": "Une étape attend votre approbation.",
   "notification.workflowOutput": "Un workflow a un nouveau résultat.",
+  "notification.workflowFailed": "Le workflow a échoué. Ouvrez-le pour voir pourquoi.",
   "notification.failed": "Arrêté à cause d’une erreur.",
   "notification.workStopped": "Le travail s’est arrêté avant la fin. Continuez-le ou réassignez-le.",
   "notification.subagentFailed": "Un sous-agent s’est arrêté à cause d’une erreur.",
@@ -18,8 +28,8 @@ export const messages = {
   "notification.channelMessage": "A envoyé un message.",
   "notification.usageLimit.title": "Le compte {provider} a atteint sa limite",
   "notification.usageLimit.body": {
-    one: "{count} agent attend. OpenBot réessaiera plus tard.",
-    other: "{count} agents attendent. OpenBot réessaiera plus tard.",
+    one: "{count} agent attend. Openbot Infinite réessaiera plus tard.",
+    other: "{count} agents attendent. Openbot Infinite réessaiera plus tard.",
   },
   "notification.usageLimit.bodyResets": {
     one: "{count} agent attend. La limite se réinitialise {reset}.",

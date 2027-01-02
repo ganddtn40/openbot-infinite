@@ -2,7 +2,8 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/workflow";
 
 export const messages = {
-  "mobile.workflow.unsupported": "Обновите OpenBot на этом сервере, чтобы работать с рабочими процессами на телефоне.",
+  "mobile.workflow.unsupported":
+    "Обновите Openbot Infinite на этом сервере, чтобы работать с рабочими процессами на телефоне.",
   "mobile.workflow.offline": "Сервер не в сети. Рабочие процессы появятся после подключения.",
   "mobile.workflow.list.loading": "Загрузка…",
   "mobile.workflow.list.loadFailed": "Не удалось загрузить рабочие процессы.",
@@ -24,7 +25,7 @@ export const messages = {
   "mobile.workflow.action.edit": "Изменить",
   "mobile.workflow.alert.runFailedTitle": "Не удалось запустить рабочий процесс",
   "mobile.workflow.alert.runFailedBody": "Сервер не начал запуск. Повторите попытку.",
-  "mobile.workflow.alert.tryAgain": "OpenBot не удалось это сделать. Повторите попытку.",
+  "mobile.workflow.alert.tryAgain": "Openbot Infinite не удалось это сделать. Повторите попытку.",
   "mobile.workflow.drawer.needYou": {
     one: "{count} ждёт вас",
     few: "{count} ждут вас",
@@ -53,7 +54,7 @@ export const messages = {
   "mobile.workflow.detail.starting": "Запуск…",
   "mobile.workflow.detail.more": "Ещё",
   "mobile.workflow.detail.newerApp":
-    "В этом рабочем процессе есть шаги из более новой версии OpenBot. Обновите OpenBot на телефоне, чтобы изменить его.",
+    "В этом рабочем процессе есть шаги из более новой версии Openbot Infinite. Обновите Openbot Infinite на телефоне, чтобы изменить его.",
   "mobile.workflow.detail.waits": "Запуск {number} ждёт вас. Проверить",
   "mobile.workflow.detail.trigger": "Триггер",
   "mobile.workflow.detail.nextRun": "Следующий запуск: {time}",
@@ -68,7 +69,8 @@ export const messages = {
   "mobile.workflow.delete.body": "Рабочий процесс и его запуски будут удалены для всех участников сервера.",
   "mobile.workflow.delete.confirm": "Удалить процесс",
   "mobile.workflow.delete.failed": "Не удалось удалить рабочий процесс",
-  "mobile.workflow.pause.unsupported": "Обновите OpenBot на этом сервере, чтобы приостанавливать рабочие процессы.",
+  "mobile.workflow.pause.unsupported":
+    "Обновите Openbot Infinite на этом сервере, чтобы приостанавливать рабочие процессы.",
   "mobile.workflow.pause.failed": "Не удалось приостановить рабочий процесс",
   "mobile.workflow.resume.failed": "Не удалось возобновить рабочий процесс",
   "mobile.workflow.kind.trigger": "Триггер",
@@ -91,17 +93,18 @@ export const messages = {
   "mobile.workflow.trigger.webhook": "Вебхук",
   "mobile.workflow.trigger.webhookHint": "Запускается, когда на его адрес приходит запрос.",
   "mobile.workflow.trigger.message": "Сообщение",
-  "mobile.workflow.trigger.messageHint": "Измените этот триггер в OpenBot на компьютере.",
+  "mobile.workflow.trigger.messageHint": "Измените этот триггер в Openbot Infinite на компьютере.",
   "mobile.workflow.trigger.github": "GitHub",
   "mobile.workflow.trigger.githubHint": "Запускается, когда в репозитории GitHub что-то происходит.",
   "mobile.workflow.trigger.discord": "Discord",
-  "mobile.workflow.trigger.discordHint": "Запускается, когда кто-то упоминает OpenBot на сервере Discord.",
+  "mobile.workflow.trigger.discordHint": "Запускается, когда кто-то упоминает Openbot Infinite на сервере Discord.",
   "mobile.workflow.trigger.slack": "Slack",
-  "mobile.workflow.trigger.slackHint": "Запускается, когда кто-то упоминает OpenBot в канале Slack.",
+  "mobile.workflow.trigger.slackHint": "Запускается, когда кто-то упоминает Openbot Infinite в канале Slack.",
   "mobile.workflow.trigger.email": "Новое письмо",
   "mobile.workflow.trigger.emailHint": "Запускается, когда в ящик сервера приходит новое письмо.",
   "mobile.workflow.trigger.telegram": "Telegram",
-  "mobile.workflow.trigger.telegramHint": "Запускается, когда кто-то упоминает OpenBot в связанной группе Telegram.",
+  "mobile.workflow.trigger.telegramHint":
+    "Запускается, когда кто-то упоминает Openbot Infinite в связанной группе Telegram.",
   "mobile.workflow.trigger.startsWhen": "Запуск",
   "mobile.workflow.trigger.timezone": "Часовой пояс: {zone}",
   "mobile.workflow.trigger.serverZone": "Расписание использует часовой пояс сервера.",
@@ -117,7 +120,7 @@ export const messages = {
   "mobile.workflow.webhook.secretFailed": "Не удалось создать секрет",
   "mobile.workflow.output.notify": "Уведомление",
   "mobile.workflow.output.channel": "Место в мессенджере",
-  "mobile.workflow.output.chatChannel": "Канал OpenBot",
+  "mobile.workflow.output.chatChannel": "Канал Openbot Infinite",
   "mobile.workflow.output.file": "Файл",
   "mobile.workflow.status.running": "Выполняется",
   "mobile.workflow.status.waiting": "В очереди",
@@ -140,11 +143,11 @@ export const messages = {
   "mobile.workflow.step.questionDefault": "Одобрите, чтобы продолжить.",
   "mobile.workflow.step.textEmpty": "Нет текста",
   "mobile.workflow.step.textPlaceholder": "Текст для следующего шага",
-  "mobile.workflow.step.computerOnly": "Измените этот шаг в OpenBot на компьютере.",
+  "mobile.workflow.step.computerOnly": "Измените этот шаг в Openbot Infinite на компьютере.",
   "mobile.workflow.step.imageDefault": "Опишите изображение, которое нужно создать.",
   "mobile.workflow.step.videoDefault": "Опишите видео, которое нужно создать.",
   "mobile.workflow.media.unsupported":
-    "Обновите OpenBot на этом сервере, чтобы создавать изображения и видео в рабочих процессах.",
+    "Обновите Openbot Infinite на этом сервере, чтобы создавать изображения и видео в рабочих процессах.",
   "mobile.workflow.media.settings": "Настройки",
   "mobile.workflow.media.automatic": "Автоматически",
   "mobile.workflow.media.modelUnavailable": "Модель недоступна",
@@ -186,8 +189,8 @@ export const messages = {
   "mobile.workflow.step.text": "Текст",
   "mobile.workflow.step.sendTo": "Куда отправить",
   "mobile.workflow.step.channelHint":
-    "Место в мессенджере выбирает владелец или администратор в OpenBot на компьютере.",
-  "mobile.workflow.step.chatChannelHint": "Владелец или администратор выбирает канал в OpenBot на компьютере.",
+    "Место в мессенджере выбирает владелец или администратор в Openbot Infinite на компьютере.",
+  "mobile.workflow.step.chatChannelHint": "Владелец или администратор выбирает канал в Openbot Infinite на компьютере.",
   "mobile.workflow.problem.noTitle": "Введите название.",
   "mobile.workflow.problem.noAgent": "Выберите агента",
   "mobile.workflow.problem.agentGone": "Агент недоступен. Выберите агента",
@@ -220,7 +223,7 @@ export const messages = {
   "mobile.workflow.add.prompt": "Готовый текст для следующего узла.",
   "mobile.workflow.add.output": "Отправляет результат вам.",
   "mobile.workflow.add.oneCondition":
-    "На телефоне в рабочем процессе может быть одно условие. Для большего числа веток используйте OpenBot на компьютере.",
+    "На телефоне в рабочем процессе может быть одно условие. Для большего числа веток используйте Openbot Infinite на компьютере.",
   "mobile.workflow.editor.title": "Изменить процесс",
   "mobile.workflow.editor.newTitle": "Новый процесс",
   "mobile.workflow.editor.step": "Шаг",
@@ -271,9 +274,9 @@ export const messages = {
   "mobile.workflow.run.hideOutput": "Скрыть вывод",
   "mobile.workflow.run.answerYes": "Ответ: да",
   "mobile.workflow.run.answerNo": "Ответ: нет",
-  "mobile.workflow.run.startWaitRetry": "{provider} не запустился. OpenBot попробует снова в {time}.",
+  "mobile.workflow.run.startWaitRetry": "{provider} не запустился. Openbot Infinite попробует снова в {time}.",
   "mobile.workflow.run.startWaitNotReady":
-    "{provider} не готов. Этот шаг начнётся, когда {provider} будет готов. Чтобы проверить, откройте «Провайдеры» на компьютере, где работает OpenBot.",
+    "{provider} не готов. Этот шаг начнётся, когда {provider} будет готов. Чтобы проверить, откройте «Провайдеры» на компьютере, где работает Openbot Infinite.",
   "mobile.workflow.run.inputShortened": "Входные данные были слишком длинными. Этот шаг получил их не полностью.",
   "mobile.workflow.run.approve": "Одобрить",
   "mobile.workflow.run.decline": "Отклонить",
@@ -321,7 +324,7 @@ export const messages = {
     "Рабочий процесс сменится на эту версию для всех участников. Сервер сохранит текущий процесс как версию.",
   "mobile.workflow.version.restoreFailed": "Не удалось восстановить версию",
   "mobile.workflow.github.unsupported":
-    "Обновите OpenBot на этом сервере, чтобы использовать GitHub в рабочих процессах на телефоне.",
+    "Обновите Openbot Infinite на этом сервере, чтобы использовать GitHub в рабочих процессах на телефоне.",
   "mobile.workflow.github.summary": "{repository} · {event}",
   "mobile.workflow.github.adminOnly": "Шаги GitHub меняет владелец или администратор сервера.",
   "mobile.workflow.github.catalogFailed": "Не удалось загрузить репозитории GitHub сервера.",
@@ -358,11 +361,15 @@ export const messages = {
   "mobile.workflow.github.filter.firstTime": "Новый участник",
   "mobile.workflow.github.filter.title": "Заголовок содержит",
   "mobile.workflow.github.filter.branch": "Базовая ветка",
-  "mobile.workflow.github.alert.missing": "OpenBot не видит {repository} на GitHub.",
-  "mobile.workflow.github.alert.readOnly": "OpenBot не может изменять задачи и пул-реквесты в {repository}.",
+  "mobile.workflow.github.alert.missing": "Openbot Infinite не видит {repository} на GitHub.",
+  "mobile.workflow.github.alert.readOnly": "Openbot Infinite не может изменять задачи и пул-реквесты в {repository}.",
   "mobile.workflow.github.alert.eventsOff": "GitHub пока не присылает события из {repository}.",
+  "mobile.workflow.github.alert.hostRemoved":
+    "Этот Openbot Infinite удалён из вашего аккаунта, поэтому не получает события GitHub.",
+  "mobile.workflow.github.alert.reconnecting":
+    "События из {repository} сейчас не приходят. Openbot Infinite сам пытается подключиться снова.",
   "mobile.workflow.github.alert.notReceiving":
-    "OpenBot сейчас не получает события из {repository}. Новые события не запустят выполнение, пока соединение не восстановится.",
+    "Openbot Infinite сейчас не получает события из {repository}. Новые события не запустят выполнение, пока соединение не восстановится.",
   "mobile.workflow.github.alert.noEvent":
     "Триггер не является событием GitHub. Выберите репозиторий и берите номер из входа.",
   "mobile.workflow.github.alert.pullRequestOnly":
@@ -376,7 +383,7 @@ export const messages = {
   "mobile.workflow.github.history.all": "Все события",
   "mobile.workflow.github.history.none": "Событий пока нет.",
   "mobile.workflow.github.history.loadFailed": "Не удалось загрузить события GitHub.",
-  "mobile.workflow.github.history.offline": "OpenBot был офлайн",
+  "mobile.workflow.github.history.offline": "Openbot Infinite был офлайн",
   "mobile.workflow.github.history.waitingGroup": "Ожидающие",
   "mobile.workflow.github.history.startedGroup": "Запущенные",
   "mobile.workflow.github.history.skippedGroup": "Пропущенные",
@@ -419,13 +426,13 @@ export const messages = {
   "mobile.workflow.github.reason.completed": "Выполнено",
   "mobile.workflow.github.reason.notPlanned": "Не планируется",
   "mobile.workflow.discord.hostOnly":
-    "Серверы Discord есть только на компьютере, где работает OpenBot. Измените этот шаг в OpenBot на этом компьютере.",
+    "Серверы Discord есть только на компьютере, где работает Openbot Infinite. Измените этот шаг в Openbot Infinite на этом компьютере.",
   "mobile.workflow.discord.triggerComputerOnly":
-    "Измените этот триггер в OpenBot на компьютере, который его запускает.",
+    "Измените этот триггер в Openbot Infinite на компьютере, который его запускает.",
   "mobile.workflow.discord.outputSummary": "Discord · {action}",
   "mobile.workflow.discord.server": "Сервер",
   "mobile.workflow.discord.event": "Событие",
-  "mobile.workflow.discord.event.mention": "Упоминание OpenBot",
+  "mobile.workflow.discord.event.mention": "Упоминание Openbot Infinite",
   "mobile.workflow.discord.channel": "Канал",
   "mobile.workflow.discord.anyChannel": "Любой канал",
   "mobile.workflow.discord.oneChannel": "Один канал",
@@ -453,7 +460,7 @@ export const messages = {
   "mobile.workflow.slack.outputSummary": "Slack · {action}",
   "mobile.workflow.slack.action.reply": "Ответить в треде",
   "mobile.workflow.telegram.hostOnly":
-    "Чаты Telegram есть только на компьютере, где работает OpenBot. Измените этот шаг в OpenBot на этом компьютере.",
+    "Чаты Telegram есть только на компьютере, где работает Openbot Infinite. Измените этот шаг в Openbot Infinite на этом компьютере.",
   "mobile.workflow.telegram.outputSummary": "Telegram · {action}",
   "mobile.workflow.telegram.chat": "Чат",
   "mobile.workflow.telegram.anyChat": "Любой связанный чат",
@@ -461,7 +468,7 @@ export const messages = {
   "mobile.workflow.telegram.chooseChat": "Выбрать чат",
   "mobile.workflow.telegram.sameChat": "Как у триггера",
   "mobile.workflow.telegram.event": "Событие",
-  "mobile.workflow.telegram.event.mention": "Упоминание OpenBot",
+  "mobile.workflow.telegram.event.mention": "Упоминание Openbot Infinite",
   "mobile.workflow.telegram.text": "Текст содержит",
   "mobile.workflow.telegram.anyText": "Любой текст",
   "mobile.workflow.telegram.directChatText": "В личном чате с ботом сообщение с этим текстом запускает процесс.",
@@ -476,7 +483,7 @@ export const messages = {
   "mobile.workflow.chats.adminOnly": "Изменить этот шаг может только владелец или администратор.",
   "mobile.workflow.chats.loadFailed": "Не удалось загрузить чаты этого сервера. Повторите попытку позже.",
   "mobile.workflow.slack.hostOnly":
-    "Рабочие пространства Slack есть только на компьютере, где работает OpenBot. Измените этот шаг в OpenBot на этом компьютере.",
+    "Рабочие пространства Slack есть только на компьютере, где работает Openbot Infinite. Измените этот шаг в Openbot Infinite на этом компьютере.",
   "mobile.workflow.slack.workspace": "Рабочее пространство",
   "mobile.workflow.slack.chooseWorkspace": "Выберите рабочее пространство",
   "mobile.workflow.slack.oneWorkspace": "Одно рабочее пространство",
@@ -484,7 +491,7 @@ export const messages = {
   "mobile.workflow.slack.needsWorkspace": "Выберите рабочее пространство. Без него триггер не запускается.",
   "mobile.workflow.slack.needsChannel": "Выберите рабочее пространство и канал для публикации.",
   "mobile.workflow.asset.unsupported":
-    "Обновите OpenBot на этом сервере, чтобы использовать изображения в рабочих процессах на телефоне.",
+    "Обновите Openbot Infinite на этом сервере, чтобы использовать изображения в рабочих процессах на телефоне.",
   "mobile.workflow.asset.picture": "Изображение",
   "mobile.workflow.asset.hint": "Этот узел отправляет изображение следующему узлу.",
   "mobile.workflow.asset.gone": "Этого изображения больше нет в библиотеке. Выберите другое изображение.",

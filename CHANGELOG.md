@@ -2,6 +2,17 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.16] - 2027-01-02
+
+### Added
+
+- Upstream Openbot v0.97.0, v0.98.0, v0.98.1 and v0.99.0 changes, including the updated voice runtimes, remote desktop runtime, workflows and marketplace packages.
+
+### Changed
+
+- OpenCode Infinite plugin updated to v1.3.0 with rebuilt bundled plugin source and sidecar engine.
+- Fork defaults preserved: OpenCode first-agent and provider defaults, avatar frame rates, custom lore, Infinite hooks, GitHub release update feed and Openbot Infinite branding.
+
 ## [0.0.15] - 2026-12-30
 
 ### Fixed

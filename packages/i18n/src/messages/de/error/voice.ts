@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/error/voice";
 export const messages = {
   "error.voice.downloadFailed": "Das Sprachmodell konnte nicht heruntergeladen werden. Versuche es erneut.",
   "error.voice.downloadUnreachable":
-    "OpenBot konnte keine Verbindung zu huggingface.co herstellen, um das Sprachmodell herunterzuladen. Prüfe die Internetverbindung und die Proxy-Einstellungen und versuche es dann erneut.",
+    "Openbot Infinite konnte keine Verbindung zu huggingface.co herstellen, um das Sprachmodell herunterzuladen. Prüfe die Internetverbindung und die Proxy-Einstellungen und versuche es dann erneut.",
   "error.voice.downloadDiskSpace":
     "Für das Sprachmodell ist nicht genug freier Speicherplatz vorhanden. Gib Speicherplatz frei und versuche es dann erneut.",
   "error.voice.downloadDamaged": "Der Download des Sprachmodells ist beschädigt. Versuche es erneut.",
@@ -17,12 +17,12 @@ export const messages = {
   "error.voice.modelUnavailable": "Das Sprachmodell ist nicht verfügbar.",
   "error.voice.transcriptionTimedOut": "Die Zeit für die Sprachtranskription ist abgelaufen.",
   "error.voice.prepareRequired":
-    "Lokale Sprachtranskription ist nicht verfügbar. Führe `bun run voice:prepare` aus und starte OpenBot neu.",
+    "Lokale Sprachtranskription ist nicht verfügbar. Führe `bun run voice:prepare` aus und starte Openbot Infinite neu.",
   "error.voice.runtimeLoadFailed":
-    "Die lokale Sprachtranskription konnte nicht starten. Aktualisiere OpenBot oder wähle unter Einstellungen → Diktat ein Cloud-Diktiermodell oder einen Sprachserver.",
-  "error.voice.transcriptionFailed": "OpenBot konnte diese Aufnahme nicht transkribieren.",
+    "Die lokale Sprachtranskription konnte nicht starten. Aktualisiere Openbot Infinite oder wähle unter Einstellungen → Diktat ein Cloud-Diktiermodell oder einen Sprachserver.",
+  "error.voice.transcriptionFailed": "Openbot Infinite konnte diese Aufnahme nicht transkribieren.",
   "error.voice.notUnderstood":
-    "OpenBot konnte diese Aufnahme nicht verstehen. Sprich noch einmal oder prüfe unter Einstellungen → Diktat die Sprache und das Spracherkennungsmodell.",
+    "Openbot Infinite konnte diese Aufnahme nicht verstehen. Sprich noch einmal oder prüfe unter Einstellungen → Diktat die Sprache und das Spracherkennungsmodell.",
   "error.voice.videoModelMissing":
     "Unter Einstellungen → Diktat ist kein Spracherkennungsmodell für Aufnahmen eingerichtet.",
   "error.voice.videoModelMissingServer":
@@ -40,9 +40,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "Lokale Sprachausgabe ist auf dieser Plattform nicht verfügbar.",
   "error.voice.speech.modelRequired": "Lade das Sprachausgabemodell unter Einstellungen → Diktat herunter.",
   "error.voice.speech.timedOut": "Das Vorlesen der Antwort hat zu lange gedauert.",
-  "error.voice.speech.failed": "OpenBot konnte die Antwort nicht vorlesen.",
+  "error.voice.speech.failed": "Openbot Infinite konnte die Antwort nicht vorlesen.",
   "error.voice.speech.providerRefused": "{provider} hat die Audioausgabe abgelehnt: {reason}",
-  "error.voice.recordingNotKept": "OpenBot konnte die Sprachaufnahme nicht speichern.",
+  "error.voice.recordingNotKept": "Openbot Infinite konnte die Sprachaufnahme nicht speichern.",
   "error.voice.live.timedOut":
     "Codex-Live-Sprache ist nicht rechtzeitig gestartet. Prüfe die Internetverbindung und versuche es erneut, oder schalte die Live-Sprache in den Einstellungen aus, um per Sprache zu sprechen.",
   "error.voice.live.failed": "Live-Sprache wurde beendet: {reason}",
@@ -51,13 +51,15 @@ export const messages = {
     "Live-Sprache hat die Verbindung verloren. Hebe die Stummschaltung des Mikrofons auf, um sie neu zu starten.",
   "error.voice.live.startFailed":
     "Live-Sprache konnte nicht starten. Versuche es später erneut, oder schalte die Live-Sprache in den Einstellungen aus, um per Sprache zu sprechen. Grund: {reason}",
+  "error.voice.live.startFailedNoReason":
+    "Live-Sprache konnte nicht starten. Versuche es später erneut, oder schalte die Live-Sprache in den Einstellungen aus, um per Sprache zu sprechen.",
   "error.voice.live.hostFailed":
-    "Der Server konnte Live-Sprache nicht starten. Wenn er eine ältere OpenBot-Version nutzt, bitte den Eigentümer, OpenBot auf diesem Computer zu aktualisieren, und versuche es dann noch einmal. Oder schalte die Live-Sprache in den Einstellungen aus, um per Sprache zu sprechen.",
+    "Der Server konnte Live-Sprache nicht starten. Wenn er eine ältere Openbot Infinite-Version nutzt, bitte den Eigentümer, Openbot Infinite auf diesem Computer zu aktualisieren, und versuche es dann noch einmal. Oder schalte die Live-Sprache in den Einstellungen aus, um per Sprache zu sprechen.",
   "error.voice.live.signIn": "Melde dich mit deinem ChatGPT-Konto bei Codex an, um Live-Sprache zu nutzen.",
   "error.voice.live.chooseAccount":
-    "Dieses ChatGPT-Konto kann Live-Sprache nicht nutzen. Wähle in Einstellungen → Sprache ein Konto, dessen Abo Sprache enthält.",
+    "OpenAI hat dieses ChatGPT-Konto abgelehnt. Wähle ein anderes oder melde dich erneut an.",
   "error.voice.live.unavailable":
-    "OpenAI konnte die Live-Sprache nicht starten. Das Problem liegt bei OpenAI. Versuche es später erneut.",
+    "OpenAI konnte die Live-Sprache nicht starten. Die Ursache kann das ChatGPT-Konto oder ein Problem bei OpenAI sein. Versuche es später erneut, oder schalte die Live-Sprache in den Einstellungen aus, um per Sprache zu sprechen.",
   "error.voice.live.refused":
     "OpenAI hat den Start der Live-Sprache abgelehnt. Versuche es später erneut, oder schalte die Live-Sprache in den Einstellungen aus, um per Sprache zu sprechen.",
   "error.voice.live.signInRefused":
@@ -65,6 +67,9 @@ export const messages = {
   "error.voice.live.limited":
     "Die Live-Sprache hat ein Limit erreicht. Versuche es später erneut, oder schalte die Live-Sprache in den Einstellungen aus, um per Sprache zu sprechen.",
   "error.voice.live.off": "Codex-Live-Sprache ist aus. Schalte sie unter Einstellungen → Diktat ein.",
+  "error.voice.layered.off": "Schnelle Sprache ist aus. Schalte sie unter Einstellungen → Diktat ein.",
+  "error.voice.layered.noModel":
+    "Schnelle Sprache funktioniert nur mit Claude-, GPT- und Gemini-Agenten. Prüfe, ob der Anbieter dieses Agenten verbunden ist.",
   "error.voice.geminiLive.off": "Gemini-Live-Sprache ist aus. Schalte sie unter Einstellungen → Diktat ein.",
   "error.voice.geminiLive.serverKeyRequired":
     "Dieser Server hat keinen Gemini-API-Schlüssel. Der Eigentümer oder ein Admin fügt ihn unter Servereinstellungen → Standardwerte für Agenten hinzu.",
@@ -73,9 +78,15 @@ export const messages = {
   "error.voice.geminiLive.unavailable": "Dieser Gemini-API-Schlüssel kann Gemini 4 Live nicht nutzen.",
   "error.voice.geminiLive.failed": "Gemini-Live-Sprache konnte nicht starten: {reason}",
   "error.voice.geminiLive.badAnswer":
-    "Google hat eine Antwort gesendet, die OpenBot nicht lesen kann. Versuche es erneut.",
+    "Google hat eine Antwort gesendet, die Openbot Infinite nicht lesen kann. Versuche es erneut.",
   "error.voice.geminiLive.connectionLost":
     "Gemini-Live-Sprache hat die Verbindung verloren. Hebe die Stummschaltung des Mikrofons auf, um sie neu zu starten.",
+  "error.voice.server.routeOff": "Der Sprachserver ist dafür nicht eingerichtet. Prüfe ihn in den Einstellungen.",
+  "error.voice.server.keyRefused": "{host} hat den API-Schlüssel abgelehnt.",
+  "error.voice.server.invalidAnswer": "{host} hat keine mit OpenAI kompatible Antwort gesendet.",
+  "error.voice.server.invalidAudio":
+    "{host} hat Audio gesendet, das Openbot Infinite nicht abspielen kann. Verwende einen Server, der WAV sendet.",
+  "error.voice.server.tooLarge": "Die Antwort von {host} ist zu groß.",
   "error.voice.server.modelUnsupported":
     "{host} kann mit {model} nicht transkribieren. Wähle in den Einstellungen ein anderes Diktatmodell für den Sprachserver.",
   "error.voice.server.speechModelUnsupported":

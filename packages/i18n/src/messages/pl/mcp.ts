@@ -25,8 +25,10 @@ export const messages = {
   "mcp.local.docs": "Instrukcja konfiguracji",
   "mcp.signIn.description":
     "Zaloguj się do konta {name}. Openbot Infinite otrzyma narzędzia dostępne dla tego konta, ale nie hasło.",
+  "mcp.signIn.preparing": "Przygotowywanie logowania…",
   "mcp.signIn.waiting": "Oczekiwanie na przeglądarkę…",
   "mcp.signIn.continue": "Przejdź do {name}",
+  "mcp.signIn.connectAgain": "Połącz ponownie",
   "mcp.signIn.pageDescription": "Ta strona jest otwarta w przeglądarce na: {host}. Zaloguj się tutaj.",
   "mcp.signIn.copyHint": "Jeśli strona się nie wczytuje, skopiuj link i otwórz go w innej przeglądarce.",
   "mcp.signIn.copyLink": "Kopiuj link",
@@ -120,17 +122,17 @@ export const messages = {
   "mcp.panel.signInAppNeeded":
     "Serwer logowania nie może zarejestrować Openbot Infinite jako aplikacji. Aby się zalogować, dodaj aplikację logowania w sekcji Aplikacja logowania.",
   "mcp.panel.signInAppNeededTools": {
-    one: "Serwer odpowiada i ma {count} narzędzie. Jego serwer logowania nie może zarejestrować OpenBot jako aplikacji. Aby się zalogować, dodaj aplikację logowania w sekcji Aplikacja logowania.",
-    few: "Serwer odpowiada i ma {count} narzędzia. Jego serwer logowania nie może zarejestrować OpenBot jako aplikacji. Aby się zalogować, dodaj aplikację logowania w sekcji Aplikacja logowania.",
-    many: "Serwer odpowiada i ma {count} narzędzi. Jego serwer logowania nie może zarejestrować OpenBot jako aplikacji. Aby się zalogować, dodaj aplikację logowania w sekcji Aplikacja logowania.",
+    one: "Serwer odpowiada i ma {count} narzędzie. Jego serwer logowania nie może zarejestrować Openbot Infinite jako aplikacji. Aby się zalogować, dodaj aplikację logowania w sekcji Aplikacja logowania.",
+    few: "Serwer odpowiada i ma {count} narzędzia. Jego serwer logowania nie może zarejestrować Openbot Infinite jako aplikacji. Aby się zalogować, dodaj aplikację logowania w sekcji Aplikacja logowania.",
+    many: "Serwer odpowiada i ma {count} narzędzi. Jego serwer logowania nie może zarejestrować Openbot Infinite jako aplikacji. Aby się zalogować, dodaj aplikację logowania w sekcji Aplikacja logowania.",
     other:
-      "Serwer odpowiada i ma {count} narzędzia. Jego serwer logowania nie może zarejestrować OpenBot jako aplikacji. Aby się zalogować, dodaj aplikację logowania w sekcji Aplikacja logowania.",
+      "Serwer odpowiada i ma {count} narzędzia. Jego serwer logowania nie może zarejestrować Openbot Infinite jako aplikacji. Aby się zalogować, dodaj aplikację logowania w sekcji Aplikacja logowania.",
   },
   "mcp.panel.signInWaiting": {
-    one: "Dokończ logowanie w przeglądarce. OpenBot przestanie czekać po {count} minucie.",
-    few: "Dokończ logowanie w przeglądarce. OpenBot przestanie czekać po {count} minutach.",
-    many: "Dokończ logowanie w przeglądarce. OpenBot przestanie czekać po {count} minutach.",
-    other: "Dokończ logowanie w przeglądarce. OpenBot przestanie czekać po {count} minuty.",
+    one: "Dokończ logowanie w przeglądarce. Openbot Infinite przestanie czekać po {count} minucie.",
+    few: "Dokończ logowanie w przeglądarce. Openbot Infinite przestanie czekać po {count} minutach.",
+    many: "Dokończ logowanie w przeglądarce. Openbot Infinite przestanie czekać po {count} minutach.",
+    other: "Dokończ logowanie w przeglądarce. Openbot Infinite przestanie czekać po {count} minuty.",
   },
   "mcp.panel.addSignInApp": "Dodaj aplikację logowania",
   "mcp.panel.appTitle": "Aplikacja logowania",
@@ -170,6 +172,10 @@ export const messages = {
     "Jeśli przeglądarka nie wróci do Openbot Infinite, skopiuj wyświetlany adres i wklej go tutaj.",
   "mcp.signIn.relayPasteRequired":
     "Openbot Infinite nie może sam odebrać logowania z przeglądarki. Gdy skończysz, skopiuj wyświetlany adres i wklej go tutaj.",
+  "mcp.signIn.relayStepAllow": "Zaloguj się i zezwól na dostęp.",
+  "mcp.signIn.relayStepNotLoaded": "Ostatnia strona się nie wczyta. To prawidłowe.",
+  "mcp.signIn.relayStepCopy": "Kliknij pasek adresu i skopiuj cały adres.",
+  "mcp.signIn.relayStepPaste": "Wróć do Openbot Infinite i wklej adres poniżej.",
   "mcp.signIn.relayAddress": "Adres z przeglądarki",
   "mcp.signIn.relaySend": "Wyślij",
   "mcp.panel.callbackUrlRelayed":

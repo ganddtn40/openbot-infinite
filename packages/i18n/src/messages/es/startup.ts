@@ -25,6 +25,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "La última versión de Openbot Infinite no se abrió",
   "startup.newerDataLoopBody":
     "Una versión más reciente de Openbot Infinite guardó tus datos y esta versión ({version}) no puede abrirlos. Openbot Infinite {loopVersion} se detuvo antes de abrirse varias veces seguidas, así que no se vuelve a instalar.\n\nInstala una versión más reciente que {loopVersion} cuando esté disponible. Para obtener ayuda, abre la guía.\n\nTus datos locales no se restablecieron ni se sobrescribieron.",
+  "startup.missingDataTitle": "Openbot Infinite no encuentra tus agentes ni tus chats",
+  "startup.missingDataBody":
+    "Este ordenador tiene carpetas de agentes de un uso anterior de Openbot Infinite, pero falta el archivo de datos de Openbot Infinite. Si continúas, Openbot Infinite se iniciará sin agentes ni chats. Las carpetas de los agentes se conservan.\n\nSi tienes una copia de seguridad, sal de Openbot Infinite y restaura primero la carpeta de datos de Openbot Infinite.",
+  "startup.missingDataStart": "Iniciar vacío",
   "startup.newerDataReleases": "Ver versiones",
   "startup.windowBlockedTitle": "Openbot Infinite no pudo abrir su ventana",
   "startup.windowBlockedBody":
@@ -34,9 +38,9 @@ export const messages = {
   "startup.recoveryWindowTitle": "Recuperación de Openbot Infinite",
   "startup.recoveryTitle": "Openbot Infinite no se abrió",
   "startup.recoveryBody": {
-    one: "OpenBot {version} se detuvo antes de abrirse, {count} vez seguida. Tus datos locales no se restablecieron ni se sobrescribieron.",
+    one: "Openbot Infinite {version} se detuvo antes de abrirse, {count} vez seguida. Tus datos locales no se restablecieron ni se sobrescribieron.",
     other:
-      "OpenBot {version} se detuvo antes de abrirse, {count} veces seguidas. Tus datos locales no se restablecieron ni se sobrescribieron.",
+      "Openbot Infinite {version} se detuvo antes de abrirse, {count} veces seguidas. Tus datos locales no se restablecieron ni se sobrescribieron.",
   },
   "startup.recoveryHint":
     "Vuelve a intentarlo o instala la última versión que se abrió. Para obtener ayuda, exporta el diagnóstico y envía el archivo con tu informe.",
@@ -52,7 +56,10 @@ export const messages = {
   "startup.recoveryQuit": "Salir",
   "startup.recoveryDiagnosticsSaved": "El archivo de diagnóstico se guardó.",
   "startup.recoveryActionFailed": "Openbot Infinite no pudo realizar esta acción.",
-  "startup.databaseCheckTitle": "Comprobando la base de datos",
-  "startup.databaseCheckBody":
-    "Openbot Infinite comprueba tus datos antes de abrirse. Con una base de datos grande, esto puede tardar unos minutos.",
+  "startup.databaseTitle": "Preparando tus datos",
+  "startup.databaseBody": "Openbot Infinite se abrirá solo cuando termine.",
+  "startup.databaseReading": "Leyendo tus datos",
+  "startup.databaseReadAmount": "{read} de {total}",
+  "startup.databaseUpdating": "Actualizando tus datos para esta versión",
+  "startup.databaseChecking": "Comprobando si tus datos están dañados",
 } as const satisfies PartialTranslation<typeof source>;

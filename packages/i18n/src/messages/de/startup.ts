@@ -25,6 +25,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "Das neueste Openbot Infinite hat sich nicht geöffnet",
   "startup.newerDataLoopBody":
     "Eine neuere Version von Openbot Infinite hat deine Daten gespeichert, und diese Version ({version}) kann sie nicht öffnen. Openbot Infinite {loopVersion} wurde mehrmals hintereinander vor dem Öffnen beendet und wird daher nicht erneut installiert.\n\nInstalliere eine Version neuer als {loopVersion}, sobald eine verfügbar ist. Für Hilfe öffne die Anleitung.\n\nDeine lokalen Daten wurden nicht zurückgesetzt oder überschrieben.",
+  "startup.missingDataTitle": "Openbot Infinite findet deine Agenten und Chats nicht",
+  "startup.missingDataBody":
+    "Auf diesem Computer gibt es Agentenordner aus einer früheren Nutzung von Openbot Infinite, aber die Datendatei von Openbot Infinite fehlt. Wenn du fortfährst, startet Openbot Infinite ohne Agenten und ohne Chats. Die Agentenordner bleiben erhalten.\n\nWenn du ein Backup hast, beende Openbot Infinite und stelle zuerst den Datenordner von Openbot Infinite wieder her.",
+  "startup.missingDataStart": "Leer starten",
   "startup.newerDataReleases": "Versionen anzeigen",
   "startup.windowBlockedTitle": "Openbot Infinite konnte sein Fenster nicht öffnen",
   "startup.windowBlockedBody":
@@ -34,9 +38,9 @@ export const messages = {
   "startup.recoveryWindowTitle": "Openbot Infinite-Wiederherstellung",
   "startup.recoveryTitle": "Openbot Infinite wurde nicht geöffnet",
   "startup.recoveryBody": {
-    one: "OpenBot {version} wurde {count} Mal in Folge vor dem Öffnen beendet. Deine lokalen Daten wurden nicht zurückgesetzt oder überschrieben.",
+    one: "Openbot Infinite {version} wurde {count} Mal in Folge vor dem Öffnen beendet. Deine lokalen Daten wurden nicht zurückgesetzt oder überschrieben.",
     other:
-      "OpenBot {version} wurde {count} Mal in Folge vor dem Öffnen beendet. Deine lokalen Daten wurden nicht zurückgesetzt oder überschrieben.",
+      "Openbot Infinite {version} wurde {count} Mal in Folge vor dem Öffnen beendet. Deine lokalen Daten wurden nicht zurückgesetzt oder überschrieben.",
   },
   "startup.recoveryHint":
     "Versuche es erneut oder installiere die letzte Version, die sich geöffnet hat. Für Hilfe exportiere die Diagnosedaten und sende die Datei mit deinem Bericht.",
@@ -52,7 +56,10 @@ export const messages = {
   "startup.recoveryQuit": "Beenden",
   "startup.recoveryDiagnosticsSaved": "Die Diagnosedatei ist gespeichert.",
   "startup.recoveryActionFailed": "Openbot Infinite konnte diese Aktion nicht ausführen.",
-  "startup.databaseCheckTitle": "Datenbank wird geprüft",
-  "startup.databaseCheckBody":
-    "Openbot Infinite prüft deine Daten, bevor es sich öffnet. Bei einer großen Datenbank kann das einige Minuten dauern.",
+  "startup.databaseTitle": "Deine Daten werden vorbereitet",
+  "startup.databaseBody": "Openbot Infinite öffnet sich danach von selbst.",
+  "startup.databaseReading": "Daten werden gelesen",
+  "startup.databaseReadAmount": "{read} von {total}",
+  "startup.databaseUpdating": "Daten werden für diese Version aktualisiert",
+  "startup.databaseChecking": "Daten werden auf Schäden geprüft",
 } as const satisfies PartialTranslation<typeof source>;

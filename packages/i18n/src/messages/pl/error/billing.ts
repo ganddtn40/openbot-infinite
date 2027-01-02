@@ -16,15 +16,19 @@ export const messages = {
   "error.billing.planPaymentFailed":
     "Płatność za nowy plan nie powiodła się. Zaktualizuj metodę płatności i spróbuj ponownie.",
   "error.billing.planQuoteExpired": "Cena się zmieniła. Sprawdź nową cenę i spróbuj ponownie.",
-  "error.billing.licenseExists": "To konto ma już licencję. Zamiast tego zmień liczbę jej użytkowników.",
+  "error.billing.licenseExists": "To konto ma już licencję. Zamiast tego zmień liczbę licencji.",
   "error.billing.licenseCurrency": "Licencja musi używać waluty Twoich innych planów.",
   "error.billing.planCurrency": "Nowy plan musi używać waluty Twoich innych planów.",
   "error.billing.licenseUsersInUse":
-    "Licencja nie może mieć mniej użytkowników niż osób, które teraz z niej korzystają.",
+    "Nie możesz mieć mniej licencji niż osób, które mają przypisaną licencję. Najpierw usuń osobę.",
+  "error.billing.licenseSeatsFull": "Wszystkie licencje są w użyciu. Dodaj licencję lub usuń osobę.",
+  "error.billing.licenseRemovalIncomplete": "Nie udało się usunąć tej osoby ze wszystkich serwerów. Spróbuj ponownie.",
+  "error.billing.organizationManagersOnly": "Może to zrobić tylko administrator tej organizacji.",
+  "error.billing.organizationOwnerOnly": "Może to zrobić tylko właściciel tej organizacji.",
   "error.billing.licensePaymentFailed":
     "Płatność za dodanych użytkowników nie powiodła się. Zaktualizuj metodę płatności i spróbuj ponownie.",
   "error.billing.licenseUnavailable": "Licencje są teraz niedostępne.",
-  "error.billing.googleAppsHostRequired": "Tylko serwer OpenBot może kupić wywołania aplikacji Google.",
+  "error.billing.googleAppsHostRequired": "Tylko serwer Openbot Infinite może kupić wywołania aplikacji Google.",
   "error.billing.googleAppsRequestInvalid": "Żądanie wywołań aplikacji Google jest nieprawidłowe.",
   "error.billing.googleAppsMonthInvalid": "Wywołania aplikacji Google możesz kupić tylko na ten lub poprzedni miesiąc.",
   "error.billing.googleAppsBlockReleased":
@@ -32,11 +36,11 @@ export const messages = {
   "error.billing.mediaContentRefused":
     "Kontrola bezpieczeństwa modelu odrzuciła prompt lub obrazy. Często odrzuca prawdziwe osoby, znane postacie, marki, przemoc i treści dla dorosłych. Zmień je i spróbuj ponownie. Nie użyto żadnych kredytów.",
   "error.billing.mediaResultInvalid": "Model zwrócił plik, który nie jest obrazem ani filmem. Spróbuj innego modelu.",
-  "error.billing.licenseOneUser": "Ta licencja obejmuje 1 użytkownika. Zmień ją na Team, aby dodać użytkowników.",
+  "error.billing.licenseOneUser": "Masz 1 licencję. Zmień plan na Team, aby dodać licencje.",
   "error.billing.licensePlanChange": "Tej licencji nie można zmienić na ten plan. Anuluj ją i kup nowy plan.",
   "error.billing.noLicense": "To konto nie ma licencji.",
   "error.billing.countryRequired":
-    "Podaj kraj rozliczenia przed płatnością. Zaktualizuj OpenBot, aby to zrobić, i spróbuj ponownie.",
+    "Podaj kraj rozliczenia przed płatnością. Zaktualizuj Openbot Infinite, aby to zrobić, i spróbuj ponownie.",
   "error.billing.detailsInvalid": "Sprawdź kraj i numer VAT. Numer VAT musi należeć do wybranego kraju.",
   "error.billing.vatIdInvalid": "System VAT UE nie zna tego numeru VAT. Sprawdź numer lub kontynuuj bez numeru VAT.",
   "error.billing.vatUnavailable": "Płatność jest teraz niedostępna. Spróbuj później.",

@@ -21,7 +21,7 @@ import {
 
 // Installed plugin version. Mirrors plugin/package.json "version" and gui/update.js VERSION;
 // bump all three together when publishing a release.
-export const VERSION = "0.9.0"
+export const VERSION = "1.3.0"
 
 const PROJECT_ID = "88367491"
 export const MANIFEST_URL =
@@ -377,8 +377,9 @@ export function buildUpdateScript(version: string, sha256: string): string {
     "      if($cfg.PSObject.Properties.Name -contains 'plugins' -and $null -ne $cfg.plugins){",
     "        foreach($e in @($cfg.plugins)){",
     "          if($e -is [string] -and $e.Trim()){",
-    "            $p=[IO.Path]::GetFullPath(($e -replace '/','\\')).TrimEnd('\\')",
-    "            if($p.StartsWith($root.TrimEnd('\\')+'\\',[StringComparison]::OrdinalIgnoreCase)){$out+=$p}",
+    "            $p=$null",
+    "            try{$p=[IO.Path]::GetFullPath(($e -replace '/','\\')).TrimEnd('\\')}catch{}",
+    "            if($p -and $p.StartsWith($root.TrimEnd('\\')+'\\',[StringComparison]::OrdinalIgnoreCase)){$out+=$p}",
     "          }",
     "        }",
     "      }",
@@ -390,7 +391,7 @@ export function buildUpdateScript(version: string, sha256: string): string {
     "  if(-not $Path){return $false}",
     "  $norm=($Path -replace '\\\\','/').TrimEnd('/')",
     "  if($norm -imatch '/opencode-infinite-plugin/(plugin|versions/[^/]+/plugin)$'){return $true}",
-    "  $toml=Join-Path ($Path -replace '/','\\') 'gui\\plugin.toml'",
+    "  $toml=[IO.Path]::Combine($Path,'gui','plugin.toml')",
     "  if(-not (Test-Path -LiteralPath $toml -PathType Leaf)){return $false}",
     "  try{return [bool]([regex]::IsMatch([IO.File]::ReadAllText($toml),'(?m)^\\s*id\\s*=\\s*\"opencode-infinite\"\\s*$'))}catch{return $false}",
     "}",

@@ -7,22 +7,25 @@ export const messages = {
   "error.workflow.annotation": "Teks, catatan, dan bentuk tidak dapat memiliki koneksi.",
   "error.workflow.port": "Salah satu langkah tidak dapat menerima jenis masukan ini.",
   "error.workflow.unknownValue":
-    "OpenBot ini tidak mengenali salah satu pengaturan langkah. Perbarui OpenBot, lalu coba lagi.",
+    "Openbot Infinite ini tidak mengenali salah satu pengaturan langkah. Perbarui Openbot Infinite, lalu coba lagi.",
   "error.workflow.branch": "Hanya kondisi yang dapat memiliki koneksi ya dan tidak.",
   "error.workflow.conditionBranch": "Setiap koneksi dari kondisi harus berupa ya atau tidak.",
   "error.workflow.duplicateEdge": "Kedua langkah ini sudah memiliki koneksi ini.",
   "error.workflow.serverTooOld":
-    "Server ini tidak mendukung alur kerja. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak mendukung alur kerja. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "error.workflow.newerSteps":
-    "Alur kerja ini berisi langkah dari versi OpenBot yang lebih baru. Perbarui OpenBot untuk mengubahnya.",
-  "error.workflow.nodeUnsupported": "Versi OpenBot ini belum dapat menjalankan langkah gambar, file, dan pesan.",
+    "Alur kerja ini berisi langkah dari versi Openbot Infinite yang lebih baru. Perbarui Openbot Infinite untuk mengubahnya.",
+  "error.workflow.nodeUnsupported":
+    "Versi Openbot Infinite ini belum dapat menjalankan langkah gambar, file, dan pesan.",
   "error.workflow.approvalAlone":
     "Langkah persetujuan tidak dapat dijalankan sendiri. Jalankan seluruh alur kerja atau jalankan mulai dari langkah ini.",
-  "error.workflow.interrupted": "OpenBot berhenti saat langkah ini berjalan. Jalankan lagi.",
+  "error.workflow.interrupted": "Openbot Infinite berhenti saat langkah ini berjalan. Jalankan lagi.",
   "error.workflow.agentMissing": "Pilih agen untuk langkah ini.",
-  "error.workflow.handoffFailed": "OpenBot gagal mengirim langkah ini ke agennya.",
+  "error.workflow.handoffFailed": "Openbot Infinite gagal mengirim langkah ini ke agennya.",
   "error.workflow.agentStepEnded": "Pesan agen untuk langkah ini dihapus sebelum agen menjawab.",
   "error.workflow.agentStepStopped": "Agen berhenti sebelum menjawab langkah ini. Jalankan langkah ini lagi.",
+  "error.workflow.questionClosed":
+    "Pertanyaan langkah ini ditutup sebelum ada yang menjawab. Jalankan langkah ini lagi.",
   "error.workflow.conditionUnclear": "Model tidak menjawab ya atau tidak.",
   "error.workflow.answerInvalid":
     "Jawaban tidak memuat kolom yang diminta langkah ini: {fields}. Jalankan langkah ini lagi.",
@@ -52,7 +55,7 @@ export const messages = {
     "{provider} tidak dapat menjalankan langkah alur kerja. Pilih model dari penyedia lain untuk langkah ini.",
   "error.workflow.providerBusy": "Penyedia sedang sibuk. Tunggu beberapa menit, lalu jalankan langkah ini lagi.",
   "error.workflow.providerOffline":
-    "OpenBot gagal menghubungi penyedia. Periksa koneksi internet, lalu jalankan langkah ini lagi.",
+    "Openbot Infinite gagal menghubungi penyedia. Periksa koneksi internet, lalu jalankan langkah ini lagi.",
   "error.workflow.providerBilling":
     "Akun tidak memiliki kredit atau paketnya tidak mencakup model ini. Periksa paket atau pilih model lain.",
   "error.workflow.modelRefused": "Penyedia tidak mengizinkan akun ini menggunakan model tersebut. Pilih model lain.",
@@ -95,7 +98,7 @@ export const messages = {
   "error.workflow.noDecision": "Langkah ini tidak menunggu keputusan.",
   "error.workflow.outputPlaceMissing": "Pilih tujuan pesan untuk keluaran ini.",
   "error.workflow.outputChannelMissing": "Pilih saluran untuk keluaran ini.",
-  "error.workflow.outputChannelFailed": "OpenBot gagal mengirim hasil ke saluran. Jalankan langkah ini lagi.",
+  "error.workflow.outputChannelFailed": "Openbot Infinite gagal mengirim hasil ke saluran. Jalankan langkah ini lagi.",
   "error.workflow.discordNoMessage":
     "Keluaran ini menindaklanjuti pesan Discord yang memulai pelaksanaan. Mulai pelaksanaan dari sebutan di Discord atau pilih Kirim ke saluran.",
   "error.workflow.slackNoMessage":
@@ -108,16 +111,20 @@ export const messages = {
   "error.workflow.emailNoSubject": "Tambahkan subjek email.",
   "error.workflow.emailMailboxGone": "Kotak surat untuk keluaran ini telah dihapus. Pilih kotak surat lagi.",
   "error.workflow.emailOff":
-    "OpenBot belum dapat terhubung ke kotak surat. Periksa kotak surat di Email, lalu coba lagi.",
+    "Openbot Infinite belum dapat terhubung ke kotak surat. Periksa kotak surat di Email, lalu coba lagi.",
   "error.workflow.emailRefused": "Server email menolak email ini. Periksa alamat dan ukuran email.",
   "error.workflow.emailUncertain":
     "Pengiriman email terhenti. Email mungkin sudah terkirim. Periksa folder Terkirim sebelum mencoba lagi.",
+  "error.workflow.emailSecretDraft":
+    "Openbot Infinite tidak mengirim email ini karena berisi kata sandi atau kunci yang tersimpan. Email ada di Draf, dengan [redacted] di tempat itu. Periksa draf dan kirim dari sana.",
+  "error.workflow.emailSecretNoDraft":
+    "Openbot Infinite tidak mengirim email ini karena berisi kata sandi atau kunci yang tersimpan. Openbot Infinite juga tidak dapat menyimpan draf. Hapus kata sandi atau kunci dari alur kerja, lalu coba lagi.",
   "error.workflow.emailDisabled":
     "Email nonaktif di server ini. Pemilik atau admin dapat mengaktifkannya di pengaturan server.",
   "error.workflow.outputConnectionOff":
     "Koneksi perpesanan untuk keluaran ini nonaktif atau sudah dihapus. Pilih tujuan lagi.",
   "error.workflow.outputNotRunning": "Koneksi perpesanan sedang tidak berjalan. Coba lagi saat koneksi berjalan.",
-  "error.workflow.outputRefused": "Tujuan menolak pesan. Pastikan OpenBot dapat mengirim pesan ke sana.",
+  "error.workflow.outputRefused": "Tujuan menolak pesan. Pastikan Openbot Infinite dapat mengirim pesan ke sana.",
   "error.workflow.outputUncertain":
     "Pengiriman pesan terhenti. Sebagian pesan mungkin sudah sampai di tujuan. Periksa di sana sebelum mencoba lagi.",
   "error.workflow.tooLarge":
@@ -140,12 +147,12 @@ export const messages = {
   "error.workflow.githubChoseNothing": "Model tidak memilih label atau orang dari repositori ini.",
   "error.workflow.githubNotConnected": "Hubungkan GitHub di komputer yang menjalankan alur kerja ini.",
   "error.workflow.githubNoAccess":
-    "GitHub App OpenBot tidak dapat melihat repositori atau item ini. Buka GitHub dan berikan akses.",
+    "GitHub App Openbot Infinite tidak dapat melihat repositori atau item ini. Buka GitHub dan berikan akses.",
   "error.workflow.githubNoWrite":
-    "GitHub App OpenBot tidak dapat mengubah repositori ini. Buka GitHub dan berikan akses.",
+    "GitHub App Openbot Infinite tidak dapat mengubah repositori ini. Buka GitHub dan berikan akses.",
   "error.workflow.githubLocked": "Percakapan ini terkunci di GitHub.",
   "error.workflow.githubRefused": "GitHub menolak perubahan: {detail}",
-  "error.workflow.githubUnreachable": "OpenBot gagal menghubungi GitHub. Jalankan langkah ini lagi.",
+  "error.workflow.githubUnreachable": "Openbot Infinite gagal menghubungi GitHub. Jalankan langkah ini lagi.",
   "error.workflow.githubUncertain":
     "Pengiriman perubahan terhenti. Perubahan mungkin sudah ada di GitHub. Periksa di sana sebelum menjalankan langkah ini lagi.",
   "error.workflow.githubNoEvent": "Tidak ada isu atau pull request di GitHub yang dapat mengaktifkan pemicu ini.",
@@ -158,7 +165,7 @@ export const messages = {
     "Sunra hanya dapat menggunakan gambar masukan dengan akun Personal. Pilih akun Personal di Sunra atau hapus koneksi gambar.",
   "error.workflow.sunraFailed": "Sunra gagal membuat file: {reason}",
   "error.workflow.sunraTimeout":
-    "Sunra tidak menyelesaikan file tepat waktu. Periksa proyek OpenBot di sunra.ai sebelum menjalankan langkah ini lagi.",
+    "Sunra tidak menyelesaikan file tepat waktu. Periksa proyek Openbot Infinite di sunra.ai sebelum menjalankan langkah ini lagi.",
   "error.workflow.higgsfieldSignIn": "Masuk ke Higgsfield di Aplikasi untuk menggunakan model Higgsfield.",
   "error.workflow.higgsfieldNoCredits":
     "Kredit akun Higgsfield Anda tidak cukup. Tambahkan kredit di higgsfield.ai/pricing, lalu jalankan langkah ini lagi.",

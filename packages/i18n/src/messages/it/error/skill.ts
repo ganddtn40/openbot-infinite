@@ -29,7 +29,7 @@ export const messages = {
   "error.skill.removeModified": "Questa skill contiene modifiche locali. Conferma la rimozione per cancellarle.",
   "error.skill.notFound": "Nessuna skill trovata.",
   "error.skill.folderSkillToggle":
-    "OpenBot non ha installato questa skill, quindi non può attivarla né disattivarla. Modificala o rimuovila in {location}.",
+    "Openbot Infinite non ha installato questa skill, quindi non può attivarla né disattivarla. Modificala o rimuovila in {location}.",
   "error.skill.disableModified":
     "Questa skill contiene modifiche locali. Prima di disattivarla, salva o riconcilia le due copie del provider.",
   "error.skill.disableDifferentChanges":
@@ -43,6 +43,10 @@ export const messages = {
   "error.skill.lockInvalid": "La voce della skill installata non è valida. È stata lasciata invariata.",
   "error.skill.recordDamaged": "Il record di installazione di questa skill è danneggiato. Ripara la skill o rimuovila.",
   "error.skill.installPathSymlink": "Nei percorsi di installazione delle skill non sono ammessi link simbolici.",
+  "error.skill.installPathLinked":
+    "Openbot Infinite non può modificare questa skill, perché {path} nella cartella dell’agente è un collegamento. Se il collegamento non ti serve, sostituiscilo con una copia dei file a cui punta, poi riprova.",
+  "error.skill.agentFolderLinkBroken":
+    "Openbot Infinite non può modificare questa skill, perché la cartella dell’agente è un collegamento che non apre nessuna cartella. Ripristina la cartella a cui punta, poi riprova.",
   "error.skill.duplicateSlug": "Due skill si chiamano «{slug}». Rinomina una delle due prima di pubblicare.",
   "error.skill.publishNeedsRepair": "Prima di pubblicare, {name} richiede una riparazione oppure ha modifiche locali.",
   "error.skill.publishUntracked":
@@ -52,10 +56,15 @@ export const messages = {
     "Questo agente ha già una propria skill chiamata {slug}. Chiedi all'agente di rinominare o eliminare quella skill, poi aggiungi di nuovo questa skill.",
   "error.skill.ownCopyOlder":
     "La skill {slug} di questo agente è una revisione precedente di questa skill. Sostituisci i suoi file con questa revisione, poi aggiungi di nuovo la skill.",
-  "error.skill.managedSlug": "OpenBot dà a ogni agente la propria skill {slug}. Dai un altro nome a questa skill.",
+  "error.skill.managedSlug":
+    "Openbot Infinite dà a ogni agente la propria skill {slug}. Dai un altro nome a questa skill.",
+  "error.skill.managedReadOnly":
+    "La skill integrata {slug} è di sola lettura. Per aggiungere regole personali, apri Istruzioni nelle impostazioni dell’agente.",
   "error.skill.templateMarkdownTooLarge": "{name}: SKILL.md supera 64 KB. Accorcialo prima di pubblicare.",
   "error.skill.localNoRevisions": "La skill locale non ha alcuna revisione pubblicata.",
   "error.skill.localNotFound": "Questa skill locale non esiste. Controlla il suo ID nell’elenco delle skill locali.",
+  "error.skill.localIdNear":
+    "Nessuna skill locale ha l’ID {id}. La skill {name} ha l’ID {nearId}, quasi uguale. Se intendi quella skill, riprova con il suo ID.",
   "error.skill.localRevisionNotFound":
     "Questa skill locale non ha la revisione {revision}. La sua ultima revisione è {latest}.",
   "error.skill.localRevisionDamaged":
@@ -76,12 +85,13 @@ export const messages = {
   "error.skill.pathSymlink": "Nei percorsi delle skill non sono ammessi link simbolici.",
   "error.skill.folderNotRead": "{provider} ignora {folder}. Copia questa cartella in {target}.",
   "error.skill.githubLinkInvalid": "Incolla un link a un repository o a una cartella di GitHub.",
-  "error.skill.githubNotFound": "OpenBot non può aprire {repository}. Il repository è privato o non esiste.",
+  "error.skill.githubNotFound": "Openbot Infinite non può aprire {repository}. Il repository è privato o non esiste.",
   "error.skill.githubNoSkills": "Non c'è nessun SKILL.md in {folder}.",
-  "error.skill.githubUnavailable": "OpenBot non può leggere GitHub ora. Riprova più tardi.",
+  "error.skill.githubUnavailable": "Openbot Infinite non può leggere GitHub ora. Riprova più tardi.",
   "error.skill.githubRateLimited":
-    "GitHub limita quanto spesso OpenBot può leggerlo senza un account. Riprova tra un'ora.",
-  "error.skill.githubTooLarge": "OpenBot non può leggere tutti i file di {repository}. Il repository è troppo grande.",
+    "GitHub limita quanto spesso Openbot Infinite può leggerlo senza un account. Riprova tra un'ora.",
+  "error.skill.githubTooLarge":
+    "Openbot Infinite non può leggere tutti i file di {repository}. Il repository è troppo grande.",
   "error.skill.githubHostTooOld": "Aggiorna questo server per aggiungere skill da GitHub.",
   "error.skill.publishGithub": "{name} proviene da GitHub. Puoi pubblicare solo le skill che hai creato.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/crm";
 
 export const messages = {
   "error.crm.serverTooOld":
-    "Deze server ondersteunt het CRM niet. Werk OpenBot bij op de computer waarop de server draait.",
+    "Deze server ondersteunt het CRM niet. Werk Openbot Infinite bij op de computer waarop de server draait.",
   "error.crm.tooLargeToSend": "Deze CRM-pagina is te groot om naar deze client te sturen.",
   "error.crm.customerMissing": "Deze klant bestaat niet meer.",
   "error.crm.planMissing": "Dit abonnement bestaat niet meer.",
@@ -24,7 +24,7 @@ export const messages = {
   "error.crm.badCursor": "Deze pagina is niet meer geldig. Laad de lijst opnieuw.",
   "error.crm.invalidChange": "Deze wijziging is niet geldig.",
   "error.crm.agentNotAllowed":
-    "Deze agent kan het CRM niet gebruiken. Een eigenaar of beheerder kan toegang geven: open de CRM-pagina, klik op Suggesties, klik op de knop met het aantal agents en zet deze agent aan.",
+    "Deze agent kan het CRM niet gebruiken. Een eigenaar of beheerder kan toegang geven: open de CRM-pagina, klik op Suggesties, klik op de knop met het aantal agents en kies Wijzigingen voorstellen voor deze agent.",
   "error.crm.tooManyProposals": "Er wachten te veel voorstellen op een beslissing. Wacht tot iemand erover beslist.",
   "error.crm.amountInvalid": "Schrijf het bedrag als getal, zoals 129.00.",
   "error.crm.amountDecimals": "Het bedrag heeft te veel decimalen voor {currency}.",
@@ -39,10 +39,11 @@ export const messages = {
   "error.crm.sourcePermission":
     "Deze sleutel kan geen klanten, facturen, abonnementen, gebeurtenissen en producten lezen. Geef hem leestoegang daartoe.",
   "error.crm.sourceRateLimited": "Stripe kreeg te veel verzoeken. Probeer het over een minuut opnieuw.",
-  "error.crm.sourceNetwork": "OpenBot kan geen verbinding maken met Stripe. Controleer de internetverbinding.",
-  "error.crm.sourceFailed": "Stripe stuurde een antwoord dat OpenBot niet kan lezen. Probeer het later opnieuw.",
-  "error.crm.sourceKeySaveFailed": "OpenBot kan de Stripe-sleutel niet op deze computer opslaan.",
+  "error.crm.sourceNetwork": "Openbot Infinite kan geen verbinding maken met Stripe. Controleer de internetverbinding.",
+  "error.crm.sourceFailed":
+    "Stripe stuurde een antwoord dat Openbot Infinite niet kan lezen. Probeer het later opnieuw.",
+  "error.crm.sourceKeySaveFailed": "Openbot Infinite kan de Stripe-sleutel niet op deze computer opslaan.",
   "error.crm.off":
     "Het CRM staat uit. Een eigenaar of beheerder kan het aanzetten in Serverinstellingen > Experimenteel.",
-  "error.crm.settingsSaveFailed": "OpenBot kan de CRM-instelling op deze server niet opslaan.",
+  "error.crm.settingsSaveFailed": "Openbot Infinite kan de CRM-instelling op deze server niet opslaan.",
 } as const satisfies PartialTranslation<typeof source>;

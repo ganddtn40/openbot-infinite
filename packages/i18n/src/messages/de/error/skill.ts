@@ -32,7 +32,7 @@ export const messages = {
   "error.skill.removeModified": "Diese Fähigkeit hat lokale Änderungen. Bestätige das Entfernen, um sie zu löschen.",
   "error.skill.notFound": "Fähigkeit nicht gefunden.",
   "error.skill.folderSkillToggle":
-    "OpenBot hat diese Fähigkeit nicht installiert und kann sie daher nicht ein- oder ausschalten. Bearbeite oder entferne sie in {location}.",
+    "Openbot Infinite hat diese Fähigkeit nicht installiert und kann sie daher nicht ein- oder ausschalten. Bearbeite oder entferne sie in {location}.",
   "error.skill.disableModified":
     "Diese Fähigkeit hat lokale Änderungen. Speichere beide Anbieterkopien oder gleiche sie ab, bevor du sie deaktivierst.",
   "error.skill.disableDifferentChanges":
@@ -47,6 +47,10 @@ export const messages = {
   "error.skill.recordDamaged":
     "Der Installationseintrag dieser Fähigkeit ist beschädigt. Repariere die Fähigkeit oder entferne sie.",
   "error.skill.installPathSymlink": "Installationspfade für Fähigkeiten dürfen keine symbolischen Links enthalten.",
+  "error.skill.installPathLinked":
+    "Openbot Infinite kann diese Fähigkeit nicht ändern, weil {path} im Ordner des Agenten eine Verknüpfung ist. Wenn du die Verknüpfung nicht brauchst, ersetze sie durch eine Kopie der Dateien, auf die sie zeigt, und versuche es dann erneut.",
+  "error.skill.agentFolderLinkBroken":
+    "Openbot Infinite kann diese Fähigkeit nicht ändern, weil der Ordner des Agenten eine Verknüpfung ist, die keinen Ordner öffnet. Stelle den Ordner wieder her, auf den sie zeigt, und versuche es dann erneut.",
   "error.skill.duplicateSlug": "Zwei Fähigkeiten heißen „{slug}“. Benenne eine davon vor dem Veröffentlichen um.",
   "error.skill.publishNeedsRepair": "{name} hat lokale Änderungen oder muss vor dem Veröffentlichen repariert werden.",
   "error.skill.publishUntracked":
@@ -57,12 +61,16 @@ export const messages = {
   "error.skill.ownCopyOlder":
     "Die eigene Fähigkeit {slug} dieses Agenten ist eine ältere Überarbeitung dieser Fähigkeit. Ersetze ihre Dateien durch diese Überarbeitung und füge die Fähigkeit dann erneut hinzu.",
   "error.skill.managedSlug":
-    "OpenBot gibt jedem Agenten eine eigene Fähigkeit {slug}. Gib dieser Fähigkeit einen anderen Namen.",
+    "Openbot Infinite gibt jedem Agenten eine eigene Fähigkeit {slug}. Gib dieser Fähigkeit einen anderen Namen.",
+  "error.skill.managedReadOnly":
+    "Die integrierte Fähigkeit {slug} ist schreibgeschützt. Öffne in den Agenteneinstellungen „Anweisungen“, um persönliche Regeln hinzuzufügen.",
   "error.skill.templateMarkdownTooLarge":
     "{name}: SKILL.md ist größer als 64 KB. Kürze die Datei vor dem Veröffentlichen.",
   "error.skill.localNoRevisions": "Die lokale Fähigkeit hat keine veröffentlichten Überarbeitungen.",
   "error.skill.localNotFound":
     "Diese lokale Fähigkeit gibt es nicht. Prüfe ihre ID in der Liste der lokalen Fähigkeiten.",
+  "error.skill.localIdNear":
+    "Keine lokale Fähigkeit hat die ID {id}. Die Fähigkeit {name} hat die fast gleiche ID {nearId}. Wenn du diese Fähigkeit meinst, versuche es mit ihrer ID erneut.",
   "error.skill.localRevisionNotFound":
     "Diese lokale Fähigkeit hat keine Überarbeitung {revision}. Die neueste Überarbeitung ist {latest}.",
   "error.skill.localRevisionDamaged":
@@ -85,12 +93,13 @@ export const messages = {
   "error.skill.folderNotRead": "{provider} liest {folder} nicht. Kopiere diesen Ordner nach {target}.",
   "error.skill.githubLinkInvalid": "Füge einen Link zu einem GitHub-Repository oder -Ordner ein.",
   "error.skill.githubNotFound":
-    "OpenBot kann {repository} nicht öffnen. Das Repository ist privat oder existiert nicht.",
+    "Openbot Infinite kann {repository} nicht öffnen. Das Repository ist privat oder existiert nicht.",
   "error.skill.githubNoSkills": "In {folder} gibt es keine SKILL.md.",
-  "error.skill.githubUnavailable": "OpenBot kann GitHub gerade nicht lesen. Versuche es später erneut.",
+  "error.skill.githubUnavailable": "Openbot Infinite kann GitHub gerade nicht lesen. Versuche es später erneut.",
   "error.skill.githubRateLimited":
-    "GitHub begrenzt, wie oft OpenBot es ohne Konto lesen kann. Versuche es in einer Stunde erneut.",
-  "error.skill.githubTooLarge": "OpenBot kann nicht alle Dateien von {repository} lesen. Das Repository ist zu groß.",
+    "GitHub begrenzt, wie oft Openbot Infinite es ohne Konto lesen kann. Versuche es in einer Stunde erneut.",
+  "error.skill.githubTooLarge":
+    "Openbot Infinite kann nicht alle Dateien von {repository} lesen. Das Repository ist zu groß.",
   "error.skill.githubHostTooOld": "Aktualisiere diesen Server, um Fähigkeiten von GitHub hinzuzufügen.",
   "error.skill.publishGithub":
     "{name} stammt von GitHub. Du kannst nur Fähigkeiten veröffentlichen, die du selbst erstellt hast.",

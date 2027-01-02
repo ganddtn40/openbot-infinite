@@ -29,7 +29,7 @@ export const messages = {
   "error.skill.removeModified": "Ta umiejętność ma lokalne zmiany. Potwierdź usunięcie, aby je skasować.",
   "error.skill.notFound": "Nie znaleziono umiejętności.",
   "error.skill.folderSkillToggle":
-    "OpenBot nie zainstalował tej umiejętności, więc nie może jej włączyć ani wyłączyć. Edytuj ją lub usuń w {location}.",
+    "Openbot Infinite nie zainstalował tej umiejętności, więc nie może jej włączyć ani wyłączyć. Edytuj ją lub usuń w {location}.",
   "error.skill.disableModified":
     "Ta umiejętność ma lokalne zmiany. Zapisz lub uzgodnij obie kopie dostawców, zanim ją wyłączysz.",
   "error.skill.disableDifferentChanges":
@@ -43,6 +43,10 @@ export const messages = {
   "error.skill.lockInvalid": "Wpis zainstalowanej umiejętności jest nieprawidłowy. Pozostawiono go bez zmian.",
   "error.skill.recordDamaged": "Wpis instalacji tej umiejętności jest uszkodzony. Napraw umiejętność lub ją usuń.",
   "error.skill.installPathSymlink": "Ścieżki instalacji umiejętności nie mogą zawierać dowiązań symbolicznych.",
+  "error.skill.installPathLinked":
+    "Openbot Infinite nie może zmienić tej umiejętności, bo {path} w folderze agenta to link. Jeśli nie potrzebujesz tego linku, zastąp go kopią plików, na które wskazuje, i spróbuj ponownie.",
+  "error.skill.agentFolderLinkBroken":
+    "Openbot Infinite nie może zmienić tej umiejętności, bo folder agenta to link, który nie otwiera żadnego folderu. Przywróć folder, na który wskazuje, i spróbuj ponownie.",
   "error.skill.duplicateSlug": "Dwie umiejętności mają nazwę „{slug}”. Zmień nazwę jednej z nich przed publikacją.",
   "error.skill.publishNeedsRepair": "{name} ma lokalne zmiany lub wymaga naprawy przed publikacją.",
   "error.skill.publishUntracked":
@@ -53,10 +57,14 @@ export const messages = {
   "error.skill.ownCopyOlder":
     "Własna umiejętność {slug} tego agenta to starsza wersja tej umiejętności. Zastąp jej pliki tą wersją, a potem dodaj umiejętność ponownie.",
   "error.skill.managedSlug":
-    "OpenBot daje każdemu agentowi własną umiejętność {slug}. Nadaj tej umiejętności inną nazwę.",
+    "Openbot Infinite daje każdemu agentowi własną umiejętność {slug}. Nadaj tej umiejętności inną nazwę.",
+  "error.skill.managedReadOnly":
+    "Wbudowana umiejętność {slug} jest tylko do odczytu. Aby dodać własne reguły, otwórz Instrukcje w ustawieniach agenta.",
   "error.skill.templateMarkdownTooLarge": "{name}: SKILL.md jest większy niż 64 KB. Skróć go przed publikacją.",
   "error.skill.localNoRevisions": "Lokalna umiejętność nie ma opublikowanych wersji.",
   "error.skill.localNotFound": "Ta lokalna umiejętność nie istnieje. Sprawdź jej ID na liście lokalnych umiejętności.",
+  "error.skill.localIdNear":
+    "Żadna lokalna umiejętność nie ma ID {id}. Umiejętność {name} ma prawie takie samo ID {nearId}. Jeśli chodzi o tę umiejętność, spróbuj ponownie z jej ID.",
   "error.skill.localRevisionNotFound":
     "Ta lokalna umiejętność nie ma wersji {revision}. Jej najnowsza wersja to {latest}.",
   "error.skill.localRevisionDamaged":
@@ -76,12 +84,14 @@ export const messages = {
   "error.skill.pathSymlink": "Ścieżki umiejętności nie mogą zawierać dowiązań symbolicznych.",
   "error.skill.folderNotRead": "{provider} nie czyta folderu {folder}. Skopiuj ten folder do {target}.",
   "error.skill.githubLinkInvalid": "Wklej link do repozytorium lub folderu w GitHub.",
-  "error.skill.githubNotFound": "OpenBot nie może otworzyć {repository}. Repozytorium jest prywatne albo nie istnieje.",
+  "error.skill.githubNotFound":
+    "Openbot Infinite nie może otworzyć {repository}. Repozytorium jest prywatne albo nie istnieje.",
   "error.skill.githubNoSkills": "W {folder} nie ma pliku SKILL.md.",
-  "error.skill.githubUnavailable": "OpenBot nie może teraz odczytać GitHub. Spróbuj ponownie później.",
+  "error.skill.githubUnavailable": "Openbot Infinite nie może teraz odczytać GitHub. Spróbuj ponownie później.",
   "error.skill.githubRateLimited":
-    "GitHub ogranicza, jak często OpenBot może go odczytać bez konta. Spróbuj ponownie za godzinę.",
-  "error.skill.githubTooLarge": "OpenBot nie może odczytać wszystkich plików {repository}. Repozytorium jest za duże.",
+    "GitHub ogranicza, jak często Openbot Infinite może go odczytać bez konta. Spróbuj ponownie za godzinę.",
+  "error.skill.githubTooLarge":
+    "Openbot Infinite nie może odczytać wszystkich plików {repository}. Repozytorium jest za duże.",
   "error.skill.githubHostTooOld": "Zaktualizuj ten serwer, aby dodawać umiejętności z GitHub.",
   "error.skill.publishGithub": "{name} pochodzi z GitHub. Możesz publikować tylko umiejętności, które utworzysz.",
 } as const satisfies PartialTranslation<typeof source>;

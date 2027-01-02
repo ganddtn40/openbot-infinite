@@ -29,7 +29,8 @@ export const messages = {
   "error.skill.replaceModified": "該技能有本機更改。請確認替換以繼續。",
   "error.skill.removeModified": "該技能有本機更改。請確認移除以刪除它們。",
   "error.skill.notFound": "找不到該技能。",
-  "error.skill.folderSkillToggle": "該技能不是由 OpenBot 安裝的，因此無法啟用或停用。請在 {location} 中編輯或移除。",
+  "error.skill.folderSkillToggle":
+    "該技能不是由 Openbot Infinite 安裝的，因此無法啟用或停用。請在 {location} 中編輯或移除。",
   "error.skill.disableModified": "該技能有本機更改。請先儲存或協調兩個供應商副本，再停用它。",
   "error.skill.disableDifferentChanges": "該技能有兩種不同的修改。請讓智慧體只保留一個版本，然後再次關閉該技能。",
   "error.skill.disableNeedsRepair": "該技能需要修復後才能停用。",
@@ -40,6 +41,10 @@ export const messages = {
   "error.skill.lockInvalid": "已安裝技能的記錄無效。它保持不變。",
   "error.skill.recordDamaged": "此技能的安裝記錄已損壞。請修復或移除此技能。",
   "error.skill.installPathSymlink": "技能的安裝路徑不能包含符號連結。",
+  "error.skill.installPathLinked":
+    "Openbot Infinite 無法更改此技能，因為助手資料夾中的 {path} 是一個連結。如果不需要該連結，請將其替換為它所指向檔案的副本，然後重試。",
+  "error.skill.agentFolderLinkBroken":
+    "Openbot Infinite 無法更改此技能，因為助手的資料夾是一個無法開啟任何資料夾的連結。請恢復它所指向的資料夾，然後重試。",
   "error.skill.duplicateSlug": "有兩項技能都叫「{slug}」。發布之前，請重新命名其中一項。",
   "error.skill.publishNeedsRepair": "{name} 有本機更改或需要修復，之後才能發布。",
   "error.skill.publishUntracked": "{name} 安裝時尚未跟蹤精確版本。發布之前，請先更新或修復它。",
@@ -48,10 +53,13 @@ export const messages = {
     "此智慧體已有名為 {slug} 的自有技能。請讓智慧體重新命名或刪除該技能，然後再次新增此技能。",
   "error.skill.ownCopyOlder":
     "此智慧體自有的 {slug} 技能是此技能的舊修訂版本。請用此修訂版本替換其檔案，然後再次新增此技能。",
-  "error.skill.managedSlug": "OpenBot 會為每個智慧體提供自帶的 {slug} 技能。請為此技能換一個名稱。",
+  "error.skill.managedSlug": "Openbot Infinite 會為每個智慧體提供自帶的 {slug} 技能。請為此技能換一個名稱。",
+  "error.skill.managedReadOnly": "內建技能 {slug} 為只讀。如需添加個人規則，請在智慧體設定中開啟「指令」。",
   "error.skill.templateMarkdownTooLarge": "{name}：SKILL.md 超過 64 KB。發布之前請縮短它。",
   "error.skill.localNoRevisions": "本機技能沒有已發布的修訂。",
   "error.skill.localNotFound": "此本機技能不存在。請在本機技能清單中核對其 ID。",
+  "error.skill.localIdNear":
+    "沒有 ID 為 {id} 的本機技能。技能 {name} 的 ID {nearId} 幾乎相同。如果你指的是該技能，請用它的 ID 重試。",
   "error.skill.localRevisionNotFound": "此本機技能沒有修訂版本 {revision}。最新的修訂版本是 {latest}。",
   "error.skill.localRevisionDamaged":
     "此技能的修訂版本 {revision} 已損壞。請從技能資料夾重新儲存。如果失敗，請先複製其資料夾，解除安裝該技能，然後用副本重新建立。",
@@ -70,11 +78,11 @@ export const messages = {
   "error.skill.pathSymlink": "技能路徑中不能含有符號連結。",
   "error.skill.folderNotRead": "{provider} 不會讀取 {folder}。請把此資料夾複製到 {target}。",
   "error.skill.githubLinkInvalid": "貼上 GitHub 儲存庫或資料夾的連結。",
-  "error.skill.githubNotFound": "OpenBot 無法開啟 {repository}。該儲存庫是私有的，或者不存在。",
+  "error.skill.githubNotFound": "Openbot Infinite 無法開啟 {repository}。該儲存庫是私有的，或者不存在。",
   "error.skill.githubNoSkills": "{folder} 中沒有 SKILL.md。",
-  "error.skill.githubUnavailable": "OpenBot 現在無法讀取 GitHub，請稍後再試。",
-  "error.skill.githubRateLimited": "GitHub 限制了 OpenBot 在沒有帳戶時的讀取次數，請一小時後再試。",
-  "error.skill.githubTooLarge": "OpenBot 無法讀取 {repository} 的所有檔案。儲存庫太大。",
+  "error.skill.githubUnavailable": "Openbot Infinite 現在無法讀取 GitHub，請稍後再試。",
+  "error.skill.githubRateLimited": "GitHub 限制了 Openbot Infinite 在沒有帳戶時的讀取次數，請一小時後再試。",
+  "error.skill.githubTooLarge": "Openbot Infinite 無法讀取 {repository} 的所有檔案。儲存庫太大。",
   "error.skill.githubHostTooOld": "請更新此伺服器，以便從 GitHub 新增技能。",
   "error.skill.publishGithub": "{name} 來自 GitHub。你只能發布自己建立的技能。",
 } as const satisfies PartialTranslation<typeof source>;

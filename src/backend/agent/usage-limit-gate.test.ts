@@ -20,6 +20,7 @@ function gateFor(providers: readonly ("opencode" | "codex")[]) {
       readUsage: () => Effect.succeed(null),
       held: () => Effect.void,
       waits: () => true,
+      paused: () => Effect.void,
       released: (limit) =>
         Effect.sync(() => {
           released.push(limit.provider);
@@ -27,6 +28,7 @@ function gateFor(providers: readonly ("opencode" | "codex")[]) {
       signInCoversAccount: () => false,
       readsUsage: () => false,
       offeredNoMore: () => {},
+      sharedModels: () => [],
     },
   });
   return { gate, released };

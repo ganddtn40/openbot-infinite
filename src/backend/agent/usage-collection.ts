@@ -355,8 +355,12 @@ export function sideSessionUsageObserver(
     | "routine-report-check"
     | "web-search"
     | "voice-summary"
+    | "voice-layer"
     | "thread-title"
-    | "meet-reply",
+    | "meet-reply"
+    | "screen-assistant"
+    | "channel-routing"
+    | "channel-summary",
   usage: AgentUsage,
   agentId: string,
   provider: ProviderSession["provider"],

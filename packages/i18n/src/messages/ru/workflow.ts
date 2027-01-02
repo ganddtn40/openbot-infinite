@@ -463,6 +463,10 @@ export const messages = {
   "workflow.github.alert.missing": "Openbot Infinite не видит {repository} на GitHub.",
   "workflow.github.alert.readOnly": "Openbot Infinite не может изменять задачи и пул-реквесты в {repository}.",
   "workflow.github.alert.eventsOff": "GitHub пока не присылает события из {repository}.",
+  "workflow.github.alert.hostRemoved":
+    "Этот Openbot Infinite удалён из вашего аккаунта, поэтому не получает события GitHub.",
+  "workflow.github.alert.reconnecting":
+    "События из {repository} сейчас не приходят. Openbot Infinite сам пытается подключиться снова.",
   "workflow.github.alert.notReceiving":
     "Openbot Infinite сейчас не получает события из {repository}. Новые события не запустят выполнение, пока соединение не восстановится.",
   "workflow.github.alert.noEvent": "Триггер не является событием GitHub. Выберите репозиторий и берите номер из входа.",
@@ -581,6 +585,8 @@ export const messages = {
   "workflow.canvas.label": "Холст рабочего процесса: {name}",
   "workflow.canvas.untitled": "Рабочий процесс без названия",
   "workflow.canvas.opening": "Открытие рабочего процесса…",
+  "workflow.canvas.failed.title": "Не удалось открыть этот рабочий процесс",
+  "workflow.canvas.failed.open": "Открыть {name}",
   "workflow.canvas.updating": "Обновление…",
   "workflow.canvas.copyOf": "{name} (копия)",
   "workflow.canvas.step": "Шаг",
@@ -826,11 +832,6 @@ export const messages = {
   "workflow.canvas.deleteUndo.action": "Отменить",
   "workflow.canvas.deleteConfirm.title": "Удалить {name}?",
   "workflow.canvas.deleteConfirm.body": "Рабочий процесс и его запуски будут удалены для всех участников сервера.",
-  "workflow.canvas.none.lead": "Настройте шаги один раз.",
-  "workflow.canvas.none.title": "Пусть он {run}.",
-  "workflow.canvas.none.run": "работает",
-  "workflow.canvas.none.trigger": "Триггер запускает рабочий процесс.",
-  "workflow.canvas.none.handoff": "Каждый шаг передаёт результат следующему.",
   "workflow.builder.minimize": "Свернуть чат рабочего процесса",
   "workflow.builder.expand": "Развернуть чат рабочего процесса",
   "workflow.builder.title": "Чат рабочего процесса",
@@ -852,7 +853,7 @@ export const messages = {
   "workflow.builder.change.linked": "Соединено",
   "workflow.page.failed": "Openbot Infinite не смог это сделать. Повторите попытку.",
   "workflow.page.needsNewerApp":
-    "В этом рабочем процессе есть шаги из более новой версии Openbot Infinite. Обновите Openbot Infinite, чтобы изменить его.",
+    "В этом рабочем процессе есть шаги из более новой версии Openbot Infinite. Обновите приложение Openbot Infinite на этом компьютере, чтобы изменить его.",
   "workflow.page.needsReload":
     "В этом рабочем процессе есть шаги из более новой версии Openbot Infinite. Перезагрузите эту страницу, чтобы изменить его.",
   "workflow.page.manageOnly": "Чтобы изменить этот рабочий процесс, нужен доступ на управление каждым из его агентов.",

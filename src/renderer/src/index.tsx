@@ -1,22 +1,20 @@
 import { Toaster } from "@openbot/ui";
 import { installPointerFocusGuard } from "@openbot/ui/pointer-focus";
 import { render } from "@solidjs/web";
-import { Loading } from "solid-js";
-import "katex/contrib/copy-tex";
+import { Loading, lazy } from "solid-js";
 import "./selection-copy";
 import { App } from "./App";
 import { startActionSounds } from "./action-sounds";
-import { syncAppearance } from "./appearance-choice";
+import { syncAppearance } from "./sync-appearance";
 import "./dev-worktree";
 import { createRemoteChatContent, RemoteChatContentProvider } from "./features/servers/remote-chat-content";
 import { WindowBackdropBubbles } from "./features/window/backdrop-bubbles";
 import { readAgentWindowTarget, readServerWindowTarget } from "./features/window/chat-window";
 import { I18nProvider } from "./i18n-context";
 import { syncWindowButtonsScale } from "./interface-size";
-import { GameWindow } from "./lazy-views";
 import { syncLogoColor } from "./logo-color";
 import { startRendererTiming } from "./renderer-timing";
-import "./styles.css";
+import "./styles/desktop.css";
 
 const root = document.getElementById("root");
 
@@ -36,6 +34,10 @@ syncWindowButtonsScale();
 startActionSounds();
 startRendererTiming();
 
+const GameWindow = lazy(() =>
+  import("./features/game-studio/GameWindow").then((module) => ({ default: module.GameWindow })),
+);
+
 const gameWindow = readAgentWindowTarget(window.location.search, "game");
 
 render(
@@ -43,7 +45,7 @@ render(
     <RemoteChatContentProvider value={createRemoteChatContent(window.openbot.hostAdmin)}>
       {gameWindow ? (
         <I18nProvider waitForLanguage>
-          <Loading fallback={null}>
+          <Loading>
             <GameWindow target={gameWindow} />
           </Loading>
           <Toaster />

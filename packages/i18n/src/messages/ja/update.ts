@@ -35,6 +35,12 @@ export const messages = {
   "update.scheduled.title": "{name} が Openbot Infinite のアップデートを予定しました",
   "update.scheduled.automaticTitle": "Openbot Infinite がアップデートをインストールします",
   "update.scheduled.whenIdle": "エージェントがアイドル状態になると Openbot Infinite が再起動します。",
+  "update.scheduled.whenAway": "離席中でエージェントがアイドル状態のときに Openbot Infinite が再起動します。",
+  "update.automatic.onTitle": "Openbot Infinite は離席中にアップデートをインストールするようになりました",
+  "update.automatic.onDescription":
+    "エージェントがアイドル状態になり、開いているものや未保存のものがなくなるまで待ちます。この機能はオフにできます。",
+  "update.automatic.offerTitle": "Openbot Infinite は離席中にアップデートをインストールできます",
+  "update.automatic.offerDescription": "自動アップデートをオンにすると、常に最新の修正を利用できます。",
   "update.scheduled.now": "アップデートのダウンロードが終わると Openbot Infinite が再起動します。",
   "update.scheduled.cancel": "アップデートをキャンセル",
   "update.scheduled.cancelFailed": "アップデートをキャンセルできませんでした。",

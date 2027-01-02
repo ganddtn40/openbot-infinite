@@ -3,9 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest}이(가) 올바른 JSON이 아니에요.",
-  "error.import.notAgentExport": "{manifest}은(는) OpenBot 에이전트 내보내기 파일이 아니에요.",
+  "error.import.notAgentExport": "{manifest}은(는) Openbot Infinite 에이전트 내보내기 파일이 아니에요.",
   "error.import.newerExportSkill":
-    "더 최신 내보내기 스킬로 만든 파일이에요. OpenBot을 업데이트한 후 다시 시도해 주세요.",
+    "더 최신 내보내기 스킬로 만든 파일이에요. Openbot Infinite을 업데이트한 후 다시 시도해 주세요.",
   "error.import.noAgents": "내보내기 파일에 에이전트가 없어요.",
   "error.import.tooManyAgents": "내보내기 파일에 에이전트가 {limit}개를 넘게 들어 있어요.",
   "error.import.tooManyChannels": "내보내기 파일에 채널이 {limit}개를 넘게 들어 있어요.",
@@ -20,7 +20,7 @@ export const messages = {
   },
   "error.import.memoryLimit": "{name}: 처음 {limit}개의 메모리만 가져왔어요.",
   "error.import.memoryInclusionReset":
-    "{name}: 모든 채팅에서 사용할 메모리를 복원하지 못해 OpenBot이 다시 선택했습니다.",
+    "{name}: 모든 채팅에서 사용할 메모리를 복원하지 못해 Openbot Infinite이 다시 선택했습니다.",
   "error.import.manifestMissing": "내보내기 파일에 {manifest}이(가) 있어야 해요.",
   "error.import.skillFolderMissing": "{name}: 스킬 폴더 {skill}에 SKILL.md가 없어요.",
   "error.import.avatarSkipped": "{name}: 아바타가 512 KB 이하의 PNG, JPEG 또는 WebP가 아니어서 건너뛰었어요.",
@@ -52,8 +52,16 @@ export const messages = {
   "error.import.fullPathSkillsSkipped": {
     other: "{name}: 폴더 이름이 컴퓨터의 전체 경로라서 스킬 {count}개는 제외돼요.",
   },
+  "error.import.agentsWithoutItems": {
+    other:
+      "내보내기에 스킬과 루틴이 없는 에이전트가 {count}개 있어요 ({names}). 원래 있었다면 다시 내보낸 후 그 파일을 대신 가져와 주세요. 가져올 때마다 에이전트 사본이 새로 추가돼요.",
+  },
+  "error.import.unlistedSkillsSkipped": {
+    other:
+      "내보내기 목록에 없어서 스킬 {count}개는 제외돼요 (에이전트: {names}). 추가하려면 다시 내보낸 후 그 파일을 대신 가져와 주세요.",
+  },
   "error.import.onlyFullPaths":
-    "내보내기의 모든 파일 이름이 컴퓨터의 전체 경로라서 아무것도 가져올 수 없어요. OpenBot 내보내기 에이전트로 다시 내보내 주세요.",
+    "내보내기의 모든 파일 이름이 컴퓨터의 전체 경로라서 아무것도 가져올 수 없어요. Openbot Infinite 내보내기 에이전트로 다시 내보내 주세요.",
   "error.import.transferChannelThreadsLeftOut": "{name}의 스레드는 옮기지 않아요. 메인 채팅만 옮겨요.",
   "error.import.transferFoldersLeftOut": "node_modules, .venv, .git 같은 폴더는 워크스페이스 파일에서 제외돼요.",
   "error.import.empty": "내보내기 파일이 비어 있어요.",
@@ -62,7 +70,7 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "내보낸 파일에는 서버 디스크 여유 공간이 {size}GB 필요하지만 {free}GB만 비어 있어요. 서버의 공간을 확보한 다음 내보낸 파일을 다시 선택해 주세요.",
   "error.import.remoteZipTooLargeOldHost":
-    "이 서버는 100MB까지의 내보낸 파일만 받아요. 더 큰 파일을 가져오려면 서버의 OpenBot을 업데이트해 주세요.",
+    "이 서버는 100MB까지의 내보낸 파일만 받아요. 더 큰 파일을 가져오려면 서버의 Openbot Infinite을 업데이트해 주세요.",
   "error.import.skillKept":
     '{name}: 서버에 이미 스킬 "{skill}"이(가) 있어서 에이전트가 그 스킬을 사용해요. 관리자에게 업데이트를 요청해 주세요.',
   "error.import.skillRenamed":
@@ -76,12 +84,12 @@ export const messages = {
   "error.import.hermesSkillSkipped": '{name}: 스킬 "{skill}"을(를) 건너뛰었어요. {reason}',
   "error.import.hermesSkillCodeAdded": "프로필을 읽은 후에 코드가 추가되었어요. 허용하려면 프로필을 다시 읽어 주세요.",
   "error.import.hermesLinkNotSaved":
-    "{name}: 이 프로필에서 만든 에이전트를 OpenBot이 저장하지 못해서, 다음 가져오기에서는 새 에이전트로 추가돼요.",
+    "{name}: 이 프로필에서 만든 에이전트를 Openbot Infinite이 저장하지 못해서, 다음 가져오기에서는 새 에이전트로 추가돼요.",
   "error.import.transferRemoteTooLarge":
     "참여 중인 서버용 이전 파일은 100 MB 이하여야 해요. 워크스페이스 파일을 끄거나 에이전트를 더 적게 내보내 주세요.",
-  "error.import.transferNotFile": "이 파일은 OpenBot 이전 파일이 아니에요.",
+  "error.import.transferNotFile": "이 파일은 Openbot Infinite 이전 파일이 아니에요.",
   "error.import.transferNewer":
-    "더 최신 버전의 OpenBot으로 만든 파일이에요. OpenBot을 업데이트한 후 다시 시도해 주세요.",
+    "더 최신 버전의 Openbot Infinite으로 만든 파일이에요. Openbot Infinite을 업데이트한 후 다시 시도해 주세요.",
   "error.import.transferEmpty": "파일에 에이전트도 설정도 없어요.",
   "error.import.transferTooLarge":
     "이전 파일은 2 GB 이하, 파일 50,000개 이하여야 해요. 워크스페이스 파일을 끄거나 에이전트를 더 적게 내보내 주세요.",
@@ -89,6 +97,10 @@ export const messages = {
     "이전 파일은 64 GB 이하, 파일 500,000개 이하여야 해요. 워크스페이스 파일을 끄거나 에이전트를 더 적게 내보내 주세요.",
   "error.import.transferHostUpdate":
     "이 서버는 2 GB 이하, 파일 50,000개 이하의 이전 파일만 받아요. 더 큰 파일을 보내려면 서버를 업데이트해 주세요.",
+  "error.import.transferCopyHistoryUnavailable":
+    "이 서버 중 하나는 채팅 기록을 복사할 수 없어요. 해당 서버의 Openbot Infinite을 업데이트하거나 ‘채팅 기록’을 끄세요.",
+  "error.import.transferMessagesHostUpdate":
+    "이 서버의 Openbot Infinite은 이전 버전이라 채팅과 채널 메시지를 가져올 수 없어요. 메시지를 유지하려면 이 파일을 가져오기 전에 서버를 업데이트해 주세요.",
   "error.import.transferAgentInvalid": "파일의 에이전트 {number}이(가) 올바르지 않아서 건너뛰었어요.",
   "error.import.transferSettingsInvalid": "파일의 앱 설정이 올바르지 않아서 가져오지 않았어요.",
   "error.import.transferModelMissing":
@@ -113,7 +125,8 @@ export const messages = {
   "error.import.transferRoutineFlowSkipped": "가져오기에서 루틴 플로우 하나를 제외했어요. {reason}",
   "error.import.transferCustomAgentCommand":
     '{name}: 커스텀 에이전트는 명령을 실행하므로 가져오지 않았어요. 명령 "{command}"을(를) 확인한 후 설정에서 에이전트를 다시 추가해 주세요.',
-  "error.import.transferOlderSkillLimit": "이전 버전의 OpenBot은 각 에이전트의 처음 {limit}개 스킬만 가져와요.",
+  "error.import.transferOlderSkillLimit":
+    "이전 버전의 Openbot Infinite은 각 에이전트의 처음 {limit}개 스킬만 가져와요.",
   "error.import.transferSkillLimit":
     "{name}: 에이전트는 스킬을 {limit}개까지 가질 수 있어서, 스킬 {total}개 중 처음 {limit}개만 파일에 있어요.",
   "error.import.transferFilesGone": {
@@ -122,7 +135,7 @@ export const messages = {
   "error.import.transferFileBusy":
     "다른 프로그램이 “{item}”을(를) 사용하고 있어서 내보내기에서 읽을 수 없어요. 그 프로그램을 닫은 다음 다시 시도해 주세요.",
   "error.import.transferFileNoAccess":
-    "OpenBot에 “{item}”을(를) 읽을 권한이 없어요. 권한을 변경한 다음 다시 시도해 주세요.",
+    "Openbot Infinite에 “{item}”을(를) 읽을 권한이 없어요. 권한을 변경한 다음 다시 시도해 주세요.",
   "error.import.transferFilePathLong":
     "“{item}”의 경로가 너무 길어서 내보내기에서 읽을 수 없어요. 경로가 짧아지도록 옮기거나 이름을 바꾼 다음 다시 시도해 주세요.",
   "error.import.transferFileUnreadable":
@@ -140,6 +153,9 @@ export const messages = {
   },
   "error.import.transferPartSkipped":
     "파일의 일부를 가져오지 못했어요. 나머지 부분은 이 서버에 있으니 파일을 다시 가져오지 마세요.",
+  "error.import.transferMessagesMissing":
+    "{name}: 일부 메시지가 파일에 없거나 읽을 수 없어요. 나머지 메시지는 가져와요. 원본을 아직 삭제하지 마세요.",
+  "error.import.transferMessagesTooLarge": "{name}: 일부 메시지는 너무 커서 옮길 수 없으므로 파일에 없어요.",
   "error.import.transferStalled": "서버가 응답하지 않아 업로드가 멈췄어요. 연결을 확인한 다음 다시 시도하세요.",
   "error.import.transferDiskFull":
     "서버의 디스크 여유 공간이 전송 파일을 저장하기에 부족해요. 서버의 공간을 확보한 다음 다시 시도하세요.",

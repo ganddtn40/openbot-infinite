@@ -2,15 +2,16 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/server";
 
 export const messages = {
-  "mobile.server.incomingMcp.relayHint": "Żądania i odpowiedzi przechodzą przez OpenBot. OpenBot ich nie przechowuje.",
+  "mobile.server.incomingMcp.relayHint":
+    "Żądania i odpowiedzi przechodzą przez Openbot Infinite. Openbot Infinite ich nie przechowuje.",
+  "mobile.server.incomingMcp.action.apps": "Używaj połączonych aplikacji agentów",
+  "mobile.server.incomingMcp.short.apps": "Aplikacje",
   "mobile.server.drawer.local": "Lokalne",
   "mobile.server.remoteDesktop.title": "Steruj komputerem",
   "mobile.server.remoteDesktop.unlockPrompt": "Odblokuj, aby sterować komputerem",
   "mobile.server.remoteDesktop.connecting": "Łączenie z komputerem…",
   "mobile.server.remoteDesktop.unsupported":
-    "Ten serwer nie może udostępnić swojego ekranu. Zaktualizuj OpenBot na komputerze.",
-  "mobile.server.remoteDesktop.notReady":
-    "Zdalny pulpit nie jest skonfigurowany na tym komputerze. Skonfiguruj go w OpenBot na komputerze, w Ustawieniach.",
+    "Ten serwer nie może udostępnić swojego ekranu. Zaktualizuj Openbot Infinite na komputerze.",
   "mobile.server.remoteDesktop.offline": "Serwer nie jest połączony. Spróbuj ponownie, gdy będzie online.",
   "mobile.server.remoteDesktop.appUpdate": "Zaktualizuj aplikację, aby sterować komputerem.",
   "mobile.server.remoteDesktop.streamNotReady": "Komputer nie wysłał obrazu ekranu. Spróbuj ponownie.",
@@ -120,11 +121,11 @@ export const messages = {
   "mobile.server.drawer.hiddenServers": "Ukryte serwery",
   "mobile.server.drawer.hideFailed": "Nie udało się ukryć {name}",
   "mobile.server.drawer.showFailed": "Nie udało się pokazać {name}",
-  "mobile.server.drawer.actionFailed": "OpenBot nie mógł wykonać tej czynności. Spróbuj ponownie.",
+  "mobile.server.drawer.actionFailed": "Openbot Infinite nie mógł wykonać tej czynności. Spróbuj ponownie.",
   "mobile.server.drawer.moveUp": "Przenieś w górę",
   "mobile.server.drawer.moveDown": "Przenieś w dół",
   "mobile.server.drawer.orderHint":
-    "OpenBot otwiera się na pierwszym serwerze. Kolejność jest zapisana na tym urządzeniu.",
+    "Openbot Infinite otwiera się na pierwszym serwerze. Kolejność jest zapisana na tym urządzeniu.",
   "mobile.server.drawer.title": "Serwery",
   "mobile.server.drawer.serverSettings": "Ustawienia serwera",
   "mobile.server.drawer.serverListHint": "Pokazuje lub ukrywa serwery",
@@ -216,7 +217,7 @@ export const messages = {
   "mobile.server.local.optionHint": "Na komputerze, na którym działa {name}, z własnymi agentami, czatami i plikami.",
   "mobile.server.local.title": "Nowy serwer",
   "mobile.server.local.description":
-    "Serwer działa na komputerze, na którym działa {name}, z własnymi agentami, czatami i plikami. Jest dostępny, gdy OpenBot działa na tym komputerze.",
+    "Serwer działa na komputerze, na którym działa {name}, z własnymi agentami, czatami i plikami. Jest dostępny, gdy Openbot Infinite działa na tym komputerze.",
   "mobile.server.local.nameLabel": "Nazwa serwera",
   "mobile.server.local.nameTooShort": "Użyj co najmniej {limit} znaków.",
   "mobile.server.local.create": "Utwórz",
@@ -228,15 +229,15 @@ export const messages = {
   "mobile.server.local.createdOn": "{name} działa na tym samym komputerze co {computer}.",
   "mobile.server.local.waiting": "Czekanie, aż {name} będzie online…",
   "mobile.server.local.notPublished":
-    "{name} działa, ale ten telefon nie może go jeszcze otworzyć. Sprawdź, czy OpenBot na komputerze, na którym działa {computer}, jest zalogowany i online.",
+    "{name} działa, ale ten telefon nie może go jeszcze otworzyć. Sprawdź, czy Openbot Infinite na komputerze, na którym działa {computer}, jest zalogowany i online.",
   "mobile.server.local.open": "Otwórz serwer",
   "mobile.server.local.ownerOnly": "Tylko właściciel może utworzyć serwer na tym komputerze.",
-  "mobile.server.local.unsupported": "Zaktualizuj OpenBot na tym komputerze, aby utworzyć tu serwer.",
+  "mobile.server.local.unsupported": "Zaktualizuj Openbot Infinite na tym komputerze, aby utworzyć tu serwer.",
   "mobile.server.local.deleteOffline":
-    "Tylko komputer tego serwera może go usunąć. Otwórz OpenBot na tym komputerze i spróbuj ponownie.",
+    "Tylko komputer tego serwera może go usunąć. Otwórz Openbot Infinite na tym komputerze i spróbuj ponownie.",
   "mobile.server.hosted.intro.title": "Twoi agenci zawsze aktywni",
   "mobile.server.hosted.intro.description":
-    "Serwer w chmurze uruchamia agentów i rutyny, gdy komputer jest wyłączony. OpenBot go konfiguruje i utrzymuje.",
+    "Serwer w chmurze uruchamia agentów i rutyny, gdy komputer jest wyłączony. Openbot Infinite go konfiguruje i utrzymuje.",
   "mobile.server.hosted.yourServers": "Twoje serwery",
   "mobile.server.hosted.soldOut": "Wyprzedany",
   "mobile.server.hosted.serverPlan": "{plan} · {interval}",
@@ -254,7 +255,7 @@ export const messages = {
   "mobile.server.hosted.paymentTitle": "Oczekiwanie na płatność",
   "mobile.server.hosted.paymentDescription": "Konfiguracja zacznie się, gdy płatność zostanie potwierdzona.",
   "mobile.server.hosted.progressTitle": "Konfigurowanie: {name}",
-  "mobile.server.hosted.progressDescription": "OpenBot przygotowuje dla ciebie prywatną maszynę.",
+  "mobile.server.hosted.progressDescription": "Openbot Infinite przygotowuje dla ciebie prywatną maszynę.",
   "mobile.server.hosted.closeHint":
     "Możesz zamknąć ten panel. Konfiguracja trwa dalej, a serwer pojawi się na liście, gdy będzie gotowy.",
   "mobile.server.hosted.readyTitle": "Serwer {name} jest gotowy",
@@ -263,21 +264,21 @@ export const messages = {
   "mobile.server.hosted.open": "Otwórz serwer",
   "mobile.server.hosted.failedTitle": "Nie udało się uruchomić serwera",
   "mobile.server.hosted.failedDescription":
-    "Spróbuj ponownie. Jeśli znowu się nie uda, usuń serwer w Ustawieniach OpenBot na komputerze.",
+    "Spróbuj ponownie. Jeśli znowu się nie uda, usuń serwer w Ustawieniach Openbot Infinite na komputerze.",
   "mobile.server.hosted.retrying": "Uruchamianie…",
   "mobile.server.hosted.expiredTitle": "Strona płatności wygasła",
   "mobile.server.hosted.expiredDescription": "Serwer nie został opłacony, więc został usunięty.",
   "mobile.server.hosted.step.payment": "Potwierdzenie płatności",
   "mobile.server.hosted.step.create": "Tworzenie maszyny",
-  "mobile.server.hosted.step.start": "Uruchomienie OpenBot",
+  "mobile.server.hosted.step.start": "Uruchomienie Openbot Infinite",
   "mobile.server.hosted.step.connect": "Połączenie z kontem",
   "mobile.server.hosted.detail.payment": "Oczekiwanie na Stripe",
   "mobile.server.hosted.detail.reserve": "Rezerwowanie prywatnej maszyny",
-  "mobile.server.hosted.detail.copy": "Kopiowanie OpenBot na maszynę",
+  "mobile.server.hosted.detail.copy": "Kopiowanie Openbot Infinite na maszynę",
   "mobile.server.hosted.detail.key": "Dodawanie jednorazowego klucza logowania",
   "mobile.server.hosted.detail.boot": "Włączanie maszyny",
-  "mobile.server.hosted.detail.app": "Uruchamianie OpenBot",
-  "mobile.server.hosted.detail.wait": "Oczekiwanie na odpowiedź OpenBot",
+  "mobile.server.hosted.detail.app": "Uruchamianie Openbot Infinite",
+  "mobile.server.hosted.detail.wait": "Oczekiwanie na odpowiedź Openbot Infinite",
   "mobile.server.hosted.detail.signIn": "Logowanie na twoje konto",
   "mobile.server.hosted.detail.publish": "Dodawanie serwera do konta",
   "mobile.server.hosted.detail.check": "Sprawdzanie połączenia",
@@ -285,7 +286,7 @@ export const messages = {
   "mobile.server.hosted.stepActive": "w toku",
   "mobile.server.hosted.stepPending": "nierozpoczęte",
   "mobile.server.hosted.stepFailed": "niepowodzenie",
-  "mobile.server.scan.notInvitation": "Ten kod QR nie jest zaproszeniem OpenBot.",
+  "mobile.server.scan.notInvitation": "Ten kod QR nie jest zaproszeniem Openbot Infinite.",
   "mobile.server.scan.title": "Skanuj zaproszenie",
   "mobile.server.role.owner": "właściciel",
   "mobile.server.role.admin": "administrator",
@@ -295,27 +296,11 @@ export const messages = {
   "mobile.server.role.memberLabel": "Członek",
   "mobile.server.unavailable": "Ten serwer nie jest już dostępny.",
   "mobile.server.openUpdates": "Otwórz Aktualizacje",
-  "mobile.server.routines.timeZone": "Godziny w strefie {zone}",
-  "mobile.server.routines.todayTitle": "Dziś · {day}",
   "mobile.server.routines.view": "Widok",
-  "mobile.server.routines.viewDay": "Dzień",
   "mobile.server.routines.viewWeek": "Tydzień",
-  "mobile.server.routines.more": {
-    one: "Jeszcze {count}",
-    few: "Jeszcze {count}",
-    many: "Jeszcze {count}",
-    other: "Jeszcze {count}",
-  },
-  "mobile.server.routines.showAll": {
-    one: "Pokaż {count} uruchomienie: {day}",
-    few: "Pokaż wszystkie {count} uruchomienia: {day}",
-    many: "Pokaż wszystkie {count} uruchomień: {day}",
-    other: "Pokaż wszystkie {count} uruchomienia: {day}",
-  },
   "mobile.server.routines.previousWeek": "Poprzedni tydzień",
   "mobile.server.routines.nextWeek": "Następny tydzień",
   "mobile.server.routines.today": "Dziś",
-  "mobile.server.routines.range": "{start} – {end}",
   "mobile.server.routines.dayLabel": {
     one: "{day}, {count} uruchomienie",
     few: "{day}, {count} uruchomienia",
@@ -323,23 +308,96 @@ export const messages = {
     other: "{day}, {count} uruchomienia",
   },
   "mobile.server.routines.dayEmpty": "Brak uruchomień tego dnia.",
-  "mobile.server.routines.upcoming": "Nadchodzące",
-  "mobile.server.routines.upcomingEmpty": "Brak nadchodzących uruchomień.",
   "mobile.server.routines.empty": "Brak zaplanowanych rutyn.",
   "mobile.server.routines.loading": "Wczytywanie rutyn…",
   "mobile.server.routines.loadFailed": "Nie udało się wczytać rutyn.",
   "mobile.server.routines.offline": "Połącz się z tym serwerem, aby zobaczyć jego rutyny.",
+  "mobile.server.routines.entryMeta": "{when} · {owner} · {status}",
+  "mobile.server.routines.entryMetaShort": "{when} · {status}",
+  "mobile.server.routines.viewMonth": "Miesiąc",
+  "mobile.server.routines.previousMonth": "Poprzedni miesiąc",
+  "mobile.server.routines.nextMonth": "Następny miesiąc",
+  "mobile.server.routines.chooseMonth": "Wybierz miesiąc",
+  "mobile.server.routines.pickerMonth": "Miesiąc",
+  "mobile.server.routines.pickerYear": "Rok",
+  "mobile.server.routines.showMonth": "Pokaż miesiąc",
+  "mobile.server.routines.showWeek": "Pokaż tydzień",
+  "mobile.server.routines.filter": "Filtr",
+  "mobile.server.routines.filterOn": {
+    one: "Filtr, {count} aktywny",
+    few: "Filtr, {count} aktywne",
+    many: "Filtr, {count} aktywnych",
+    other: "Filtr, {count} aktywnych",
+  },
+  "mobile.server.routines.filterRemove": "Usuń filtr: {name}",
+  "mobile.server.routines.filterReset": "Resetuj",
+  "mobile.server.routines.filterResetAll": "Resetuj filtry",
+  "mobile.server.routines.agent": "Agent",
+  "mobile.server.routines.all": "Wszystkie",
+  "mobile.server.routines.agentCount": {
+    one: "{count} agent",
+    few: "{count} agenci",
+    many: "{count} agentów",
+    other: "{count} agenta",
+  },
+  "mobile.server.routines.noMatches": "Żadne uruchomienie nie pasuje do filtrów.",
+  "mobile.server.routines.frequentRoutines": "Częste rutyny",
+  "mobile.server.routines.frequentDetail": "Ponad 3 uruchomienia dziennie",
+  "mobile.server.routines.frequentHidden": "Częste ukryte",
+  "mobile.server.routines.statusTitle": "Status",
+  "mobile.server.routines.runCount": {
+    one: "{count} uruchomienie",
+    few: "{count} uruchomienia",
+    many: "{count} uruchomień",
+    other: "{count} uruchomienia",
+  },
+  "mobile.server.routines.withRoutines": "Z rutynami",
+  "mobile.server.routines.withoutRoutines": "Bez rutyn",
   "mobile.server.routines.todayAt": "Dziś o {time}",
   "mobile.server.routines.tomorrowAt": "Jutro o {time}",
   "mobile.server.routines.dayAt": "{day} o {time}",
-  "mobile.server.routines.entryMeta": "{when} · {owner} · {status}",
-  "mobile.server.routines.entryMetaShort": "{when} · {status}",
+  "mobile.server.routines.more": {
+    one: "Jeszcze {count}",
+    few: "Jeszcze {count}",
+    many: "Jeszcze {count}",
+    other: "Jeszcze {count}",
+  },
+  "mobile.server.routines.needsAttention": "Wymaga uwagi",
+  "mobile.server.routines.upNext": "Następne",
+  "mobile.server.routines.planned": "Zaplanowane",
+  "mobile.server.routines.failedAt": "Niepowodzenie o {time}",
+  "mobile.server.routines.failedOf": {
+    one: "{failed} z {count} uruchomienia nieudane",
+    few: "{failed} z {count} uruchomień nieudane",
+    many: "{failed} z {count} uruchomień nieudane",
+    other: "{failed} z {count} uruchomienia nieudane",
+  },
+  "mobile.server.routines.now": "Teraz",
+  "mobile.server.routines.inMinutes": {
+    one: "Za {count} min",
+    few: "Za {count} min",
+    many: "Za {count} min",
+    other: "Za {count} min",
+  },
+  "mobile.server.routines.inHours": {
+    one: "Za {count} godz.",
+    few: "Za {count} godz.",
+    many: "Za {count} godz.",
+    other: "Za {count} godz.",
+  },
+  "mobile.server.routines.inHoursMinutes": "Za {hours} godz. {minutes} min",
+  "mobile.server.routines.completedTitle": "Ukończone",
+  "mobile.server.routines.frequentTitle": "Częste",
+  "mobile.server.routines.filterNeedsUpdate":
+    "Ten serwer ma zbyt wiele uruchomień, aby użyć filtrów. Zaktualizuj Openbot Infinite na hoście.",
+  "mobile.server.routines.partialDay":
+    "Ten serwer ma więcej uruchomień, niż jego wersja może tu pokazać. Zaktualizuj Openbot Infinite na hoście, aby zobaczyć wszystkie.",
   "mobile.server.routines.status.active": "Aktywna",
   "mobile.server.routines.status.paused": "Wstrzymana",
   "mobile.server.routines.status.failed": "Niepowodzenie",
   "mobile.server.routines.status.completed": "Ukończona",
   "mobile.server.routines.zoneTime": "Czas: {city}",
-  "mobile.server.threads.unsupported": "Ten host nie obsługuje wątków. Zaktualizuj OpenBot na hoście.",
+  "mobile.server.threads.unsupported": "Ten host nie obsługuje wątków. Zaktualizuj Openbot Infinite na hoście.",
   "mobile.server.threads.agentLabel": "Rozpocznij wątek z {name}",
   "mobile.server.threads.section.needsYou": "Czeka na ciebie",
   "mobile.server.threads.section.closed": "Zarchiwizowane",
@@ -422,6 +480,12 @@ export const messages = {
   "mobile.server.threads.archiveFinished.undo": "Cofnij",
   "mobile.server.threads.reopen": "Przywróć",
   "mobile.server.threads.queued": "Wiadomości czekające w tym wątku",
+  "mobile.server.threads.queuedCount": {
+    one: "{count} wiadomość czeka",
+    few: "{count} wiadomości czekają",
+    many: "{count} wiadomości czeka",
+    other: "{count} wiadomości czeka",
+  },
   "mobile.server.threads.failedTitle": "Wątek nie powiódł się",
   "mobile.server.threads.failedBody": "Dostawca nie podał przyczyny. Wyślij wiadomość, aby spróbować ponownie.",
   "mobile.server.threads.messagePlaceholder": "Wiadomość do wątku",
@@ -446,19 +510,20 @@ export const messages = {
   "mobile.server.settings.restartConfirm": "Uruchom ponownie",
   "mobile.server.settings.restarted": "{name} uruchamia się ponownie",
   "mobile.server.settings.restartFailedTitle": "Nie udało się ponownie uruchomić {name}",
-  "mobile.server.settings.restartUnsupported": "Zaktualizuj OpenBot na tym serwerze, aby uruchomić go ponownie stąd.",
+  "mobile.server.settings.restartUnsupported":
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby uruchomić go ponownie stąd.",
   "mobile.server.settings.leaveTitle": "Opuścić serwer {name}?",
   "mobile.server.settings.leaveBody": "Aby dołączyć ponownie, potrzebne będzie nowe zaproszenie.",
   "mobile.server.settings.leave": "Opuść serwer",
   "mobile.server.settings.removeTitle": "Usunąć serwer {name}?",
   "mobile.server.settings.removeBody":
-    "Serwer zostanie usunięty z twojego konta na wszystkich twoich urządzeniach i dla wszystkich członków. Pliki i czaty na jego komputerze zostaną. Aby znowu go używać, włącz Opublikuj ten serwer w Ustawienia serwera > Członkowie w aplikacji OpenBot na tamtym komputerze. Jeśli tamten komputer nie ma okna OpenBot, uruchom na nim openbot mobile-connect. Pozostali członkowie potrzebują nowego zaproszenia.",
+    "Serwer zostanie usunięty z twojego konta na wszystkich twoich urządzeniach i dla wszystkich członków. Pliki i czaty na jego komputerze zostaną. Aby znowu go używać, włącz Opublikuj ten serwer w Ustawienia serwera > Członkowie w aplikacji Openbot Infinite na tamtym komputerze. Jeśli tamten komputer nie ma okna Openbot Infinite, uruchom na nim openbot mobile-connect. Pozostali członkowie potrzebują nowego zaproszenia.",
   "mobile.server.settings.remove": "Usuń serwer",
   "mobile.server.settings.hide": "Ukryj serwer",
   "mobile.server.settings.show": "Pokaż serwer",
   "mobile.server.settings.deleteTitle": "Usunąć {name}?",
   "mobile.server.settings.deleteBody":
-    "OpenBot zatrzymuje serwer na jego komputerze i przenosi jego agentów, czaty i pliki do kosza tego komputera. Serwer znika z listy serwerów na wszystkich Twoich urządzeniach.",
+    "Openbot Infinite zatrzymuje serwer na jego komputerze i przenosi jego agentów, czaty i pliki do kosza tego komputera. Serwer znika z listy serwerów na wszystkich Twoich urządzeniach.",
   "mobile.server.settings.delete": "Usuń serwer",
   "mobile.server.settings.name": "Nazwa serwera",
   "mobile.server.settings.nameLength": "Użyj od {min} do {max} znaków.",
@@ -471,7 +536,7 @@ export const messages = {
   "mobile.server.settings.logoSaveFailed": "Nie udało się zapisać logo",
   "mobile.server.settings.identityNotAllowed": "Tylko właściciel lub administrator może zmienić nazwę i logo serwera.",
   "mobile.server.settings.identityUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zmienić tutaj jego nazwę i logo.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tutaj jego nazwę i logo.",
   "mobile.server.settings.identityOffline": "Połącz się z tym serwerem, aby zmienić jego nazwę i logo.",
   "mobile.server.settings.appearance": "Kształt i kolor",
   "mobile.server.settings.appearanceShape": "Kształt",
@@ -495,11 +560,11 @@ export const messages = {
   "mobile.server.members.full":
     "Ten serwer ma maksymalną liczbę członków ({limit}). Usuń członka, aby zaprosić nową osobę.",
   "mobile.server.members.planFull": {
-    one: "Limit członków w planie tego serwera, razem z właścicielem: {count}. Aby zaprosić więcej osób, zmień plan w OpenBot na komputerze.",
-    few: "Limit członków w planie tego serwera, razem z właścicielem: {count}. Aby zaprosić więcej osób, zmień plan w OpenBot na komputerze.",
-    many: "Limit członków w planie tego serwera, razem z właścicielem: {count}. Aby zaprosić więcej osób, zmień plan w OpenBot na komputerze.",
+    one: "Limit członków w planie tego serwera, razem z właścicielem: {count}. Aby zaprosić więcej osób, zmień plan w Openbot Infinite na komputerze.",
+    few: "Limit członków w planie tego serwera, razem z właścicielem: {count}. Aby zaprosić więcej osób, zmień plan w Openbot Infinite na komputerze.",
+    many: "Limit członków w planie tego serwera, razem z właścicielem: {count}. Aby zaprosić więcej osób, zmień plan w Openbot Infinite na komputerze.",
     other:
-      "Limit członków w planie tego serwera, razem z właścicielem: {count}. Aby zaprosić więcej osób, zmień plan w OpenBot na komputerze.",
+      "Limit członków w planie tego serwera, razem z właścicielem: {count}. Aby zaprosić więcej osób, zmień plan w Openbot Infinite na komputerze.",
   },
   "mobile.server.members.planFullAskOwner": {
     one: "Limit członków w planie tego serwera, razem z właścicielem: {count}. Aby zaprosić więcej osób, poproś właściciela o zmianę planu.",
@@ -526,6 +591,20 @@ export const messages = {
     few: "{count} z {limit} członków",
     many: "{count} z {limit} członków",
     other: "{count} z {limit} członków",
+  },
+  "mobile.server.members.licensed": "Licencja Openbot Infinite",
+  "mobile.server.organization.access": "Ten serwer należy do {name}. Dołączyć mogą tylko osoby z licencją.",
+  "mobile.server.organization.emailHint":
+    "Tylko właściciel lub administrator organizacji może zaprosić osobę bez licencji. Otrzyma ona wolną licencję.",
+  "mobile.server.organization.linkHint":
+    "Przez link mogą dołączyć tylko osoby, które mają już licencję. Aby dać komuś licencję, zaproś tę osobę e-mailem.",
+  "mobile.server.organization.guest": "Gość",
+  "mobile.server.organization.noLicense": "Brak licencji",
+  "mobile.server.members.licensedCredits": {
+    one: "{amount} kredyt miesięcznie",
+    few: "{amount} kredyty miesięcznie",
+    many: "{amount} kredytów miesięcznie",
+    other: "{amount} kredytu miesięcznie",
   },
   "mobile.server.members.loadFailedTitle": "Nie udało się wczytać członków",
   "mobile.server.members.empty": "Brak członków.",
@@ -554,7 +633,7 @@ export const messages = {
   "mobile.server.storage.category.caches": "Pliki serwera w pamięci podręcznej",
   "mobile.server.storage.category.runtimes": "Środowiska dostawców",
   "mobile.server.storage.category.logs": "Logi",
-  "mobile.server.storage.total": "OpenBot na serwerze {name}",
+  "mobile.server.storage.total": "Openbot Infinite na serwerze {name}",
   "mobile.server.storage.used": "Zajęte",
   "mobile.server.storage.byType": "Miejsce według typu",
   "mobile.server.storage.free": "Wolne na tym dysku: {size}",
@@ -579,10 +658,11 @@ export const messages = {
   "mobile.server.storage.clearCategory": "Wyczyść: {category}",
   "mobile.server.storage.clearTitle.caches": "Wyczyścić pliki serwera z pamięci podręcznej?",
   "mobile.server.storage.clearTitle.logs": "Wyczyścić logi?",
-  "mobile.server.storage.clearBody.caches": "Kopie plików serwera. OpenBot pobierze je ponownie, gdy je otworzysz.",
+  "mobile.server.storage.clearBody.caches":
+    "Kopie plików serwera. Openbot Infinite pobierze je ponownie, gdy je otworzysz.",
   "mobile.server.storage.clearBody.logs": "Logi diagnostyczne. Nowe logi są tworzone od razu.",
   "mobile.server.storage.clearFailed": "Nie udało się wyczyścić danych",
-  "mobile.server.storage.clearFailedBody": "OpenBot nie mógł wyczyścić tych danych na serwerze.",
+  "mobile.server.storage.clearFailedBody": "Openbot Infinite nie mógł wyczyścić tych danych na serwerze.",
   "mobile.server.storage.noFiles": "Na tym serwerze nie ma zapisanych plików.",
   "mobile.server.library.type.all": "Wszystkie",
   "mobile.server.library.type.images": "Obrazy",
@@ -594,6 +674,7 @@ export const messages = {
   "mobile.server.library.fileType": "Typ pliku",
   "mobile.server.library.emptyTitle": "Nie ma jeszcze plików",
   "mobile.server.library.emptyBody": "Tu pojawiają się pliki, które załączasz, i pliki tworzone przez agentów.",
+  "mobile.server.library.leftOut": "Niektóre pliki nie są widoczne. Biblioteka pokazuje do {limit} plików.",
   "mobile.server.library.noMatches": "Brak pasujących plików",
   "mobile.server.library.showInChat": "Pokaż w czacie",
   "mobile.server.library.share": "Udostępnij",
@@ -672,14 +753,14 @@ export const messages = {
   "mobile.server.settings.timezoneLoadFailed": "Nie udało się wczytać strefy czasowej serwera.",
   "mobile.server.settings.timezoneSaveFailed": "Nie udało się zapisać strefy czasowej. Spróbuj ponownie.",
   "mobile.server.settings.timezoneUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zmienić tu jego strefę czasową.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tu jego strefę czasową.",
   "mobile.server.settings.signalHomeAutomatic": "Automatycznie",
   "mobile.server.settings.signalHomeNearest": "Najbliższy serwer Signal",
   "mobile.server.settings.signalHomeInUse": "W użyciu: {name}",
   "mobile.server.settings.signalHomeLoading": "Mierzenie serwerów Signal…",
   "mobile.server.settings.signalHomeSaveFailed": "Nie udało się zmienić serwera Signal. Spróbuj ponownie.",
   "mobile.server.settings.signalHomeUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zmienić tu jego serwer Signal.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tu jego serwer Signal.",
   "mobile.server.settings.signalHomeDescription":
     "Członkowie łączą się z tym serwerem przez ten serwer Signal. Serwer Signal z mniejszym opóźnieniem daje szybsze połączenia.",
   "mobile.server.settings.signalHomeFallback":
@@ -706,7 +787,7 @@ export const messages = {
   "mobile.server.settings.voiceModelLoadFailed": "Nie udało się wczytać modelu rozpoznawania mowy serwera.",
   "mobile.server.settings.voiceModelSaveFailed": "Nie udało się zmienić modelu rozpoznawania mowy. Spróbuj ponownie.",
   "mobile.server.settings.voiceModelUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zmienić tutaj jego rozpoznawanie mowy.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tutaj jego rozpoznawanie mowy.",
   "mobile.server.settings.voiceModelReady": "Gotowy",
   "mobile.server.settings.voiceModelDownloading": "Pobieranie: {percent}",
   "mobile.server.settings.voiceModelSize": "Pobieranie {size}",
@@ -727,7 +808,8 @@ export const messages = {
   "mobile.server.settings.keyChangeFailed": "Nie udało się zmienić klucza serwera. Spróbuj ponownie.",
   "mobile.server.settings.keyChangeFailedTitle": "Nie udało się zmienić klucza serwera",
   "mobile.server.settings.keyOwnerOnly": "Tylko właściciel może zmienić klucz serwera.",
-  "mobile.server.settings.keyUnsupported": "Zaktualizuj OpenBot na tym serwerze, aby zmienić tutaj jego klucz.",
+  "mobile.server.settings.keyUnsupported":
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tutaj jego klucz.",
   "mobile.server.settings.turnLimit": "Wątki jednocześnie",
   "mobile.server.settings.turnLimitDescription":
     "Ile wątków agentów może działać jednocześnie na tym serwerze. Więcej wątków zużywa więcej pamięci.",
@@ -738,10 +820,10 @@ export const messages = {
   "mobile.server.settings.turnLimitsLoadFailed": "Nie udało się wczytać limitów wątków tego serwera.",
   "mobile.server.settings.turnLimitsSaveFailed": "Nie udało się zapisać limitu wątków. Spróbuj ponownie.",
   "mobile.server.settings.turnLimitsUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zmienić tu jego limit wątków.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tu jego limit wątków.",
   "mobile.server.settings.agentTaskLimit": "Równoległe wątki na agenta",
   "mobile.server.settings.agentTaskLimitDescription":
-    "Ile wątków może jednocześnie prowadzić każdy agent, który nie ma własnego limitu.",
+    "Ile wątków może jednocześnie prowadzić każdy agent, który nie ma własnego limitu. Powyżej 8 agent może też sam rozpocząć więcej wątków.",
   "mobile.server.settings.agentTaskLimitDefault": "Domyślnie ({count})",
   "mobile.server.settings.agentLimit": "Agenci na tym serwerze",
   "mobile.server.settings.agentLimitDescription": {
@@ -752,17 +834,17 @@ export const messages = {
   },
   "mobile.server.settings.agentLimitDefault": "Domyślnie ({count})",
   "mobile.server.settings.agentLimitOldApps":
-    "Gdy ten serwer ma więcej niż {count} agentów, nieaktualne aplikacje OpenBot nie mogą się z nim połączyć, dopóki nie zostaną zaktualizowane.",
+    "Gdy ten serwer ma więcej niż {count} agentów, nieaktualne aplikacje Openbot Infinite nie mogą się z nim połączyć, dopóki nie zostaną zaktualizowane.",
   "mobile.server.settings.agentLimitLoadFailed": "Nie udało się wczytać limitu agentów tego serwera.",
   "mobile.server.settings.agentLimitSaveFailed": "Nie udało się zapisać limitu agentów. Spróbuj ponownie.",
   "mobile.server.settings.agentLimitUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zmienić tu jego limit agentów.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tu jego limit agentów.",
   "mobile.server.settings.memoryLimit": "Wspomnienia na agenta",
   "mobile.server.settings.memoryLimitDescription": "Ile wspomnień może przechowywać każdy agent na tym serwerze.",
   "mobile.server.settings.memoryLimitLoadFailed": "Nie udało się wczytać limitu wspomnień tego serwera.",
   "mobile.server.settings.memoryLimitSaveFailed": "Nie udało się zapisać limitu wspomnień. Spróbuj ponownie.",
   "mobile.server.settings.memoryLimitUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zmienić tu jego limit wspomnień.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tu jego limit wspomnień.",
   "mobile.server.settings.mediaApprovalCredits": "Pytaj przed wydaniem ponad",
   "mobile.server.settings.mediaApprovalCreditsUnit": "kredytów",
   "mobile.server.settings.mediaApprovalCreditsLoadFailed":
@@ -770,7 +852,7 @@ export const messages = {
   "mobile.server.settings.mediaApprovalCreditsSaveFailed":
     "Nie udało się zapisać progu zatwierdzania kredytów. Spróbuj ponownie.",
   "mobile.server.settings.mediaApprovalCreditsUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zmienić tutaj jego próg zatwierdzania kredytów.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tutaj jego próg zatwierdzania kredytów.",
   "mobile.server.settings.mediaApprovalAgents": "Agenci mogą używać kredytów",
   "mobile.server.settings.mediaApprovalAgentsSaveFailed":
     "Nie udało się zmienić używania kredytów przez agentów. Spróbuj ponownie.",
@@ -792,7 +874,7 @@ export const messages = {
   "mobile.server.settings.skillLimitLoadFailed": "Nie udało się wczytać limitu umiejętności tego serwera.",
   "mobile.server.settings.skillLimitSaveFailed": "Nie udało się zapisać limitu umiejętności. Spróbuj ponownie.",
   "mobile.server.settings.skillLimitUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zmienić tu jego limit umiejętności.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tu jego limit umiejętności.",
   "mobile.server.settings.skillLearning": "Uczenie się umiejętności",
   "mobile.server.settings.skillLearningDescription":
     "Czy agenci na tym serwerze zapisują to, czego się nauczą, jako umiejętności.",
@@ -809,7 +891,8 @@ export const messages = {
     "Pokazuj obrazy i ikony stron z innych witryn w czatach. Gdy to jest wyłączone, są widoczne jako linki, a diagramy i strony wczytują się dopiero po dotknięciu. Dotyczy to wszystkich na tym serwerze.",
   "mobile.server.settings.remoteChatContentLoadFailed": "Nie udało się wczytać ustawienia treści zewnętrznych.",
   "mobile.server.settings.learningSaveFailed": "Nie udało się zapisać tego ustawienia. Spróbuj ponownie.",
-  "mobile.server.settings.learningUnsupported": "Zaktualizuj OpenBot na tym serwerze, aby zmienić tu to ustawienie.",
+  "mobile.server.settings.learningUnsupported":
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tu to ustawienie.",
   "mobile.server.settings.responseStyleDescription":
     "Naturalny: agenci wysyłają krótkie aktualizacje podczas pracy, a czat je pokazuje. Klasyczny: agenci odpowiadają raz, gdy skończą.",
   "mobile.server.settings.responseStyleNatural": "Naturalny",
@@ -825,19 +908,19 @@ export const messages = {
   "mobile.server.settings.sharedInstructionsLoadFailed": "Nie udało się wczytać pola O mnie i zasad.",
   "mobile.server.settings.sharedInstructionsSaveFailed": "Nie udało się zapisać tekstu. Spróbuj ponownie.",
   "mobile.server.settings.sharedInstructionsUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zmienić tu pole O mnie i zasady.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tu pole O mnie i zasady.",
   "mobile.server.settings.personalityLoadFailed": "Nie udało się wczytać osobowości serwera.",
   "mobile.server.settings.personalitySaveFailed": "Nie udało się zapisać stylu odpowiedzi. Spróbuj ponownie.",
   "mobile.server.settings.personalityUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zmienić tu jego styl odpowiedzi.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zmienić tu jego styl odpowiedzi.",
   "mobile.server.route.browserProfiles": "Profile przeglądarki",
   "mobile.server.browserProfiles.unavailable":
     "Tylko właściciel lub administrator serwera online może zarządzać jego profilami przeglądarki.",
   "mobile.server.browserProfiles.unsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zarządzać tu jego profilami przeglądarki.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zarządzać tu jego profilami przeglądarki.",
   "mobile.server.browserProfiles.loading": "Wczytywanie profili przeglądarki…",
-  "mobile.server.browserProfiles.loadFailed": "OpenBot nie mógł wczytać profili przeglądarki.",
-  "mobile.server.browserProfiles.saveFailed": "OpenBot nie mógł zmienić profilu przeglądarki.",
+  "mobile.server.browserProfiles.loadFailed": "Openbot Infinite nie mógł wczytać profili przeglądarki.",
+  "mobile.server.browserProfiles.saveFailed": "Openbot Infinite nie mógł zmienić profilu przeglądarki.",
   "mobile.server.browserProfiles.description":
     "Każdy profil ma własne logowania, pliki cookie i dane witryn na komputerze, na którym działa serwer. Agenci z tym samym profilem dzielą jego logowania.",
   "mobile.server.browserProfiles.shared": "Wspólny",
@@ -883,13 +966,13 @@ export const messages = {
     "To usuwa logowania, pliki cookie i dane witryn profilu. Jego otwarte karty zostaną zamknięte.",
   "mobile.server.browserProfiles.deleteAgents": "Ci agenci przejdą do profilu wspólnego: {agents}.",
   "mobile.server.browserProxies.unsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby zarządzać tu jego serwerami proxy.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zarządzać tu jego serwerami proxy.",
   "mobile.server.browserProxies.loading": "Wczytywanie serwerów proxy…",
-  "mobile.server.browserProxies.loadFailed": "OpenBot nie mógł wczytać serwerów proxy.",
-  "mobile.server.browserProxies.saveFailed": "OpenBot nie mógł zmienić serwera proxy.",
+  "mobile.server.browserProxies.loadFailed": "Openbot Infinite nie mógł wczytać serwerów proxy.",
+  "mobile.server.browserProxies.saveFailed": "Openbot Infinite nie mógł zmienić serwera proxy.",
   "mobile.server.browserProxies.title": "Serwery proxy",
   "mobile.server.browserProxies.sectionHint":
-    "Profil z serwerem proxy otwiera strony przez ten serwer proxy. Członek udostępnia komputer z aplikacji OpenBot na komputer.",
+    "Profil z serwerem proxy otwiera strony przez ten serwer proxy. Członek udostępnia komputer z aplikacji Openbot Infinite na komputer.",
   "mobile.server.browserProxies.limit": "Serwer może mieć najwyżej {limit} serwerów proxy.",
   "mobile.server.browserProxies.add": "Dodaj proxy",
   "mobile.server.browserProxies.new": "Nowe proxy",
@@ -922,7 +1005,7 @@ export const messages = {
   "mobile.server.browserProxies.addressInvalid":
     "To nie jest adres serwera proxy. Użyj socks5://host:1080, http://user:password@host:3128 lub host:port:user:password.",
   "mobile.server.browserProxies.computerHint":
-    "Strony profili, które używają tego komputera, przechodzą przez jego połączenie internetowe, gdy jego członek udostępnia go w aplikacji OpenBot na komputer. Komputer otwiera tylko publiczne adresy internetowe.",
+    "Strony profili, które używają tego komputera, przechodzą przez jego połączenie internetowe, gdy jego członek udostępnia go w aplikacji Openbot Infinite na komputer. Komputer otwiera tylko publiczne adresy internetowe.",
   "mobile.server.browserProxies.profilesTitle": "Profile",
   "mobile.server.browserProxies.delete": "Usuń proxy",
   "mobile.server.browserProxies.deleteHint": "Usunięcie przełącza profile tego serwera proxy na „Automatycznie”.",
@@ -944,7 +1027,9 @@ export const messages = {
   "mobile.server.browserProxies.choiceHint":
     "„Automatycznie” używa ustawień proxy komputera, na którym działa serwer. Zmiana zamyka otwarte karty profilu.",
   "mobile.server.browserProxies.shareHint":
-    "Aby użyć swojego komputera, udostępnij go w aplikacji OpenBot na komputer.",
+    "Aby użyć swojego komputera, udostępnij go w aplikacji Openbot Infinite na komputer.",
+  "mobile.server.vault.statusUnreadable":
+    "Openbot Infinite na {host} nie może odczytać pliku Sejfu. Na {host} odblokuj systemowy pęk kluczy, a potem zakończ Openbot Infinite i otwórz go ponownie. Zresetuj tam Sejf tylko wtedy, gdy to nie pomoże.",
   "mobile.server.vault.importFailedTitle": "Nie udało się zaimportować haseł",
   "mobile.server.vault.payWithoutAsking": "Płać bez pytania",
   "mobile.server.vault.cardLimitPayment": "Limit na płatność (USD)",
@@ -957,7 +1042,8 @@ export const messages = {
   "mobile.server.route.connectors": "Konektory",
   "mobile.server.connectors.unavailable":
     "Połącz się z tym serwerem jako właściciel lub administrator, aby zarządzać jego konektorami.",
-  "mobile.server.connectors.unsupported": "Zaktualizuj OpenBot na tym serwerze, aby zarządzać tutaj jego konektorami.",
+  "mobile.server.connectors.unsupported":
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zarządzać tutaj jego konektorami.",
   "mobile.server.connectors.loading": "Wczytywanie konektorów…",
   "mobile.server.connectors.localOnly": "Tylko aplikacja na komputer",
   "mobile.server.connectors.statusConnected": "Połączono",
@@ -969,7 +1055,7 @@ export const messages = {
   "mobile.server.connectors.statusPaused": "Wstrzymana",
   "mobile.server.connectors.readFailed": "Nie udało się odczytać stanu tego połączenia.",
   "mobile.server.connectors.helpReconnecting":
-    "OpenBot sam ponownie łączy się z {app}. Do tego czasu nie odpowiada tam na wiadomości.",
+    "Openbot Infinite sam ponownie łączy się z {app}. Do tego czasu nie odpowiada tam na wiadomości.",
   "mobile.server.connectors.loadFailedTitle": "Nie udało się wczytać tego połączenia",
   "mobile.server.connectors.actionFailed": "Nie udało się zmienić połączenia z {name}. Spróbuj ponownie.",
   "mobile.server.connectors.openFailed": "Nie udało się otworzyć strony podanej przez serwer.",
@@ -984,7 +1070,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.description":
     "Wypełniaj loginy w przeglądarce na {host} z Bitwarden lub Vaultwarden.",
   "mobile.server.connectors.bitwarden.howItWorks":
-    "{host} loguje się własnym Bitwarden CLI. W sejfie utwórz folder o nazwie Shared with OpenBot i umieść w nim tylko loginy, których agenci mogą używać. W sejfie internetowym otwórz Ustawienia › Zabezpieczenia › Klucze i wyświetl klucz API.",
+    "{host} loguje się własnym Bitwarden CLI. W sejfie utwórz folder o nazwie Shared with Openbot Infinite i umieść w nim tylko loginy, których agenci mogą używać. W sejfie internetowym otwórz Ustawienia › Zabezpieczenia › Klucze i wyświetl klucz API.",
   "mobile.server.connectors.bitwarden.serverUrl": "Adres serwera",
   "mobile.server.connectors.bitwarden.serverUrlHint":
     "Bitwarden albo adres Twojego serwera Vaultwarden. {host} musi łączyć się z nim przez HTTPS.",
@@ -998,7 +1084,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.connectingBody":
     "{host} loguje się do Bitwarden. Pierwsze logowanie może potrwać kilka minut.",
   "mobile.server.connectors.bitwarden.folderTitle": "Udostępniony folder",
-  "mobile.server.connectors.bitwarden.folderName": "Shared with OpenBot",
+  "mobile.server.connectors.bitwarden.folderName": "Shared with Openbot Infinite",
   "mobile.server.connectors.bitwarden.folderKind": "Folder w Bitwarden",
   "mobile.server.connectors.bitwarden.folderFooter":
     "Przenieś login do tego folderu w Bitwarden, aby agenci mogli się nim logować. Usuń go z folderu, aby cofnąć dostęp.",
@@ -1009,7 +1095,7 @@ export const messages = {
   "mobile.server.connectors.github.title": "GitHub",
   "mobile.server.connectors.github.description":
     "Agenci na serwerze {host} mogą używać twoich repozytoriów, zgłoszeń i pull requestów z GitHub oraz gh i git.",
-  "mobile.server.connectors.github.unavailable": "OpenBot na tym serwerze nie może połączyć z GitHub.",
+  "mobile.server.connectors.github.unavailable": "Openbot Infinite na tym serwerze nie może połączyć z GitHub.",
   "mobile.server.connectors.github.connect": "Połącz GitHub",
   "mobile.server.connectors.github.codeTitle": "Wpisz ten kod w GitHub",
   "mobile.server.connectors.github.codeFooter":
@@ -1021,12 +1107,12 @@ export const messages = {
     "Dotyczy narzędzi GitHub, gh i git. Agent nadal może znaleźć dane logowania do GitHub zapisane na komputerze, na którym działa.",
   "mobile.server.connectors.github.chooseRepositories": "Wybierz repozytoria",
   "mobile.server.connectors.github.repositoriesFooter":
-    "Agenci mogą używać tylko repozytoriów, w których zainstalowano OpenBot GitHub App.",
+    "Agenci mogą używać tylko repozytoriów, w których zainstalowano Openbot Infinite GitHub App.",
   "mobile.server.connectors.github.repositoriesTitle": "Repozytoria",
   "mobile.server.connectors.github.repositoriesLoading": "Odczytywanie repozytoriów z GitHub",
-  "mobile.server.connectors.github.repositoriesFailed": "OpenBot nie mógł odczytać repozytoriów z GitHub.",
+  "mobile.server.connectors.github.repositoriesFailed": "Openbot Infinite nie mógł odczytać repozytoriów z GitHub.",
   "mobile.server.connectors.github.noRepositories":
-    "OpenBot GitHub App nie jest jeszcze zainstalowana w żadnym repozytorium.",
+    "Openbot Infinite GitHub App nie jest jeszcze zainstalowana w żadnym repozytorium.",
   "mobile.server.connectors.github.moreRepositories": {
     one: "I jeszcze {count} repozytorium",
     few: "I jeszcze {count} repozytoria",
@@ -1042,7 +1128,7 @@ export const messages = {
   "mobile.server.connectors.github.disconnect": "Odłącz GitHub",
   "mobile.server.connectors.github.disconnectTitle": "Odłączyć GitHub?",
   "mobile.server.connectors.github.disconnectBody":
-    "To usunie logowanie @{login} z serwera {host}, a każdy agent straci narzędzia GitHub, gh i git. Potem otworzy się GitHub, gdzie możesz cofnąć dostęp dla OpenBot.",
+    "To usunie logowanie @{login} z serwera {host}, a każdy agent straci narzędzia GitHub, gh i git. Potem otworzy się GitHub, gdzie możesz cofnąć dostęp dla Openbot Infinite.",
   "mobile.server.connectors.github.accountsTitle": "Konta",
   "mobile.server.connectors.github.accountsFooter":
     "Agenci używają konta, które ma dostęp do danego repozytorium. Pierwsze konto jest domyślne.",
@@ -1053,14 +1139,14 @@ export const messages = {
   "mobile.server.connectors.github.removeAccountTitle": "Usunąć @{login}?",
   "mobile.server.connectors.github.expiredAccountTitle": "Logowanie @{login} wygasło",
   "mobile.server.connectors.github.removeAccountBody":
-    "Agenci na {host} tracą repozytoria, do których dostęp ma tylko @{login}. Pozostałe konta GitHub zostają połączone. Potem otworzy się GitHub, gdzie możesz cofnąć dostęp OpenBot.",
+    "Agenci na {host} tracą repozytoria, do których dostęp ma tylko @{login}. Pozostałe konta GitHub zostają połączone. Potem otworzy się GitHub, gdzie możesz cofnąć dostęp Openbot Infinite.",
   "mobile.server.connectors.github.disconnectAllBody":
-    "To usuwa wszystkie konta GitHub z {host}, a każdy agent traci narzędzia GitHub, gh i git. Potem otworzy się GitHub, gdzie możesz cofnąć dostęp OpenBot.",
+    "To usuwa wszystkie konta GitHub z {host}, a każdy agent traci narzędzia GitHub, gh i git. Potem otworzy się GitHub, gdzie możesz cofnąć dostęp Openbot Infinite.",
   "mobile.server.connectors.onePassword.title": "1Password",
   "mobile.server.connectors.onePassword.description":
-    "Udostępnij OpenBot na serwerze {host} osobny sejf 1Password przez konto usługi, aby agenci na serwerze {host} mogli logować się na strony w jego przeglądarce.",
+    "Udostępnij Openbot Infinite na serwerze {host} osobny sejf 1Password przez konto usługi, aby agenci na serwerze {host} mogli logować się na strony w jego przeglądarce.",
   "mobile.server.connectors.onePassword.howItWorks":
-    "Na 1Password.com utwórz konto usługi, które może odczytywać tylko sejf udostępniany OpenBot, a potem wklej tutaj jego token. {host} sprawdza token i go przechowuje; ten telefon go nie przechowuje. Agenci nigdy nie widzą hasła.",
+    "Na 1Password.com utwórz konto usługi, które może odczytywać tylko sejf udostępniany Openbot Infinite, a potem wklej tutaj jego token. {host} sprawdza token i go przechowuje; ten telefon go nie przechowuje. Agenci nigdy nie widzą hasła.",
   "mobile.server.connectors.onePassword.token": "Token konta usługi",
   "mobile.server.connectors.onePassword.tokenPlaceholder": "ops_…",
   "mobile.server.connectors.onePassword.connect": "Połącz 1Password",
@@ -1082,9 +1168,9 @@ export const messages = {
     "{host} zapomina token. Sejf i konto usługi zostają w 1Password; usuń je tam, jeśli już ich nie potrzebujesz.",
   "mobile.server.connectors.protonPass.title": "Proton Pass",
   "mobile.server.connectors.protonPass.description":
-    "Udostępnij jeden sejf Proton Pass OpenBotowi na {host}, aby agenci na {host} mogli logować się do stron w jego przeglądarce.",
+    "Udostępnij jeden sejf Proton Pass Openbot Infiniteowi na {host}, aby agenci na {host} mogli logować się do stron w jego przeglądarce.",
   "mobile.server.connectors.protonPass.keyHelp":
-    "W Proton Pass utwórz klucz dostępu, który może czytać tylko sejf udostępniony OpenBotowi, i wklej go tutaj. {host} przechowuje klucz; ten telefon nie.",
+    "W Proton Pass utwórz klucz dostępu, który może czytać tylko sejf udostępniony Openbot Infiniteowi, i wklej go tutaj. {host} przechowuje klucz; ten telefon nie.",
   "mobile.server.connectors.protonPass.keyPlaceholder": "pst_…",
   "mobile.server.connectors.protonPass.plan":
     "Twój plan Proton nie obejmuje narzędzia wiersza poleceń Proton Pass. Potrzebny jest plan Proton, który obejmuje Pass Plus. Inne płatne plany, takie jak Mail Plus, go nie obejmują. Zmień plan konta, a potem połącz ponownie.",
@@ -1131,7 +1217,7 @@ export const messages = {
     "{host} usuwa swój klucz dostępu. Sejf i jego loginy zostają na Twoim koncie {name}.",
   "mobile.server.connectors.slack.title": "Slack",
   "mobile.server.connectors.slack.description":
-    "Ludzie oznaczają @OpenBot w Slacku lub wysyłają mu wiadomość prywatną. Slack Orchestrator pyta odpowiedniego agenta i odpowiada.",
+    "Ludzie oznaczają @Openbot Infinite w Slacku lub wysyłają mu wiadomość prywatną. Slack Orchestrator pyta odpowiedniego agenta i odpowiada.",
   "mobile.server.connectors.slack.attention": {
     one: "{count} obszar roboczy wymaga uwagi",
     few: "{count} obszary robocze wymagają uwagi",
@@ -1140,7 +1226,7 @@ export const messages = {
   },
   "mobile.server.connectors.slack.connect": "Połącz Slack",
   "mobile.server.connectors.slack.connectFooter":
-    "Slack otworzy się w przeglądarce. Wybierz obszar roboczy w prawym górnym rogu, a potem Allow. OpenBot instaluje jedną aplikację o nazwie OpenBot, która dołącza do każdego publicznego kanału.",
+    "Slack otworzy się w przeglądarce. Wybierz obszar roboczy w prawym górnym rogu, a potem Allow. Openbot Infinite instaluje jedną aplikację o nazwie Openbot Infinite, która dołącza do każdego publicznego kanału.",
   "mobile.server.connectors.slack.add": "Dodaj obszar roboczy",
   "mobile.server.connectors.slack.limit": {
     one: "Możesz połączyć maksymalnie {count} obszar roboczy.",
@@ -1150,16 +1236,16 @@ export const messages = {
   },
   "mobile.server.connectors.slack.workspaceTitle": "Obszar roboczy",
   "mobile.server.connectors.slack.workspaceDescription":
-    "Ludzie oznaczają @OpenBot lub wysyłają mu wiadomość prywatną.",
+    "Ludzie oznaczają @Openbot Infinite lub wysyłają mu wiadomość prywatną.",
   "mobile.server.connectors.slack.missingScopes":
-    "OpenBot nie ma tych uprawnień w Slacku: {scopes}. Odłącz obszar roboczy, a potem połącz go ponownie.",
-  "mobile.server.connectors.slack.retryAt": "Slack poprosił OpenBot o czekanie. Kolejna próba o {time}.",
+    "Openbot Infinite nie ma tych uprawnień w Slacku: {scopes}. Odłącz obszar roboczy, a potem połącz go ponownie.",
+  "mobile.server.connectors.slack.retryAt": "Slack poprosił Openbot Infinite o czekanie. Kolejna próba o {time}.",
   "mobile.server.connectors.slack.helpInvalidToken":
-    "Slack nie akceptuje już OpenBot w tym obszarze roboczym. Mógł zostać odinstalowany. Połącz obszar roboczy ponownie.",
+    "Slack nie akceptuje już Openbot Infinite w tym obszarze roboczym. Mógł zostać odinstalowany. Połącz obszar roboczy ponownie.",
   "mobile.server.connectors.slack.helpSecretStorage":
-    "OpenBot nie może odczytać zapisanych tokenów na serwerze {host}. Odłącz obszar roboczy, a potem połącz go ponownie.",
+    "Openbot Infinite nie może odczytać zapisanych tokenów na serwerze {host}. Odłącz obszar roboczy, a potem połącz go ponownie.",
   "mobile.server.connectors.slack.helpRelay":
-    "OpenBot na serwerze {host} nie może odbierać zdarzeń Slack. Na serwerze {host} zaloguj się, nadaj serwerowi nazwę w ustawieniach serwera i nie zamykaj OpenBot.",
+    "Openbot Infinite na serwerze {host} nie może odbierać zdarzeń Slack. Na serwerze {host} zaloguj się, nadaj serwerowi nazwę w ustawieniach serwera i nie zamykaj Openbot Infinite.",
   "mobile.server.connectors.slack.helpNotLinked":
     "Ten obszar roboczy nie jest połączony z {host}. Stuknij Połącz ponownie, aby go połączyć.",
   "mobile.server.connectors.slack.orchestratorTitle": "Slack Orchestrator",
@@ -1168,19 +1254,20 @@ export const messages = {
   "mobile.server.connectors.slack.orchestratorNone": "Dodaj Slack Orchestrator, inaczej Slack nie dostanie odpowiedzi.",
   "mobile.server.connectors.slack.addAgent": "Dodaj Slack Orchestrator",
   "mobile.server.connectors.slack.note":
-    "OpenBot sam dołącza do każdego publicznego kanału, także do nowych. Do kanału prywatnego zaproś go: /invite @OpenBot.",
+    "Openbot Infinite sam dołącza do każdego publicznego kanału, także do nowych. Do kanału prywatnego zaproś go: /invite @Openbot Infinite.",
   "mobile.server.connectors.slack.disconnectTitle": "Odłączyć {workspace}?",
   "mobile.server.connectors.slack.disconnectBody":
-    "OpenBot przestaje odpowiadać w obszarze roboczym {workspace} i usuwa swój token Slack z serwera {host}.",
-  "mobile.server.connectors.slack.disconnectKept": "Rozmowy i Slack Orchestrator zostają w OpenBot.",
-  "mobile.server.connectors.slack.disconnectDeleted": "Slack Orchestrator i jego rozmowy zostaną usunięte z OpenBot.",
+    "Openbot Infinite przestaje odpowiadać w obszarze roboczym {workspace} i usuwa swój token Slack z serwera {host}.",
+  "mobile.server.connectors.slack.disconnectKept": "Rozmowy i Slack Orchestrator zostają w Openbot Infinite.",
+  "mobile.server.connectors.slack.disconnectDeleted":
+    "Slack Orchestrator i jego rozmowy zostaną usunięte z Openbot Infinite.",
   "mobile.server.connectors.slack.agentPromptTitle": "Dodać Slack Orchestrator?",
   "mobile.server.connectors.slack.agentPromptBody":
-    "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @OpenBot w obszarze roboczym {workspace}.",
+    "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @Openbot Infinite w obszarze roboczym {workspace}.",
   "mobile.server.connectors.slack.installFailed": "Slack nie ukończył instalacji. Spróbuj ponownie.",
   "mobile.server.connectors.discord.title": "Discord",
   "mobile.server.connectors.discord.description":
-    "Ludzie oznaczają @OpenBot na kanale serwera Discord. Discord Orchestrator pyta odpowiedniego agenta i odpowiada.",
+    "Ludzie oznaczają @Openbot Infinite na kanale serwera Discord. Discord Orchestrator pyta odpowiedniego agenta i odpowiada.",
   "mobile.server.connectors.discord.attention": {
     one: "{count} serwer Discord wymaga uwagi",
     few: "{count} serwery Discord wymagają uwagi",
@@ -1189,7 +1276,7 @@ export const messages = {
   },
   "mobile.server.connectors.discord.connect": "Połącz Discord",
   "mobile.server.connectors.discord.connectFooter":
-    "Discord otworzy się w przeglądarce. Wybierz serwer Discord, a potem Authorize. OpenBot dodaje jednego bota o nazwie OpenBot.",
+    "Discord otworzy się w przeglądarce. Wybierz serwer Discord, a potem Authorize. Openbot Infinite dodaje jednego bota o nazwie Openbot Infinite.",
   "mobile.server.connectors.discord.add": "Dodaj serwer Discord",
   "mobile.server.connectors.discord.limit": {
     one: "Możesz połączyć maksymalnie {count} serwer Discord.",
@@ -1199,16 +1286,16 @@ export const messages = {
   },
   "mobile.server.connectors.discord.workspaceTitle": "Serwer Discord",
   "mobile.server.connectors.discord.workspaceDescription":
-    "Oznacz @OpenBot na kanale. Odpowiedz na wiadomość OpenBot, aby kontynuować.",
+    "Oznacz @Openbot Infinite na kanale. Odpowiedz na wiadomość Openbot Infinite, aby kontynuować.",
   "mobile.server.connectors.discord.missingScopes":
-    "OpenBot nie ma tych uprawnień w Discordzie: {scopes}. Odłącz serwer Discord, a potem połącz go ponownie.",
-  "mobile.server.connectors.discord.retryAt": "Discord poprosił OpenBot o czekanie. Kolejna próba o {time}.",
+    "Openbot Infinite nie ma tych uprawnień w Discordzie: {scopes}. Odłącz serwer Discord, a potem połącz go ponownie.",
+  "mobile.server.connectors.discord.retryAt": "Discord poprosił Openbot Infinite o czekanie. Kolejna próba o {time}.",
   "mobile.server.connectors.discord.helpInvalidToken":
-    "Discord nie akceptuje już OpenBot na tym serwerze Discord. Mógł zostać usunięty. Połącz serwer Discord ponownie.",
+    "Discord nie akceptuje już Openbot Infinite na tym serwerze Discord. Mógł zostać usunięty. Połącz serwer Discord ponownie.",
   "mobile.server.connectors.discord.helpSecretStorage":
-    "OpenBot nie może odczytać zapisanych tokenów na serwerze {host}. Odłącz serwer Discord, a potem połącz go ponownie.",
+    "Openbot Infinite nie może odczytać zapisanych tokenów na serwerze {host}. Odłącz serwer Discord, a potem połącz go ponownie.",
   "mobile.server.connectors.discord.helpRelay":
-    "OpenBot na serwerze {host} nie może odbierać zdarzeń Discord. Na serwerze {host} zaloguj się, nadaj serwerowi nazwę w ustawieniach serwera i nie zamykaj OpenBot.",
+    "Openbot Infinite na serwerze {host} nie może odbierać zdarzeń Discord. Na serwerze {host} zaloguj się, nadaj serwerowi nazwę w ustawieniach serwera i nie zamykaj Openbot Infinite.",
   "mobile.server.connectors.discord.helpNotLinked":
     "Ten serwer Discord nie jest połączony z {host}. Stuknij Połącz ponownie, aby go połączyć.",
   "mobile.server.connectors.discord.orchestratorTitle": "Discord Orchestrator",
@@ -1217,20 +1304,20 @@ export const messages = {
   "mobile.server.connectors.discord.orchestratorNone":
     "Dodaj Discord Orchestrator, inaczej Discord nie dostanie odpowiedzi.",
   "mobile.server.connectors.discord.addAgent": "Dodaj Discord Orchestrator",
-  "mobile.server.connectors.discord.note": "OpenBot widzi kanały, które może wyświetlać jego rola.",
+  "mobile.server.connectors.discord.note": "Openbot Infinite widzi kanały, które może wyświetlać jego rola.",
   "mobile.server.connectors.discord.disconnectTitle": "Odłączyć {workspace}?",
   "mobile.server.connectors.discord.disconnectBody":
-    "OpenBot przestaje odpowiadać na serwerze {workspace} i usuwa połączenie z Discord z serwera {host}.",
-  "mobile.server.connectors.discord.disconnectKept": "Rozmowy i Discord Orchestrator zostają w OpenBot.",
+    "Openbot Infinite przestaje odpowiadać na serwerze {workspace} i usuwa połączenie z Discord z serwera {host}.",
+  "mobile.server.connectors.discord.disconnectKept": "Rozmowy i Discord Orchestrator zostają w Openbot Infinite.",
   "mobile.server.connectors.discord.disconnectDeleted":
-    "Discord Orchestrator i jego rozmowy zostaną usunięte z OpenBot.",
+    "Discord Orchestrator i jego rozmowy zostaną usunięte z Openbot Infinite.",
   "mobile.server.connectors.discord.agentPromptTitle": "Dodać Discord Orchestrator?",
   "mobile.server.connectors.discord.agentPromptBody":
-    "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @OpenBot w obszarze roboczym {workspace}.",
+    "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @Openbot Infinite w obszarze roboczym {workspace}.",
   "mobile.server.connectors.discord.installFailed": "Discord nie ukończył autoryzacji. Spróbuj ponownie.",
   "mobile.server.connectors.telegram.title": "Telegram",
   "mobile.server.connectors.telegram.description":
-    "Dodaj bota OpenBot do grupy Telegram lub otwórz z nim czat prywatny. Telegram Orchestrator pyta odpowiedniego agenta i odpowiada.",
+    "Dodaj bota Openbot Infinite do grupy Telegram lub otwórz z nim czat prywatny. Telegram Orchestrator pyta odpowiedniego agenta i odpowiada.",
   "mobile.server.connectors.telegram.attention": {
     one: "{count} czat wymaga uwagi",
     few: "{count} czaty wymagają uwagi",
@@ -1245,12 +1332,12 @@ export const messages = {
   "mobile.server.connectors.telegram.helpRemoved":
     "Bot został usunięty albo grupa stała się supergrupą. Połącz ją ponownie przez „Połącz kolejny czat”.",
   "mobile.server.connectors.telegram.helpRelay":
-    "OpenBot na serwerze {host} nie może odbierać wiadomości z Telegram. Na serwerze {host} zaloguj się, nadaj serwerowi nazwę w ustawieniach serwera i nie zamykaj OpenBot.",
+    "Openbot Infinite na serwerze {host} nie może odbierać wiadomości z Telegram. Na serwerze {host} zaloguj się, nadaj serwerowi nazwę w ustawieniach serwera i nie zamykaj Openbot Infinite.",
   "mobile.server.connectors.telegram.helpError":
-    "OpenBot nie może połączyć się z tym czatem. Połącz ponownie lub odłącz czat.",
+    "Openbot Infinite nie może połączyć się z tym czatem. Połącz ponownie lub odłącz czat.",
   "mobile.server.connectors.telegram.helpNotLinked":
     "Ten czat nie jest połączony z {host}. Stuknij Połącz ponownie, aby go połączyć.",
-  "mobile.server.connectors.telegram.retryAt": "Telegram poprosił OpenBot o czekanie. Kolejna próba o {time}.",
+  "mobile.server.connectors.telegram.retryAt": "Telegram poprosił Openbot Infinite o czekanie. Kolejna próba o {time}.",
   "mobile.server.connectors.telegram.linkTitle": "Połącz czat",
   "mobile.server.connectors.telegram.linkAnother": "Połącz kolejny czat",
   "mobile.server.connectors.telegram.linkFooter":
@@ -1265,17 +1352,60 @@ export const messages = {
   "mobile.server.connectors.telegram.openDirectChat": "Otwórz czat prywatny",
   "mobile.server.connectors.telegram.orchestratorTitle": "Telegram Orchestrator",
   "mobile.server.connectors.telegram.orchestratorDescription":
-    "Ten agent odbiera wiadomości do OpenBot ze wszystkich twoich czatów Telegram. Na krótkie odpowiada sam, inną pracę przekazuje odpowiedniemu agentowi i publikuje odpowiedź w czacie.",
+    "Ten agent odbiera wiadomości do Openbot Infinite ze wszystkich twoich czatów Telegram. Na krótkie odpowiada sam, inną pracę przekazuje odpowiedniemu agentowi i publikuje odpowiedź w czacie.",
   "mobile.server.connectors.telegram.orchestratorNone":
     "Dodaj Telegram Orchestrator, inaczej Telegram nie dostanie odpowiedzi.",
   "mobile.server.connectors.telegram.addAgent": "Dodaj Telegram Orchestrator",
   "mobile.server.connectors.telegram.disconnectTitle": "Odłączyć {chat}?",
   "mobile.server.connectors.telegram.disconnectBody":
-    "Bot OpenBot opuści czat {chat}, a OpenBot przestanie tam odpowiadać.",
-  "mobile.server.connectors.telegram.disconnectKept": "Rozmowy i Telegram Orchestrator zostają w OpenBot.",
+    "Bot Openbot Infinite opuści czat {chat}, a Openbot Infinite przestanie tam odpowiadać.",
+  "mobile.server.connectors.telegram.disconnectKept": "Rozmowy i Telegram Orchestrator zostają w Openbot Infinite.",
   "mobile.server.connectors.telegram.disconnectDeleted":
-    "To ostatni czat, więc Telegram Orchestrator i jego rozmowy zostaną usunięte z OpenBot.",
+    "To ostatni czat, więc Telegram Orchestrator i jego rozmowy zostaną usunięte z Openbot Infinite.",
   "mobile.server.connectors.whatsapp.title": "WhatsApp",
+  "mobile.server.connectors.whatsapp.whoCanWrite": "Kto może pisać",
+  "mobile.server.connectors.whatsapp.whoAnswers": "Kto odpowiada",
+  "mobile.server.connectors.whatsapp.addSender": "Dodaj osobę lub grupę",
+  "mobile.server.connectors.whatsapp.onlyYou": "Tylko ty",
+  "mobile.server.connectors.whatsapp.requestsNote": "Zatwierdź tylko wtedy, gdy osoba podała ci ten sam kod.",
+  "mobile.server.connectors.whatsapp.otherPeople": "Inne osoby",
+  "mobile.server.connectors.whatsapp.otherNoReply": "Bez odpowiedzi",
+  "mobile.server.connectors.whatsapp.otherCode": "Dostają kod",
+  "mobile.server.connectors.whatsapp.replies": "Odpowiedzi",
+  "mobile.server.connectors.whatsapp.workingMessageDescription": "Dostaje ją tylko twój czat „Wiadomość do siebie”.",
+  "mobile.server.connectors.whatsapp.statusReactions": "Reaguj 👀 i ✅",
+  "mobile.server.connectors.whatsapp.privateGroupFailures": "Błędy z grup wysyłaj tylko do mnie",
+  "mobile.server.connectors.whatsapp.sendersEmpty": "Tylko ty możesz pisać.",
+  "mobile.server.connectors.whatsapp.note": "Ty piszesz w czacie „Wiadomość do siebie”.",
+  "mobile.server.connectors.whatsapp.replyDetail": "Agenci odpowiadają tej osobie.",
+  "mobile.server.connectors.whatsapp.mentionsDetail":
+    "Odpowiada, gdy ktoś oznaczy ten numer lub odpowie na jego wiadomość.",
+  "mobile.server.connectors.whatsapp.senderSearch": "Szukaj osób i grup",
+  "mobile.server.connectors.whatsapp.senderGone": "Tej osoby lub grupy nie ma już na liście.",
+  "mobile.server.connectors.whatsapp.sendersNoMatch": "Żadna osoba ani grupa nie ma takiej nazwy.",
+  "mobile.server.connectors.whatsapp.numberGone": "Ten numer nie jest już połączony.",
+  "mobile.server.connectors.whatsapp.statusMessagesOther":
+    "Gdy inne osoby dostają kod, ich czaty bezpośrednie dostają też twój własny tekst „Przekazano członkowi zespołu” oraz krótką wiadomość, gdy żądanie zostanie zatrzymane lub zakończy się bez odpowiedzi.",
+  "mobile.server.connectors.whatsapp.accessReply": "Może zlecać pracę",
+  "mobile.server.connectors.whatsapp.accessMentions": "Tylko wzmianki",
+  "mobile.server.connectors.whatsapp.accessEvery": "Każda wiadomość",
+  "mobile.server.connectors.whatsapp.accessRead": "Tylko odczyt",
+  "mobile.server.connectors.whatsapp.everyMessageDetail":
+    "Agent czyta każdą wiadomość w tej grupie i odpowiada na prośby.",
+  "mobile.server.connectors.whatsapp.readOnlyDetail":
+    "Agenci mogą czytać ten czat, a Openbot Infinite nigdy w nim nie pisze.",
+  "mobile.server.connectors.whatsapp.chats": {
+    one: "{count} czat",
+    few: "{count} czaty",
+    many: "{count} czatów",
+    other: "{count} czatu",
+  },
+  "mobile.server.connectors.whatsapp.waiting": {
+    one: "{count} osoba chce pisać",
+    few: "{count} osoby chcą pisać",
+    many: "{count} osób chce pisać",
+    other: "{count} osoby chce pisać",
+  },
   "mobile.server.connectors.whatsapp.description":
     "Połącz numer WhatsApp z tym serwerem. WhatsApp Orchestrator pyta odpowiedniego agenta i odpowiada.",
   "mobile.server.connectors.whatsapp.attention": {
@@ -1286,53 +1416,35 @@ export const messages = {
   },
   "mobile.server.connectors.whatsapp.numbersTitle": "Numery",
   "mobile.server.connectors.whatsapp.linkNumber": "Połącz numer",
-  "mobile.server.connectors.whatsapp.ownNumberNote":
-    "Do OpenBot trafiają wiadomości z twojego czatu „Wiadomość do siebie” i od osób, którym pozwolisz.",
-  "mobile.server.connectors.whatsapp.dedicatedNote":
-    "Do OpenBot trafiają wiadomości z twojego czatu „Wiadomość do siebie” i od osób, którym pozwolisz. Inne osoby dostają kod, który mają ci przekazać.",
   "mobile.server.connectors.whatsapp.helpLoggedOut":
     "WhatsApp usunął ten serwer z połączonych urządzeń. Połącz numer ponownie.",
   "mobile.server.connectors.whatsapp.helpError":
-    "OpenBot nie może połączyć się z WhatsApp na tym numerze. Połącz ponownie lub odłącz numer.",
+    "Openbot Infinite nie może połączyć się z WhatsApp na tym numerze. Połącz ponownie lub odłącz numer.",
   "mobile.server.connectors.whatsapp.helpReconnecting":
-    "OpenBot stracił połączenie z WhatsApp i sam łączy się ponownie. Posty agentów czekają kilka minut.",
+    "Openbot Infinite stracił połączenie z WhatsApp i sam łączy się ponownie. Posty agentów czekają kilka minut.",
   "mobile.server.connectors.whatsapp.helpKeysUnreadable":
-    "OpenBot nie może odczytać zapisanych kluczy tego numeru. Połącz numer ponownie.",
-  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp poprosił OpenBot o czekanie. Kolejna próba o {time}.",
+    "Openbot Infinite nie może odczytać zapisanych kluczy tego numeru. Połącz numer ponownie.",
+  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp poprosił Openbot Infinite o czekanie. Kolejna próba o {time}.",
   "mobile.server.connectors.whatsapp.linkAgain": "Połącz od nowa",
-  "mobile.server.connectors.whatsapp.ownNumber": "Numer prywatny",
-  "mobile.server.connectors.whatsapp.ownNumberDescription":
-    "Pisać mogą tylko twój czat „Wiadomość do siebie” i osoby, którym pozwolisz. Inne osoby nie dostają odpowiedzi. Gdy jest wyłączone, OpenBot odpowiada nieznanym osobom kodem.",
   "mobile.server.connectors.whatsapp.workingMessage": "Wiadomość „Pracuję nad tym…”",
-  "mobile.server.connectors.whatsapp.workingMessageDescription":
-    "OpenBot wysyła ją, gdy agent pracuje, a potem zastępuje odpowiedzią. Żądanie, które czeka na wcześniejsze, też dostaje wiadomość o oczekiwaniu. Te wiadomości dostaje tylko twój czat „Wiadomość do siebie”, a nie inne czaty i grupy. Gdy „Numer prywatny” jest wyłączony, czat bezpośredni nadal dostaje twój własny tekst „Przekazano członkowi zespołu” oraz krótką wiadomość, gdy żądanie zostanie zatrzymane lub zakończy się bez odpowiedzi. Wyłącz, aby wysyłać tylko odpowiedź.",
-  "mobile.server.connectors.whatsapp.statusReactions": "Reakcje stanu",
-  "mobile.server.connectors.whatsapp.statusReactionsDescription":
-    "OpenBot reaguje 👀, gdy przychodzi wiadomość, i ✅, gdy odpowiedź jest gotowa. Wyłącz, aby nie wysyłać reakcji.",
-  "mobile.server.connectors.whatsapp.privateGroupFailures": "Wysyłaj powiadomienia o błędach w grupach prywatnie",
-  "mobile.server.connectors.whatsapp.privateGroupFailuresDescription":
-    "OpenBot wysyła powiadomienie, nazwę grupy i godzinę na czat „Wiadomość do siebie”. Grupa nie dostaje powiadomienia ani reakcji ❌.",
   "mobile.server.connectors.whatsapp.failureLanguage": "Język powiadomienia",
-  "mobile.server.connectors.whatsapp.orchestratorTitle": "WhatsApp Orchestrator",
   "mobile.server.connectors.whatsapp.orchestratorDescription":
-    "Ten agent odbiera wiadomości do OpenBot ze wszystkich twoich połączonych numerów. Na krótkie odpowiada sam, inną pracę przekazuje odpowiedniemu agentowi i odpowiada w WhatsApp.",
+    "Ten agent odbiera wiadomości do Openbot Infinite ze wszystkich twoich połączonych numerów. Na krótkie odpowiada sam, inną pracę przekazuje odpowiedniemu agentowi i odpowiada w WhatsApp.",
   "mobile.server.connectors.whatsapp.orchestratorNone":
     "Dodaj WhatsApp Orchestrator, inaczej WhatsApp nie dostanie odpowiedzi.",
   "mobile.server.connectors.whatsapp.addAgent": "Dodaj WhatsApp Orchestrator",
-  "mobile.server.connectors.whatsapp.note":
-    "Na numerze prywatnym pisz w czacie „Wiadomość do siebie”. Osoby, którym pozwolisz, piszą na ten numer.",
   "mobile.server.connectors.whatsapp.linkTitle": "Połącz WhatsApp",
   "mobile.server.connectors.whatsapp.linkDescription":
     "Wybierz numer, a potem połącz ten serwer w WhatsApp na telefonie.",
   "mobile.server.connectors.whatsapp.codeOnly":
-    "Na telefonie połącz za pomocą kodu parowania. Aby zeskanować kod QR, użyj OpenBot na komputerze.",
+    "Na telefonie połącz za pomocą kodu parowania. Aby zeskanować kod QR, użyj Openbot Infinite na komputerze.",
   "mobile.server.connectors.whatsapp.kindLabel": "Numer",
   "mobile.server.connectors.whatsapp.kindPersonal": "Mój numer prywatny",
   "mobile.server.connectors.whatsapp.kindPersonalDescription":
-    "OpenBot odpowiada tylko w twoim czacie „Wiadomość do siebie” i osobom, którym pozwolisz. Inne osoby nie dostają odpowiedzi.",
-  "mobile.server.connectors.whatsapp.kindDedicated": "Numer tylko dla OpenBot",
+    "Openbot Infinite odpowiada tylko w twoim czacie „Wiadomość do siebie” i osobom, którym pozwolisz. Inne osoby nie dostają odpowiedzi.",
+  "mobile.server.connectors.whatsapp.kindDedicated": "Numer tylko dla Openbot Infinite",
   "mobile.server.connectors.whatsapp.kindDedicatedDescription":
-    "OpenBot odpowiada z tego numeru każdej nieznanej osobie kodem, który ma ci przekazać. Zatwierdzasz je tutaj.",
+    "Openbot Infinite odpowiada z tego numeru każdej nieznanej osobie kodem, który ma ci przekazać. Zatwierdzasz je tutaj.",
   "mobile.server.connectors.whatsapp.phoneLabel": "Numer telefonu",
   "mobile.server.connectors.whatsapp.phoneDescription": "Z kodem kraju, np. +44 7700 900123.",
   "mobile.server.connectors.whatsapp.phoneInvalid": "Wpisz numer telefonu z kodem kraju.",
@@ -1351,41 +1463,30 @@ export const messages = {
     "WhatsApp odrzucił połączenie. Odczekaj kilka minut i spróbuj ponownie.",
   "mobile.server.connectors.whatsapp.failedBusy": "Trwa inne łączenie. Poczekaj, aż się skończy, i spróbuj ponownie.",
   "mobile.server.connectors.whatsapp.failedUnavailable":
-    "OpenBot nie może połączyć się z WhatsApp. Sprawdź połączenie z internetem.",
+    "Openbot Infinite nie może połączyć się z WhatsApp. Sprawdź połączenie z internetem.",
   "mobile.server.connectors.whatsapp.failedDeclined":
-    "WhatsApp nie przyjął połączenia z OpenBot. Odczekaj kilka minut i spróbuj ponownie.",
+    "WhatsApp nie przyjął połączenia z Openbot Infinite. Odczekaj kilka minut i spróbuj ponownie.",
   "mobile.server.connectors.whatsapp.tryAgain": "Ponów",
   "mobile.server.connectors.whatsapp.agentStepDescription":
-    "Ten nowy agent odpowiada na wiadomości do OpenBot na numerze {number} i na każdym numerze, który połączysz później.",
-  "mobile.server.connectors.whatsapp.doneTitle": "OpenBot jest połączony z numerem {number}",
+    "Ten nowy agent odpowiada na wiadomości do Openbot Infinite na numerze {number} i na każdym numerze, który połączysz później.",
+  "mobile.server.connectors.whatsapp.doneTitle": "Openbot Infinite jest połączony z numerem {number}",
   "mobile.server.connectors.whatsapp.done": "Gotowe",
   "mobile.server.connectors.whatsapp.disconnectTitle": "Odłączyć {number}?",
   "mobile.server.connectors.whatsapp.disconnectBody":
-    "OpenBot wyloguje się z WhatsApp na numerze {number}. Jeśli OpenBot był wyłączony, usuń też urządzenie w WhatsApp > Połączone urządzenia.",
+    "Openbot Infinite wyloguje się z WhatsApp na numerze {number}. Jeśli Openbot Infinite był wyłączony, usuń też urządzenie w WhatsApp > Połączone urządzenia.",
   "mobile.server.connectors.whatsapp.disconnectEffect":
     "Ludzie nie będą już mogli kontaktować się z twoimi agentami przez numer {number}.",
-  "mobile.server.connectors.whatsapp.removeEffectKept": "Rozmowy i WhatsApp Orchestrator zostają w OpenBot.",
+  "mobile.server.connectors.whatsapp.removeEffectKept": "Rozmowy i WhatsApp Orchestrator zostają w Openbot Infinite.",
   "mobile.server.connectors.whatsapp.removeEffectKeptLast":
-    "Rozmowy i WhatsApp Orchestrator zostają w OpenBot. Możesz usunąć agenta, jeśli nie jest już potrzebny.",
+    "Rozmowy i WhatsApp Orchestrator zostają w Openbot Infinite. Możesz usunąć agenta, jeśli nie jest już potrzebny.",
   "mobile.server.connectors.whatsapp.removeEffectDeleted":
-    "To ostatni numer, więc WhatsApp Orchestrator i jego rozmowy zostaną usunięte z OpenBot.",
+    "To ostatni numer, więc WhatsApp Orchestrator i jego rozmowy zostaną usunięte z Openbot Infinite.",
   "mobile.server.connectors.whatsapp.keep": "Nie odłączaj",
-  "mobile.server.connectors.whatsapp.sendersTitle": "Kto może pisać na {number}",
-  "mobile.server.connectors.whatsapp.sendersDescription": "Te kontakty i grupy mogą zlecać pracę twoim agentom.",
-  "mobile.server.connectors.whatsapp.sendersEmpty": "Tylko ty możesz pisać. Dodaj kontakt lub grupę.",
   "mobile.server.connectors.whatsapp.sendersLimit": "Numer może dopuścić maksymalnie {count} kontaktów i grup.",
+  "mobile.server.connectors.whatsapp.sendersPaused":
+    "Ten numer jest wstrzymany. Aby dodać grupę, najpierw włącz „{setting}”.",
   "mobile.server.connectors.whatsapp.senderGroup": "Grupa",
   "mobile.server.connectors.whatsapp.removeSender": "Usuń",
-  "mobile.server.connectors.whatsapp.senderReadOnlyRow": "{kind} · Tylko odczyt",
-  "mobile.server.connectors.whatsapp.makeReadOnly": "Ustaw tylko odczyt",
-  "mobile.server.connectors.whatsapp.allowWork": "Pozwól zlecać pracę",
-  "mobile.server.connectors.whatsapp.readOnlyDetail":
-    "Tylko odczyt: agenci mogą czytać ten czat, a OpenBot nigdy w nim nie pisze.",
-  "mobile.server.connectors.whatsapp.senderEveryMessageRow": "{kind} · Każda wiadomość",
-  "mobile.server.connectors.whatsapp.answerEveryMessage": "Odpowiadaj na każdą wiadomość",
-  "mobile.server.connectors.whatsapp.answerMentionsOnly": "Odpowiadaj tylko na wzmianki",
-  "mobile.server.connectors.whatsapp.everyMessageDetail":
-    "Każda wiadomość: agent czyta każdą wiadomość w tej grupie i odpowiada tylko wtedy, gdy wiadomość jest do niego.",
   "mobile.server.connectors.whatsapp.addContact": "Dodaj kontakt",
   "mobile.server.connectors.whatsapp.addGroup": "Dodaj grupę",
   "mobile.server.connectors.whatsapp.contactTitle": "Dodaj kontakt",
@@ -1398,14 +1499,10 @@ export const messages = {
     "Osoby w tej grupie mogą zlecać pracę twoim agentom, gdy oznaczą ten numer lub odpowiedzą na jego wiadomości.",
   "mobile.server.connectors.whatsapp.groupSearch": "Szukaj grup",
   "mobile.server.connectors.whatsapp.groupsLoading": "Odczytywanie grup…",
-  "mobile.server.connectors.whatsapp.groupsLoadFailed": "OpenBot nie mógł odczytać grup",
+  "mobile.server.connectors.whatsapp.groupsLoadFailed": "Openbot Infinite nie mógł odczytać grup",
   "mobile.server.connectors.whatsapp.groupsEmpty": "Ten numer nie należy do żadnej grupy.",
   "mobile.server.connectors.whatsapp.groupsNoMatch": "Żadna grupa nie ma tej nazwy.",
   "mobile.server.connectors.whatsapp.groupAdded": "Dodano",
-  "mobile.server.connectors.whatsapp.requestsTitle": "Prośby do numeru {number}",
-  "mobile.server.connectors.whatsapp.requestsDescription":
-    "Te osoby napisały na ten numer i dostały kod. Zatwierdź osobę tylko wtedy, gdy podała ci ten sam kod. Gdy odrzucisz prośbę, ta osoba może napisać ponownie i dostać nowy kod.",
-  "mobile.server.connectors.whatsapp.requestsEmpty": "Brak próśb.",
   "mobile.server.connectors.whatsapp.requestDetail": "Kod {code} · {number}",
   "mobile.server.connectors.whatsapp.approve": "Zatwierdź",
   "mobile.server.connectors.whatsapp.deny": "Odrzuć",
@@ -1429,9 +1526,10 @@ export const messages = {
   "mobile.server.providers.runtimesFailed": "Nie udało się wczytać pobrań tego serwera.",
   "mobile.server.providers.unavailable":
     "Połącz się z tym serwerem jako właściciel lub administrator, aby zarządzać jego dostawcami.",
-  "mobile.server.providers.unsupported": "Zaktualizuj OpenBot na tym serwerze, aby zarządzać tu jego dostawcami.",
+  "mobile.server.providers.unsupported":
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zarządzać tu jego dostawcami.",
   "mobile.server.providers.signInUnsupported": "Ten serwer nie może zalogować tego dostawcy z telefonu.",
-  "mobile.server.providers.actionFailed": "OpenBot nie mógł wykonać tej czynności. Spróbuj ponownie.",
+  "mobile.server.providers.actionFailed": "Openbot Infinite nie mógł wykonać tej czynności. Spróbuj ponownie.",
   "mobile.server.providers.actionFailedTitle": "Nie udało się dokończyć akcji",
   "mobile.server.providers.openFailed": "Nie udało się otworzyć strony logowania.",
   "mobile.server.providers.copyFailed": "Nie udało się skopiować kodu.",
@@ -1441,11 +1539,11 @@ export const messages = {
   "mobile.server.providers.connect": "Połącz",
   "mobile.server.providers.reconnect": "Połącz ponownie",
   "mobile.server.providers.connectHint":
-    "Serwer rozpoczyna logowanie. Potem OpenBot pokazuje kroki, a ty kończysz je na tym telefonie.",
+    "Serwer rozpoczyna logowanie. Potem Openbot Infinite pokazuje kroki, a ty kończysz je na tym telefonie.",
   "mobile.server.providers.relayHint":
-    "OpenBot otwiera stronę logowania dostawcy na tym telefonie. Jeśli musisz coś skopiować z powrotem, OpenBot najpierw pokazuje kroki.",
-  "mobile.server.providers.connectOnComputer": "Połącz tego dostawcę w OpenBot na komputerze.",
-  "mobile.server.providers.turnOnOnComputer": "Włącz tego dostawcę w OpenBot na komputerze.",
+    "Openbot Infinite otwiera stronę logowania dostawcy na tym telefonie. Jeśli musisz coś skopiować z powrotem, Openbot Infinite najpierw pokazuje kroki.",
+  "mobile.server.providers.connectOnComputer": "Połącz tego dostawcę w Openbot Infinite na komputerze.",
+  "mobile.server.providers.turnOnOnComputer": "Włącz tego dostawcę w Openbot Infinite na komputerze.",
   "mobile.server.providers.signInTo": "Zaloguj się do {name}",
   "mobile.server.providers.starting": "Rozpoczynanie logowania na serwerze…",
   "mobile.server.providers.openPage": "Otwórz stronę logowania",
@@ -1456,15 +1554,15 @@ export const messages = {
     "W ChatGPT na komputerze otwórz ustawienia bezpieczeństwa i włącz logowanie kodem urządzenia dla Codex. Na koncie służbowym włącza je administrator obszaru roboczego.",
   "mobile.server.providers.codeStepCopy": "Skopiuj kod.",
   "mobile.server.providers.codeStepEnter": "Otwórz stronę logowania i wpisz kod.",
-  "mobile.server.providers.codeStepReturn": "Wróć do OpenBot. Logowanie zakończy się samo.",
+  "mobile.server.providers.codeStepReturn": "Wróć do Openbot Infinite. Logowanie zakończy się samo.",
   "mobile.server.providers.pasteStepSignIn": "Otwórz stronę logowania i zaloguj się.",
   "mobile.server.providers.pasteStepCopy": "Skopiuj kod, który pokazuje strona.",
-  "mobile.server.providers.pasteStepReturn": "Wróć do OpenBot i wklej kod poniżej.",
+  "mobile.server.providers.pasteStepReturn": "Wróć do Openbot Infinite i wklej kod poniżej.",
   "mobile.server.providers.relayStepSignIn": "Otwórz stronę logowania i zaloguj się.",
   "mobile.server.providers.relayStepBlank": "Ostatnia strona się nie wczyta. To prawidłowe.",
   "mobile.server.providers.relayStepCopy": "Stuknij pasek adresu i skopiuj cały adres.",
-  "mobile.server.providers.relayStepReturn": "Wróć do OpenBot i wklej adres poniżej.",
-  "mobile.server.providers.linkHint": "Zaloguj się na stronie. OpenBot sam kontynuuje.",
+  "mobile.server.providers.relayStepReturn": "Wróć do Openbot Infinite i wklej adres poniżej.",
+  "mobile.server.providers.linkHint": "Zaloguj się na stronie. Openbot Infinite sam kontynuuje.",
   "mobile.server.providers.relayWaiting": "Oczekiwanie na stronę logowania z serwera…",
   "mobile.server.providers.code": "Kod ze strony",
   "mobile.server.providers.codePlaceholder": "Wklej tutaj kod",
@@ -1545,7 +1643,7 @@ export const messages = {
   "mobile.server.providers.accountsPooledHint":
     "Agenci współdzielą te konta. Nowe konto loguje się na swojej stronie na tym telefonie.",
   "mobile.server.providers.accountsPooledOnComputer":
-    "Agenci współdzielą te konta. Dodaj konto w OpenBot na komputerze.",
+    "Agenci współdzielą te konta. Dodaj konto w Openbot Infinite na komputerze.",
   "mobile.server.providers.inUse": "W użyciu",
   "mobile.server.providers.notInPool": "Poza pulą",
   "mobile.server.providers.leaveOutOfPool": "Wyłącz z puli",
@@ -1593,7 +1691,7 @@ export const messages = {
   "mobile.server.providers.compactWindowHint":
     "Claude Code streszcza starsze tury czatu, gdy czat osiągnie ten rozmiar. Mniej to szybsze i tańsze tury. Więcej zachowuje więcej szczegółów. Model z mniejszym oknem kompaktuje przy własnym limicie.",
   "mobile.server.providers.compactWindowOpenBotHint":
-    "OpenBot streszcza starsze tury czatu, gdy czat osiągnie ten rozmiar. Mniej to szybsze i tańsze tury. Więcej zachowuje więcej szczegółów. Model z mniejszym oknem kompaktuje przy własnym limicie.",
+    "Openbot Infinite streszcza starsze tury czatu, gdy czat osiągnie ten rozmiar. Mniej to szybsze i tańsze tury. Więcej zachowuje więcej szczegółów. Model z mniejszym oknem kompaktuje przy własnym limicie.",
   "mobile.server.providers.compactWindowDefault": "Domyślne Claude Code",
   "mobile.server.providers.compactWindowModelLimit": "Limit modelu",
   "mobile.server.providers.compactWindowTokens": "{size} tokenów",
@@ -1617,12 +1715,12 @@ export const messages = {
   "mobile.server.providers.disconnect": "Rozłącz",
   "mobile.server.providers.deleteTitle": "Usuń {name}",
   "mobile.server.providers.deleteBody":
-    "Usuwa CLI pobrane przez OpenBot dla {name} ({size}). Konta, logowania i agenci zostają.",
+    "Usuwa CLI pobrane przez Openbot Infinite dla {name} ({size}). Konta, logowania i agenci zostają.",
   "mobile.server.providers.disconnectTitle": "Rozłączyć {name}?",
   "mobile.server.providers.disconnectBody":
-    "OpenBot wylogowuje {provider} na serwerze. Agenci czekają, aż ponownie połączysz {provider}.",
+    "Openbot Infinite wylogowuje {provider} na serwerze. Agenci czekają, aż ponownie połączysz {provider}.",
   "mobile.server.providers.disconnectUsesKeyBody":
-    "OpenBot wylogowuje {provider} na serwerze. Agenci używają potem zapisanego klucza API, a Anthropic pobiera opłaty z kredytu API klucza.",
+    "Openbot Infinite wylogowuje {provider} na serwerze. Agenci używają potem zapisanego klucza API, a Anthropic pobiera opłaty z kredytu API klucza.",
   "mobile.server.providers.resetUsage": "Zresetuj użycie",
   "mobile.server.providers.resettingUsage": "Resetowanie…",
   "mobile.server.providers.resetUsageTitle": "Zresetować użycie {name}?",
@@ -1641,7 +1739,7 @@ export const messages = {
   "mobile.server.providers.sectionRuntime": "Środowisko uruchomieniowe",
   "mobile.server.providers.updateTo": "Zaktualizuj do {version}",
   "mobile.server.providers.versionInstalledByUser": "{version} · zainstalowana przez Ciebie",
-  "mobile.server.providers.versionDownloaded": "{version} · pobrana przez OpenBot",
+  "mobile.server.providers.versionDownloaded": "{version} · pobrana przez Openbot Infinite",
   "mobile.server.providers.keyFree": "Darmowy",
   "mobile.server.providers.keyOptional": "Opcjonalnie. Klucz dodaje płatne modele.",
   "mobile.server.providers.geminiKeyInUse":
@@ -1680,19 +1778,20 @@ export const messages = {
   "mobile.server.customProviders.removeFailedTitle": "Nie udało się usunąć endpointu",
   "mobile.server.customProviders.unreadableUnnamed": "Endpoint bez nazwy",
   "mobile.server.customProviders.unreadable":
-    "OpenBot nie może odczytać tego zapisanego endpointu, więc agenci nie mogą używać jego modeli. Usuń go, a potem dodaj ponownie.",
+    "Openbot Infinite nie może odczytać tego zapisanego endpointu, więc agenci nie mogą używać jego modeli. Usuń go, a potem dodaj ponownie.",
   "mobile.server.customProviders.unreadableRemoveBody":
     "Zapisany adres, modele i klucz API zostaną usunięte. Nie możesz tego cofnąć.",
   "mobile.server.customProviders.unreadableList":
-    "OpenBot nie może odczytać pliku z zapisanymi endpointami, więc agenci nie mogą używać ich modeli. Zacznij nową listę, a potem dodaj endpointy ponownie. OpenBot zachowa stary plik.",
+    "Openbot Infinite nie może odczytać pliku z zapisanymi endpointami, więc agenci nie mogą używać ich modeli. Zacznij nową listę, a potem dodaj endpointy ponownie. Openbot Infinite zachowa stary plik.",
   "mobile.server.customProviders.newList": "Zacznij nową listę",
   "mobile.server.customProviders.newListTitle": "Zacząć nową listę?",
   "mobile.server.customProviders.newListBody":
-    "Nowa lista jest pusta, więc musisz ponownie dodać endpointy i ich klucze API. OpenBot zachowa stary plik.",
+    "Nowa lista jest pusta, więc musisz ponownie dodać endpointy i ich klucze API. Openbot Infinite zachowa stary plik.",
   "mobile.server.customProviders.newListFailed": "Nie udało się zacząć nowej listy.",
-  "mobile.server.mcp.unsupported": "Zaktualizuj OpenBot na tym serwerze, aby zarządzać tutaj jego serwerami MCP.",
+  "mobile.server.mcp.unsupported":
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby zarządzać tutaj jego serwerami MCP.",
   "mobile.server.mcp.accessUnsupported":
-    "Zaktualizuj OpenBot na tym serwerze, aby wybrać, kto dostaje jego serwery MCP.",
+    "Zaktualizuj Openbot Infinite na tym serwerze, aby wybrać, kto dostaje jego serwery MCP.",
   "mobile.server.mcp.loading": "Wczytywanie serwerów MCP…",
   "mobile.server.mcp.loadFailed": "Nie udało się wczytać serwerów MCP tego serwera.",
   "mobile.server.mcp.gone": "Tego serwera MCP nie ma już na tym serwerze.",
@@ -1702,7 +1801,7 @@ export const messages = {
     "Te wartości pochodzą z zewnętrznego linku. Sprawdź nazwę i adres przed dodaniem serwera.",
   "mobile.server.mcp.name": "Nazwa",
   "mobile.server.mcp.namePlaceholder": "Nazwa serwera MCP",
-  "mobile.server.mcp.nameReserved": "OpenBot już używa nazwy {name}.",
+  "mobile.server.mcp.nameReserved": "Openbot Infinite już używa nazwy {name}.",
   "mobile.server.mcp.transport": "Transport",
   "mobile.server.mcp.stdio": "Polecenie (STDIO)",
   "mobile.server.mcp.http": "URL (HTTP)",
@@ -1713,12 +1812,12 @@ export const messages = {
   "mobile.server.mcp.command": "Polecenie",
   "mobile.server.mcp.commandHint": "Tylko program. Każde następne słowo wpisz w Argumentach.",
   "mobile.server.mcp.arguments": "Argumenty",
-  "mobile.server.mcp.argumentsHint": "OpenBot przekazuje programowi każdy argument jako jedno słowo.",
+  "mobile.server.mcp.argumentsHint": "Openbot Infinite przekazuje programowi każdy argument jako jedno słowo.",
   "mobile.server.mcp.addArgument": "Dodaj argument",
   "mobile.server.mcp.argument": "Argument {position}",
   "mobile.server.mcp.removeArgument": "Usuń argument {position}",
   "mobile.server.mcp.environment": "Zmienne środowiskowe",
-  "mobile.server.mcp.environmentHint": "OpenBot przekazuje te zmienne serwerowi MCP, gdy się uruchamia.",
+  "mobile.server.mcp.environmentHint": "Openbot Infinite przekazuje te zmienne serwerowi MCP, gdy się uruchamia.",
   "mobile.server.mcp.addVariable": "Dodaj zmienną",
   "mobile.server.mcp.variableKey": "Nazwa zmiennej {position}",
   "mobile.server.mcp.variableValue": "Wartość zmiennej {position}",
@@ -1733,7 +1832,7 @@ export const messages = {
   "mobile.server.mcp.url": "URL serwera",
   "mobile.server.mcp.urlInvalid": "Wpisz adres http lub https.",
   "mobile.server.mcp.headers": "Nagłówki",
-  "mobile.server.mcp.headersHint": "OpenBot wysyła te nagłówki z każdym żądaniem.",
+  "mobile.server.mcp.headersHint": "Openbot Infinite wysyła te nagłówki z każdym żądaniem.",
   "mobile.server.mcp.addHeader": "Dodaj nagłówek",
   "mobile.server.mcp.headerName": "Nazwa nagłówka {position}",
   "mobile.server.mcp.headerValue": "Wartość nagłówka {position}",
@@ -1757,21 +1856,21 @@ export const messages = {
   "mobile.server.mcp.noTools":
     "Połączono, ale serwer nie udostępnia żadnych narzędzi. Sprawdź w ustawieniach usługi, które narzędzia są włączone, a potem przetestuj ponownie.",
   "mobile.server.mcp.signInOnComputer":
-    "Ten serwer MCP prosi o zalogowanie. Zaloguj się w OpenBot na komputerze, a potem przetestuj ponownie.",
+    "Ten serwer MCP prosi o zalogowanie. Zaloguj się w Openbot Infinite na komputerze, a potem przetestuj ponownie.",
   "mobile.server.mcp.signIn": "Zaloguj się",
   "mobile.server.mcp.signInHere":
     "Ten serwer MCP prosi o zalogowanie. Stuknij Zaloguj się, a potem przetestuj ponownie.",
   "mobile.server.mcp.signInNotOffered":
-    "Ten serwer nie pozwala OpenBot się zalogować. Serwer, który przyjmuje klucz w adresie lub w nagłówkach, nie wymaga logowania: stuknij Testuj połączenie, aby sprawdzić, czy znajduje narzędzia. Jeśli nie znajduje żadnych, połącz się w inny sposób, na przykład przez lokalny serwer MCP.",
+    "Ten serwer nie pozwala Openbot Infinite się zalogować. Serwer, który przyjmuje klucz w adresie lub w nagłówkach, nie wymaga logowania: stuknij Testuj połączenie, aby sprawdzić, czy znajduje narzędzia. Jeśli nie znajduje żadnych, połącz się w inny sposób, na przykład przez lokalny serwer MCP.",
   "mobile.server.mcp.signInApp.needed":
-    "Serwer logowania nie może zarejestrować OpenBot jako aplikacji. Przyczyną nie jest twoje konto. Otwórz Aplikacja logowania na tej stronie, dodaj własną aplikację, a potem stuknij Zaloguj się.",
+    "Serwer logowania nie może zarejestrować Openbot Infinite jako aplikacji. Przyczyną nie jest twoje konto. Otwórz Aplikacja logowania na tej stronie, dodaj własną aplikację, a potem stuknij Zaloguj się.",
   "mobile.server.mcp.signInApp.neededSaveFirst":
-    "Serwer logowania nie może zarejestrować OpenBot jako aplikacji. Przyczyną nie jest twoje konto. Najpierw zapisz ten serwer. Potem otwórz go ponownie, stuknij Testuj połączenie i dodaj aplikację logowania.",
+    "Serwer logowania nie może zarejestrować Openbot Infinite jako aplikacji. Przyczyną nie jest twoje konto. Najpierw zapisz ten serwer. Potem otwórz go ponownie, stuknij Testuj połączenie i dodaj aplikację logowania.",
   "mobile.server.mcp.signInApp.neededOnComputer":
-    "Serwer logowania nie może zarejestrować OpenBot jako aplikacji. Przyczyną nie jest twoje konto. W OpenBot na komputerze otwórz ten serwer w Marketplace, Aplikacje, kliknij Testuj połączenie i dodaj aplikację logowania. Potem zaloguj się tutaj.",
+    "Serwer logowania nie może zarejestrować Openbot Infinite jako aplikacji. Przyczyną nie jest twoje konto. W Openbot Infinite na komputerze otwórz ten serwer w Marketplace, Aplikacje, kliknij Testuj połączenie i dodaj aplikację logowania. Potem zaloguj się tutaj.",
   "mobile.server.mcp.signInApp.title": "Aplikacja logowania",
   "mobile.server.mcp.signInApp.description":
-    "Użyj aplikacji OAuth zarejestrowanej u dostawcy serwera. OpenBot używa jej, gdy serwer nie może sam zarejestrować OpenBot. Zostaw puste, aby OpenBot zarejestrował się sam.",
+    "Użyj aplikacji OAuth zarejestrowanej u dostawcy serwera. Openbot Infinite używa jej, gdy serwer nie może sam zarejestrować Openbot Infinite. Zostaw puste, aby Openbot Infinite zarejestrował się sam.",
   "mobile.server.mcp.signInApp.loadFailed": "Nie udało się odczytać aplikacji logowania.",
   "mobile.server.mcp.signInApp.callbackUrl": "Adres URL wywołania zwrotnego",
   "mobile.server.mcp.signInApp.callbackUrlHint":
@@ -1789,11 +1888,11 @@ export const messages = {
   "mobile.server.mcp.signInApp.save": "Zapisz aplikację",
   "mobile.server.mcp.signInApp.remove": "Usuń aplikację",
   "mobile.server.mcp.signInApp.removeTitle": "Usunąć aplikację logowania?",
-  "mobile.server.mcp.signInApp.removeBody": "Spowoduje to też wylogowanie OpenBot z tego serwera MCP.",
+  "mobile.server.mcp.signInApp.removeBody": "Spowoduje to też wylogowanie Openbot Infinite z tego serwera MCP.",
   "mobile.server.mcp.signedInDescription": "{server} jest zalogowany do tego serwera MCP.",
   "mobile.server.mcp.signOut": "Wyloguj",
   "mobile.server.mcp.saveFailed": "Nie udało się zapisać zmiany. Spróbuj ponownie.",
-  "mobile.server.mcp.actionFailed": "OpenBot nie może wykonać tej akcji. Spróbuj ponownie.",
+  "mobile.server.mcp.actionFailed": "Openbot Infinite nie może wykonać tej akcji. Spróbuj ponownie.",
   "mobile.server.mcp.toggleFailedTitle": "Nie udało się zmienić {name}",
   "mobile.server.mcp.signOutFailedTitle": "Nie udało się wylogować z {name}",
   "mobile.server.mcp.removeFailedTitle": "Nie udało się usunąć {name}",
@@ -1841,7 +1940,10 @@ export const messages = {
   "mobile.server.planLimits.empty": "Żaden dostawca nie podał jeszcze swoich limitów.",
   "mobile.server.planLimits.notReported": "Brak odczytu użycia",
   "mobile.server.planLimits.readFailed": "Nie można odczytać użycia",
+  "mobile.server.planLimits.verifyAccount": "Google musi zweryfikować to konto. Zweryfikuj je w przeglądarce.",
   "mobile.server.planLimits.sameAccount": "To samo konto co {name}",
+  "mobile.server.planLimits.accountsLeftOut":
+    "Inne osoby mogą otworzyć ten czat, dlatego niektóre konta nie są tu widoczne. „Limity planu” nad listą agentów pokazują wszystkie konta, które możesz zobaczyć.",
   "mobile.server.planLimits.more": "+{number}",
   "mobile.server.planLimits.window.limit": "Limit",
   "mobile.server.planLimits.window.weekly": "Tydzień",
@@ -1863,8 +1965,8 @@ export const messages = {
   "mobile.server.planLimits.money.spentThisMonth": "Wydano w tym miesiącu",
   "mobile.server.settings.updates": "Aktualizacje",
   "mobile.server.settings.updateAvailable": "Dostępna aktualizacja",
-  "mobile.server.update.hostTitle": "OpenBot na serwerze {name}",
-  "mobile.server.update.version": "OpenBot {version}",
+  "mobile.server.update.hostTitle": "Openbot Infinite na serwerze {name}",
+  "mobile.server.update.version": "Openbot Infinite {version}",
   "mobile.server.update.status.idle": "Sprawdź aktualizacje, aby znaleźć najnowsze wydanie.",
   "mobile.server.update.status.checking": "Sprawdzanie aktualizacji…",
   "mobile.server.update.status.available": "Dostępna jest wersja {version}.",
@@ -1872,28 +1974,28 @@ export const messages = {
   "mobile.server.update.status.downloadingUnknown": "Pobieranie {version}…",
   "mobile.server.update.status.ready": "Pobrano wersję {version}.",
   "mobile.server.update.status.installing": "{name} uruchamia się ponownie, aby zainstalować aktualizację.",
-  "mobile.server.update.status.upToDate": "OpenBot na serwerze {name} jest aktualny.",
+  "mobile.server.update.status.upToDate": "Openbot Infinite na serwerze {name} jest aktualny.",
   "mobile.server.update.status.checkFailed": "{name}: nie udało się sprawdzić aktualizacji. Spróbuj ponownie.",
   "mobile.server.update.status.downloadFailed": "{name}: nie udało się pobrać aktualizacji. Spróbuj ponownie.",
   "mobile.server.update.status.installFailed":
-    "{name}: nie udało się zainstalować aktualizacji. Upewnij się, że żaden inny użytkownik tego komputera nie uruchamia OpenBot, i spróbuj ponownie.",
+    "{name}: nie udało się zainstalować aktualizacji. Upewnij się, że żaden inny użytkownik tego komputera nie uruchamia Openbot Infinite, i spróbuj ponownie.",
   "mobile.server.update.releaseCheckFailed":
     "{name}: nie udało się odczytać kanału wydań. Sprawdź połączenie sieciowe hosta i spróbuj ponownie.",
   "mobile.server.update.releaseUnavailable":
     "Sprawdzanie wydań jest niedostępne dla tej kompilacji. Poproś administratora hosta o sprawdzenie zgodnego wydania.",
   "mobile.server.update.externalTitle": "Instalacją zarządza host",
   "mobile.server.update.path.hostManager":
-    "OpenBot Host Manager instaluje aktualizacje, gdy wszyscy użytkownicy są bezczynni. Jeśli aktualizacja się nie zaczyna, poproś administratora hosta o sprawdzenie stanu Host Managera.",
+    "Openbot Infinite Host Manager instaluje aktualizacje, gdy wszyscy użytkownicy są bezczynni. Jeśli aktualizacja się nie zaczyna, poproś administratora hosta o sprawdzenie stanu Host Managera.",
   "mobile.server.update.path.hosted":
     "Usługa hostingu pobiera aktualizacje w tle. Pobrana aktualizacja zostanie zastosowana przy następnym uruchomieniu serwera. Poczekaj na zakończenie aktywnej pracy, zanim zatrzymasz i wznowisz serwer. Jeśli serwer pozostaje na starej wersji, skontaktuj się z administratorem hosta.",
   "mobile.server.update.path.system":
-    "Na hoście uruchom sudo openbot update, aby zainstalować najnowsze wydanie. To polecenie zatrzymuje OpenBot. Najpierw poczekaj na zakończenie aktywnej pracy. Automatycznie pobrane aktualizacje instalują się przy następnym rozruchu.",
+    "Na hoście uruchom sudo openbot update, aby zainstalować najnowsze wydanie. To polecenie zatrzymuje Openbot Infinite. Najpierw poczekaj na zakończenie aktywnej pracy. Automatycznie pobrane aktualizacje instalują się przy następnym rozruchu.",
   "mobile.server.update.path.container":
-    "Na hoście Docker pobierz nowy obraz OpenBot i utwórz kontener ponownie z tymi samymi woluminami danych. Najpierw poczekaj na zakończenie aktywnej pracy. Zachowaj istniejące woluminy, aby nie stracić danych.",
+    "Na hoście Docker pobierz nowy obraz Openbot Infinite i utwórz kontener ponownie z tymi samymi woluminami danych. Najpierw poczekaj na zakończenie aktywnej pracy. Zachowaj istniejące woluminy, aby nie stracić danych.",
   "mobile.server.update.path.manual":
-    "Ta instalacja nie może sama się zastąpić. Poproś administratora hosta o zainstalowanie zgodnego wydania z github.com/openbot-hub/openbot/releases. Zachowaj istniejące dane OpenBot.",
+    "Ta instalacja nie może sama się zastąpić. Poproś administratora hosta o zainstalowanie zgodnego wydania z github.com/openbot-hub/openbot/releases. Zachowaj istniejące dane Openbot Infinite.",
   "mobile.server.update.path.unavailable":
-    "To jest kompilacja deweloperska. Użyj zainstalowanego wydania OpenBot, aby sprawdzać aktualizacje.",
+    "To jest kompilacja deweloperska. Użyj zainstalowanego wydania Openbot Infinite, aby sprawdzać aktualizacje.",
   "mobile.server.update.check": "Sprawdź aktualizacje",
   "mobile.server.update.start": "Zaktualizuj, gdy bezczynny",
   "mobile.server.update.restartNow": "Uruchom ponownie teraz",
@@ -1904,7 +2006,8 @@ export const messages = {
   "mobile.server.update.requestedBy": "O tę aktualizację prosi: {member}.",
   "mobile.server.update.automatic": "{name} instaluje aktualizacje automatycznie.",
   "mobile.server.update.autoDownloadTitle": "Pobieraj aktualizacje automatycznie",
-  "mobile.server.update.autoDownloadDescription": "{name} pobiera każdą nową wersję OpenBot, gdy tylko się ukaże.",
+  "mobile.server.update.autoDownloadDescription":
+    "{name} pobiera każdą nową wersję Openbot Infinite, gdy tylko się ukaże.",
   "mobile.server.update.autoInstallTitle": "Instaluj aktualizacje automatycznie",
   "mobile.server.update.autoInstallDescription":
     "{name} uruchamia się ponownie z pobraną aktualizacją, gdy agenci są bezczynni. Członkowie zostają na chwilę rozłączeni i łączą się ponownie automatycznie.",
@@ -1914,20 +2017,20 @@ export const messages = {
   "mobile.server.update.waitingFor": "Oczekiwanie na: {reasons}.",
   "mobile.server.update.disabledTitle": "Zdalne aktualizacje są wyłączone",
   "mobile.server.update.disabledDescription":
-    "Użytkownik serwera {name} wyłączył aktualizacje od członków serwera. Poproś go o zaktualizowanie OpenBot lub o otwarcie sekcji Ustawienia > Aktualizacje na jego komputerze i włączenie „Zezwalaj członkom serwera na aktualizacje”.",
+    "Użytkownik serwera {name} wyłączył aktualizacje od członków serwera. Poproś go o zaktualizowanie Openbot Infinite lub o otwarcie sekcji Ustawienia > Aktualizacje na jego komputerze i włączenie „Zezwalaj członkom serwera na aktualizacje”.",
   "mobile.server.update.managedTitle": "Aktualizacjami zarządza Host Manager",
   "mobile.server.update.managedDescription":
-    "OpenBot Host Manager aktualizuje serwer {name}. Skontaktuj się z administratorem hosta.",
+    "Openbot Infinite Host Manager aktualizuje serwer {name}. Skontaktuj się z administratorem hosta.",
   "mobile.server.update.unsupportedTitle": "{name} nie może się sam zaktualizować",
   "mobile.server.update.unsupportedDescription":
-    "Ta kompilacja OpenBot nie ma aktualizatora. Zainstaluj nową wersję na serwerze {name}.",
+    "Ta kompilacja Openbot Infinite nie ma aktualizatora. Zainstaluj nową wersję na serwerze {name}.",
   "mobile.server.update.restarting": "Restartowanie…",
   "mobile.server.update.loadFailed": "Nie udało się wczytać stanu aktualizacji serwera {name}.",
-  "mobile.server.update.dialog.offerTitle": "Zaktualizuj serwer {name} do OpenBot {version}",
+  "mobile.server.update.dialog.offerTitle": "Zaktualizuj serwer {name} do Openbot Infinite {version}",
   "mobile.server.update.dialog.offerDescription":
-    "{name} używa OpenBot {current}. Najpierw pobierze aktualizację, a potem uruchomi się ponownie.",
+    "{name} używa Openbot Infinite {current}. Najpierw pobierze aktualizację, a potem uruchomi się ponownie.",
   "mobile.server.update.dialog.offerReadyDescription":
-    "{name} używa OpenBot {current}. Aktualizacja jest pobrana. {name} uruchomi się ponownie, aby ją zainstalować.",
+    "{name} używa Openbot Infinite {current}. Aktualizacja jest pobrana. {name} uruchomi się ponownie, aby ją zainstalować.",
   "mobile.server.update.dialog.waitIdleDescription":
     "Restart czeka, aż zakończą się tury agentów i uruchomienia rutyn.",
   "mobile.server.update.dialog.updateNow": "Zaktualizuj teraz",
@@ -1944,11 +2047,11 @@ export const messages = {
   "mobile.server.update.reason.browserControl": "sterowanie przeglądarką przez agenta",
   "mobile.server.update.reason.updateOperation": "inny krok aktualizacji",
   "mobile.server.update.reason.temporarySpace": "wolne miejsce na pliki tymczasowe na serwerze",
-  "mobile.server.update.reason.initialization": "uruchomienie OpenBot",
+  "mobile.server.update.reason.initialization": "uruchomienie Openbot Infinite",
   "mobile.server.update.reason.other": "inną pracę",
   "mobile.server.update.actionFailed": "Działanie serwera nie powiodło się.",
   "mobile.server.update.actionFailedTitle": "Nie udało się wykonać akcji aktualizacji",
-  "mobile.server.update.unavailable": "Połącz się z tym serwerem, aby zobaczyć jego aktualizacje OpenBot.",
+  "mobile.server.update.unavailable": "Połącz się z tym serwerem, aby zobaczyć jego aktualizacje Openbot Infinite.",
   "mobile.server.update.loading": "Wczytywanie aktualizacji…",
   "mobile.server.settings.sites": "Witryny",
   "mobile.server.settings.siteCount": {
@@ -1964,7 +2067,7 @@ export const messages = {
     other: "{used} z {count} witryny",
   },
   "mobile.server.sites.expiryNote":
-    "Witryny wygasają 30 dni po publikacji. Poproś agenta o opublikowanie lub aktualizację witryny.",
+    "Witryny pozostają online, dopóki ich nie usuniesz. Poproś agenta o opublikowanie lub aktualizację witryny.",
   "mobile.server.sites.empty": "Ten serwer nie ma jeszcze hostowanej witryny. Poproś agenta o jej opublikowanie.",
   "mobile.server.sites.loading": "Wczytywanie witryn…",
   "mobile.server.sites.loadFailed": "Nie udało się wczytać hostowanych witryn.",
@@ -1975,7 +2078,7 @@ export const messages = {
   "mobile.server.sites.deleteDescription": "Ten adres natychmiast zacznie zwracać 410 Gone.",
   "mobile.server.sites.deleteFailed": "Nie udało się usunąć witryny.",
   "mobile.server.sites.openFailed": "Nie udało się otworzyć witryny.",
-  "mobile.server.sites.unsupported": "Zaktualizuj OpenBot na tym serwerze, aby zobaczyć tutaj jego witryny.",
+  "mobile.server.sites.unsupported": "Zaktualizuj Openbot Infinite na tym serwerze, aby zobaczyć tutaj jego witryny.",
   "mobile.server.sites.offline": "Połącz się z tym serwerem, aby zobaczyć jego witryny.",
   "mobile.server.settings.experimentalSection": "Eksperymentalne",
   "mobile.server.route.experimental": "Eksperymentalne",
@@ -1986,7 +2089,7 @@ export const messages = {
   "mobile.server.route.role": "Rola",
   "mobile.server.roles.description":
     "Wybierz agentów, z których mogą korzystać członkowie. Właściciele i administratorzy mogą korzystać ze wszystkich agentów.",
-  "mobile.server.roles.unsupported": "Zaktualizuj OpenBot na tym serwerze, aby zarządzać rolami.",
+  "mobile.server.roles.unsupported": "Zaktualizuj Openbot Infinite na tym serwerze, aby zarządzać rolami.",
   "mobile.server.roles.loading": "Wczytywanie ról…",
   "mobile.server.roles.loadFailed": "Nie udało się wczytać ról tego serwera.",
   "mobile.server.roles.saveFailed": "Nie udało się zapisać ról. Spróbuj ponownie.",
@@ -2064,7 +2167,7 @@ export const messages = {
   "mobile.server.route.audit": "Dziennik zmian",
   "mobile.server.audit.description":
     "Zmiany członków, ról i dostępu do agentów na tym serwerze, od najnowszych. Host przechowuje 500 najnowszych zmian.",
-  "mobile.server.audit.unsupported": "Zaktualizuj OpenBot na tym serwerze, aby zobaczyć jego dziennik zmian.",
+  "mobile.server.audit.unsupported": "Zaktualizuj Openbot Infinite na tym serwerze, aby zobaczyć jego dziennik zmian.",
   "mobile.server.audit.loading": "Wczytywanie zmian…",
   "mobile.server.audit.loadFailed": "Nie udało się wczytać dziennika zmian tego serwera.",
   "mobile.server.audit.filter": "Rodzaj zmiany",
@@ -2089,7 +2192,7 @@ export const messages = {
   "mobile.server.audit.roleMemberRemoved": "Usunięto {member} z roli {role}",
   "mobile.server.audit.agentLevel": "{agent} dla {role}: {change}",
   "mobile.server.settings.importAgents": "Importuj agentów",
-  "mobile.server.import.unsupported": "Zaktualizuj OpenBot na tym serwerze, aby importować tutaj agentów.",
+  "mobile.server.import.unsupported": "Zaktualizuj Openbot Infinite na tym serwerze, aby importować tutaj agentów.",
   "mobile.server.import.unavailable": "Połącz się z tym serwerem, aby importować agentów.",
   "mobile.server.import.count.agent": {
     one: "{count} agent",
@@ -2129,10 +2232,10 @@ export const messages = {
   },
   "mobile.server.import.sourceTitle": "Gdzie są teraz twoi agenci?",
   "mobile.server.import.sourceLede":
-    "OpenBot kopiuje ich na ten serwer. Zobaczysz każdy element, zanim cokolwiek się zmieni.",
+    "Openbot Infinite kopiuje ich na ten serwer. Zobaczysz każdy element, zanim cokolwiek się zmieni.",
   "mobile.server.import.hermesNote": "Wyeksportuj plik .zip z Hermes.",
   "mobile.server.import.grokNote": "W chmurze. Agent eksportu tworzy tam plik .zip.",
-  "mobile.server.import.transfer": "Inny serwer OpenBot",
+  "mobile.server.import.transfer": "Inny serwer Openbot Infinite",
   "mobile.server.import.transferNote": "Użyj Przeniesienia, aby przenieść agentów razem z ustawieniami.",
   "mobile.server.import.grokLede":
     "Agent eksportu w Grok Bot pakuje nazwy, instrukcje, awatary, umiejętności, rutyny, wspomnienia i wybrane pliki do jednego pliku .zip.",
@@ -2176,7 +2279,7 @@ export const messages = {
   "mobile.server.import.importBoth": "Importuj: {agents} i {channels}",
   "mobile.server.import.importing": "Importowanie…",
   "mobile.server.import.waitForResult":
-    "Agenci mogą się pojawić, zanim OpenBot zakończy import plików, umiejętności, wspomnień i kanałów. Poczekaj na wynik. Nie uruchamiaj importu ponownie.",
+    "Agenci mogą się pojawić, zanim Openbot Infinite zakończy import plików, umiejętności, wspomnień i kanałów. Poczekaj na wynik. Nie uruchamiaj importu ponownie.",
   "mobile.server.import.applyFailed": "Import nie został ukończony.",
   "mobile.server.import.duplicatesTitle": "Importować zduplikowanych agentów?",
   "mobile.server.import.duplicatesBody":
@@ -2194,7 +2297,7 @@ export const messages = {
   "mobile.server.settings.transfer": "Przeniesienie",
   "mobile.server.route.transferExport": "Eksport",
   "mobile.server.route.transferImport": "Import",
-  "mobile.server.transfer.unsupported": "Zaktualizuj OpenBot na tym serwerze, aby go tutaj przenieść.",
+  "mobile.server.transfer.unsupported": "Zaktualizuj Openbot Infinite na tym serwerze, aby go tutaj przenieść.",
   "mobile.server.transfer.unavailable":
     "Połącz się z tym serwerem jako właściciel lub administrator, aby go przenieść.",
   "mobile.server.transfer.title": "Przenieś ten serwer na inny komputer",
@@ -2238,8 +2341,8 @@ export const messages = {
   "mobile.server.transfer.reading": "Odczytywanie pliku…",
   "mobile.server.transfer.sending": "Wysyłanie pliku… {percent}%",
   "mobile.server.transfer.openFailed": "Nie udało się otworzyć pliku.",
-  "mobile.server.transfer.source": "OpenBot {version} · eksport: {date}",
-  "mobile.server.transfer.sourceNoDate": "OpenBot {version}",
+  "mobile.server.transfer.source": "Openbot Infinite {version} · eksport: {date}",
+  "mobile.server.transfer.sourceNoDate": "Openbot Infinite {version}",
   "mobile.server.transfer.importWarnings": "Przed rozpoczęciem importu",
   "mobile.server.transfer.importAgents": "Agenci w pliku",
   "mobile.server.transfer.nameExists": "Nazwa zajęta",
@@ -2300,7 +2403,8 @@ export const messages = {
     "Połącz się z innym serwerem jako właściciel lub administrator, aby skopiować na niego agentów.",
   "mobile.server.route.ownerTransfer": "Przekaż własność",
   "mobile.server.ownerTransfer.unavailable": "Połącz się z tym serwerem jako właściciel, aby przekazać własność.",
-  "mobile.server.ownerTransfer.hosted": "OpenBot hostuje ten serwer, więc jego właściciel nie może się zmienić.",
+  "mobile.server.ownerTransfer.hosted":
+    "Openbot Infinite hostuje ten serwer, więc jego właściciel nie może się zmienić.",
   "mobile.server.ownerTransfer.lede":
     "Nowy właściciel dostanie e-mail i musi zaakceptować, będąc zalogowanym na ten adres. Potem zostaniesz usunięty z tego serwera.",
   "mobile.server.ownerTransfer.email": "E-mail nowego właściciela",
@@ -2326,7 +2430,7 @@ export const messages = {
   "mobile.server.ownerTransfer.cancelFailed": "Przekazanie nie zostało anulowane.",
   "mobile.server.ownerTransfer.incomingTitle": "Zostać właścicielem {server}?",
   "mobile.server.ownerTransfer.incomingBody":
-    "{name} chce uczynić cię właścicielem {server}. Dostaniesz pełną kontrolę nad serwerem, a jego agenci, czaty, rutyny i zapisane logowania na nim zostają. {name} traci dostęp. Każdy, kto nadal może zalogować się na komputerze, na którym działa serwer, może używać twojego konta OpenBot. Zmień na nim hasła i klucze SSH.",
+    "{name} chce uczynić cię właścicielem {server}. Dostaniesz pełną kontrolę nad serwerem, a jego agenci, czaty, rutyny i zapisane logowania na nim zostają. {name} traci dostęp. Każdy, kto nadal może zalogować się na komputerze, na którym działa serwer, może używać twojego konta Openbot Infinite. Zmień na nim hasła i klucze SSH.",
   "mobile.server.ownerTransfer.accept": "Akceptuj",
   "mobile.server.ownerTransfer.decline": "Odrzuć",
   "mobile.server.ownerTransfer.accepted": "Jesteś teraz właścicielem {server}.",
@@ -2369,7 +2473,7 @@ export const messages = {
   "mobile.server.providers.updateAllFailedTitle": "Niektóre aktualizacje się nie rozpoczęły",
   "mobile.server.route.googleApps": "Aplikacje Google",
   "mobile.server.googleApps.unsupported":
-    "Ten serwer nie może pokazać użycia aplikacji Google. Zaktualizuj OpenBot na serwerze.",
+    "Ten serwer nie może pokazać użycia aplikacji Google. Zaktualizuj Openbot Infinite na serwerze.",
   "mobile.server.googleApps.loadFailed": "Nie udało się wczytać użycia aplikacji Google.",
   "mobile.server.googleApps.loading": "Wczytywanie użycia aplikacji Google…",
   "mobile.server.googleApps.limitSaveFailed": "Nie udało się zapisać miesięcznego limitu kredytów. Spróbuj ponownie.",

@@ -25,8 +25,10 @@ export const messages = {
   "mcp.local.docs": "Kurulum rehberi",
   "mcp.signIn.description":
     "{name} hesabınızda oturum açın. Openbot Infinite, o hesabın erişebildiği araçları alır; parola almaz.",
+  "mcp.signIn.preparing": "Oturum açma hazırlanıyor…",
   "mcp.signIn.waiting": "Tarayıcıdan yanıt bekleniyor…",
   "mcp.signIn.continue": "{name} hesabıyla sürdür",
+  "mcp.signIn.connectAgain": "Yeniden bağla",
   "mcp.signIn.pageDescription": "Bu sayfa {host} üzerindeki tarayıcıda açık. Burada oturum açın.",
   "mcp.signIn.copyHint": "Sayfa yüklenmezse bağlantıyı kopyalayıp başka bir tarayıcıda aç.",
   "mcp.signIn.copyLink": "Bağlantıyı kopyala",
@@ -117,13 +119,13 @@ export const messages = {
   "mcp.panel.signInAppNeeded":
     "Oturum açma sunucusu Openbot Infinite'u uygulama olarak kaydedemiyor. Oturum açmak için Oturum açma uygulaması bölümünde bir oturum açma uygulaması ekleyin.",
   "mcp.panel.signInAppNeededTools": {
-    one: "Sunucu yanıt veriyor ve {count} aracı var. Oturum açma sunucusu OpenBot'u uygulama olarak kaydedemiyor. Oturum açmak için Oturum açma uygulaması bölümünde bir oturum açma uygulaması ekleyin.",
+    one: "Sunucu yanıt veriyor ve {count} aracı var. Oturum açma sunucusu Openbot Infinite'u uygulama olarak kaydedemiyor. Oturum açmak için Oturum açma uygulaması bölümünde bir oturum açma uygulaması ekleyin.",
     other:
-      "Sunucu yanıt veriyor ve {count} aracı var. Oturum açma sunucusu OpenBot'u uygulama olarak kaydedemiyor. Oturum açmak için Oturum açma uygulaması bölümünde bir oturum açma uygulaması ekleyin.",
+      "Sunucu yanıt veriyor ve {count} aracı var. Oturum açma sunucusu Openbot Infinite'u uygulama olarak kaydedemiyor. Oturum açmak için Oturum açma uygulaması bölümünde bir oturum açma uygulaması ekleyin.",
   },
   "mcp.panel.signInWaiting": {
-    one: "Oturum açmayı tarayıcınızda tamamlayın. OpenBot {count} dakika sonra beklemeyi bırakır.",
-    other: "Oturum açmayı tarayıcınızda tamamlayın. OpenBot {count} dakika sonra beklemeyi bırakır.",
+    one: "Oturum açmayı tarayıcınızda tamamlayın. Openbot Infinite {count} dakika sonra beklemeyi bırakır.",
+    other: "Oturum açmayı tarayıcınızda tamamlayın. Openbot Infinite {count} dakika sonra beklemeyi bırakır.",
   },
   "mcp.panel.addSignInApp": "Oturum açma uygulaması ekle",
   "mcp.panel.appTitle": "Oturum açma uygulaması",
@@ -162,6 +164,10 @@ export const messages = {
     "Tarayıcı Openbot Infinite'a geri dönmezse gösterdiği adresi kopyalayıp buraya yapıştırın.",
   "mcp.signIn.relayPasteRequired":
     "Openbot Infinite oturum açmayı tarayıcıdan kendisi alamaz. Bitirdiğinizde tarayıcının gösterdiği adresi kopyalayıp buraya yapıştırın.",
+  "mcp.signIn.relayStepAllow": "Giriş yapın ve erişime izin verin.",
+  "mcp.signIn.relayStepNotLoaded": "Son sayfa yüklenmez. Bu doğrudur.",
+  "mcp.signIn.relayStepCopy": "Adres çubuğuna tıklayın ve adresin tamamını kopyalayın.",
+  "mcp.signIn.relayStepPaste": "Openbot Infinite'a dönün ve adresi aşağıya yapıştırın.",
   "mcp.signIn.relayAddress": "Tarayıcı adresi",
   "mcp.signIn.relaySend": "Gönder",
   "mcp.panel.callbackUrlRelayed":

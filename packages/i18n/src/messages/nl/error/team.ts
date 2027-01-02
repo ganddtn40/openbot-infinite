@@ -2,8 +2,8 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/team";
 
 export const messages = {
-  "error.team.ownerNotLinked": "Deze host is niet gekoppeld aan een OpenBot-eigenaarsaccount.",
-  "error.team.ownerEmailRequired": "Log in met het OpenBot-e-mailadres waarmee deze host is gemaakt.",
+  "error.team.ownerNotLinked": "Deze host is niet gekoppeld aan een Openbot Infinite-eigenaarsaccount.",
+  "error.team.ownerEmailRequired": "Log in met het Openbot Infinite-e-mailadres waarmee deze host is gemaakt.",
   "error.team.hostNotConfigured": "De teamhost is niet geconfigureerd.",
   "error.team.alreadyConfigured": "De teamserver is al geconfigureerd.",
   "error.team.accountChangedDuringCreate": "Het ingelogde account is gewijzigd terwijl deze server werd gemaakt.",
@@ -21,14 +21,15 @@ export const messages = {
   "error.team.inviteInvalid": "De uitnodiging is ongeldig of verlopen.",
   "error.team.inviteEmailMismatch": "Deze uitnodiging hoort bij een ander e-mailadres.",
   "error.team.inviteEmailRateLimited": {
-    one: "OpenBot kan nu geen e-mail meer versturen. Wacht {count} minuut en verstuur de uitnodiging dan opnieuw.",
-    other: "OpenBot kan nu geen e-mail meer versturen. Wacht {count} minuten en verstuur de uitnodiging dan opnieuw.",
+    one: "Openbot Infinite kan nu geen e-mail meer versturen. Wacht {count} minuut en verstuur de uitnodiging dan opnieuw.",
+    other:
+      "Openbot Infinite kan nu geen e-mail meer versturen. Wacht {count} minuten en verstuur de uitnodiging dan opnieuw.",
   },
   "error.team.memberDisabled": "Dit teamlid is uitgeschakeld.",
   "error.team.memberLimit": "Een host kan maximaal {limit} leden hebben.",
-  "error.team.accountNotMember": "Dit OpenBot-account is geen lid van het team.",
+  "error.team.accountNotMember": "Dit Openbot Infinite-account is geen lid van het team.",
   "error.team.usernameTaken": "Deze gebruikersnaam is al in gebruik.",
-  "error.team.inviteRequiresAccount": "Voor deze uitnodiging is een geverifieerd OpenBot-account nodig.",
+  "error.team.inviteRequiresAccount": "Voor deze uitnodiging is een geverifieerd Openbot Infinite-account nodig.",
   "error.team.loginIncorrect": "De gebruikersnaam of het wachtwoord is onjuist.",
   "error.team.currentPasswordIncorrect": "Het huidige wachtwoord is onjuist.",
   "error.team.memberNotFound": "Teamlid niet gevonden.",
@@ -51,7 +52,7 @@ export const messages = {
     "De gebruikersnaam moet 3 tot 32 letters, cijfers, punten, streepjes of underscores bevatten.",
   "error.team.passwordLength": "Het wachtwoord moet 12 tot 256 tekens bevatten.",
   "error.team.bindFailed": "Kan de team-API niet binden.",
-  "error.team.signInRequired": "Inloggen bij OpenBot is verplicht.",
+  "error.team.signInRequired": "Inloggen bij Openbot Infinite is verplicht.",
   "error.team.authenticationRequired": "Verificatie is verplicht.",
   "error.team.agentNotFound": "Agent niet gevonden.",
   "error.team.routeNotFound": "Route niet gevonden.",
@@ -62,17 +63,17 @@ export const messages = {
     "De pagina is niet geopend, omdat de proxy van dit browserprofiel niet antwoordt of de aanmelding heeft geweigerd. Een eigenaar of beheerder kan de proxy controleren.",
   "error.team.tooManySignInAttempts": "Te veel inlogpogingen. Probeer het later opnieuw.",
   "error.team.newAddressSignInLimit":
-    "Dit e-mailadres heeft nog geen OpenBot-account en krijgt daarom maar een paar inlogcodes. Probeer het later opnieuw.",
-  "error.team.clientUpdateRequired": "Werk deze OpenBot-client bij voordat je verbinding maakt met deze host.",
-  "error.team.hostUpdateRequired": "Werk OpenBot bij op de host voordat je verbinding maakt.",
-  "error.team.serverSafeMode": "Deze server staat in de veilige modus, omdat OpenBot er niet start.",
+    "Dit e-mailadres heeft nog geen Openbot Infinite-account en krijgt daarom maar een paar inlogcodes. Probeer het later opnieuw.",
+  "error.team.clientUpdateRequired": "Werk deze Openbot Infinite-client bij voordat je verbinding maakt met deze host.",
+  "error.team.hostUpdateRequired": "Werk Openbot Infinite bij op de host voordat je verbinding maakt.",
+  "error.team.serverSafeMode": "Deze server staat in de veilige modus, omdat Openbot Infinite er niet start.",
   "error.team.serverSafeModeNewerDatabase":
-    "OpenBot {version} op deze server kan de gegevens niet openen, omdat een nieuwere OpenBot-versie ze heeft opgeslagen. Een nieuwere OpenBot-release op de server lost dit op.",
+    "Openbot Infinite {version} op deze server kan de gegevens niet openen, omdat een nieuwere Openbot Infinite-versie ze heeft opgeslagen. Een nieuwere Openbot Infinite-release op de server lost dit op.",
   "error.team.serverSafeModeStartFailed":
-    "OpenBot {version} op deze server is gestopt nadat het starten vaak is mislukt. Een nieuwere OpenBot-release op de server lost dit op.",
+    "Openbot Infinite {version} op deze server is gestopt nadat het starten vaak is mislukt. Een nieuwere Openbot Infinite-release op de server lost dit op.",
   "error.team.sidebarLayoutUnavailable": "De indeling van de zijbalk is niet beschikbaar.",
   "error.team.providersUnsupported": "Deze verbinding ondersteunt geen instellingen voor aanbieders.",
-  "error.team.providerNotManaged": "OpenBot beheert de CLI van deze aanbieder niet.",
+  "error.team.providerNotManaged": "Openbot Infinite beheert de CLI van deze aanbieder niet.",
   "error.team.channelsUnsupported": "Deze verbinding ondersteunt geen kanaalchats.",
   "error.team.channelContextUnsupported":
     "Deze verbinding ondersteunt geen nieuw gesprek of comprimeren in een kanaal.",
@@ -98,6 +99,8 @@ export const messages = {
   "error.team.chatColorsUnsupported": "Deze verbinding ondersteunt geen chatkleuren.",
   "error.team.routineRunPlaceUnsupported": "Deze verbinding kan niet wijzigen waar een routine wordt uitgevoerd.",
   "error.team.routinePauseReasonsUnsupported": "Deze verbinding kan niet tonen waarom een routine is gepauzeerd.",
+  "error.team.routineFailureHoldsUnsupported":
+    "Deze verbinding kan niet tonen welke routines Openbot Infinite heeft vertraagd of gepauzeerd.",
   "error.team.activeQueuesUnsupported": "Deze verbinding kan de wachtrijen van alle agents niet tonen.",
   "error.team.routinesOnceUnsupported": "Deze verbinding kan geen eenmalige routines opslaan.",
   "error.team.routineRunCommandUnsupported": "Deze verbinding kan de uitvoeropdracht van een routine niet geven.",
@@ -121,11 +124,11 @@ export const messages = {
   "error.team.dashboardPagesUnsupported": "Deze verbinding ondersteunt geen Dashboard-pagina's.",
   "error.team.workflowFoldersUnsupported": "Deze verbinding ondersteunt geen workflowmappen.",
   "error.team.agentNotificationLevelsUnsupported":
-    "Deze server kan geen eigen meldingsniveau per agent bewaren. Werk OpenBot bij op de computer waarop de server draait.",
+    "Deze server kan geen eigen meldingsniveau per agent bewaren. Werk Openbot Infinite bij op de computer waarop de server draait.",
   "error.team.notificationRulesUnsupported":
-    "Deze server kan je meldingsregels niet bewaren. Werk OpenBot bij op de computer waarop de server draait.",
+    "Deze server kan je meldingsregels niet bewaren. Werk Openbot Infinite bij op de computer waarop de server draait.",
   "error.team.sidebarPinsUnsupported":
-    "Deze server kan je vastgezette chats niet voor al je apparaten bewaren. Werk OpenBot bij op de computer waarop hij draait.",
+    "Deze server kan je vastgezette chats niet voor al je apparaten bewaren. Werk Openbot Infinite bij op de computer waarop hij draait.",
   "error.team.agentInstructionsUnsupported": "Deze verbinding ondersteunt het bewerken van agentinstructies niet.",
   "error.team.agentPublishUnsupported": "Deze verbinding ondersteunt het publiceren van agents niet.",
   "error.team.agentUpdateUnsupported": "Deze verbinding ondersteunt het bijwerken van agents niet.",
@@ -138,14 +141,16 @@ export const messages = {
   "error.team.threadMessageSearchUnsupported": "Deze verbinding ondersteunt het zoeken in zijthreads niet.",
   "error.team.sideQuestionUnsupported": "Deze verbinding ondersteunt geen zijvragen.",
   "error.team.liveVoiceUnsupported":
-    "Deze server ondersteunt geen Codex live spraak. Werk OpenBot bij op de computer waarop de server draait.",
+    "Deze server ondersteunt geen Codex live spraak. Werk Openbot Infinite bij op de computer waarop de server draait.",
   "error.team.geminiLiveVoiceUnsupported":
-    "Deze server ondersteunt geen Gemini live spraak. Werk OpenBot bij op de computer waarop de server draait.",
+    "Deze server ondersteunt geen Gemini live spraak. Werk Openbot Infinite bij op de computer waarop de server draait.",
+  "error.team.layeredVoiceUnsupported":
+    "Deze server ondersteunt geen snelle spraak. Werk Openbot Infinite bij op de computer waarop de server draait.",
   "error.team.clientComputerUnsupported":
-    "Deze server ondersteunt geen gedeelde computers. Werk OpenBot bij op de computer waarop de server draait.",
+    "Deze server ondersteunt geen gedeelde computers. Werk Openbot Infinite bij op de computer waarop de server draait.",
   "error.team.clientComputerCommandUnknown": "De agent wacht niet meer op deze actie op je computer.",
   "error.team.routineFlowsUnsupported":
-    "Deze server ondersteunt geen routineflows. Werk OpenBot bij op de computer waarop de server draait.",
+    "Deze server ondersteunt geen routineflows. Werk Openbot Infinite bij op de computer waarop de server draait.",
   "error.team.routineCanvasTooLarge":
     "Dit routinecanvas is te groot om naar dit apparaat te sturen. Maak de instructies van de routine korter op de computer waarop de server draait.",
   "error.team.conversationPageTooLarge":
@@ -209,15 +214,16 @@ export const messages = {
   "error.team.browserSessionNotFound": "Sessie van de browserweergave niet gevonden.",
   "error.team.mcpUnsupported": "Deze verbinding ondersteunt geen MCP-servers.",
   "error.team.mcpServerListNeedsUpdate":
-    "Werk OpenBot op dit apparaat bij om meer dan {limit} MCP-servers op deze server te gebruiken.",
+    "Werk Openbot Infinite op dit apparaat bij om meer dan {limit} MCP-servers op deze server te gebruiken.",
   "error.team.providerAccountListNeedsUpdate":
-    "Werk OpenBot op dit apparaat bij om meer dan {limit} accounts van één provider op deze server te gebruiken.",
+    "Werk Openbot Infinite op dit apparaat bij om meer dan {limit} accounts van één provider op deze server te gebruiken.",
   "error.team.storageUnsupported": "Deze verbinding ondersteunt geen opslag.",
   "error.team.machineResourcesUnsupported": "Deze verbinding ondersteunt geen machinegebruik.",
   "error.team.machineAlertMemberInvalid":
     "Alleen een eigenaar of beheerder van deze server kan machinealarmen krijgen.",
   "error.team.hostedSitesUnsupported": "Deze verbinding ondersteunt geen sites.",
-  "error.team.hostedSitesUnregistered": "Deze server is niet geregistreerd bij OpenBot, dus hij heeft geen sites.",
+  "error.team.hostedSitesUnregistered":
+    "Deze server is niet geregistreerd bij Openbot Infinite, dus hij heeft geen sites.",
   "error.team.hostedSiteNotFound": "Site niet gevonden.",
   "error.team.markUnreadUnsupported": "Deze client ondersteunt het markeren van gesprekken als ongelezen niet.",
   "error.team.inviteServiceUnavailable": "De uitnodigingsservice is niet beschikbaar.",
@@ -242,13 +248,15 @@ export const messages = {
     "Alleen de persoon die deze MCP-server heeft toegevoegd, of een beheerder, kan hem wijzigen.",
   "error.team.ownerRequired": "Alleen de eigenaar van deze server kan dit doen.",
   "error.team.requestTooLarge": "De inhoud van het verzoek is te groot.",
-  "error.team.signInRelayUnsupported": "Deze server kan geen inlogs doorgeven. Werk OpenBot bij op de host.",
+  "error.team.signInRelayUnsupported": "Deze server kan geen inlogs doorgeven. Werk Openbot Infinite bij op de host.",
   "error.team.connectorsUnsupported":
-    "Deze server kan de verbindingen niet vanaf hier beheren. Werk OpenBot bij op de host.",
-  "error.team.vaultUnsupported": "Deze server kan zijn kluis niet vanaf hier openen. Werk OpenBot bij op de host.",
+    "Deze server kan de verbindingen niet vanaf hier beheren. Werk Openbot Infinite bij op de host.",
+  "error.team.vaultUnsupported":
+    "Deze server kan zijn kluis niet vanaf hier openen. Werk Openbot Infinite bij op de host.",
   "error.team.vaultResetReadable": "De kluis op deze server is leesbaar en is daarom niet gereset.",
-  "error.team.discordAccessUnsupported": "Deze server kan geen Discord-rollen instellen. Werk OpenBot erop bij.",
-  "error.team.connectorPageRefused": "De server stuurde een pagina die OpenBot niet opent.",
+  "error.team.discordAccessUnsupported":
+    "Deze server kan geen Discord-rollen instellen. Werk Openbot Infinite erop bij.",
+  "error.team.connectorPageRefused": "De server stuurde een pagina die Openbot Infinite niet opent.",
   "error.team.signInRelayUnknown": "Deze inlog is afgelopen of bestaat niet.",
   "error.team.signInRelayUsed": "Deze inlog is al verstuurd.",
   "error.team.signInRelayMismatch": "Dit adres hoort niet bij deze inlog.",
@@ -267,11 +275,12 @@ export const messages = {
   "error.team.providerUseUnsupported": "Deze verbinding ondersteunt het aan- en uitzetten van aanbieders niet.",
   "error.team.providerUseInvalid": "Deze aanbieder heeft geen aan/uit-schakelaar.",
   "error.team.mediaApprovalChoiceUnsupported":
-    "Deze server ondersteunt geen modelkeuze bij mediagoedkeuringen. Werk OpenBot op de server bij.",
+    "Deze server ondersteunt geen modelkeuze bij mediagoedkeuringen. Werk Openbot Infinite op de server bij.",
   "error.team.mediaApprovalChoiceInvalid": "De keuze voor de mediagoedkeuring is ongeldig.",
   "error.team.remoteChatContentUnsupported":
-    "Deze verbinding ondersteunt de instelling voor externe inhoud niet. Werk OpenBot op de server bij.",
+    "Deze verbinding ondersteunt de instelling voor externe inhoud niet. Werk Openbot Infinite op de server bij.",
   "error.team.remoteChatContentRequired": "De instelling voor externe inhoud moet aan of uit staan.",
-  "error.team.turnRetryUnsupported": "Deze server kan een beurt niet opnieuw proberen. Werk OpenBot op de server bij.",
+  "error.team.turnRetryUnsupported":
+    "Deze server kan een beurt niet opnieuw proberen. Werk Openbot Infinite op de server bij.",
   "error.team.retryModelInvalid": "Het model voor de nieuwe poging is ongeldig.",
 } as const satisfies PartialTranslation<typeof source>;

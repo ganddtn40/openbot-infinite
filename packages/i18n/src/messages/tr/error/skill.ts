@@ -29,7 +29,7 @@ export const messages = {
   "error.skill.removeModified": "Bu becerinin yerel değişiklikleri var. Onları silmek için kaldırmayı onaylayın.",
   "error.skill.notFound": "Böyle bir beceri yok.",
   "error.skill.folderSkillToggle":
-    "OpenBot bu beceriyi yüklemedi, bu yüzden açıp kapatamaz. {location} içinde düzenleyin veya kaldırın.",
+    "Openbot Infinite bu beceriyi yüklemedi, bu yüzden açıp kapatamaz. {location} içinde düzenleyin veya kaldırın.",
   "error.skill.disableModified":
     "Bu becerinin yerel değişiklikleri var. Devre dışı bırakmadan önce her iki sağlayıcı kopyasını kaydedin veya uzlaştırın.",
   "error.skill.disableDifferentChanges":
@@ -43,6 +43,10 @@ export const messages = {
   "error.skill.lockInvalid": "Yüklü beceri kaydı geçersiz. Değiştirilmeden bırakıldı.",
   "error.skill.recordDamaged": "Bu becerinin kurulum kaydı bozuk. Beceriyi onarın veya kaldırın.",
   "error.skill.installPathSymlink": "Beceri kurulum yolları sembolik bağlantılar içeremez.",
+  "error.skill.installPathLinked":
+    "Openbot Infinite bu beceriyi değiştiremiyor, çünkü ajanın klasöründeki {path} bir bağlantı. Bağlantıya ihtiyacınız yoksa onu, gösterdiği dosyaların bir kopyasıyla değiştirin ve yeniden deneyin.",
+  "error.skill.agentFolderLinkBroken":
+    "Openbot Infinite bu beceriyi değiştiremiyor, çünkü ajanın klasörü hiçbir klasörü açmayan bir bağlantı. Gösterdiği klasörü geri yükleyin ve yeniden deneyin.",
   "error.skill.duplicateSlug": 'İki beceri "{slug}" olarak adlandırılmış. Yayımlamadan önce birini yeniden adlandırın.',
   "error.skill.publishNeedsRepair": "{name} yerel değişikliklere sahip veya yayımlanmadan önce onarılması gerekiyor.",
   "error.skill.publishUntracked":
@@ -52,10 +56,15 @@ export const messages = {
     "Bu ajanın zaten {slug} adlı kendi becerisi var. Ajandan o beceriyi yeniden adlandırmasını veya silmesini isteyin, ardından bu beceriyi yeniden ekleyin.",
   "error.skill.ownCopyOlder":
     "Bu ajanın kendi {slug} becerisi bu becerinin daha eski bir revizyonu. Dosyalarını bu revizyonla değiştirin, ardından beceriyi yeniden ekleyin.",
-  "error.skill.managedSlug": "OpenBot her ajana kendi {slug} becerisini verir. Bu beceriye başka bir ad verin.",
+  "error.skill.managedSlug":
+    "Openbot Infinite her ajana kendi {slug} becerisini verir. Bu beceriye başka bir ad verin.",
+  "error.skill.managedReadOnly":
+    "Yerleşik {slug} becerisi salt okunurdur. Kişisel kurallar eklemek için ajan ayarlarında Talimatlar’ı açın.",
   "error.skill.templateMarkdownTooLarge": "{name}: SKILL.md 64 KB'tan daha büyük. Yayımlamadan önce kısaltın.",
   "error.skill.localNoRevisions": "Yerel becerinin yayımlanmış revizyonu yok.",
   "error.skill.localNotFound": "Bu yerel beceri yok. Kimliğini yerel beceriler listesinden kontrol edin.",
+  "error.skill.localIdNear":
+    "{id} kimliğine sahip bir yerel beceri yok. {name} becerisinin kimliği {nearId} ve neredeyse aynı. Bu beceriyi kastediyorsanız onun kimliğiyle tekrar deneyin.",
   "error.skill.localRevisionNotFound": "Bu yerel becerinin {revision} revizyonu yok. En son revizyonu {latest}.",
   "error.skill.localRevisionDamaged":
     "Bu becerinin {revision} revizyonu bozuk. Beceriyi klasöründen yeniden kaydedin. Bu işe yaramazsa klasörünü kopyalayın, beceriyi kaldırın ve kopyadan yeniden oluşturun.",
@@ -74,12 +83,12 @@ export const messages = {
   "error.skill.pathSymlink": "Beceri yolları sembolik bağlantılar içeremez.",
   "error.skill.folderNotRead": "{provider} {folder} klasörünü okumaz. Bu klasörü {target} içine kopyalayın.",
   "error.skill.githubLinkInvalid": "Bir GitHub deposunun veya klasörünün bağlantısını yapıştırın.",
-  "error.skill.githubNotFound": "OpenBot {repository} deposunu açamıyor. Depo özel ya da mevcut değil.",
+  "error.skill.githubNotFound": "Openbot Infinite {repository} deposunu açamıyor. Depo özel ya da mevcut değil.",
   "error.skill.githubNoSkills": "{folder} içinde SKILL.md yok.",
-  "error.skill.githubUnavailable": "OpenBot şu anda GitHub'ı okuyamıyor. Daha sonra yeniden deneyin.",
+  "error.skill.githubUnavailable": "Openbot Infinite şu anda GitHub'ı okuyamıyor. Daha sonra yeniden deneyin.",
   "error.skill.githubRateLimited":
-    "GitHub, OpenBot'un hesap olmadan ne sıklıkla okuyabileceğini sınırlıyor. Bir saat sonra yeniden deneyin.",
-  "error.skill.githubTooLarge": "OpenBot, {repository} deposunun tüm dosyalarını okuyamıyor. Depo çok büyük.",
+    "GitHub, Openbot Infinite'un hesap olmadan ne sıklıkla okuyabileceğini sınırlıyor. Bir saat sonra yeniden deneyin.",
+  "error.skill.githubTooLarge": "Openbot Infinite, {repository} deposunun tüm dosyalarını okuyamıyor. Depo çok büyük.",
   "error.skill.githubHostTooOld": "GitHub'dan beceri eklemek için bu sunucuyu güncelleyin.",
   "error.skill.publishGithub":
     "{name} GitHub'dan geliyor. Yalnızca kendi oluşturduğunuz becerileri yayımlayabilirsiniz.",

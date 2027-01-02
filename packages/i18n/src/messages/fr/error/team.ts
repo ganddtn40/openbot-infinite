@@ -2,8 +2,8 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/team";
 
 export const messages = {
-  "error.team.ownerNotLinked": "Cet hôte n’est pas lié à un compte propriétaire OpenBot.",
-  "error.team.ownerEmailRequired": "Connectez-vous avec l’adresse e-mail OpenBot qui a créé cet hôte.",
+  "error.team.ownerNotLinked": "Cet hôte n’est pas lié à un compte propriétaire Openbot Infinite.",
+  "error.team.ownerEmailRequired": "Connectez-vous avec l’adresse e-mail Openbot Infinite qui a créé cet hôte.",
   "error.team.hostNotConfigured": "L’hôte de l’équipe n’est pas configuré.",
   "error.team.alreadyConfigured": "Le serveur de l’équipe est déjà configuré.",
   "error.team.accountChangedDuringCreate": "Le compte connecté a changé pendant la création de ce serveur.",
@@ -22,15 +22,15 @@ export const messages = {
   "error.team.inviteInvalid": "L’invitation n’est pas valide ou a expiré.",
   "error.team.inviteEmailMismatch": "Cette invitation appartient à une autre adresse e-mail.",
   "error.team.inviteEmailRateLimited": {
-    one: "OpenBot ne peut pas envoyer d’autres e-mails pour le moment. Patientez {count} minute, puis renvoyez l’invitation.",
+    one: "Openbot Infinite ne peut pas envoyer d’autres e-mails pour le moment. Patientez {count} minute, puis renvoyez l’invitation.",
     other:
-      "OpenBot ne peut pas envoyer d’autres e-mails pour le moment. Patientez {count} minutes, puis renvoyez l’invitation.",
+      "Openbot Infinite ne peut pas envoyer d’autres e-mails pour le moment. Patientez {count} minutes, puis renvoyez l’invitation.",
   },
   "error.team.memberDisabled": "Ce membre de l’équipe est désactivé.",
   "error.team.memberLimit": "Un hôte peut avoir au maximum {limit} membres.",
-  "error.team.accountNotMember": "Ce compte OpenBot n’est pas membre de l’équipe.",
+  "error.team.accountNotMember": "Ce compte Openbot Infinite n’est pas membre de l’équipe.",
   "error.team.usernameTaken": "Ce nom d’utilisateur est déjà utilisé.",
-  "error.team.inviteRequiresAccount": "Cette invitation nécessite un compte OpenBot vérifié.",
+  "error.team.inviteRequiresAccount": "Cette invitation nécessite un compte Openbot Infinite vérifié.",
   "error.team.loginIncorrect": "Le nom d’utilisateur ou le mot de passe est incorrect.",
   "error.team.currentPasswordIncorrect": "Le mot de passe actuel est incorrect.",
   "error.team.memberNotFound": "Membre de l’équipe introuvable.",
@@ -54,7 +54,7 @@ export const messages = {
     "Le nom d’utilisateur doit contenir de 3 à 32 lettres, chiffres, points, tirets ou traits de soulignement.",
   "error.team.passwordLength": "Le mot de passe doit contenir entre 12 et 256 caractères.",
   "error.team.bindFailed": "Impossible de lier l’API de l’équipe.",
-  "error.team.signInRequired": "Une connexion à OpenBot est requise.",
+  "error.team.signInRequired": "Une connexion à Openbot Infinite est requise.",
   "error.team.authenticationRequired": "Authentification requise.",
   "error.team.agentNotFound": "Agent introuvable.",
   "error.team.routeNotFound": "Route introuvable.",
@@ -65,17 +65,17 @@ export const messages = {
     "La page ne s’est pas ouverte, car le proxy de ce profil de navigateur ne répond pas ou a refusé l’identification. Un propriétaire ou un administrateur peut vérifier le proxy.",
   "error.team.tooManySignInAttempts": "Trop de tentatives de connexion. Réessayez plus tard.",
   "error.team.newAddressSignInLimit":
-    "Cette adresse e-mail n’a pas encore de compte OpenBot, elle ne reçoit donc que quelques codes de connexion. Réessayez plus tard.",
-  "error.team.clientUpdateRequired": "Mettez à jour ce client OpenBot avant de vous connecter à cet hôte.",
-  "error.team.hostUpdateRequired": "Mettez à jour OpenBot sur l’hôte avant de vous connecter.",
-  "error.team.serverSafeMode": "Ce serveur est en mode sans échec, car OpenBot ne démarre pas dessus.",
+    "Cette adresse e-mail n’a pas encore de compte Openbot Infinite, elle ne reçoit donc que quelques codes de connexion. Réessayez plus tard.",
+  "error.team.clientUpdateRequired": "Mettez à jour ce client Openbot Infinite avant de vous connecter à cet hôte.",
+  "error.team.hostUpdateRequired": "Mettez à jour Openbot Infinite sur l’hôte avant de vous connecter.",
+  "error.team.serverSafeMode": "Ce serveur est en mode sans échec, car Openbot Infinite ne démarre pas dessus.",
   "error.team.serverSafeModeNewerDatabase":
-    "OpenBot {version} sur ce serveur ne peut pas ouvrir ses données, car une version plus récente d’OpenBot les a enregistrées. Une version plus récente d’OpenBot sur le serveur corrige ce problème.",
+    "Openbot Infinite {version} sur ce serveur ne peut pas ouvrir ses données, car une version plus récente d’Openbot Infinite les a enregistrées. Une version plus récente d’Openbot Infinite sur le serveur corrige ce problème.",
   "error.team.serverSafeModeStartFailed":
-    "OpenBot {version} sur ce serveur s’est arrêté après de nombreux échecs de démarrage. Une version plus récente d’OpenBot sur le serveur corrige ce problème.",
+    "Openbot Infinite {version} sur ce serveur s’est arrêté après de nombreux échecs de démarrage. Une version plus récente d’Openbot Infinite sur le serveur corrige ce problème.",
   "error.team.sidebarLayoutUnavailable": "La disposition de la barre latérale n’est pas disponible.",
   "error.team.providersUnsupported": "Les réglages des fournisseurs ne sont pas pris en charge par cette connexion.",
-  "error.team.providerNotManaged": "OpenBot ne gère pas la CLI de ce fournisseur.",
+  "error.team.providerNotManaged": "Openbot Infinite ne gère pas la CLI de ce fournisseur.",
   "error.team.channelsUnsupported": "Les discussions de canal ne sont pas prises en charge par cette connexion.",
   "error.team.channelContextUnsupported":
     "Cette connexion ne prend pas en charge une nouvelle conversation ni la compaction dans un canal.",
@@ -104,6 +104,8 @@ export const messages = {
   "error.team.chatColorsUnsupported": "Les couleurs de discussion ne sont pas prises en charge par cette connexion.",
   "error.team.routineRunPlaceUnsupported": "Cette connexion ne peut pas changer l’endroit où une routine s’exécute.",
   "error.team.routinePauseReasonsUnsupported": "Cette connexion ne peut pas montrer pourquoi une routine est en pause.",
+  "error.team.routineFailureHoldsUnsupported":
+    "Cette connexion ne peut pas montrer quelles routines Openbot Infinite a ralenties ou mises en pause.",
   "error.team.activeQueuesUnsupported": "Cette connexion ne peut pas afficher les files d’attente de tous les agents.",
   "error.team.routinesOnceUnsupported":
     "Cette connexion ne peut pas enregistrer les routines qui s’exécutent une fois.",
@@ -135,11 +137,11 @@ export const messages = {
   "error.team.dashboardPagesUnsupported": "Cette connexion ne prend pas en charge les pages du Tableau de bord.",
   "error.team.workflowFoldersUnsupported": "Cette connexion ne prend pas en charge les dossiers de workflows.",
   "error.team.agentNotificationLevelsUnsupported":
-    "Ce serveur ne peut pas garder votre propre niveau de notifications pour chaque agent. Mettez à jour OpenBot sur l’ordinateur qui l’exécute.",
+    "Ce serveur ne peut pas garder votre propre niveau de notifications pour chaque agent. Mettez à jour Openbot Infinite sur l’ordinateur qui l’exécute.",
   "error.team.notificationRulesUnsupported":
-    "Ce serveur ne peut pas garder vos règles de notifications. Mettez à jour OpenBot sur l’ordinateur qui l’exécute.",
+    "Ce serveur ne peut pas garder vos règles de notifications. Mettez à jour Openbot Infinite sur l’ordinateur qui l’exécute.",
   "error.team.sidebarPinsUnsupported":
-    "Ce serveur ne peut pas garder vos discussions épinglées pour tous vos appareils. Mettez à jour OpenBot sur l’ordinateur qui l’exécute.",
+    "Ce serveur ne peut pas garder vos discussions épinglées pour tous vos appareils. Mettez à jour Openbot Infinite sur l’ordinateur qui l’exécute.",
   "error.team.agentInstructionsUnsupported":
     "La modification des instructions d’agent n’est pas prise en charge par cette connexion.",
   "error.team.agentPublishUnsupported": "La publication d’agents n’est pas prise en charge par cette connexion.",
@@ -156,14 +158,16 @@ export const messages = {
     "La recherche dans les fils annexes n’est pas prise en charge par cette connexion.",
   "error.team.sideQuestionUnsupported": "Les questions annexes ne sont pas prises en charge par cette connexion.",
   "error.team.liveVoiceUnsupported":
-    "Ce serveur ne prend pas en charge la voix en direct Codex. Mettez à jour OpenBot sur l’ordinateur qui l’exécute.",
+    "Ce serveur ne prend pas en charge la voix en direct Codex. Mettez à jour Openbot Infinite sur l’ordinateur qui l’exécute.",
   "error.team.geminiLiveVoiceUnsupported":
-    "Ce serveur ne prend pas en charge la voix en direct Gemini. Mettez à jour OpenBot sur l’ordinateur qui l’exécute.",
+    "Ce serveur ne prend pas en charge la voix en direct Gemini. Mettez à jour Openbot Infinite sur l’ordinateur qui l’exécute.",
+  "error.team.layeredVoiceUnsupported":
+    "Ce serveur ne prend pas en charge la voix rapide. Mettez à jour Openbot Infinite sur l’ordinateur qui l’exécute.",
   "error.team.clientComputerUnsupported":
-    "Ce serveur ne prend pas en charge les ordinateurs partagés. Mettez à jour OpenBot sur l’ordinateur qui l’exécute.",
+    "Ce serveur ne prend pas en charge les ordinateurs partagés. Mettez à jour Openbot Infinite sur l’ordinateur qui l’exécute.",
   "error.team.clientComputerCommandUnknown": "L’agent n’attend plus cette action sur votre ordinateur.",
   "error.team.routineFlowsUnsupported":
-    "Ce serveur ne prend pas en charge les flux de routines. Mettez à jour OpenBot sur l’ordinateur qui l’exécute.",
+    "Ce serveur ne prend pas en charge les flux de routines. Mettez à jour Openbot Infinite sur l’ordinateur qui l’exécute.",
   "error.team.routineCanvasTooLarge":
     "Ce canevas de routines est trop volumineux pour être envoyé à cet appareil. Raccourcissez les instructions des routines sur l’ordinateur qui exécute le serveur.",
   "error.team.conversationPageTooLarge":
@@ -233,16 +237,17 @@ export const messages = {
   "error.team.browserSessionNotFound": "Session de vue du navigateur introuvable.",
   "error.team.mcpUnsupported": "Les serveurs MCP ne sont pas pris en charge par cette connexion.",
   "error.team.mcpServerListNeedsUpdate":
-    "Mettez à jour OpenBot sur cet appareil pour utiliser plus de {limit} serveurs MCP sur ce serveur.",
+    "Mettez à jour Openbot Infinite sur cet appareil pour utiliser plus de {limit} serveurs MCP sur ce serveur.",
   "error.team.providerAccountListNeedsUpdate":
-    "Mettez à jour OpenBot sur cet appareil pour utiliser plus de {limit} comptes d’un fournisseur sur ce serveur.",
+    "Mettez à jour Openbot Infinite sur cet appareil pour utiliser plus de {limit} comptes d’un fournisseur sur ce serveur.",
   "error.team.storageUnsupported": "Le stockage n’est pas pris en charge par cette connexion.",
   "error.team.machineResourcesUnsupported":
     "L’utilisation de la machine n’est pas prise en charge par cette connexion.",
   "error.team.machineAlertMemberInvalid":
     "Seul un propriétaire ou un admin de ce serveur peut recevoir les alertes de la machine.",
   "error.team.hostedSitesUnsupported": "Les sites ne sont pas pris en charge par cette connexion.",
-  "error.team.hostedSitesUnregistered": "Ce serveur n’est pas enregistré auprès d’OpenBot : il n’a donc pas de sites.",
+  "error.team.hostedSitesUnregistered":
+    "Ce serveur n’est pas enregistré auprès d’Openbot Infinite : il n’a donc pas de sites.",
   "error.team.hostedSiteNotFound": "Site introuvable.",
   "error.team.markUnreadUnsupported": "Ce client ne permet pas de marquer des conversations comme non lues.",
   "error.team.inviteServiceUnavailable": "Le service d’invitation n’est pas disponible.",
@@ -268,12 +273,12 @@ export const messages = {
   "error.team.ownerRequired": "Seul le propriétaire de ce serveur peut faire cela.",
   "error.team.requestTooLarge": "Le corps de la requête est trop volumineux.",
   "error.team.signInRelayUnsupported":
-    "Ce serveur ne peut pas relayer les connexions. Mettez à jour OpenBot sur l’hôte.",
+    "Ce serveur ne peut pas relayer les connexions. Mettez à jour Openbot Infinite sur l’hôte.",
   "error.team.connectorsUnsupported":
-    "Les connexions de ce serveur ne peuvent pas être gérées d’ici. Mettez à jour OpenBot sur l’hôte.",
+    "Les connexions de ce serveur ne peuvent pas être gérées d’ici. Mettez à jour Openbot Infinite sur l’hôte.",
   "error.team.discordAccessUnsupported":
-    "Ce serveur ne peut pas définir de rôles Discord. Mettez à jour OpenBot sur ce serveur.",
-  "error.team.connectorPageRefused": "Le serveur a envoyé une page qu’OpenBot n’ouvre pas.",
+    "Ce serveur ne peut pas définir de rôles Discord. Mettez à jour Openbot Infinite sur ce serveur.",
+  "error.team.connectorPageRefused": "Le serveur a envoyé une page qu’Openbot Infinite n’ouvre pas.",
   "error.team.signInRelayUnknown": "Cette connexion est terminée ou n’existe pas.",
   "error.team.signInRelayUsed": "Cette connexion a déjà été envoyée.",
   "error.team.signInRelayMismatch": "Cette adresse ne vient pas de cette connexion.",
@@ -295,11 +300,12 @@ export const messages = {
     "Cette connexion ne prend pas en charge l’activation et la désactivation des fournisseurs.",
   "error.team.providerUseInvalid": "Ce fournisseur n’a pas d’interrupteur d’activation.",
   "error.team.mediaApprovalChoiceUnsupported":
-    "Ce serveur ne permet pas de choisir le modèle dans les approbations de médias. Mettez à jour OpenBot sur le serveur.",
+    "Ce serveur ne permet pas de choisir le modèle dans les approbations de médias. Mettez à jour Openbot Infinite sur le serveur.",
   "error.team.mediaApprovalChoiceInvalid": "Le choix de l'approbation de média n'est pas valide.",
   "error.team.remoteChatContentUnsupported":
-    "Cette connexion ne prend pas en charge le réglage du contenu distant. Mettez à jour OpenBot sur le serveur.",
+    "Cette connexion ne prend pas en charge le réglage du contenu distant. Mettez à jour Openbot Infinite sur le serveur.",
   "error.team.remoteChatContentRequired": "Le réglage du contenu distant doit être activé ou désactivé.",
-  "error.team.turnRetryUnsupported": "Ce serveur ne peut pas relancer un tour. Mettez à jour OpenBot sur le serveur.",
+  "error.team.turnRetryUnsupported":
+    "Ce serveur ne peut pas relancer un tour. Mettez à jour Openbot Infinite sur le serveur.",
   "error.team.retryModelInvalid": "Le modèle du nouvel essai n’est pas valide.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -2,7 +2,8 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/crm";
 
 export const messages = {
-  "error.crm.serverTooOld": "Ten serwer nie obsługuje CRM. Zaktualizuj OpenBot na komputerze, na którym działa.",
+  "error.crm.serverTooOld":
+    "Ten serwer nie obsługuje CRM. Zaktualizuj Openbot Infinite na komputerze, na którym działa.",
   "error.crm.tooLargeToSend": "Ta strona CRM jest za duża, aby wysłać ją do tej aplikacji.",
   "error.crm.customerMissing": "Ten klient już nie istnieje.",
   "error.crm.planMissing": "Ten plan już nie istnieje.",
@@ -23,7 +24,7 @@ export const messages = {
   "error.crm.badCursor": "Ta strona jest już nieaktualna. Wczytaj listę ponownie.",
   "error.crm.invalidChange": "Ta zmiana jest nieprawidłowa.",
   "error.crm.agentNotAllowed":
-    "Ten agent nie może korzystać z CRM. Właściciel lub administrator może mu na to pozwolić: otwórz stronę CRM, kliknij Sugestie, kliknij przycisk z liczbą agentów i włącz tego agenta.",
+    "Ten agent nie może korzystać z CRM. Właściciel lub administrator może mu na to pozwolić: otwórz stronę CRM, kliknij Sugestie, kliknij przycisk z liczbą agentów i wybierz „Sugerowanie zmian” dla tego agenta.",
   "error.crm.tooManyProposals": "Zbyt wiele propozycji czeka na decyzję. Poczekaj, aż ktoś je rozpatrzy.",
   "error.crm.amountInvalid": "Wpisz kwotę jako liczbę, na przykład 129.00.",
   "error.crm.amountDecimals": "Kwota ma za dużo miejsc po przecinku dla {currency}.",
@@ -38,10 +39,11 @@ export const messages = {
   "error.crm.sourcePermission":
     "Ten klucz nie może odczytać klientów, faktur, subskrypcji, zdarzeń i produktów. Nadaj mu do nich dostęp do odczytu.",
   "error.crm.sourceRateLimited": "Stripe dostał zbyt wiele żądań. Spróbuj ponownie za minutę.",
-  "error.crm.sourceNetwork": "OpenBot nie może połączyć się ze Stripe. Sprawdź połączenie z internetem.",
-  "error.crm.sourceFailed": "Stripe wysłał odpowiedź, której OpenBot nie może odczytać. Spróbuj ponownie później.",
-  "error.crm.sourceKeySaveFailed": "OpenBot nie może zapisać klucza Stripe na tym komputerze.",
+  "error.crm.sourceNetwork": "Openbot Infinite nie może połączyć się ze Stripe. Sprawdź połączenie z internetem.",
+  "error.crm.sourceFailed":
+    "Stripe wysłał odpowiedź, której Openbot Infinite nie może odczytać. Spróbuj ponownie później.",
+  "error.crm.sourceKeySaveFailed": "Openbot Infinite nie może zapisać klucza Stripe na tym komputerze.",
   "error.crm.off":
     "CRM jest wyłączony. Właściciel lub administrator może go włączyć w Ustawieniach serwera > Eksperymentalne.",
-  "error.crm.settingsSaveFailed": "OpenBot nie może zapisać ustawienia CRM na tym serwerze.",
+  "error.crm.settingsSaveFailed": "Openbot Infinite nie może zapisać ustawienia CRM na tym serwerze.",
 } as const satisfies PartialTranslation<typeof source>;

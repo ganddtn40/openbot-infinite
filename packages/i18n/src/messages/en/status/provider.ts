@@ -23,13 +23,13 @@ export const messages = defineMessages("status.provider", {
   "status.provider.modelRetryRateLimited":
     "The model provider limits the number of requests. {provider} tries again: attempt {attempt}.",
   "status.provider.endpointRetryNotFound":
-    'OpenBot cannot find {host}, the address of "{provider}". It tries again: attempt {attempt}.',
+    'Openbot Infinite cannot find {host}, the address of "{provider}". It tries again: attempt {attempt}.',
   "status.provider.endpointRetryRefused":
-    '"{provider}" at {host} does not accept the connection. OpenBot tries again: attempt {attempt}.',
+    '"{provider}" at {host} does not accept the connection. Openbot Infinite tries again: attempt {attempt}.',
   "status.provider.endpointRetryCertificate":
-    'The security certificate of "{provider}" at {host} is not trusted. OpenBot tries again: attempt {attempt}.',
+    'The security certificate of "{provider}" at {host} is not trusted. Openbot Infinite tries again: attempt {attempt}.',
   "status.provider.endpointRetryUnreachable":
-    'OpenBot cannot connect to "{provider}" at {host}. It tries again: attempt {attempt}.',
+    'Openbot Infinite cannot connect to "{provider}" at {host}. It tries again: attempt {attempt}.',
   "status.provider.modelRetryRecovered": "The model provider answers again.",
   "status.provider.modelAttemptRetried": "The model stopped before it finished. {provider} tried again.",
   "status.provider.retryRecovered": "{provider} gets answers from its server again.",
@@ -46,15 +46,16 @@ export const messages = defineMessages("status.provider", {
   "status.provider.claudeFastModeUnavailable":
     "Claude answered at the standard speed. Claude Code could not use fast mode for this turn.",
   "status.provider.claudeOwnApiKey":
-    "Claude Code is set to use an Anthropic API key. Anthropic bills each request to the key's API credit, not to your Claude plan. To use your plan, remove the key from the Claude Code settings or the environment variables, then restart OpenBot.",
+    "Claude Code is set to use an Anthropic API key. Anthropic bills each request to the key's API credit, not to your Claude plan. To use your plan, remove the key from the Claude Code settings or the environment variables, then restart Openbot Infinite.",
   "status.provider.claudeCustomApiHost":
     "Claude Code sends the requests of this account to {host}, not to Anthropic. The Claude Code settings or the environment variables set this address.",
   "status.provider.codexAccountShared":
     "This {provider} account is also connected in another row ({account}), so both rows use the same plan limits. To use a different account here, select Disconnect, sign out of chatgpt.com in your browser, then select Sign in again.",
   "status.provider.accountRemovesAfterTurn":
-    "OpenBot removes this account when the running turns end. Its agents then use other accounts.",
+    "Openbot Infinite removes this account when the running turns end. Its agents then use other accounts.",
   "status.provider.usageNoConnection":
-    "No connection to {provider}. Check the internet connection and VPN of the computer that runs OpenBot.",
-  "status.provider.usageRateLimited": "{provider} limits how often usage can be read. OpenBot tries again later.",
-  "status.provider.usageRefused": "{provider} refused to send your usage. OpenBot tries again later.",
+    "No connection to {provider}. Check the internet connection and VPN of the computer that runs Openbot Infinite.",
+  "status.provider.usageRateLimited":
+    "{provider} limits how often usage can be read. Openbot Infinite tries again later.",
+  "status.provider.usageRefused": "{provider} refused to send your usage. Openbot Infinite tries again later.",
 });

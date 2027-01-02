@@ -2,8 +2,9 @@ import { defineMessages } from "../../../message";
 
 export const messages = defineMessages("error.import", {
   "error.import.manifestNotJson": "{manifest} is not valid JSON.",
-  "error.import.notAgentExport": "{manifest} is not an OpenBot agent export.",
-  "error.import.newerExportSkill": "This export was made by a newer export skill. Update OpenBot and try again.",
+  "error.import.notAgentExport": "{manifest} is not an Openbot Infinite agent export.",
+  "error.import.newerExportSkill":
+    "This export was made by a newer export skill. Update Openbot Infinite and try again.",
   "error.import.noAgents": "The export contains no agents.",
   "error.import.tooManyAgents": "The export contains more than {limit} agents.",
   "error.import.tooManyChannels": "The export contains more than {limit} channels.",
@@ -19,7 +20,7 @@ export const messages = defineMessages("error.import", {
   },
   "error.import.memoryLimit": "{name}: only the first {limit} memories are imported.",
   "error.import.memoryInclusionReset":
-    "{name}: OpenBot could not restore which memories are used in every chat, so it chose them again.",
+    "{name}: Openbot Infinite could not restore which memories are used in every chat, so it chose them again.",
   "error.import.manifestMissing": "The export must contain {manifest}.",
   "error.import.skillFolderMissing": "{name}: the skill folder {skill} has no SKILL.md.",
   "error.import.avatarSkipped": "{name}: the avatar is skipped because it is not a PNG, JPEG, or WebP under 512 KB.",
@@ -54,8 +55,18 @@ export const messages = defineMessages("error.import", {
     one: "{name}: {count} skill is left out because its folder name is a full computer path.",
     other: "{name}: {count} skills are left out because their folder names are full computer paths.",
   },
+  "error.import.agentsWithoutItems": {
+    one: "{count} agent has no skills and no routines in the export ({names}). If it had some, make a new export and import that file instead. Each import adds a new copy of an agent.",
+    other:
+      "{count} agents have no skills and no routines in the export ({names}). If they had some, make a new export and import that file instead. Each import adds a new copy of an agent.",
+  },
+  "error.import.unlistedSkillsSkipped": {
+    one: "{count} skill is left out because the export does not list it (agents: {names}). To get it, make a new export and import that file instead.",
+    other:
+      "{count} skills are left out because the export does not list them (agents: {names}). To get them, make a new export and import that file instead.",
+  },
   "error.import.onlyFullPaths":
-    "All file names in the export are full computer paths, so nothing can be imported. Make the export again with the OpenBot export agent.",
+    "All file names in the export are full computer paths, so nothing can be imported. Make the export again with the Openbot Infinite export agent.",
   "error.import.transferChannelThreadsLeftOut": "The threads of {name} are not moved. Its main chat is.",
   "error.import.transferFoldersLeftOut":
     "Folders such as node_modules, .venv and .git are left out of the workspace files.",
@@ -65,7 +76,7 @@ export const messages = defineMessages("error.import", {
   "error.import.uploadDiskSpace":
     "The export needs {size} GB of free disk space on the server, and {free} GB is free. Free up space on the server, then choose the export again.",
   "error.import.remoteZipTooLargeOldHost":
-    "This server accepts an export of up to 100 MB. Update OpenBot on the server to import a larger export.",
+    "This server accepts an export of up to 100 MB. Update Openbot Infinite on the server to import a larger export.",
   "error.import.skillKept":
     '{name}: the server already has the skill "{skill}", so the agent uses that skill. Ask an admin to update it.',
   "error.import.skillRenamed":
@@ -80,11 +91,12 @@ export const messages = defineMessages("error.import", {
   "error.import.hermesSkillCodeAdded":
     "It has code that it did not have when the profiles were read. Read them again to allow it.",
   "error.import.hermesLinkNotSaved":
-    "{name}: OpenBot could not save which agent came from this profile, so the next import adds it as a new agent.",
+    "{name}: Openbot Infinite could not save which agent came from this profile, so the next import adds it as a new agent.",
   "error.import.transferRemoteTooLarge":
     "A transfer file for a joined server must be under 100 MB. Turn off workspace files, or export fewer agents.",
-  "error.import.transferNotFile": "This file is not an OpenBot transfer file.",
-  "error.import.transferNewer": "A newer version of OpenBot made this file. Update OpenBot and try again.",
+  "error.import.transferNotFile": "This file is not an Openbot Infinite transfer file.",
+  "error.import.transferNewer":
+    "A newer version of Openbot Infinite made this file. Update Openbot Infinite and try again.",
   "error.import.transferEmpty": "The file contains no agents and no settings.",
   "error.import.transferTooLarge":
     "A transfer file must be under 2 GB and 50,000 files. Turn off workspace files, or export fewer agents.",
@@ -92,6 +104,10 @@ export const messages = defineMessages("error.import", {
     "A transfer file must be under 64 GB and 500,000 files. Turn off workspace files, or export fewer agents.",
   "error.import.transferHostUpdate":
     "This server takes transfer files under 2 GB and 50,000 files. Update the server to send a larger file.",
+  "error.import.transferCopyHistoryUnavailable":
+    "One of these servers cannot copy chat history. Update Openbot Infinite on it, or turn off “Chat history”.",
+  "error.import.transferMessagesHostUpdate":
+    "This server runs an older Openbot Infinite version that cannot import chat and channel messages. To keep them, update the server before you import this file.",
   "error.import.transferAgentInvalid": "Agent {number} in the file is invalid, so it is skipped.",
   "error.import.transferSettingsInvalid": "The app settings in the file are invalid, so they are not imported.",
   "error.import.transferModelMissing":
@@ -122,7 +138,7 @@ export const messages = defineMessages("error.import", {
   "error.import.transferCustomAgentCommand":
     '{name}: custom agents are not imported, because they run a command. Check the command "{command}" and add the agent again in Settings.',
   "error.import.transferOlderSkillLimit":
-    "An older OpenBot version imports only the first {limit} skills of each agent.",
+    "An older Openbot Infinite version imports only the first {limit} skills of each agent.",
   "error.import.transferSkillLimit":
     "{name}: only the first {limit} of its {total} skills are in the file, because an agent can have {limit} skills.",
   "error.import.transferFilesGone": {
@@ -132,7 +148,7 @@ export const messages = defineMessages("error.import", {
   "error.import.transferFileBusy":
     "Another program uses “{item}”, so the export cannot read it. Close that program, then try again.",
   "error.import.transferFileNoAccess":
-    "OpenBot does not have permission to read “{item}”. Change the permissions, then try again.",
+    "Openbot Infinite does not have permission to read “{item}”. Change the permissions, then try again.",
   "error.import.transferFilePathLong":
     "The path of “{item}” is too long, so the export cannot read it. Move or rename it to make the path shorter, then try again.",
   "error.import.transferFileUnreadable":
@@ -161,15 +177,18 @@ export const messages = defineMessages("error.import", {
   "error.import.transferWorkflowConnection":
     "{name}: choose the Slack, Discord, or Telegram connection of the workflow again after you connect it here.",
   "error.import.transferWorkflowNewer":
-    "{name}: some steps need a newer version of OpenBot. They are kept as locked notes.",
+    "{name}: some steps need a newer version of Openbot Infinite. They are kept as locked notes.",
   "error.import.transferWorkflowNewerSettings":
-    "{name}: some settings need a newer version of OpenBot. Open the workflow and examine its steps.",
+    "{name}: some settings need a newer version of Openbot Infinite. Open the workflow and examine its steps.",
   "error.import.transferWorkflowPaused": "The imported workflows are paused. Examine each workflow, then resume it.",
   "error.import.transferHistorySkipped": "{name}: the chat history in the file is invalid, so it is not imported.",
   "error.import.transferChatsSkipped": {
     one: "{name}: {count} chat is not imported.",
     other: "{name}: {count} chats are not imported.",
   },
+  "error.import.transferMessagesMissing":
+    "{name}: some messages are missing from the file or cannot be read. The other messages are imported. Do not delete the original yet.",
+  "error.import.transferMessagesTooLarge": "{name}: some messages are too large to move, so they are not in the file.",
   "error.import.transferLocalScripts":
     "{name}: “Local scripts” was on for this agent. Turn it on again in its settings if you trust the file.",
   "error.import.transferAgentNewChats":

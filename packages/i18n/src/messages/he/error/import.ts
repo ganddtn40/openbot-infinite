@@ -3,8 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} אינו JSON תקין.",
-  "error.import.notAgentExport": "{manifest} אינו ייצוא סוכנים של OpenBot.",
-  "error.import.newerExportSkill": "הייצוא הזה נוצר על ידי מיומנות ייצוא חדשה יותר. יש לעדכן את OpenBot ולנסות שוב.",
+  "error.import.notAgentExport": "{manifest} אינו ייצוא סוכנים של Openbot Infinite.",
+  "error.import.newerExportSkill":
+    "הייצוא הזה נוצר על ידי מיומנות ייצוא חדשה יותר. יש לעדכן את Openbot Infinite ולנסות שוב.",
   "error.import.noAgents": "הייצוא אינו מכיל סוכנים.",
   "error.import.tooManyAgents": "הייצוא מכיל יותר מ-{limit} סוכנים.",
   "error.import.tooManyChannels": "הייצוא מכיל יותר מ-{limit} ערוצים.",
@@ -20,7 +21,7 @@ export const messages = {
   },
   "error.import.memoryLimit": "{name}: רק {limit} הזיכרונות הראשונים מיובאים.",
   "error.import.memoryInclusionReset":
-    "{name}: OpenBot לא הצליח לשחזר אילו זיכרונות משמשים בכל צ׳אט, ולכן בחר אותם מחדש.",
+    "{name}: Openbot Infinite לא הצליח לשחזר אילו זיכרונות משמשים בכל צ׳אט, ולכן בחר אותם מחדש.",
   "error.import.manifestMissing": "הייצוא חייב להכיל את {manifest}.",
   "error.import.skillFolderMissing": "{name}: בתיקיית המיומנות {skill} אין SKILL.md.",
   "error.import.avatarSkipped": "{name}: האווטאר מדולג כי אינו PNG, JPEG או WebP קטן מ-512 KB.",
@@ -57,8 +58,20 @@ export const messages = {
     two: "{name}: שתי מיומנויות לא נכללות כי שמות התיקיות שלהן הם נתיבים מלאים במחשב.",
     other: "{name}: {count} מיומנויות לא נכללות כי שמות התיקיות שלהן הם נתיבים מלאים במחשב.",
   },
+  "error.import.agentsWithoutItems": {
+    one: "לסוכן אחד אין מיומנויות ואין שגרות בייצוא ({names}). אם היו לו, צרו ייצוא חדש וייבאו את הקובץ החדש במקום. כל ייבוא מוסיף עותק חדש של סוכן.",
+    two: "לשני סוכנים אין מיומנויות ואין שגרות בייצוא ({names}). אם היו להם, צרו ייצוא חדש וייבאו את הקובץ החדש במקום. כל ייבוא מוסיף עותק חדש של סוכן.",
+    other:
+      "ל-{count} סוכנים אין מיומנויות ואין שגרות בייצוא ({names}). אם היו להם, צרו ייצוא חדש וייבאו את הקובץ החדש במקום. כל ייבוא מוסיף עותק חדש של סוכן.",
+  },
+  "error.import.unlistedSkillsSkipped": {
+    one: "מיומנות אחת לא נכללת כי היא לא מופיעה ברשימה שבייצוא (סוכנים: {names}). כדי לקבל אותה, צרו ייצוא חדש וייבאו את הקובץ החדש במקום.",
+    two: "שתי מיומנויות לא נכללות כי הן לא מופיעות ברשימה שבייצוא (סוכנים: {names}). כדי לקבל אותן, צרו ייצוא חדש וייבאו את הקובץ החדש במקום.",
+    other:
+      "{count} מיומנויות לא נכללות כי הן לא מופיעות ברשימה שבייצוא (סוכנים: {names}). כדי לקבל אותן, צרו ייצוא חדש וייבאו את הקובץ החדש במקום.",
+  },
   "error.import.onlyFullPaths":
-    "כל שמות הקבצים בייצוא הם נתיבים מלאים במחשב, לכן אי אפשר לייבא דבר. צרו את הייצוא מחדש עם סוכן הייצוא של OpenBot.",
+    "כל שמות הקבצים בייצוא הם נתיבים מלאים במחשב, לכן אי אפשר לייבא דבר. צרו את הייצוא מחדש עם סוכן הייצוא של Openbot Infinite.",
   "error.import.transferChannelThreadsLeftOut": "השרשורים של {name} לא מועברים, רק הצ'אט הראשי.",
   "error.import.transferFoldersLeftOut": "תיקיות כמו node_modules, .venv ו-.git לא נכללות בקבצי סביבת העבודה.",
   "error.import.empty": "הייצוא ריק.",
@@ -67,7 +80,7 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "הייצוא צריך {size} GB של מקום פנוי בדיסק של השרת, ויש {free} GB פנויים. יש לפנות מקום בשרת, ואז לבחור שוב את הייצוא.",
   "error.import.remoteZipTooLargeOldHost":
-    "השרת הזה מקבל ייצוא של עד 100 MB. יש לעדכן את OpenBot בשרת כדי לייבא ייצוא גדול יותר.",
+    "השרת הזה מקבל ייצוא של עד 100 MB. יש לעדכן את Openbot Infinite בשרת כדי לייבא ייצוא גדול יותר.",
   "error.import.skillKept": '{name}: בשרת כבר יש את המיומנות "{skill}", ולכן הסוכן משתמש בה. יש לבקש ממנהל לעדכן אותה.',
   "error.import.skillRenamed":
     '{name}: השם של המיומנות "{skill}" דומה מדי לשם של מיומנות אחרת, ולכן היא נשמרת בשם "{renamed}".',
@@ -80,11 +93,12 @@ export const messages = {
   "error.import.hermesSkillSkipped": '{name}: המיומנות "{skill}" מדולגת. {reason}',
   "error.import.hermesSkillCodeAdded": "נוסף אליה קוד שלא היה בה כשהפרופילים נקראו. יש לקרוא אותם שוב כדי לאפשר זאת.",
   "error.import.hermesLinkNotSaved":
-    "{name}: OpenBot לא הצליח לשמור איזה סוכן הגיע מהפרופיל הזה, ולכן הייבוא הבא יוסיף אותו כסוכן חדש.",
+    "{name}: Openbot Infinite לא הצליח לשמור איזה סוכן הגיע מהפרופיל הזה, ולכן הייבוא הבא יוסיף אותו כסוכן חדש.",
   "error.import.transferRemoteTooLarge":
     "קובץ העברה לשרת שהצטרפת אליו חייב להיות קטן מ-100 MB. יש לכבות את קובצי סביבת העבודה, או לייצא פחות סוכנים.",
-  "error.import.transferNotFile": "הקובץ הזה אינו קובץ העברה של OpenBot.",
-  "error.import.transferNewer": "גרסה חדשה יותר של OpenBot יצרה את הקובץ הזה. יש לעדכן את OpenBot ולנסות שוב.",
+  "error.import.transferNotFile": "הקובץ הזה אינו קובץ העברה של Openbot Infinite.",
+  "error.import.transferNewer":
+    "גרסה חדשה יותר של Openbot Infinite יצרה את הקובץ הזה. יש לעדכן את Openbot Infinite ולנסות שוב.",
   "error.import.transferEmpty": "הקובץ אינו מכיל סוכנים ואינו מכיל הגדרות.",
   "error.import.transferTooLarge":
     "קובץ העברה חייב להיות קטן מ-2 GB ומ-50,000 קבצים. יש לכבות את קובצי סביבת העבודה, או לייצא פחות סוכנים.",
@@ -92,6 +106,10 @@ export const messages = {
     "קובץ העברה חייב להיות קטן מ-64 GB ומ-500,000 קבצים. יש לכבות את קובצי סביבת העבודה, או לייצא פחות סוכנים.",
   "error.import.transferHostUpdate":
     "שרת זה מקבל קובצי העברה קטנים מ-2 GB ומ-50,000 קבצים. יש לעדכן את השרת כדי לשלוח קובץ גדול יותר.",
+  "error.import.transferCopyHistoryUnavailable":
+    "אחד מהשרתים האלה לא יכול להעתיק היסטוריית צ'אטים. יש לעדכן בו את Openbot Infinite, או לכבות את ״היסטוריית צ'אטים״.",
+  "error.import.transferMessagesHostUpdate":
+    "בשרת הזה פועלת גרסה ישנה יותר של Openbot Infinite שלא יכולה לייבא הודעות של צ'אטים וערוצים. כדי לשמור אותן, יש לעדכן את השרת לפני ייבוא הקובץ הזה.",
   "error.import.transferAgentInvalid": "סוכן {number} בקובץ אינו תקין, ולכן הוא מדולג.",
   "error.import.transferSettingsInvalid": "הגדרות האפליקציה בקובץ אינן תקינות, ולכן הן לא מיובאות.",
   "error.import.transferModelMissing":
@@ -120,7 +138,7 @@ export const messages = {
   "error.import.transferCustomAgentCommand":
     '{name}: סוכנים מותאמים אישית אינם מיובאים, כי הם מריצים פקודה. יש לבדוק את הפקודה "{command}" ולהוסיף את הסוכן שוב בהגדרות.',
   "error.import.transferOlderSkillLimit":
-    "גרסה ישנה יותר של OpenBot מייבאת רק את {limit} המיומנויות הראשונות של כל סוכן.",
+    "גרסה ישנה יותר של Openbot Infinite מייבאת רק את {limit} המיומנויות הראשונות של כל סוכן.",
   "error.import.transferSkillLimit":
     "{name}: רק {limit} המיומנויות הראשונות מתוך {total} שלו נמצאות בקובץ, כי לסוכן יכולות להיות {limit} מיומנויות.",
   "error.import.transferFilesGone": {
@@ -130,7 +148,8 @@ export const messages = {
   },
   "error.import.transferFileBusy":
     "תוכנה אחרת משתמשת ב-״{item}״, ולכן הייצוא לא יכול לקרוא אותו. יש לסגור את התוכנה ולנסות שוב.",
-  "error.import.transferFileNoAccess": "ל-OpenBot אין הרשאה לקרוא את ״{item}״. יש לשנות את ההרשאות ולנסות שוב.",
+  "error.import.transferFileNoAccess":
+    "ל-Openbot Infinite אין הרשאה לקרוא את ״{item}״. יש לשנות את ההרשאות ולנסות שוב.",
   "error.import.transferFilePathLong":
     "הנתיב של ״{item}״ ארוך מדי, ולכן הייצוא לא יכול לקרוא אותו. יש להעביר או לשנות את השם כדי לקצר את הנתיב, ולנסות שוב.",
   "error.import.transferFileUnreadable":
@@ -150,6 +169,9 @@ export const messages = {
   },
   "error.import.transferPartSkipped":
     "לא ניתן היה לייבא חלקים מהקובץ. החלקים האחרים נמצאים בשרת הזה, לכן אל תייבאו את הקובץ שוב.",
+  "error.import.transferMessagesMissing":
+    "{name}: חלק מההודעות חסרות בקובץ או שלא ניתן לקרוא אותן. שאר ההודעות מיובאות. אין למחוק עדיין את המקור.",
+  "error.import.transferMessagesTooLarge": "{name}: חלק מההודעות גדולות מדי להעברה, ולכן אינן בקובץ.",
   "error.import.transferStalled": "ההעלאה נעצרה כי השרת לא ענה. בדוק את החיבור ונסה שוב.",
   "error.import.transferDiskFull": "אין מספיק מקום פנוי בדיסק של השרת עבור קובץ ההעברה. פנו מקום בשרת ואז נסו שוב.",
   "error.import.transferQuotaReached":

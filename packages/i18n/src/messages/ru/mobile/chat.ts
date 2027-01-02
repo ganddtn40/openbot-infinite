@@ -4,11 +4,13 @@ import type { messages as source } from "../../en/mobile/chat";
 export const messages = {
   "mobile.chat.dictation.microphoneOffTitle": "Доступ к микрофону отключён",
   "mobile.chat.dictation.microphoneOffMessage":
-    "Чтобы диктовать сообщения, разрешите OpenBot использовать микрофон и распознавание речи в Настройках.",
+    "Чтобы диктовать сообщения, разрешите Openbot Infinite использовать микрофон и распознавание речи в Настройках.",
   "mobile.chat.dictation.stopped": "Диктовка прервана",
   "mobile.chat.dictation.tryAgain": "Попробуйте ещё раз.",
   "mobile.chat.dictation.microphoneUnavailable":
     "Не удалось включить микрофон. Возможно, его использует звонок или другое приложение. Завершите звонок или закройте приложение и попробуйте ещё раз.",
+  "mobile.chat.dictation.microphoneDidNotStart":
+    "Микрофон не запустился. Закройте другие приложения, которые используют микрофон или меняют звук этого телефона, и попробуйте ещё раз. Если это не поможет, перезагрузите телефон.",
   "mobile.chat.dictation.unavailable": "Диктовка сейчас недоступна",
   "mobile.chat.dictation.languageUnsupported": "Ваш язык не поддерживается распознаванием речи.",
   "mobile.chat.dictation.serviceUnavailable": "Распознавание речи отключено или недоступно на этом устройстве.",
@@ -16,6 +18,12 @@ export const messages = {
   "mobile.chat.dictation.busy": "Распознавание речи сейчас использует другое приложение. Повторите попытку.",
   "mobile.chat.dictation.failed": "Распознать речь не удалось. Попробуйте ещё раз.",
   "mobile.chat.dictation.noWords": "Слова не распознаны. Попробуйте ещё раз.",
+  "mobile.chat.dictation.cancel": "Отменить диктовку",
+  "mobile.chat.dictation.phase.sending": "Отправка",
+  "mobile.chat.dictation.phase.waiting": "Ожидает отправки",
+  "mobile.chat.dictation.phase.failed": "Не отправлено",
+  "mobile.chat.dictation.phase.kept": "Сохранено в черновике",
+  "mobile.chat.dictation.phase.empty": "Слова не распознаны",
   "mobile.chat.dictation.modelLoadFailed":
     "Не удалось загрузить речевую модель. Удалите её и загрузите снова в Настройки > Голос.",
   "mobile.chat.dictation.elevenLabsPermission":
@@ -259,6 +267,7 @@ export const messages = {
   "mobile.chat.backdrop.undo": "Отменить",
   "mobile.chat.backdrop.dismiss": "Закрыть",
   "mobile.chat.attachment.sharingUnavailable": "Отправка файлов недоступна на этом устройстве.",
+  "mobile.chat.attachment.missing": "Больше недоступен. Прикрепите его снова.",
   "mobile.chat.attachment.unavailable": "Вложение недоступно. Попробуйте ещё раз.",
   "mobile.chat.attachment.downloadStopped": "Скачивание остановилось. Оно начнётся снова, когда сервер подключится.",
   "mobile.chat.attachment.openFailed": "Открыть вложение не удалось",
@@ -295,12 +304,14 @@ export const messages = {
   "mobile.chat.attachment.unsupported":
     "{name}: выберите изображения, аудио MP3, видео MOV или MP4, архивы ZIP, PDF, документы Office, EML, текст, Markdown, данные или файлы с исходным кодом.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: хост не принимает файлы {type}. Обновите на нём OpenBot, чтобы прикреплять такие файлы.",
+    "{name}: хост не принимает файлы {type}. Обновите на нём Openbot Infinite, чтобы прикреплять такие файлы.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: хост не принимает эти файлы. Обновите на нём OpenBot, чтобы прикреплять их.",
+    "{name}: хост не принимает эти файлы. Обновите на нём Openbot Infinite, чтобы прикреплять их.",
   "mobile.chat.attachment.nameTooLong": "Выберите файл, у которого имя короче.",
   "mobile.chat.attachment.damaged": "Вложение повреждено. Выберите его снова.",
   "mobile.chat.attachment.tooLarge": "{name} больше {limit}.",
+  "mobile.chat.attachment.totalTooLarge":
+    "На этом телефоне файлы одного сообщения могут занимать всего {limit}. Отправьте остальные в новом сообщении.",
   "mobile.chat.attachment.cameraPermission": "Чтобы сделать снимок, разрешите доступ к камере в настройках.",
   "mobile.chat.attachment.cameraUnavailable": "На этом устройстве нет камеры.",
   "mobile.chat.attachment.photoNotLoaded":
@@ -350,8 +361,14 @@ export const messages = {
   "mobile.chat.liveVoice.notSent": "Сообщение не отправлено. Скажите ещё раз.",
   "mobile.chat.liveVoice.offline": "Сервер не подключён. Разговор продолжится, когда он снова подключится.",
   "mobile.chat.liveVoice.speakFailed": "Не удалось прочитать ответ вслух.",
+  "mobile.chat.liveVoice.speakerDidNotStart":
+    "Динамик не запустился. Закройте другие приложения, которые воспроизводят или меняют звук этого телефона, и попробуйте ещё раз. Если это не поможет, перезагрузите телефон.",
   "mobile.chat.liveVoice.voiceNotReady": "Выберите голос ответов в Настройки > Голос.",
   "mobile.chat.liveVoice.voiceMissingTitle": "Голос ответов не готов",
+  "mobile.chat.liveVoice.languageTitle": "Не тот язык?",
+  "mobile.chat.liveVoice.languageBody":
+    "Если живой голос записал ваши слова не на том языке, выберите язык, на котором вы говорите. Следующий звонок будет его ожидать.",
+  "mobile.chat.liveVoice.languageAction": "Выбрать язык",
   "mobile.chat.liveVoice.voiceModelMissing":
     "Чтобы начать голосовой разговор, скачайте голосовую модель в Настройки > Голос.",
   "mobile.chat.liveVoice.languageUnsupported":
@@ -360,17 +377,18 @@ export const messages = {
   "mobile.chat.liveVoice.elevenLabsPermission":
     "У ключа ElevenLabs нет нужного разрешения. Проверьте его в Настройки > Голос.",
   "mobile.chat.liveVoice.networkNeeded": "ElevenLabs нужно подключение к сети.",
+  "mobile.chat.liveVoice.elevenLabsTimeout": "ElevenLabs не ответил. Проверьте подключение и попробуйте ещё раз.",
   "mobile.chat.liveVoice.voiceServerFailed":
     "Голосовой сервер не смог прочитать ответ. Проверьте его в разделе «Настройки > Голос».",
   "mobile.chat.liveVoice.gptUnsupported":
-    "Этот сервер не поддерживает GPT Live Voice. Обновите OpenBot на компьютере, где он работает.",
+    "Этот сервер не поддерживает GPT Live Voice. Обновите Openbot Infinite на компьютере, где он работает.",
   "mobile.chat.liveVoice.gptFailed": "Не удалось запустить GPT Live Voice. Включите микрофон, чтобы повторить.",
   "mobile.chat.liveVoice.gptEnded": "GPT Live Voice остановлен. Включите микрофон, чтобы запустить его снова.",
   "mobile.chat.liveVoice.wordsKept": "Агент не получил ваши последние слова. Они в поле сообщения его чата.",
   "mobile.chat.liveVoice.gptFailedTitle": "Не удалось запустить GPT Live Voice",
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice остановлен",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "Разрешите OpenBot использовать микрофон в Настройках. Затем включите микрофон, чтобы повторить.",
+    "Разрешите Openbot Infinite использовать микрофон в Настройках. Затем включите микрофон, чтобы повторить.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "Живой голос GPT недоступен на этом сервере",
   "mobile.chat.liveVoice.gptCodexMissing":
     "ChatGPT не загружен на компьютер, на котором работает этот сервер, поэтому живой голос GPT не может запуститься. Этот чат использует голос этого телефона.",
@@ -426,13 +444,14 @@ export const messages = {
   "mobile.chat.sideQuestion.send": "Отправить побочный вопрос",
   "mobile.chat.sideQuestion.emptyTitle": "Спросите об этом чате",
   "mobile.chat.sideQuestion.emptyBody":
-    "{name} читает этот чат, чтобы ответить. Ничего отсюда не попадает в чат. Эти вопросы и ответы временные, OpenBot их не сохраняет.",
+    "{name} читает этот чат, чтобы ответить. Ничего отсюда не попадает в чат. Эти вопросы и ответы временные, Openbot Infinite их не сохраняет.",
   "mobile.chat.sideQuestion.error": "Агент не ответил. Ваш вопрос снова в поле ниже.",
   "mobile.chat.sideQuestion.delete": "Удалить побочный вопрос",
   "mobile.chat.sideQuestion.deleteTitle": "Удалить этот побочный вопрос?",
   "mobile.chat.sideQuestion.deleteBody": "Его вопросы и ответы есть только на этом телефоне. Восстановить их нельзя.",
   "mobile.chat.sideQuestion.notFound": "Этого агента больше нет на сервере.",
-  "mobile.chat.sideQuestion.unsupported": "Этот хост не может отвечать на побочные вопросы. Обновите OpenBot на хосте.",
+  "mobile.chat.sideQuestion.unsupported":
+    "Этот хост не может отвечать на побочные вопросы. Обновите Openbot Infinite на хосте.",
   "mobile.chat.pins.title": "Закреплённые сообщения",
   "mobile.chat.pins.emptyTitle": "Нет закреплённых сообщений",
   "mobile.chat.pins.emptyBody": "Нажмите и удерживайте сообщение, затем нажмите «Закрепить», чтобы оно было здесь.",
@@ -441,7 +460,7 @@ export const messages = {
   "mobile.chat.pins.unpin": "Открепить",
   "mobile.chat.pins.failed": "Закрепление не изменилось.",
   "mobile.chat.pins.loadFailed": "Не удалось загрузить закреплённые сообщения.",
-  "mobile.chat.pins.unsupported": "Этот хост не может закреплять сообщения. Обновите OpenBot на хосте.",
+  "mobile.chat.pins.unsupported": "Этот хост не может закреплять сообщения. Обновите Openbot Infinite на хосте.",
   "mobile.chat.pins.mainChat": "Основной чат",
   "mobile.chat.pins.thread": "Боковая ветка",
   "mobile.chat.pins.pinnedBy": "Закрепил(а): {name}",
@@ -505,6 +524,7 @@ export const messages = {
   },
   "mobile.chat.message.oneFile": "Один файл",
   "mobile.chat.message.text": "Текст сообщения",
+  "mobile.chat.message.showFull": "Показать всё сообщение",
   "mobile.chat.message.addReaction": "Добавить реакцию",
   "mobile.chat.message.react": "Отреагировать: {emoji}",
   "mobile.chat.message.moreEmoji": "Ещё эмодзи",
@@ -553,12 +573,6 @@ export const messages = {
     many: "{count} файлов",
     other: "{count} файла",
   },
-  "mobile.chat.fileGallery.seeAll": {
-    one: "Показать все: {count} файл",
-    few: "Показать все: {count} файла",
-    many: "Показать все: {count} файлов",
-    other: "Показать все: {count} файла",
-  },
   "mobile.chat.fileGallery.position": "{current} из {total}",
   "mobile.chat.fileGallery.options": "Параметры файлов",
   "mobile.chat.fileGallery.downloadAll": "Скачать все",
@@ -597,28 +611,29 @@ export const messages = {
   "mobile.chat.browserSecret.ended": "Этот запрос на вход завершён. Попросите агента повторить попытку.",
   "mobile.chat.browserSecret.oneTimeCode": "Разовый код",
   "mobile.chat.browserSecret.takeoverTitle": "Перехват браузера",
-  "mobile.chat.browserSecret.takeoverBody": "Выполните этот шаг в браузере на компьютере, на котором запущен OpenBot.",
+  "mobile.chat.browserSecret.takeoverBody":
+    "Выполните этот шаг в браузере на компьютере, на котором запущен Openbot Infinite.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Войдите на своём компьютере",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "Этот сайт не принимает вход с сервера. Откройте этот чат в приложении OpenBot для компьютера и войдите там.",
+    "Этот сайт не принимает вход с сервера. Откройте этот чат в приложении Openbot Infinite для компьютера и войдите там.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot не смог до конца ввести пароль или код. Поля могут снова оказаться пустыми. Введите все значения ещё раз, пройдите проверку на странице, если она есть, и войдите. Затем обновите страницу и только потом нажмите «Готово».",
+    "Openbot Infinite не смог до конца ввести пароль или код. Поля могут снова оказаться пустыми. Введите все значения ещё раз, пройдите проверку на странице, если она есть, и войдите. Затем обновите страницу и только потом нажмите «Готово».",
   "mobile.chat.browserSecret.takeoverFailed": "Запрос выполнить не удалось.",
   "mobile.chat.browserSecret.done": "Выполнено",
   "mobile.chat.browserSecret.submitOnce": "Однократно отправить на {origin}. Это значение не добавляется в чат.",
   "mobile.chat.browserSecret.submitFailed": "Запрос выполнить не удалось. Проверьте подключение и попробуйте ещё раз.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "OpenBot не использовал ваши сохранённые учётные данные, потому что агент запустил скрипт на этой странице. Чтобы их использовать, попросите агента перезагрузить страницу и попробовать снова.",
+    "Openbot Infinite не использовал ваши сохранённые учётные данные, потому что агент запустил скрипт на этой странице. Чтобы их использовать, попросите агента перезагрузить страницу и попробовать снова.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "OpenBot не использовал ваши сохранённые учётные данные, потому что агент выбрал не то поле на странице.",
+    "Openbot Infinite не использовал ваши сохранённые учётные данные, потому что агент выбрал не то поле на странице.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "OpenBot не использовал сохранённые учётные данные, потому что агент не выбрал ни одни из учётных данных, сохранённых для этого сайта. Скажите агенту, какой аккаунт использовать.",
+    "Openbot Infinite не использовал сохранённые учётные данные, потому что агент не выбрал ни одни из учётных данных, сохранённых для этого сайта. Скажите агенту, какой аккаунт использовать.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "OpenBot не использовал ваши сохранённые учётные данные, потому что в них нет пароля для этого сайта.",
+    "Openbot Infinite не использовал ваши сохранённые учётные данные, потому что в них нет пароля для этого сайта.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "OpenBot не использовал ваши сохранённые учётные данные, потому что в них нет ключа аутентификатора.",
+    "Openbot Infinite не использовал ваши сохранённые учётные данные, потому что в них нет ключа аутентификатора.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "OpenBot не использовал сохранённые учётные данные, потому что не смог прочитать ваш менеджер паролей.",
+    "Openbot Infinite не использовал сохранённые учётные данные, потому что не смог прочитать ваш менеджер паролей.",
   "mobile.chat.browserSecret.submit": "Подтвердить",
   "mobile.chat.browserSecret.takeOver": "Перехватить",
   "mobile.chat.starter.title": "Над чем поработаем сначала?",
@@ -683,7 +698,14 @@ export const messages = {
   "mobile.chat.outbox.waitingForFailed": "Ожидает неотправленное сообщение",
   "mobile.chat.outbox.retryHeld": "Повторить отправку неотправленного сообщения",
   "mobile.chat.outbox.failed": "Не отправлено",
+  "mobile.chat.outbox.expired": "Это сообщение ждало больше 24 часов. Отправить сейчас?",
+  "mobile.chat.outbox.sendNow": "Отправить",
   "mobile.chat.outbox.cancelSend": "Не отправлять",
+  "mobile.chat.outbox.cancelTitle": "Не отправлять это сообщение?",
+  "mobile.chat.outbox.cancelBody":
+    "Сообщение и его файлы будут удалены с этого телефона. После этого можно будет отправить сообщения, которые его ждут.",
+  "mobile.chat.outbox.cancelUnconfirmedBody":
+    "Возможно, это сообщение уже есть на сервере. Оно будет удалено только с этого телефона. После этого можно будет отправить сообщения, которые его ждут.",
   "mobile.chat.outbox.menuHint": "Показывает действия для этого сообщения.",
   "mobile.chat.outbox.unconfirmed":
     "Не подтверждено. Проверьте чат, затем нажмите и удерживайте сообщение, чтобы изменить или отменить его.",
@@ -698,6 +720,7 @@ export const messages = {
   "mobile.chat.reply.to": "В ответ на: {text}",
   "mobile.chat.reply.attachment": "Вложение",
   "mobile.chat.reply.unavailable": "Недоступное сообщение",
+  "mobile.chat.reply.showOriginal": "Показать исходное сообщение",
   "mobile.chat.reply.stillWorking": "Ещё работает над этим",
   "mobile.chat.question.inputRequired": "Нужен ввод. {question}",
   "mobile.chat.activity.waitingForAnswer": "Ждёт вашего ответа",
@@ -721,7 +744,7 @@ export const messages = {
   "mobile.chat.approval.effect.permissions":
     "«Разрешить» даст {name} эти разрешения на {server}. «Отклонить» сохранит текущие разрешения.",
   "mobile.chat.approval.partial":
-    "{server} отправляет на телефон только начало этого запроса. Чтобы разрешить его, обновите OpenBot на {server} или откройте этот чат в приложении OpenBot для компьютера. Отклонить его можно здесь.",
+    "{server} отправляет на телефон только начало этого запроса. Чтобы разрешить его, обновите Openbot Infinite на {server} или откройте этот чат в приложении Openbot Infinite для компьютера. Отклонить его можно здесь.",
   "mobile.chat.approval.loading": "Загрузка полного запроса…",
   "mobile.chat.approval.loadFailed": "Не удалось загрузить полный запрос. Отклонить его можно здесь.",
   "mobile.chat.approval.skill.replaceTitle": "Заменить навык {skill} версией v{version}?",
@@ -729,11 +752,33 @@ export const messages = {
   "mobile.chat.approval.skill.editsLost": "Ваши правки в {files} будут потеряны.",
   "mobile.chat.approval.skill.keepEdits": "Оставить правки",
   "mobile.chat.approval.skill.remove": "Удалить",
+  "mobile.chat.approval.workflow.createTitle": "Создать {title}?",
+  "mobile.chat.approval.workflow.changeTitle": "Изменить {title}?",
+  "mobile.chat.approval.workflow.create": "Создать процесс",
+  "mobile.chat.approval.workflow.approve": {
+    one: "Одобрить {count} изменение",
+    few: "Одобрить {count} изменения",
+    many: "Одобрить {count} изменений",
+    other: "Одобрить {count} изменения",
+  },
+  "mobile.chat.approval.workflow.added": "Добавлено",
+  "mobile.chat.approval.workflow.changed": "Изменено",
+  "mobile.chat.approval.workflow.removed": "Удалено",
+  "mobile.chat.approval.workflow.before": "До:",
+  "mobile.chat.approval.workflow.after": "После:",
+  "mobile.chat.approval.workflow.name": "Название",
+  "mobile.chat.approval.workflow.connections": "Связи",
+  "mobile.chat.approval.workflow.layout": "Расположение шагов",
+  "mobile.chat.approval.workflow.showAll": "Показать все изменения",
+  "mobile.chat.approval.workflow.showLess": "Свернуть",
+  "mobile.chat.approval.workflow.schedule.hourly": "Ежечасно, в :{minute}",
+  "mobile.chat.approval.workflow.schedule.monthly": "Каждый месяц {day}-го числа в {time}",
+  "mobile.chat.approval.workflow.schedule.cron": "Cron {expression}",
   "mobile.chat.approval.retry": "Повторить",
   "mobile.chat.approval.report.bugHeadline": "Нашли ошибку? Давайте исправим.",
   "mobile.chat.approval.report.ideaHeadline": "Есть идея? Давайте воплотим.",
   "mobile.chat.approval.report.dontSend": "Не сейчас",
-  "mobile.chat.approval.report.send": "Отправить команде OpenBot",
+  "mobile.chat.approval.report.send": "Отправить команде Openbot Infinite",
   "mobile.chat.approval.report.phoneAdds": "Этот телефон добавляет в отчёт:",
   "mobile.chat.approval.allow": "Разрешить",
   "mobile.chat.approval.allowForRequest": "Разрешить для запроса",
@@ -747,12 +792,19 @@ export const messages = {
   "mobile.chat.activity.thinking": "Размышляет…",
   "mobile.chat.activity.starting": "Запуск {provider}…",
   "mobile.chat.activity.waitingForProvider": "Ожидание {provider}…",
+  "mobile.chat.activity.backgroundWork": "Ожидание фоновой работы…",
   "mobile.chat.providerSilent": {
     one: "Время без обновлений от {provider}: {count} минута.",
     few: "Время без обновлений от {provider}: {count} минуты.",
     many: "Время без обновлений от {provider}: {count} минут.",
     other: "Время без обновлений от {provider}: {count} минуты.",
   },
+  "mobile.chat.noAnswerTitle": "Ответа пока нет",
+  "mobile.chat.noAnswerRetry":
+    "{provider} ничего не присылает уже несколько минут. Повтор остановит этот ход и отправит ваше сообщение ещё раз.",
+  "mobile.chat.noAnswerWorked":
+    "{provider} ничего не присылает уже несколько минут. Повтор невозможен: агент мог уже выполнить часть работы. Подождите или остановите его.",
+  "mobile.chat.noAnswerStop": "Остановить",
   "mobile.chat.thinking.titleLive": "Думает",
   "mobile.chat.thinking.titleDone": "Размышления: {duration}",
   "mobile.chat.thinking.summary": "Размышления: {duration} · {steps}",
@@ -809,6 +861,10 @@ export const messages = {
   "mobile.chat.queue.repliesEnded": "Запросы завершены",
   "mobile.chat.queue.providerRestart": "Ожидание перезапуска {provider}",
   "mobile.chat.queue.signIn": "Ожидание входа в {provider}",
+  "mobile.chat.queue.serverBusy": "Ожидание свободной памяти на хосте",
+  "mobile.chat.queue.turnLimit": "Ожидание свободной ветки на хосте",
+  "mobile.chat.queue.agentBusy": "Ожидание другой работы этого агента",
+  "mobile.chat.queue.oneTurn": "Ожидание другого хода агента",
   "mobile.chat.queue.usageLimit": "Лимит использования исчерпан",
   "mobile.chat.queue.usageLimitResets": "Лимит использования исчерпан · Сброс: {time}",
   "mobile.chat.providerSignIn.title": "Вход в {provider} не выполнен",
@@ -817,6 +873,7 @@ export const messages = {
   "mobile.chat.queue.replyState.working": "В работе",
   "mobile.chat.queue.replyState.replied": "Ответ получен",
   "mobile.chat.queue.replyState.failed": "Сбой",
+  "mobile.chat.queue.replyState.interrupted": "Прервано",
   "mobile.chat.queue.repliesReadNext": "Следующим ответы прочитает {name}.",
   "mobile.chat.queue.repliesWaitForAll": "{name} прочитает ответы, когда закончат все агенты.",
   "mobile.chat.queue.repliesHide": "Скрыть этот список",
@@ -846,6 +903,8 @@ export const messages = {
   "mobile.chat.queue.keep": "Не удалять",
   "mobile.chat.queue.editedElsewhere": "Это сообщение правят на другом устройстве.",
   "mobile.chat.queue.waitsForAgent": "Ждёт другого агента",
+  "mobile.chat.queue.waitsForReport": "После текущего отчёта",
+  "mobile.chat.queue.waitsForReportReason": "Агент сейчас читает отчёт, поэтому сообщение ждёт в очереди.",
   "mobile.chat.queue.waitsForRoutine": "Ждёт регулярную задачу",
   "mobile.chat.queue.waitsForRoutineReason": "Сейчас выполняется регулярная задача, поэтому сообщение ждёт в очереди.",
   "mobile.chat.queue.waitsForAgentReason":
@@ -854,7 +913,7 @@ export const messages = {
   "mobile.chat.queue.sendNowNeedsTurn": "Отправить сейчас можно только во время выполнения хода.",
   "mobile.chat.queue.stillHoldingTitle": "Сообщение пока у нас",
   "mobile.chat.queue.stillHoldingMessage":
-    "OpenBot не смог освободить это сообщение, поэтому агент продолжает его ждать. Повторите попытку, когда телефон снова подключится.",
+    "Openbot Infinite не смог освободить это сообщение, поэтому агент продолжает его ждать. Повторите попытку, когда телефон снова подключится.",
   "mobile.chat.queue.keepEditing": "Продолжить правку",
   "mobile.chat.queue.leaveAnyway": "Выйти в любом случае",
   "mobile.chat.queue.discardTitle": "Отбросить изменения?",
@@ -864,7 +923,7 @@ export const messages = {
   "mobile.chat.queue.alreadyReceivedKept":
     "Агент уже получил это сообщение, поэтому его нельзя изменить. Когда вы закроете этот экран, ваш текст попадёт в поле сообщения.",
   "mobile.chat.queue.holding": "Удерживаю сообщение для вас…",
-  "mobile.chat.queue.holdFailed": "OpenBot не смог удержать это сообщение для правки.",
+  "mobile.chat.queue.holdFailed": "Openbot Infinite не смог удержать это сообщение для правки.",
   "mobile.chat.queue.messageLabel": "Сообщение",
   "mobile.chat.queue.messagePlaceholder": "Текст вашего сообщения",
   "mobile.chat.queue.save": "Сохранить сообщение в очереди",
@@ -911,12 +970,14 @@ export const messages = {
   "mobile.chat.threads.renameSave": "Сохранить",
   "mobile.chat.threads.name": "Название ветки",
   "mobile.chat.threads.renameUnavailable":
-    "Сейчас нельзя переименовать эту ветку. Подключитесь к серверу или обновите OpenBot на хосте.",
+    "Сейчас нельзя переименовать эту ветку. Подключитесь к серверу или обновите Openbot Infinite на хосте.",
   "mobile.chat.threads.delete.action": "Удалить",
   "mobile.chat.threads.delete.title": "Удалить эту ветку?",
-  "mobile.chat.threads.delete.body": "OpenBot навсегда удалит ветку, её сообщения и файлы. Основной чат не изменится.",
-  "mobile.chat.threads.filesUnsupported": "Этот хост не принимает файлы в ветке. Обновите OpenBot на хосте.",
-  "mobile.chat.threads.unsupported": "Этот хост не может переименовывать или удалять ветки. Обновите OpenBot на хосте.",
+  "mobile.chat.threads.delete.body":
+    "Openbot Infinite навсегда удалит ветку, её сообщения и файлы. Основной чат не изменится.",
+  "mobile.chat.threads.filesUnsupported": "Этот хост не принимает файлы в ветке. Обновите Openbot Infinite на хосте.",
+  "mobile.chat.threads.unsupported":
+    "Этот хост не может переименовывать или удалять ветки. Обновите Openbot Infinite на хосте.",
   "mobile.chat.threads.error.rename": "Не удалось переименовать ветку.",
   "mobile.chat.threads.error.delete": "Не удалось удалить ветку.",
   "mobile.chat.channelWork.working": "Работает в канале {channel}",
@@ -935,24 +996,29 @@ export const messages = {
   "mobile.chat.locationRequest.declined": "Не отправлено",
   "mobile.chat.locationRequest.unavailable": "Телефону не удалось определить местоположение. Попробуйте ещё раз.",
   "mobile.chat.locationRequest.denied":
-    "Чтобы поделиться местоположением, разрешите OpenBot доступ к нему в Настройках.",
+    "Чтобы поделиться местоположением, разрешите Openbot Infinite доступ к нему в Настройках.",
   "mobile.chat.healthRequest.appName": "Здоровье",
   "mobile.chat.healthRequest.share": "Поделиться один раз",
   "mobile.chat.healthRequest.save": "Сохранить один раз",
   "mobile.chat.healthRequest.alwaysAllow": "Разрешать всегда",
+  "mobile.chat.healthRequest.alwaysAllowRoutine": "Всегда разрешать этой задаче",
   "mobile.chat.healthRequest.decline": "Не делиться",
   "mobile.chat.healthRequest.declineSave": "Не сохранять",
   "mobile.chat.healthRequest.alwaysAllowedRead":
     "Этот агент читает ваши данные из «Здоровья» без вопроса, пока вы пользуетесь приложением.",
   "mobile.chat.healthRequest.alwaysAllowedWrite":
     "Этот агент сохраняет данные в «Здоровье» без вопроса, пока вы пользуетесь приложением.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineRead":
+    "Эта регулярная задача читает ваши данные из «Здоровья» без вопроса, пока открыт этот чат.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineWrite":
+    "Эта регулярная задача сохраняет данные в «Здоровье» без вопроса, пока открыт этот чат.",
   "mobile.chat.healthRequest.askEveryTime": "Спрашивать каждый раз",
   "mobile.chat.healthRequest.reading": "Читаем «Здоровье»…",
   "mobile.chat.healthRequest.loading": "Загружаем запрос «Здоровья»…",
   "mobile.chat.healthRequest.notLoaded": "Запрос «Здоровья» не загрузился. Попробуйте ещё раз.",
   "mobile.chat.healthRequest.saving": "Сохраняем в «Здоровье»…",
   "mobile.chat.healthRequest.readPrivate": "Телефон суммирует эти данные и один раз отправляет результат этому агенту.",
-  "mobile.chat.healthRequest.writePrivate": "OpenBot сохраняет эти записи в «Здоровье» на этом телефоне.",
+  "mobile.chat.healthRequest.writePrivate": "Openbot Infinite сохраняет эти записи в «Здоровье» на этом телефоне.",
   "mobile.chat.healthRequest.shared": "Данные о здоровье отправлены",
   "mobile.chat.healthRequest.saved": "Сохранено в «Здоровье»",
   "mobile.chat.healthRequest.declined": "Не отправлено",
@@ -961,7 +1027,7 @@ export const messages = {
   "mobile.chat.healthRequest.failed": "«Здоровье» не ответило. Попробуйте ещё раз.",
   "mobile.chat.healthRequest.deniedTitle": "Доступ к «Здоровью» выключен",
   "mobile.chat.healthRequest.denied":
-    "Некоторые записи не сохранены. Чтобы сохранить их, разрешите доступ OpenBot в настройках «Здоровья».",
+    "Некоторые записи не сохранены. Чтобы сохранить их, разрешите доступ Openbot Infinite в настройках «Здоровья».",
   "mobile.chat.healthRequest.openSettings": "Открыть Настройки",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",
@@ -1023,7 +1089,7 @@ export const messages = {
   "mobile.chat.appSuggestion.undo": "Отменить",
   "mobile.chat.appSuggestion.notAllowed": "Подключить {name} может только владелец сервера или администратор.",
   "mobile.chat.appSuggestion.unavailable": "Этот сервер не может подключить {name}.",
-  "mobile.chat.appSuggestion.needsMac": "{name} работает только на Mac, где запущен OpenBot.",
+  "mobile.chat.appSuggestion.needsMac": "{name} работает только на Mac, где запущен Openbot Infinite.",
   "mobile.chat.mcpSignIn.signInNamed": "Войти в {name}",
   "mobile.chat.mcpSignIn.signedIn": "Вход выполнен",
   "mobile.chat.skillSuggestion.saveNamed": "Сохранить {name} как навык",

@@ -2,8 +2,8 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/team";
 
 export const messages = {
-  "error.team.ownerNotLinked": "Host ini belum ditautkan ke akun pemilik OpenBot.",
-  "error.team.ownerEmailRequired": "Masuk dengan email OpenBot yang digunakan untuk membuat host ini.",
+  "error.team.ownerNotLinked": "Host ini belum ditautkan ke akun pemilik Openbot Infinite.",
+  "error.team.ownerEmailRequired": "Masuk dengan email Openbot Infinite yang digunakan untuk membuat host ini.",
   "error.team.hostNotConfigured": "Host tim belum dikonfigurasi.",
   "error.team.alreadyConfigured": "Server tim sudah dikonfigurasi.",
   "error.team.accountChangedDuringCreate": "Akun yang digunakan untuk masuk berubah saat server ini dibuat.",
@@ -20,13 +20,13 @@ export const messages = {
   "error.team.inviteInvalid": "Undangan tidak valid atau kedaluwarsa.",
   "error.team.inviteEmailMismatch": "Undangan ini ditujukan ke alamat email lain.",
   "error.team.inviteEmailRateLimited": {
-    other: "OpenBot tidak dapat mengirim email lagi saat ini. Tunggu {count} menit, lalu kirim undangan lagi.",
+    other: "Openbot Infinite tidak dapat mengirim email lagi saat ini. Tunggu {count} menit, lalu kirim undangan lagi.",
   },
   "error.team.memberDisabled": "Anggota tim ini dinonaktifkan.",
   "error.team.memberLimit": "Satu host dapat memiliki hingga {limit} anggota.",
-  "error.team.accountNotMember": "Akun OpenBot ini bukan anggota tim.",
+  "error.team.accountNotMember": "Akun Openbot Infinite ini bukan anggota tim.",
   "error.team.usernameTaken": "Nama pengguna ini sudah digunakan.",
-  "error.team.inviteRequiresAccount": "Undangan ini memerlukan akun OpenBot terverifikasi.",
+  "error.team.inviteRequiresAccount": "Undangan ini memerlukan akun Openbot Infinite terverifikasi.",
   "error.team.loginIncorrect": "Nama pengguna atau kata sandi salah.",
   "error.team.currentPasswordIncorrect": "Kata sandi saat ini salah.",
   "error.team.memberNotFound": "Anggota tim tidak ditemukan.",
@@ -49,7 +49,7 @@ export const messages = {
     "Nama pengguna harus terdiri dari 3 hingga 32 karakter berupa huruf, angka, titik, tanda hubung, atau garis bawah.",
   "error.team.passwordLength": "Kata sandi harus terdiri dari 12 hingga 256 karakter.",
   "error.team.bindFailed": "Gagal mengikat API tim ke alamat jaringan.",
-  "error.team.signInRequired": "Anda harus masuk ke OpenBot.",
+  "error.team.signInRequired": "Anda harus masuk ke Openbot Infinite.",
   "error.team.authenticationRequired": "Autentikasi diperlukan.",
   "error.team.agentNotFound": "Agen tidak ditemukan.",
   "error.team.routeNotFound": "Rute tidak ditemukan.",
@@ -60,17 +60,17 @@ export const messages = {
     "Halaman tidak terbuka karena proksi profil browser ini tidak merespons atau menolak data masuk. Pemilik atau admin dapat memeriksa proksi.",
   "error.team.tooManySignInAttempts": "Terlalu banyak percobaan masuk. Coba lagi nanti.",
   "error.team.newAddressSignInLimit":
-    "Alamat email ini belum memiliki akun OpenBot sehingga hanya menerima beberapa kode masuk. Coba lagi nanti.",
-  "error.team.clientUpdateRequired": "Perbarui klien OpenBot ini sebelum terhubung ke host ini.",
-  "error.team.hostUpdateRequired": "Perbarui OpenBot di host sebelum terhubung.",
-  "error.team.serverSafeMode": "Server ini dalam mode aman karena OpenBot di server gagal dimulai.",
+    "Alamat email ini belum memiliki akun Openbot Infinite sehingga hanya menerima beberapa kode masuk. Coba lagi nanti.",
+  "error.team.clientUpdateRequired": "Perbarui klien Openbot Infinite ini sebelum terhubung ke host ini.",
+  "error.team.hostUpdateRequired": "Perbarui Openbot Infinite di host sebelum terhubung.",
+  "error.team.serverSafeMode": "Server ini dalam mode aman karena Openbot Infinite di server gagal dimulai.",
   "error.team.serverSafeModeNewerDatabase":
-    "OpenBot {version} di server ini tidak dapat membuka datanya karena data disimpan oleh versi OpenBot yang lebih baru. Perbarui OpenBot di server untuk mengatasinya.",
+    "Openbot Infinite {version} di server ini tidak dapat membuka datanya karena data disimpan oleh versi Openbot Infinite yang lebih baru. Perbarui Openbot Infinite di server untuk mengatasinya.",
   "error.team.serverSafeModeStartFailed":
-    "OpenBot {version} di server ini berhenti setelah berkali-kali gagal dimulai. Perbarui OpenBot di server untuk mengatasinya.",
+    "Openbot Infinite {version} di server ini berhenti setelah berkali-kali gagal dimulai. Perbarui Openbot Infinite di server untuk mengatasinya.",
   "error.team.sidebarLayoutUnavailable": "Tata letak bilah sisi tidak tersedia.",
   "error.team.providersUnsupported": "Koneksi ini tidak mendukung pengaturan penyedia.",
-  "error.team.providerNotManaged": "OpenBot tidak mengelola CLI penyedia ini.",
+  "error.team.providerNotManaged": "Openbot Infinite tidak mengelola CLI penyedia ini.",
   "error.team.channelsUnsupported": "Koneksi ini tidak mendukung obrolan saluran.",
   "error.team.channelContextUnsupported": "Koneksi ini tidak mendukung percakapan baru atau pemadatan di saluran.",
   "error.team.channelPictureUnsupported": "Koneksi ini tidak mendukung gambar saluran.",
@@ -95,6 +95,8 @@ export const messages = {
   "error.team.chatColorsUnsupported": "Koneksi ini tidak mendukung warna obrolan.",
   "error.team.routineRunPlaceUnsupported": "Koneksi ini tidak dapat mengubah tempat rutinitas dijalankan.",
   "error.team.routinePauseReasonsUnsupported": "Koneksi ini tidak dapat menampilkan alasan rutinitas dijeda.",
+  "error.team.routineFailureHoldsUnsupported":
+    "Koneksi ini tidak dapat menampilkan rutinitas mana yang diperlambat atau dijeda Openbot Infinite.",
   "error.team.activeQueuesUnsupported": "Koneksi ini tidak dapat menampilkan antrean semua agen.",
   "error.team.routinesOnceUnsupported": "Koneksi ini tidak dapat menyimpan rutinitas sekali jalan.",
   "error.team.routineRunCommandUnsupported": "Koneksi ini tidak dapat memberikan perintah untuk menjalankan rutinitas.",
@@ -117,11 +119,11 @@ export const messages = {
   "error.team.dashboardPagesUnsupported": "Koneksi ini tidak mendukung halaman Dasbor.",
   "error.team.workflowFoldersUnsupported": "Koneksi ini tidak mendukung folder alur kerja.",
   "error.team.agentNotificationLevelsUnsupported":
-    "Server ini tidak dapat menyimpan tingkat notifikasi pribadi Anda untuk setiap agen. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak dapat menyimpan tingkat notifikasi pribadi Anda untuk setiap agen. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "error.team.notificationRulesUnsupported":
-    "Server ini tidak dapat menyimpan aturan notifikasi Anda. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak dapat menyimpan aturan notifikasi Anda. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "error.team.sidebarPinsUnsupported":
-    "Server ini tidak dapat menyimpan obrolan yang Anda sematkan untuk semua perangkat Anda. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak dapat menyimpan obrolan yang Anda sematkan untuk semua perangkat Anda. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "error.team.agentInstructionsUnsupported": "Koneksi ini tidak mendukung pengeditan instruksi agen.",
   "error.team.agentPublishUnsupported": "Koneksi ini tidak mendukung publikasi agen.",
   "error.team.agentUpdateUnsupported": "Koneksi ini tidak mendukung pembaruan agen.",
@@ -134,19 +136,21 @@ export const messages = {
   "error.team.threadMessageSearchUnsupported": "Koneksi ini tidak mendukung pencarian utas samping.",
   "error.team.sideQuestionUnsupported": "Koneksi ini tidak mendukung pertanyaan sampingan.",
   "error.team.liveVoiceUnsupported":
-    "Server ini tidak mendukung suara langsung Codex. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak mendukung suara langsung Codex. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "error.team.geminiLiveVoiceUnsupported":
-    "Server ini tidak mendukung suara langsung Gemini. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak mendukung suara langsung Gemini. Perbarui Openbot Infinite di komputer yang menjalankannya.",
+  "error.team.layeredVoiceUnsupported":
+    "Server ini tidak mendukung suara cepat. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "error.team.voiceTranscriptionUnsupported":
-    "Server ini tidak mendukung dikte. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak mendukung dikte. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "error.team.clientBrowserUnsupported":
-    "Server ini tidak mendukung tab Chrome bersama. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak mendukung tab Chrome bersama. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "error.team.clientBrowserCommandUnknown": "Agen tidak lagi menunggu tindakan Chrome ini.",
   "error.team.clientComputerUnsupported":
-    "Server ini tidak mendukung komputer bersama. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak mendukung komputer bersama. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "error.team.clientComputerCommandUnknown": "Agen tidak lagi menunggu tindakan ini di komputer Anda.",
   "error.team.routineFlowsUnsupported":
-    "Server ini tidak mendukung alur rutinitas. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak mendukung alur rutinitas. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "error.team.routineCanvasTooLarge":
     "Kanvas rutinitas ini terlalu besar untuk dikirim ke perangkat ini. Persingkat instruksi rutinitas di komputer yang menjalankan server.",
   "error.team.conversationPageTooLarge":
@@ -208,14 +212,14 @@ export const messages = {
   "error.team.browserSessionNotFound": "Sesi tampilan browser tidak ditemukan.",
   "error.team.mcpUnsupported": "Koneksi ini tidak mendukung server MCP.",
   "error.team.mcpServerListNeedsUpdate":
-    "Perbarui OpenBot di perangkat ini untuk menggunakan lebih dari {limit} server MCP di server ini.",
+    "Perbarui Openbot Infinite di perangkat ini untuk menggunakan lebih dari {limit} server MCP di server ini.",
   "error.team.providerAccountListNeedsUpdate":
-    "Perbarui OpenBot di perangkat ini untuk menggunakan lebih dari {limit} akun dari satu penyedia di server ini.",
+    "Perbarui Openbot Infinite di perangkat ini untuk menggunakan lebih dari {limit} akun dari satu penyedia di server ini.",
   "error.team.storageUnsupported": "Koneksi ini tidak mendukung penyimpanan.",
   "error.team.machineResourcesUnsupported": "Koneksi ini tidak mendukung penggunaan mesin.",
   "error.team.machineAlertMemberInvalid": "Hanya pemilik atau admin server ini yang dapat menerima peringatan mesin.",
   "error.team.hostedSitesUnsupported": "Koneksi ini tidak mendukung situs.",
-  "error.team.hostedSitesUnregistered": "Server ini tidak terdaftar di OpenBot sehingga tidak memiliki situs.",
+  "error.team.hostedSitesUnregistered": "Server ini tidak terdaftar di Openbot Infinite sehingga tidak memiliki situs.",
   "error.team.hostedSiteNotFound": "Situs tidak ditemukan.",
   "error.team.markUnreadUnsupported": "Klien ini tidak mendukung penandaan percakapan sebagai belum dibaca.",
   "error.team.inviteServiceUnavailable": "Layanan undangan tidak tersedia.",
@@ -228,8 +232,8 @@ export const messages = {
   "error.team.profileGenerationUnsupported": "Klien ini tidak mendukung pembuatan profil.",
   "error.team.searchQueryRequired": "Masukkan kata kunci pencarian yang valid.",
   "error.team.agentAnalyticsUnsupported": "Klien ini tidak mendukung analitik agen.",
-  "error.team.serverRecapUnsupported": "Klien ini tidak mendukung Setahun Bersama OpenBot.",
-  "error.team.serverRecapUnavailable": "Setahun Bersama OpenBot tidak tersedia untuk tahun ini.",
+  "error.team.serverRecapUnsupported": "Klien ini tidak mendukung Setahun Bersama Openbot Infinite.",
+  "error.team.serverRecapUnavailable": "Setahun Bersama Openbot Infinite tidak tersedia untuk tahun ini.",
   "error.team.membersCannotDeleteAgents": "Anggota tidak dapat menghapus agen.",
   "error.team.membersCannotHideAgents": "Anggota tidak dapat menyembunyikan atau memulihkan agen.",
   "error.team.avatarType": "Pilih gambar PNG, JPEG, atau WebP.",
@@ -241,13 +245,15 @@ export const messages = {
   "error.team.mcpServerNotYours": "Hanya orang yang menambahkan server MCP ini atau admin yang dapat mengubahnya.",
   "error.team.ownerRequired": "Hanya pemilik server ini yang dapat melakukannya.",
   "error.team.requestTooLarge": "Isi permintaan terlalu besar.",
-  "error.team.signInRelayUnsupported": "Server ini tidak dapat meneruskan data masuk. Perbarui OpenBot di host.",
-  "error.team.connectorsUnsupported": "Koneksi server ini tidak dapat dikelola dari sini. Perbarui OpenBot di host.",
-  "error.team.vaultUnsupported": "Brankas server ini tidak dapat dibuka dari sini. Perbarui OpenBot di host.",
+  "error.team.signInRelayUnsupported":
+    "Server ini tidak dapat meneruskan data masuk. Perbarui Openbot Infinite di host.",
+  "error.team.connectorsUnsupported":
+    "Koneksi server ini tidak dapat dikelola dari sini. Perbarui Openbot Infinite di host.",
+  "error.team.vaultUnsupported": "Brankas server ini tidak dapat dibuka dari sini. Perbarui Openbot Infinite di host.",
   "error.team.vaultResetReadable": "Brankas di server ini dapat dibaca sehingga tidak direset.",
   "error.team.discordAccessUnsupported":
-    "Server ini tidak dapat mengatur peran Discord. Perbarui OpenBot di server ini.",
-  "error.team.connectorPageRefused": "Server mengirim halaman yang tidak dibuka oleh OpenBot.",
+    "Server ini tidak dapat mengatur peran Discord. Perbarui Openbot Infinite di server ini.",
+  "error.team.connectorPageRefused": "Server mengirim halaman yang tidak dibuka oleh Openbot Infinite.",
   "error.team.signInRelayUnknown": "Proses masuk ini telah berakhir atau tidak ada.",
   "error.team.signInRelayUsed": "Data masuk ini sudah dikirim.",
   "error.team.signInRelayMismatch": "Alamat ini bukan bagian dari proses masuk ini.",
@@ -268,11 +274,11 @@ export const messages = {
   "error.team.providerUseUnsupported": "Koneksi ini tidak mendukung pengaktifan dan penonaktifan penyedia.",
   "error.team.providerUseInvalid": "Penyedia ini tidak memiliki sakelar untuk mengaktifkan atau menonaktifkannya.",
   "error.team.mediaApprovalChoiceUnsupported":
-    "Server ini tidak mendukung pilihan model saat menyetujui pembuatan media. Perbarui OpenBot di server.",
+    "Server ini tidak mendukung pilihan model saat menyetujui pembuatan media. Perbarui Openbot Infinite di server.",
   "error.team.mediaApprovalChoiceInvalid": "Pilihan persetujuan media tidak valid.",
   "error.team.remoteChatContentUnsupported":
-    "Koneksi ini tidak mendukung pengaturan konten jarak jauh. Perbarui OpenBot di server.",
+    "Koneksi ini tidak mendukung pengaturan konten jarak jauh. Perbarui Openbot Infinite di server.",
   "error.team.remoteChatContentRequired": "Pengaturan konten jarak jauh harus aktif atau nonaktif.",
-  "error.team.turnRetryUnsupported": "Server ini tidak dapat mengulangi giliran. Perbarui OpenBot di server.",
+  "error.team.turnRetryUnsupported": "Server ini tidak dapat mengulangi giliran. Perbarui Openbot Infinite di server.",
   "error.team.retryModelInvalid": "Model untuk mencoba lagi tidak valid.",
 } as const satisfies PartialTranslation<typeof source>;

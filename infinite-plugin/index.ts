@@ -107,8 +107,10 @@ function statusText(status: Status): string {
     `recovering: ${status.recovering ? "yes" : "no"}`,
     `attempts: ${status.options?.attempts ?? "?"}`,
     `auto-rotate on limit: ${status.options?.auto === false ? "off" : "on"}`,
+    `auto route failover: ${status.options?.autoRoute ? "on" : "off"}`,
     `rotate forever: ${status.options?.rotateForever ? "on" : "off"}`,
     `auto-resume goal: ${status.options?.autoResumeGoal ? "on" : "off"}`,
+    `session ID rewrite: ${status.options?.sessionIdentityRewrite === false ? "off" : "on"}`,
     `warp stable: ${status.options?.warpStable ? "on" : "off"}`,
     `fail closed: ${status.options?.failClosed ? "on" : "off"}`,
     `spent exits: ${status.burned}`,
@@ -193,6 +195,63 @@ function assistantHasOutput(raw: AnyRecord, m: AnyRecord): boolean {
     })
   const hasText = typeof m.text === "string" && m.text.trim().length > 0
   return tokOut > 0 || hasContent || hasText
+}
+
+/** Mirrors `find_trailing_free_limit_error_id` so the first free-limit row is reverted too. */
+function findTrailingFreeLimitErrorId(msgs: ReadonlyArray<unknown>): string | null {
+  let earliest: string | null = null
+  let sawFreeLimit = false
+  for (let i = msgs.length - 1; i >= 0; i--) {
+    const raw = asRecord(msgs[i])
+    if (!raw) break
+    const m = asRecord(raw.info) ?? raw
+    const mType = typeof m.type === "string" ? m.type : typeof m.role === "string" ? m.role : ""
+    const rawText = typeof m.text === "string" ? m.text.trim() : ""
+    const mText = rawText.toLowerCase()
+
+    if (mType === "user") {
+      const hasExtras =
+        (Array.isArray(m.files) && m.files.length > 0) ||
+        (Array.isArray(m.agents) && m.agents.length > 0) ||
+        (Array.isArray(m.skills) && m.skills.length > 0)
+      if (mText === AUTO_RESUME_TEXT && !hasExtras && sawFreeLimit) {
+        if (typeof m.id === "string" && m.id.length > 0) earliest = m.id
+        continue
+      }
+      break
+    }
+
+    if (mType === "synthetic") {
+      if (isAutoResumeMarker(m, rawText) && sawFreeLimit) {
+        if (typeof m.id === "string" && m.id.length > 0) earliest = m.id
+        continue
+      }
+      break
+    }
+
+    if (mType === "assistant") {
+      if (assistantHasOutput(raw, m)) break
+      if (errorIsFreeLimit(m.error)) {
+        sawFreeLimit = true
+        if (typeof m.id === "string" && m.id.length > 0) earliest = m.id
+        continue
+      }
+      break
+    }
+
+    if (mType === "idle") {
+      if (errorIsFreeLimit(m.error)) {
+        sawFreeLimit = true
+        if (typeof m.id === "string" && m.id.length > 0) earliest = m.id
+        continue
+      }
+      break
+    }
+
+    if (mType === "system") continue
+    break
+  }
+  return sawFreeLimit ? earliest : null
 }
 
 /** Exact port of `find_trailing_barren_resume_id` from `infinite-core/src/engine/mod.rs`. */
@@ -480,48 +539,67 @@ async function cleanTrailingRetries(
     const ordered = rawMsgs.slice().reverse()
     const failedCompaction = trailingFailedCompactionHitLimit(ordered)
     const pendingResume = hasTrailingPendingAutoResume(ordered)
-    const targetId = findTrailingBarrenResumeId(ordered)
-    if (!targetId) {
+    const barrenTarget = findTrailingBarrenResumeId(ordered)
+    const burnedAfterResume = barrenTarget ? barrenResumeHitLimit(ordered, barrenTarget) : false
+    const limitTarget = findTrailingFreeLimitErrorId(ordered)
+    const targets: string[] = []
+    if (limitTarget) targets.push(limitTarget)
+    if (barrenTarget && !targets.includes(barrenTarget)) targets.push(barrenTarget)
+    if (targets.length === 0) {
       return { outcome: "ok", reverted: false, pendingResume, burnedAfterResume: false, failedCompaction }
     }
-    const burnedAfterResume = barrenResumeHitLimit(ordered, targetId)
 
     let staged = false
-    for (let attempt = 0; attempt < 3; attempt++) {
-      if (aborted()) return cancelledResult
-      const stageRes = await fetch(`${baseUrl}/revert/stage`, {
-        method: "POST",
-        headers: { ...headers, "content-type": "application/json" },
-        body: JSON.stringify({ messageID: targetId, files: false }),
-        signal: AbortSignal.timeout(10_000),
-      })
-      if (aborted()) return cancelledResult
-      if (stageRes.ok) {
-        staged = true
-        await stageRes.body?.cancel().catch(() => {})
-        break
-      }
-      if (stageRes.status === 409 && attempt < 2) {
-        await stageRes.body?.cancel().catch(() => {})
-        const becameIdle = await waitForSessionIdle(svc, sessionID, 2_000, cancelled)
+    let stagedId = targets[0]
+    let lastStatus = 0
+    outer: for (const candidate of targets) {
+      for (let attempt = 0; attempt < 5; attempt++) {
         if (aborted()) return cancelledResult
-        if (!becameIdle) break
-        continue
-      }
-      await stageRes.body?.cancel().catch(() => {})
-      console.warn(`[infinite] revert/stage failed for ${sessionID} (${targetId}): HTTP ${stageRes.status}`)
-      return {
-        outcome: stageRes.status === 409 ? "active" : "failed",
-        reverted: false,
-        pendingResume,
-        burnedAfterResume: false,
-        failedCompaction,
+        const stageRes = await fetch(`${baseUrl}/revert/stage`, {
+          method: "POST",
+          headers: { ...headers, "content-type": "application/json" },
+          body: JSON.stringify({ messageID: candidate, files: false }),
+          signal: AbortSignal.timeout(10_000),
+        })
+        if (aborted()) return cancelledResult
+        if (stageRes.ok) {
+          staged = true
+          stagedId = candidate
+          await stageRes.body?.cancel().catch(() => {})
+          break outer
+        }
+        lastStatus = stageRes.status
+        await stageRes.body?.cancel().catch(() => {})
+        if (stageRes.status === 409 && attempt < 4) {
+          const becameIdle = await waitForSessionIdle(svc, sessionID, 1_500, cancelled)
+          if (aborted()) return cancelledResult
+          if (!becameIdle) break outer
+          continue
+        }
+        if (stageRes.status === 400 || stageRes.status === 404 || stageRes.status === 422) {
+          console.warn(`[infinite] revert/stage rejected ${candidate} in ${sessionID}: HTTP ${stageRes.status}, trying fallback`)
+          continue outer
+        }
+        console.warn(`[infinite] revert/stage failed for ${sessionID} (${candidate}): HTTP ${stageRes.status}`)
+        return {
+          outcome: stageRes.status === 409 ? "active" : "failed",
+          reverted: false,
+          pendingResume,
+          burnedAfterResume: false,
+          failedCompaction,
+        }
       }
     }
     if (!staged) {
       return aborted()
         ? cancelledResult
-        : { outcome: "failed", reverted: false, pendingResume, burnedAfterResume: false, failedCompaction }
+        : {
+            outcome: lastStatus === 409 ? "active" : "failed",
+            reverted: false,
+            pendingResume,
+            burnedAfterResume: false,
+            failedCompaction,
+          }
     }
 
     if (aborted()) return cancelledResult
@@ -534,7 +612,7 @@ async function cleanTrailingRetries(
     if (aborted()) return cancelledResult
     if (commitRes.ok) {
       await commitRes.body?.cancel().catch(() => {})
-      console.log(`[infinite] reverted barren retry turns from ${targetId} in ${sessionID}`)
+      console.log(`[infinite] reverted trailing free-limit/retry turns from ${stagedId} in ${sessionID}`)
       return { outcome: "ok", reverted: true, pendingResume: false, burnedAfterResume, failedCompaction }
     }
     await commitRes.body?.cancel().catch(() => {})
@@ -772,9 +850,10 @@ export default Plugin.define({
     })
     // Host provider adapters: DeepAI sign-in and lane discovery, the user's OmniRoute gateway,
     // and `prompt_cache_key` support on the catalog providers that accept it.
+    let sessionIdentityEnabled = true
     const providersCleanup: (() => void)[] = []
     try {
-      await setupEgressIdentity(ctx)
+      await setupEgressIdentity(ctx, { isEnabled: () => sessionIdentityEnabled })
       providersCleanup.push(await setupDeepAI(ctx))
       providersCleanup.push(await setupOmniRoute(ctx))
       await setupPromptCacheKey(ctx)
@@ -786,7 +865,7 @@ export default Plugin.define({
           // already torn down
         }
       }
-      sidecar.stop()
+      sidecar.stop({ keepAlive: true })
       throw error
     }
 
@@ -878,6 +957,9 @@ export default Plugin.define({
       try {
         const status = await sidecar.status(3_000)
         observeStop(status.stopped === true, status.stopGeneration, seq, status.instanceId)
+        if (typeof status.options?.sessionIdentityRewrite === "boolean") {
+          sessionIdentityEnabled = status.options.sessionIdentityRewrite
+        }
         return status
       } catch {
         return null
@@ -1297,6 +1379,8 @@ export default Plugin.define({
                       }
                     }
                   }
+                  if (isCancelled() || (await refreshStopGate()) || stopRequested(gate)) return
+                  if (isCancelled()) return
                 }
                 if (isCancelled() || (await refreshStopGate()) || stopRequested(gate)) return
                 if (isCancelled()) return
@@ -1578,7 +1662,7 @@ export default Plugin.define({
           // already torn down
         }
       }
-      sidecar.stop()
+      sidecar.stop({ keepAlive: true })
       if (autoResumeTasks.size > 0) {
         await Promise.race([
           Promise.allSettled([...autoResumeTasks]).then(() => undefined),

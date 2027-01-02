@@ -1,11 +1,10 @@
 import { installPointerFocusGuard } from "@openbot/ui/pointer-focus";
 import { render } from "@solidjs/web";
-import { syncAppearance, syncAppFonts } from "./appearance-choice";
+import { syncAppearance, syncAppFonts } from "./sync-appearance";
 import "./dev-worktree";
 import { I18nProvider } from "./i18n-context";
 import { syncLogoColor } from "./logo-color";
 import { markSoftwareRendering } from "./software-rendering";
-import "./styles.css";
 
 const root = document.getElementById("root");
 
@@ -25,6 +24,10 @@ syncLogoColor();
 
 // Each helper window only loads the surface it renders; preloading every overlay surface cost ~60 extra chunks per window.
 async function loadSurface() {
+  if (surface === "screen-ink") {
+    const { ScreenInkSurface } = await import("./features/screen-ask/ScreenInkSurface");
+    return () => <ScreenInkSurface />;
+  }
   if (surface === "dynamic-island") {
     const { DynamicIslandSurface } = await import("./features/dynamic-island/DynamicIslandSurface");
     return () => (
@@ -72,6 +75,14 @@ async function loadSurface() {
     return () => (
       <I18nProvider waitForLanguage>
         <SelectionSpeechPopup />
+      </I18nProvider>
+    );
+  }
+  if (surface === "wisper") {
+    const { WisperSurface } = await import("./features/wisper/WisperSurface");
+    return () => (
+      <I18nProvider waitForLanguage>
+        <WisperSurface />
       </I18nProvider>
     );
   }

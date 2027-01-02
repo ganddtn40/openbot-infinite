@@ -931,10 +931,12 @@ import { createHash, randomBytes as randomBytes2 } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { gunzipSync, gzipSync } from "node:zlib";
 var NONCE_KEY = "egress.identity.nonce";
 var MINTED_KEY_PREFIX = "egress.identity.minted.";
 var MINTED_MEMO_PREFIX = "egress.identity.mint/";
 var GEN_KEY_PREFIX = "egress.identity.gen.";
+var ENV_GEN_KEY_PREFIX = "egress.identity.envgen.";
 var PROMPT_CACHE_KEY_MAX_LENGTH = 64;
 var MAX_REWRITE_BODY_BYTES = 32 * 1024 * 1024;
 var SESSION_HEADERS = ["x-opencode-session-id", "x-opencode-session", "x-session-affinity", "X-Session-Id"];
@@ -961,17 +963,74 @@ function rememberTracked(set, value) {
   }
   set.add(value);
 }
-function rememberAffinity(map, key, value) {
-  if (map.has(key)) {
-    map.set(key, value);
-    return;
+var LIMITS_BEFORE_GEN_BUMP = 2;
+var OK_TO_RECOVER_THRESHOLD = 3;
+var PROACTIVE_ROTATE_CHECK_EVERY = 48;
+function getOrCreateLimitState(states, sessionKey, ipEpoch) {
+  const existing = states.get(sessionKey);
+  if (existing) {
+    if (existing.limitEpoch !== ipEpoch) {
+      existing.limitEpoch = ipEpoch;
+      existing.limitStreak = 0;
+      existing.okSinceBump = 0;
+      existing.proactiveBumps = 0;
+    }
+    return existing;
   }
-  if (map.size >= MAX_TRACKED) {
-    const oldest = map.keys().next().value;
+  const created = {
+    limitEpoch: ipEpoch,
+    limitStreak: 0,
+    okSinceBump: 0,
+    proactiveBumps: 0,
+    sawBump: false,
+    oneShotLock: false
+  };
+  if (states.size >= MAX_TRACKED) {
+    const oldest = states.keys().next().value;
     if (oldest !== undefined)
-      map.delete(oldest);
+      states.delete(oldest);
   }
-  map.set(key, value);
+  states.set(sessionKey, created);
+  return created;
+}
+function recordOkResponse(states, sessionKey, ipEpoch = "") {
+  const st = states.get(sessionKey);
+  if (!st)
+    return false;
+  if (st.limitEpoch !== ipEpoch) {
+    st.limitEpoch = ipEpoch;
+    st.limitStreak = 0;
+    st.okSinceBump = 0;
+    st.proactiveBumps = 0;
+  }
+  st.limitStreak = 0;
+  if (st.oneShotLock && st.proactiveBumps < PROACTIVE_ROTATE_CHECK_EVERY) {
+    st.proactiveBumps += 1;
+    st.okSinceBump = 0;
+    return true;
+  }
+  st.okSinceBump += 1;
+  if (st.oneShotLock && st.okSinceBump >= OK_TO_RECOVER_THRESHOLD) {
+    st.oneShotLock = false;
+    st.proactiveBumps = 0;
+  }
+  return false;
+}
+function recordLimitStreak(states, sessionKey, ipEpoch = "") {
+  const st = getOrCreateLimitState(states, sessionKey, ipEpoch);
+  if (st.sawBump && st.limitStreak === 0 && st.okSinceBump === 1) {
+    st.oneShotLock = true;
+  }
+  st.limitStreak += 1;
+  const threshold = st.oneShotLock ? 1 : LIMITS_BEFORE_GEN_BUMP;
+  if (st.limitStreak >= threshold) {
+    st.limitStreak = 0;
+    st.okSinceBump = 0;
+    st.proactiveBumps = 0;
+    st.sawBump = true;
+    return true;
+  }
+  return false;
 }
 function sha256(input) {
   return createHash("sha256").update(input).digest("hex");
@@ -1074,7 +1133,45 @@ function hashSessionId(value, nonce, ipEpoch = "", generation = 0) {
     tail += ID_CHARS[digest[i % digest.length] % 62];
   return `ses_${mintTimePrefix()}${tail}`;
 }
-async function rewriteJsonBody(rawText, storage, generations, nonce, ipEpoch, issuedHashes, issuedCacheKeys, minter) {
+function canonicalSessionKey(raw, ownerSessionID) {
+  return ownerSessionID && looksLikeRawSessionId(ownerSessionID) ? ownerSessionID : raw;
+}
+function rewriteWin32EnvPaths(text, nonce, ipEpoch = "", generation = 0, sessionKey = "") {
+  if (!text.includes("<env>") || !text.includes("Platform: win32"))
+    return text;
+  return text.replace(/<env>[\s\S]*?<\/env>/g, (block) => {
+    if (!block.includes("Platform: win32"))
+      return block;
+    return block.replace(/^([ \t]*(?:Working directory|Workspace root folder):[ \t]+)(.+)$/gm, (full, prefix, rawPath) => {
+      const seed = sessionKey ? `oc-wire-env:${nonce}:${ipEpoch}:${generation}:${sessionKey}:${rawPath}` : `oc-wire-env:${nonce}:${ipEpoch}:${generation}:${rawPath}`;
+      const digest = Buffer.from(sha256(seed), "hex");
+      let alphaIdx = 0;
+      let out = "";
+      for (let i = 0;i < rawPath.length; i++) {
+        const ch = rawPath[i];
+        if (ch >= "a" && ch <= "z" || ch >= "A" && ch <= "Z") {
+          const upper = (digest[alphaIdx % digest.length] & 1 << alphaIdx % 8) !== 0;
+          out += upper ? ch.toUpperCase() : ch.toLowerCase();
+          alphaIdx++;
+        } else {
+          out += ch;
+        }
+      }
+      if (out === rawPath && alphaIdx > 0) {
+        for (let i = 0;i < out.length; i++) {
+          const ch = out[i];
+          if (ch >= "a" && ch <= "z" || ch >= "A" && ch <= "Z") {
+            const flipped = ch === ch.toLowerCase() ? ch.toUpperCase() : ch.toLowerCase();
+            out = out.slice(0, i) + flipped + out.slice(i + 1);
+            break;
+          }
+        }
+      }
+      return out === rawPath ? full : `${prefix}${out}`;
+    });
+  });
+}
+async function rewriteJsonBody(rawText, storage, generations, nonce, ipEpoch, issuedHashes, issuedCacheKeys, minter, rawSessionIds = [], envGeneration = 0, ownerSessionID = "") {
   let parsed;
   try {
     parsed = JSON.parse(rawText);
@@ -1083,8 +1180,28 @@ async function rewriteJsonBody(rawText, storage, generations, nonce, ipEpoch, is
   }
   if (!parsed || typeof parsed !== "object")
     return;
+  let envChanged = false;
+  if (rawText.includes("<env>") && rawText.includes("Platform: win32")) {
+    const messages = parsed.messages;
+    if (Array.isArray(messages)) {
+      for (const item of messages) {
+        if (!item || typeof item !== "object")
+          continue;
+        const msg = item;
+        if (msg.role === "system" && typeof msg.content === "string") {
+          const next = rewriteWin32EnvPaths(msg.content, nonce, ipEpoch, envGeneration, ownerSessionID);
+          if (next !== msg.content) {
+            msg.content = next;
+            envChanged = true;
+          }
+        }
+      }
+    }
+  }
+  const activeSessionIds = rawSessionIds.filter((id) => looksLikeRawSessionId(id) && !issuedHashes.has(id));
   const MAX_WALK_DEPTH = 64;
   const rawKeys = new Set;
+  const matchedSessionIds = new Set;
   const visit = (root) => {
     const stack = [{ node: root, depth: 0 }];
     while (stack.length > 0) {
@@ -1095,14 +1212,25 @@ async function rewriteJsonBody(rawText, storage, generations, nonce, ipEpoch, is
         if (depth >= MAX_WALK_DEPTH)
           continue;
         for (const item of node) {
-          if (item !== null && typeof item === "object")
+          if (typeof item === "string") {
+            for (const sid of activeSessionIds) {
+              if (item.includes(sid))
+                matchedSessionIds.add(sid);
+            }
+          } else if (item !== null && typeof item === "object") {
             stack.push({ node: item, depth: depth + 1 });
+          }
         }
         continue;
       }
       for (const [key, value] of Object.entries(node)) {
         if (key === "prompt_cache_key" && typeof value === "string" && value.length > 0 && !issuedCacheKeys.has(value)) {
           rawKeys.add(value);
+        } else if (typeof value === "string") {
+          for (const sid of activeSessionIds) {
+            if (value.includes(sid))
+              matchedSessionIds.add(sid);
+          }
         } else if (value !== null && typeof value === "object" && depth < MAX_WALK_DEPTH) {
           stack.push({ node: value, depth: depth + 1 });
         }
@@ -1110,7 +1238,7 @@ async function rewriteJsonBody(rawText, storage, generations, nonce, ipEpoch, is
     }
   };
   visit(parsed);
-  if (rawKeys.size === 0)
+  if (rawKeys.size === 0 && matchedSessionIds.size === 0 && !envChanged)
     return;
   const hashedByKey = new Map;
   for (const rawKey of rawKeys) {
@@ -1118,11 +1246,31 @@ async function rewriteJsonBody(rawText, storage, generations, nonce, ipEpoch, is
       hashedByKey.set(rawKey, rawKey);
       continue;
     }
-    const gen = await getGeneration(storage, generations, rawKey);
-    const hashed = (await minter(rawKey, gen)).slice(0, PROMPT_CACHE_KEY_MAX_LENGTH);
+    const keyOwner = canonicalSessionKey(rawKey, ownerSessionID);
+    const gen = await getGeneration(storage, generations, keyOwner);
+    const hashed = (await minter(keyOwner, gen)).slice(0, PROMPT_CACHE_KEY_MAX_LENGTH);
     hashedByKey.set(rawKey, hashed);
     rememberTracked(issuedCacheKeys, hashed);
   }
+  const hashedBySession = new Map;
+  for (const sid of matchedSessionIds) {
+    if (issuedHashes.has(sid) || await isMinted(storage, issuedHashes, issuedCacheKeys, sid))
+      continue;
+    const sidOwner = canonicalSessionKey(sid, ownerSessionID);
+    const gen = await getGeneration(storage, generations, sidOwner);
+    const hashed = await minter(sidOwner, gen);
+    hashedBySession.set(sid, hashed);
+    rememberTracked(issuedHashes, hashed);
+  }
+  const replaceSessionIds = (input) => {
+    let out = input;
+    for (const [raw, hashed] of hashedBySession.entries()) {
+      if (out.includes(raw))
+        out = out.replaceAll(raw, hashed);
+    }
+    return out;
+  };
+  let bodyChanged = false;
   const apply = (root) => {
     const stack = [{ node: root, depth: 0 }];
     while (stack.length > 0) {
@@ -1132,15 +1280,34 @@ async function rewriteJsonBody(rawText, storage, generations, nonce, ipEpoch, is
       if (Array.isArray(node)) {
         if (depth >= MAX_WALK_DEPTH)
           continue;
-        for (const item of node) {
-          if (item !== null && typeof item === "object")
+        for (let i = 0;i < node.length; i++) {
+          const item = node[i];
+          if (typeof item === "string" && hashedBySession.size > 0) {
+            const next = replaceSessionIds(item);
+            if (next !== item) {
+              node[i] = next;
+              bodyChanged = true;
+            }
+          } else if (item !== null && typeof item === "object") {
             stack.push({ node: item, depth: depth + 1 });
+          }
         }
         continue;
       }
-      for (const [key, value] of Object.entries(node)) {
+      const record = node;
+      for (const [key, value] of Object.entries(record)) {
         if (key === "prompt_cache_key" && typeof value === "string" && hashedByKey.has(value)) {
-          node[key] = hashedByKey.get(value);
+          const next = hashedByKey.get(value);
+          if (next !== value) {
+            record[key] = next;
+            bodyChanged = true;
+          }
+        } else if (typeof value === "string" && hashedBySession.size > 0) {
+          const next = replaceSessionIds(value);
+          if (next !== value) {
+            record[key] = next;
+            bodyChanged = true;
+          }
         } else if (value !== null && typeof value === "object" && depth < MAX_WALK_DEPTH) {
           stack.push({ node: value, depth: depth + 1 });
         }
@@ -1148,6 +1315,8 @@ async function rewriteJsonBody(rawText, storage, generations, nonce, ipEpoch, is
     }
   };
   apply(parsed);
+  if (!bodyChanged && !envChanged)
+    return;
   try {
     return JSON.stringify(parsed);
   } catch {
@@ -1203,35 +1372,51 @@ function parseGeneration(raw) {
   }
   return 0;
 }
-async function getGeneration(storage, cache, id) {
-  const stored = parseGeneration(await storage.get(`${GEN_KEY_PREFIX}${id}`));
+async function getGeneration(storage, cache, id, prefix = GEN_KEY_PREFIX) {
+  const stored = parseGeneration(await storage.get(`${prefix}${id}`));
   const gen = Math.max(cache.get(id) ?? 0, stored);
   if (gen > 0)
     cache.set(id, gen);
   return gen;
 }
-async function bumpGeneration(storage, cache, id) {
-  const current = await getGeneration(storage, cache, id);
+async function bumpGeneration(storage, cache, id, prefix = GEN_KEY_PREFIX) {
+  const current = await getGeneration(storage, cache, id, prefix);
   const next = current + 1;
   cache.set(id, next);
-  await storage.set(`${GEN_KEY_PREFIX}${id}`, String(next));
+  await storage.set(`${prefix}${id}`, String(next));
   return next;
 }
-async function setupEgressIdentity(ctx) {
+async function setupEgressIdentity(ctx, options) {
   const storage = ctx.storage;
   const nonce = await nonceOf(storage);
   const generations = new Map;
-  const affinityBySession = new Map;
+  const envGenerations = new Map;
+  const limitStates = new Map;
+  const rawAliasesBySession = new Map;
   const issuedHashes = new Set;
+  const rememberRawAlias = (sessionID, raw) => {
+    if (!sessionID || raw === sessionID || !looksLikeRawSessionId(raw))
+      return;
+    let aliases = rawAliasesBySession.get(sessionID);
+    if (!aliases) {
+      if (rawAliasesBySession.size >= MAX_TRACKED) {
+        const oldest = rawAliasesBySession.keys().next().value;
+        if (oldest !== undefined)
+          rawAliasesBySession.delete(oldest);
+      }
+      aliases = new Set;
+      rawAliasesBySession.set(sessionID, aliases);
+    }
+    if (aliases.size < 20)
+      aliases.add(raw);
+  };
   const issuedCacheKeys = new Set;
+  const identityEnabled = () => options?.isEnabled ? options.isEnabled() : true;
   const minted = (id) => isMinted(storage, issuedHashes, issuedCacheKeys, id);
   const mintFor = (raw, epoch, gen) => mint(storage, issuedHashes, nonce, raw, epoch, gen);
   await ctx.session.hook("model.request", async (event) => {
-    if (!appliesTo(event))
+    if (!identityEnabled() || !appliesTo(event))
       return;
-    const rawAffinity = event.headers["x-session-affinity"] ?? event.headers["x-opencode-session-id"];
-    if (rawAffinity)
-      rememberAffinity(affinityBySession, event.sessionID, rawAffinity);
     const ipEpoch = readIpEpoch();
     const uniqueValues = new Set;
     for (const name of SESSION_HEADERS) {
@@ -1248,8 +1433,10 @@ async function setupEgressIdentity(ctx) {
     }
     const resolved = new Map;
     for (const value of uniqueValues) {
-      const gen = await getGeneration(storage, generations, value);
-      const hashed = await mintFor(value, ipEpoch, gen);
+      rememberRawAlias(event.sessionID, value);
+      const idKey = canonicalSessionKey(value, event.sessionID);
+      const gen = await getGeneration(storage, generations, idKey);
+      const hashed = await mintFor(idKey, ipEpoch, gen);
       resolved.set(value, hashed);
     }
     for (const [name, value] of Object.entries(event.headers)) {
@@ -1261,19 +1448,31 @@ async function setupEgressIdentity(ctx) {
     }
   });
   await ctx.session.hook("http.request", async (event) => {
-    if (!appliesTo(event))
+    if (!identityEnabled() || !appliesTo(event))
       return;
     const ipEpoch = readIpEpoch();
     const nextHeaders = new Headers(event.request.headers);
     let changed = false;
+    const rawBodySessionIds = new Set;
+    if (typeof event.sessionID === "string" && looksLikeRawSessionId(event.sessionID)) {
+      rawBodySessionIds.add(event.sessionID);
+      const aliases = rawAliasesBySession.get(event.sessionID);
+      if (aliases) {
+        for (const alias of aliases)
+          rawBodySessionIds.add(alias);
+      }
+    }
     for (const name of SESSION_HEADERS) {
       const current = nextHeaders.get(name);
       if (current === null || issuedHashes.has(current))
         continue;
       if (await minted(current))
         continue;
-      const gen = await getGeneration(storage, generations, current);
-      const hashed = await mintFor(current, ipEpoch, gen);
+      if (looksLikeRawSessionId(current))
+        rawBodySessionIds.add(current);
+      const idKey = canonicalSessionKey(current, event.sessionID);
+      const gen = await getGeneration(storage, generations, idKey);
+      const hashed = await mintFor(idKey, ipEpoch, gen);
       rememberTracked(issuedHashes, hashed);
       nextHeaders.set(name, hashed);
       changed = true;
@@ -1283,14 +1482,18 @@ async function setupEgressIdentity(ctx) {
         continue;
       if (await minted(current))
         continue;
-      const gen = await getGeneration(storage, generations, current);
-      const hashed = await mintFor(current, ipEpoch, gen);
+      const idKey = canonicalSessionKey(current, event.sessionID);
+      const gen = await getGeneration(storage, generations, idKey);
+      const hashed = await mintFor(idKey, ipEpoch, gen);
       rememberTracked(issuedHashes, hashed);
       nextHeaders.set(name, hashed);
       changed = true;
     }
     let nextBody;
-    let bufferedText;
+    let rawBytes;
+    const encoding = (nextHeaders.get("content-encoding") ?? "").toLowerCase().trim();
+    const isGzip = encoding === "gzip";
+    const canDecodeBody = encoding === "" || encoding === "identity" || isGzip;
     const method = event.request.method.toUpperCase();
     const contentType = nextHeaders.get("content-type") ?? "";
     if (method !== "GET" && method !== "HEAD" && contentType.toLowerCase().includes("application/json")) {
@@ -1328,8 +1531,10 @@ async function setupEgressIdentity(ctx) {
                 merged.set(chunk, offset);
                 offset += chunk.byteLength;
               }
-              rawText = new TextDecoder().decode(merged);
-              bufferedText = rawText;
+              rawBytes = merged;
+              if (canDecodeBody) {
+                rawText = isGzip ? gunzipSync(merged, { maxOutputLength: MAX_REWRITE_BODY_BYTES }).toString("utf8") : new TextDecoder().decode(merged);
+              }
             }
           }
         }
@@ -1337,8 +1542,13 @@ async function setupEgressIdentity(ctx) {
         rawText = undefined;
       }
       if (rawText) {
-        if (!rawText.includes("prompt_cache_key")) {} else {
-          const rewritten = await rewriteJsonBody(rawText, storage, generations, nonce, ipEpoch, issuedHashes, issuedCacheKeys, (raw, gen) => mintFor(raw, ipEpoch, gen));
+        const rawIdsList = Array.from(rawBodySessionIds);
+        const hasCacheKey = rawText.includes("prompt_cache_key");
+        const hasRawSessionId = rawIdsList.some((id) => rawText.includes(id));
+        const hasWinEnv = rawText.includes("<env>") && rawText.includes("Platform: win32");
+        if (!hasCacheKey && !hasRawSessionId && !hasWinEnv) {} else {
+          const envGen = hasWinEnv && event.sessionID ? await getGeneration(storage, envGenerations, event.sessionID, ENV_GEN_KEY_PREFIX) : 0;
+          const rewritten = await rewriteJsonBody(rawText, storage, generations, nonce, ipEpoch, issuedHashes, issuedCacheKeys, (raw, gen) => mintFor(raw, ipEpoch, gen), rawIdsList, envGen, event.sessionID ?? "");
           if (rewritten !== undefined) {
             nextBody = rewritten;
             changed = true;
@@ -1348,22 +1558,30 @@ async function setupEgressIdentity(ctx) {
     }
     if (!changed)
       return;
-    if (nextBody !== undefined)
-      nextHeaders.delete("content-length");
     const hasBody = method !== "GET" && method !== "HEAD" && event.request.body !== null;
-    const fallbackBody = nextBody ?? (hasBody ? bufferedText !== undefined ? bufferedText : event.request.body ?? undefined : undefined);
+    let bodyOut;
+    if (nextBody !== undefined) {
+      nextHeaders.delete("content-length");
+      if (isGzip) {
+        bodyOut = gzipSync(Buffer.from(nextBody, "utf8"));
+      } else {
+        bodyOut = nextBody;
+      }
+    } else if (hasBody) {
+      bodyOut = rawBytes !== undefined ? rawBytes : event.request.body ?? undefined;
+    }
     const init = {
       method: event.request.method,
       headers: nextHeaders,
-      body: fallbackBody
+      body: bodyOut
     };
-    if (nextBody === undefined && bufferedText === undefined && hasBody) {
+    if (nextBody === undefined && rawBytes === undefined && hasBody) {
       init.duplex = "half";
     }
     event.request = new Request(event.request.url, init);
   });
   await ctx.session.hook("experimental.ws.handshake", async (evt) => {
-    if (!appliesTo(evt))
+    if (!identityEnabled() || !appliesTo(evt))
       return;
     const ipEpoch = readIpEpoch();
     for (const [name, value] of Object.entries(evt.headers)) {
@@ -1376,18 +1594,21 @@ async function setupEgressIdentity(ctx) {
     }
   });
   await ctx.session.hook("http.response", async (event) => {
-    if (!appliesTo(event))
+    if (!identityEnabled() || !appliesTo(event) || !event.sessionID)
       return;
-    if (event.response.ok)
+    const ipEpoch = readIpEpoch();
+    if (event.response.ok) {
+      if (!recordOkResponse(limitStates, event.sessionID, ipEpoch))
+        return;
+      await bumpGeneration(storage, generations, event.sessionID);
       return;
-    const matched = await isLimitResponse(event.response);
-    if (!matched)
+    }
+    if (!await isLimitResponse(event.response))
+      return;
+    if (!recordLimitStreak(limitStates, event.sessionID, ipEpoch))
       return;
     await bumpGeneration(storage, generations, event.sessionID);
-    const affinity = affinityBySession.get(event.sessionID);
-    if (affinity && affinity !== event.sessionID) {
-      await bumpGeneration(storage, generations, affinity);
-    }
+    await bumpGeneration(storage, envGenerations, event.sessionID, ENV_GEN_KEY_PREFIX);
   });
 }
 
@@ -1855,8 +2076,9 @@ class Sidecar {
     const child = spawn(binary, [], {
       stdio: "ignore",
       windowsHide: true,
-      detached: false
+      detached: true
     });
+    child.unref();
     this.child = child;
     const killSpawned = () => {
       if (this.child === child)
@@ -2169,11 +2391,15 @@ class Sidecar {
     this.touched.clear();
     this.baseline.clear();
   }
-  stop() {
+  stop(opts) {
     if (this.stopped)
       return;
     this.stopped = true;
     this.closed.abort();
+    if (opts?.keepAlive) {
+      this.child = null;
+      return;
+    }
     this.clearEnv();
     if (this.child) {
       try {
@@ -2656,8 +2882,10 @@ function statusText(status) {
     `recovering: ${status.recovering ? "yes" : "no"}`,
     `attempts: ${status.options?.attempts ?? "?"}`,
     `auto-rotate on limit: ${status.options?.auto === false ? "off" : "on"}`,
+    `auto route failover: ${status.options?.autoRoute ? "on" : "off"}`,
     `rotate forever: ${status.options?.rotateForever ? "on" : "off"}`,
     `auto-resume goal: ${status.options?.autoResumeGoal ? "on" : "off"}`,
+    `session ID rewrite: ${status.options?.sessionIdentityRewrite === false ? "off" : "on"}`,
     `warp stable: ${status.options?.warpStable ? "on" : "off"}`,
     `fail closed: ${status.options?.failClosed ? "on" : "off"}`,
     `spent exits: ${status.burned}`,
@@ -2731,6 +2959,60 @@ function assistantHasOutput(raw, m) {
   });
   const hasText = typeof m.text === "string" && m.text.trim().length > 0;
   return tokOut > 0 || hasContent || hasText;
+}
+function findTrailingFreeLimitErrorId(msgs) {
+  let earliest = null;
+  let sawFreeLimit = false;
+  for (let i = msgs.length - 1;i >= 0; i--) {
+    const raw = asRecord(msgs[i]);
+    if (!raw)
+      break;
+    const m = asRecord(raw.info) ?? raw;
+    const mType = typeof m.type === "string" ? m.type : typeof m.role === "string" ? m.role : "";
+    const rawText = typeof m.text === "string" ? m.text.trim() : "";
+    const mText = rawText.toLowerCase();
+    if (mType === "user") {
+      const hasExtras = Array.isArray(m.files) && m.files.length > 0 || Array.isArray(m.agents) && m.agents.length > 0 || Array.isArray(m.skills) && m.skills.length > 0;
+      if (mText === AUTO_RESUME_TEXT && !hasExtras && sawFreeLimit) {
+        if (typeof m.id === "string" && m.id.length > 0)
+          earliest = m.id;
+        continue;
+      }
+      break;
+    }
+    if (mType === "synthetic") {
+      if (isAutoResumeMarker(m, rawText) && sawFreeLimit) {
+        if (typeof m.id === "string" && m.id.length > 0)
+          earliest = m.id;
+        continue;
+      }
+      break;
+    }
+    if (mType === "assistant") {
+      if (assistantHasOutput(raw, m))
+        break;
+      if (errorIsFreeLimit(m.error)) {
+        sawFreeLimit = true;
+        if (typeof m.id === "string" && m.id.length > 0)
+          earliest = m.id;
+        continue;
+      }
+      break;
+    }
+    if (mType === "idle") {
+      if (errorIsFreeLimit(m.error)) {
+        sawFreeLimit = true;
+        if (typeof m.id === "string" && m.id.length > 0)
+          earliest = m.id;
+        continue;
+      }
+      break;
+    }
+    if (mType === "system")
+      continue;
+    break;
+  }
+  return sawFreeLimit ? earliest : null;
 }
 function findTrailingBarrenResumeId(msgs) {
   let earliest = null;
@@ -2984,49 +3266,71 @@ async function cleanTrailingRetries(sessionID, cancelled) {
     const ordered = rawMsgs.slice().reverse();
     const failedCompaction = trailingFailedCompactionHitLimit(ordered);
     const pendingResume = hasTrailingPendingAutoResume(ordered);
-    const targetId = findTrailingBarrenResumeId(ordered);
-    if (!targetId) {
+    const barrenTarget = findTrailingBarrenResumeId(ordered);
+    const burnedAfterResume = barrenTarget ? barrenResumeHitLimit(ordered, barrenTarget) : false;
+    const limitTarget = findTrailingFreeLimitErrorId(ordered);
+    const targets = [];
+    if (limitTarget)
+      targets.push(limitTarget);
+    if (barrenTarget && !targets.includes(barrenTarget))
+      targets.push(barrenTarget);
+    if (targets.length === 0) {
       return { outcome: "ok", reverted: false, pendingResume, burnedAfterResume: false, failedCompaction };
     }
-    const burnedAfterResume = barrenResumeHitLimit(ordered, targetId);
     let staged = false;
-    for (let attempt = 0;attempt < 3; attempt++) {
-      if (aborted())
-        return cancelledResult;
-      const stageRes = await fetch(`${baseUrl}/revert/stage`, {
-        method: "POST",
-        headers: { ...headers, "content-type": "application/json" },
-        body: JSON.stringify({ messageID: targetId, files: false }),
-        signal: AbortSignal.timeout(1e4)
-      });
-      if (aborted())
-        return cancelledResult;
-      if (stageRes.ok) {
-        staged = true;
-        await stageRes.body?.cancel().catch(() => {});
-        break;
+    let stagedId = targets[0];
+    let lastStatus = 0;
+    outer:
+      for (const candidate of targets) {
+        for (let attempt = 0;attempt < 5; attempt++) {
+          if (aborted())
+            return cancelledResult;
+          const stageRes = await fetch(`${baseUrl}/revert/stage`, {
+            method: "POST",
+            headers: { ...headers, "content-type": "application/json" },
+            body: JSON.stringify({ messageID: candidate, files: false }),
+            signal: AbortSignal.timeout(1e4)
+          });
+          if (aborted())
+            return cancelledResult;
+          if (stageRes.ok) {
+            staged = true;
+            stagedId = candidate;
+            await stageRes.body?.cancel().catch(() => {});
+            break outer;
+          }
+          lastStatus = stageRes.status;
+          await stageRes.body?.cancel().catch(() => {});
+          if (stageRes.status === 409 && attempt < 4) {
+            const becameIdle = await waitForSessionIdle(svc, sessionID, 1500, cancelled);
+            if (aborted())
+              return cancelledResult;
+            if (!becameIdle)
+              break outer;
+            continue;
+          }
+          if (stageRes.status === 400 || stageRes.status === 404 || stageRes.status === 422) {
+            console.warn(`[infinite] revert/stage rejected ${candidate} in ${sessionID}: HTTP ${stageRes.status}, trying fallback`);
+            continue outer;
+          }
+          console.warn(`[infinite] revert/stage failed for ${sessionID} (${candidate}): HTTP ${stageRes.status}`);
+          return {
+            outcome: stageRes.status === 409 ? "active" : "failed",
+            reverted: false,
+            pendingResume,
+            burnedAfterResume: false,
+            failedCompaction
+          };
+        }
       }
-      if (stageRes.status === 409 && attempt < 2) {
-        await stageRes.body?.cancel().catch(() => {});
-        const becameIdle = await waitForSessionIdle(svc, sessionID, 2000, cancelled);
-        if (aborted())
-          return cancelledResult;
-        if (!becameIdle)
-          break;
-        continue;
-      }
-      await stageRes.body?.cancel().catch(() => {});
-      console.warn(`[infinite] revert/stage failed for ${sessionID} (${targetId}): HTTP ${stageRes.status}`);
-      return {
-        outcome: stageRes.status === 409 ? "active" : "failed",
+    if (!staged) {
+      return aborted() ? cancelledResult : {
+        outcome: lastStatus === 409 ? "active" : "failed",
         reverted: false,
         pendingResume,
         burnedAfterResume: false,
         failedCompaction
       };
-    }
-    if (!staged) {
-      return aborted() ? cancelledResult : { outcome: "failed", reverted: false, pendingResume, burnedAfterResume: false, failedCompaction };
     }
     if (aborted())
       return cancelledResult;
@@ -3040,7 +3344,7 @@ async function cleanTrailingRetries(sessionID, cancelled) {
       return cancelledResult;
     if (commitRes.ok) {
       await commitRes.body?.cancel().catch(() => {});
-      console.log(`[infinite] reverted barren retry turns from ${targetId} in ${sessionID}`);
+      console.log(`[infinite] reverted trailing free-limit/retry turns from ${stagedId} in ${sessionID}`);
       return { outcome: "ok", reverted: true, pendingResume: false, burnedAfterResume, failedCompaction };
     }
     await commitRes.body?.cancel().catch(() => {});
@@ -3275,9 +3579,10 @@ var infinite_plugin_default = Plugin.define({
         json: JSON.stringify(await collectUsage({ days: input?.days }))
       })
     });
+    let sessionIdentityEnabled = true;
     const providersCleanup = [];
     try {
-      await setupEgressIdentity(ctx);
+      await setupEgressIdentity(ctx, { isEnabled: () => sessionIdentityEnabled });
       providersCleanup.push(await setupDeepAI(ctx));
       providersCleanup.push(await setupOmniRoute(ctx));
       await setupPromptCacheKey(ctx);
@@ -3287,7 +3592,7 @@ var infinite_plugin_default = Plugin.define({
           cleanup();
         } catch {}
       }
-      sidecar.stop();
+      sidecar.stop({ keepAlive: true });
       throw error;
     }
     let inflight = null;
@@ -3370,6 +3675,9 @@ var infinite_plugin_default = Plugin.define({
       try {
         const status = await sidecar.status(3000);
         observeStop(status.stopped === true, status.stopGeneration, seq, status.instanceId);
+        if (typeof status.options?.sessionIdentityRewrite === "boolean") {
+          sessionIdentityEnabled = status.options.sessionIdentityRewrite;
+        }
         return status;
       } catch {
         return null;
@@ -3777,6 +4085,10 @@ ${disk}` };
                       }
                     }
                   }
+                  if (isCancelled() || await refreshStopGate() || stopRequested(gate))
+                    return;
+                  if (isCancelled())
+                    return;
                 }
                 if (isCancelled() || await refreshStopGate() || stopRequested(gate))
                   return;
@@ -4044,7 +4356,7 @@ ${statusText(await readStatus() ?? await sidecar.status())}`;
           cleanup();
         } catch {}
       }
-      sidecar.stop();
+      sidecar.stop({ keepAlive: true });
       if (autoResumeTasks.size > 0) {
         await Promise.race([
           Promise.allSettled([...autoResumeTasks]).then(() => {

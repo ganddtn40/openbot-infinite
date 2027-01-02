@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/error/voice";
 export const messages = {
   "error.voice.downloadFailed": "ดาวน์โหลดโมเดลเสียงไม่สำเร็จ ลองอีกครั้ง",
   "error.voice.downloadUnreachable":
-    "OpenBot เชื่อมต่อ huggingface.co เพื่อดาวน์โหลดโมเดลเสียงไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและการตั้งค่าพร็อกซี แล้วลองอีกครั้ง",
+    "Openbot Infinite เชื่อมต่อ huggingface.co เพื่อดาวน์โหลดโมเดลเสียงไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและการตั้งค่าพร็อกซี แล้วลองอีกครั้ง",
   "error.voice.downloadDiskSpace": "พื้นที่ดิสก์ว่างไม่เพียงพอสำหรับโมเดลเสียง เพิ่มพื้นที่ว่าง แล้วลองอีกครั้ง",
   "error.voice.downloadDamaged": "ไฟล์โมเดลเสียงที่ดาวน์โหลดเสียหาย ลองอีกครั้ง",
   "error.voice.downloadUnavailable": "huggingface.co ส่งโมเดลเสียงไม่ได้ในขณะนี้ ลองอีกครั้งภายหลัง",
@@ -14,11 +14,12 @@ export const messages = {
   "error.voice.runtimeUnavailable": "การถอดเสียงในเครื่องใช้งานไม่ได้บนแพลตฟอร์มนี้",
   "error.voice.modelUnavailable": "โมเดลเสียงใช้งานไม่ได้",
   "error.voice.transcriptionTimedOut": "การถอดเสียงหมดเวลา",
-  "error.voice.prepareRequired": "การถอดเสียงในเครื่องใช้งานไม่ได้ เรียกใช้ `bun run voice:prepare` แล้วรีสตาร์ต OpenBot",
+  "error.voice.prepareRequired": "การถอดเสียงในเครื่องใช้งานไม่ได้ เรียกใช้ `bun run voice:prepare` แล้วรีสตาร์ต Openbot Infinite",
   "error.voice.runtimeLoadFailed":
-    "เริ่มการถอดเสียงในเครื่องไม่ได้ อัปเดต OpenBot หรือเลือกโมเดลการพิมพ์ด้วยเสียงบนคลาวด์หรือเซิร์ฟเวอร์เสียงใน การตั้งค่า → เสียง",
-  "error.voice.transcriptionFailed": "OpenBot ถอดเสียงจากการบันทึกนี้ไม่สำเร็จ",
-  "error.voice.notUnderstood": "OpenBot ฟังการบันทึกนี้ไม่เข้าใจ พูดอีกครั้ง หรือตรวจสอบภาษาและโมเดลรู้จำเสียงพูดใน การตั้งค่า → เสียง",
+    "เริ่มการถอดเสียงในเครื่องไม่ได้ อัปเดต Openbot Infinite หรือเลือกโมเดลการพิมพ์ด้วยเสียงบนคลาวด์หรือเซิร์ฟเวอร์เสียงใน การตั้งค่า → เสียง",
+  "error.voice.transcriptionFailed": "Openbot Infinite ถอดเสียงจากการบันทึกนี้ไม่สำเร็จ",
+  "error.voice.notUnderstood":
+    "Openbot Infinite ฟังการบันทึกนี้ไม่เข้าใจ พูดอีกครั้ง หรือตรวจสอบภาษาและโมเดลรู้จำเสียงพูดใน การตั้งค่า → เสียง",
   "error.voice.videoModelMissing": "ยังไม่ได้ตั้งค่าโมเดลรู้จำเสียงพูดสำหรับการบันทึกใน การตั้งค่า → เสียง",
   "error.voice.videoModelMissingServer":
     "ยังไม่ได้ตั้งค่าโมเดลรู้จำเสียงพูดบนเซิร์ฟเวอร์นี้ เจ้าของหรือผู้ดูแลตั้งค่าโมเดลได้ในการตั้งค่าเซิร์ฟเวอร์ ที่หัวข้อการรู้จำเสียงพูด",
@@ -33,27 +34,32 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "เสียงพูดในเครื่องใช้งานไม่ได้บนแพลตฟอร์มนี้",
   "error.voice.speech.modelRequired": "ดาวน์โหลดโมเดลเสียงพูดใน การตั้งค่า → เสียง",
   "error.voice.speech.timedOut": "การอ่านคำตอบออกเสียงหมดเวลา",
-  "error.voice.speech.failed": "OpenBot อ่านคำตอบออกเสียงไม่สำเร็จ",
+  "error.voice.speech.failed": "Openbot Infinite อ่านคำตอบออกเสียงไม่สำเร็จ",
   "error.voice.speech.providerFailed": "{provider} ไม่ได้ส่งเสียงมา ลองอีกครั้ง",
   "error.voice.speech.providerRefused": "{provider} ปฏิเสธการสร้างเสียง: {reason}",
   "error.voice.speech.providerUnreachable": "เชื่อมต่อกับ {provider} ไม่สำเร็จ ตรวจสอบการเชื่อมต่อ",
-  "error.voice.recordingNotKept": "OpenBot เก็บการบันทึกเสียงไว้ไม่สำเร็จ",
+  "error.voice.recordingNotKept": "Openbot Infinite เก็บการบันทึกเสียงไว้ไม่สำเร็จ",
   "error.voice.live.timedOut":
     "เสียงสดของ Codex เริ่มไม่ทันเวลา ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง หรือปิดเสียงสดในการตั้งค่าเพื่อพูดด้วยเสียง",
   "error.voice.live.failed": "เสียงสดหยุดทำงาน: {reason}",
   "error.voice.live.disconnected": "เสียงสดตัดการเชื่อมต่อแล้ว",
   "error.voice.live.connectionLost": "เสียงสดขาดการเชื่อมต่อ เปิดไมโครโฟนเพื่อเริ่มใหม่",
   "error.voice.live.startFailed": "เริ่มเสียงสดไม่สำเร็จ ลองอีกครั้งในภายหลัง หรือปิดเสียงสดในการตั้งค่าเพื่อพูดด้วยเสียง เหตุผล: {reason}",
+  "error.voice.live.startFailedNoReason": "เริ่มเสียงสดไม่สำเร็จ ลองอีกครั้งในภายหลัง หรือปิดเสียงสดในการตั้งค่าเพื่อพูดด้วยเสียง",
   "error.voice.live.hostFailed":
-    "เซิร์ฟเวอร์เริ่มเสียงสดไม่สำเร็จ หากเซิร์ฟเวอร์ใช้ OpenBot เวอร์ชันเก่า ขอให้เจ้าของอัปเดต OpenBot บนคอมพิวเตอร์เครื่องนั้น แล้วลองอีกครั้ง หรือปิดเสียงสดในการตั้งค่าเพื่อพูดด้วยเสียง",
+    "เซิร์ฟเวอร์เริ่มเสียงสดไม่สำเร็จ หากเซิร์ฟเวอร์ใช้ Openbot Infinite เวอร์ชันเก่า ขอให้เจ้าของอัปเดต Openbot Infinite บนคอมพิวเตอร์เครื่องนั้น แล้วลองอีกครั้ง หรือปิดเสียงสดในการตั้งค่าเพื่อพูดด้วยเสียง",
   "error.voice.live.signIn": "ลงชื่อเข้าใช้ Codex ด้วยบัญชี ChatGPT ของคุณเพื่อใช้เสียงสด",
-  "error.voice.live.chooseAccount": "บัญชี ChatGPT นี้ใช้เสียงสดไม่ได้ ใน การตั้งค่า → เสียง ให้เลือกบัญชีที่แพ็กเกจมีเสียงรวมอยู่",
-  "error.voice.live.unavailable": "OpenAI เริ่มเสียงสดไม่สำเร็จ ปัญหาอยู่ที่ฝั่ง OpenAI ลองอีกครั้งในภายหลัง",
+  "error.voice.live.chooseAccount": "OpenAI ปฏิเสธบัญชี ChatGPT นี้ เลือกบัญชีอื่นหรือลงชื่อเข้าใช้อีกครั้ง",
+  "error.voice.live.unavailable":
+    "OpenAI เริ่มเสียงสดไม่สำเร็จ สาเหตุอาจเป็นบัญชี ChatGPT หรือปัญหาที่ฝั่ง OpenAI ลองอีกครั้งในภายหลัง หรือปิดเสียงสดในการตั้งค่าเพื่อพูดด้วยเสียง",
   "error.voice.live.refused": "OpenAI ปฏิเสธการเริ่มเสียงสด ลองอีกครั้งในภายหลัง หรือปิดเสียงสดในการตั้งค่าเพื่อพูดด้วยเสียง",
   "error.voice.live.signInRefused":
     "เสียงสดไม่ยอมรับการลงชื่อเข้าใช้ Codex ลงชื่อเข้าใช้ Codex อีกครั้งและตรวจสอบว่าแพ็กเกจ ChatGPT มีเสียงรวมอยู่ หรือปิดเสียงสดในการตั้งค่าเพื่อพูดด้วยเสียง",
   "error.voice.live.limited": "เสียงสดถึงขีดจำกัดแล้ว ลองอีกครั้งในภายหลัง หรือปิดเสียงสดในการตั้งค่าเพื่อพูดด้วยเสียง",
   "error.voice.live.off": "เสียงสดของ Codex ปิดอยู่ เปิดได้ใน การตั้งค่า → เสียง",
+  "error.voice.layered.off": "เสียงด่วนปิดอยู่ เปิดได้ใน การตั้งค่า → เสียง",
+  "error.voice.layered.noModel":
+    "เสียงด่วนใช้ได้เฉพาะกับเอเจนต์ Claude, GPT และ Gemini โปรดตรวจสอบว่าเชื่อมต่อผู้ให้บริการของเอเจนต์นี้แล้ว",
   "error.voice.geminiLive.off": "เสียงสดของ Gemini ปิดอยู่ เปิดได้ใน การตั้งค่า → เสียง",
   "error.voice.geminiLive.serverKeyRequired":
     "เซิร์ฟเวอร์นี้ไม่มี Gemini API key เจ้าของหรือผู้ดูแลเพิ่มได้ใน การตั้งค่าเซิร์ฟเวอร์ → ค่าเริ่มต้นของเอเจนต์",
@@ -61,12 +67,12 @@ export const messages = {
     "Google ไม่ยอมรับ Gemini API key ของเซิร์ฟเวอร์นี้ เจ้าของหรือผู้ดูแลเปลี่ยนได้ใน การตั้งค่าเซิร์ฟเวอร์ → ค่าเริ่มต้นของเอเจนต์",
   "error.voice.geminiLive.unavailable": "Gemini API key นี้ใช้ Gemini 4 Live ไม่ได้",
   "error.voice.geminiLive.failed": "เริ่มเสียงสดของ Gemini ไม่สำเร็จ: {reason}",
-  "error.voice.geminiLive.badAnswer": "Google ส่งคำตอบที่ OpenBot อ่านไม่ได้ ลองอีกครั้ง",
+  "error.voice.geminiLive.badAnswer": "Google ส่งคำตอบที่ Openbot Infinite อ่านไม่ได้ ลองอีกครั้ง",
   "error.voice.geminiLive.connectionLost": "เสียงสดของ Gemini ขาดการเชื่อมต่อ เปิดไมโครโฟนเพื่อเริ่มใหม่",
   "error.voice.server.routeOff": "เซิร์ฟเวอร์เสียงยังไม่ได้ตั้งค่าสำหรับการใช้งานนี้ ตรวจสอบ การตั้งค่า → เสียง",
   "error.voice.server.keyRefused": "{host} ปฏิเสธคีย์ API",
   "error.voice.server.invalidAnswer": "{host} ไม่ได้ส่งคำตอบที่เข้ากันได้กับ OpenAI",
-  "error.voice.server.invalidAudio": "{host} ส่งเสียงที่ OpenBot เล่นไม่ได้ ใช้เซิร์ฟเวอร์ที่ส่ง WAV",
+  "error.voice.server.invalidAudio": "{host} ส่งเสียงที่ Openbot Infinite เล่นไม่ได้ ใช้เซิร์ฟเวอร์ที่ส่ง WAV",
   "error.voice.server.tooLarge": "คำตอบจาก {host} มีขนาดใหญ่เกินไป",
   "error.voice.server.modelUnsupported":
     "{host} ถอดเสียงด้วย {model} ไม่ได้ ใน การตั้งค่า → เสียง ให้เลือกโมเดลพิมพ์ด้วยเสียงอื่นสำหรับเซิร์ฟเวอร์เสียง",

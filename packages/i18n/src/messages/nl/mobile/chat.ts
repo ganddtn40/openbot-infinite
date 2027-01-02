@@ -4,11 +4,13 @@ import type { messages as source } from "../../en/mobile/chat";
 export const messages = {
   "mobile.chat.dictation.microphoneOffTitle": "Microfoontoegang staat uit",
   "mobile.chat.dictation.microphoneOffMessage":
-    "Sta OpenBot in Instellingen toe de microfoon en spraakherkenning te gebruiken om een bericht te dicteren.",
+    "Sta Openbot Infinite in Instellingen toe de microfoon en spraakherkenning te gebruiken om een bericht te dicteren.",
   "mobile.chat.dictation.stopped": "Dicteren gestopt",
   "mobile.chat.dictation.tryAgain": "Probeer opnieuw.",
   "mobile.chat.dictation.microphoneUnavailable":
     "De microfoon kon niet starten. Mogelijk gebruikt een gesprek of een andere app de microfoon. Beëindig dat en probeer opnieuw.",
+  "mobile.chat.dictation.microphoneDidNotStart":
+    "De microfoon is niet gestart. Sluit andere apps die de microfoon gebruiken of het geluid van deze telefoon aanpassen, en probeer het opnieuw. Helpt dit niet, start de telefoon dan opnieuw op.",
   "mobile.chat.dictation.unavailable": "Dicteren is niet beschikbaar",
   "mobile.chat.dictation.languageUnsupported": "Spraakherkenning ondersteunt je taal niet.",
   "mobile.chat.dictation.serviceUnavailable": "Spraakherkenning staat uit of is niet beschikbaar op dit apparaat.",
@@ -16,6 +18,12 @@ export const messages = {
   "mobile.chat.dictation.busy": "Een andere app gebruikt spraakherkenning. Probeer opnieuw.",
   "mobile.chat.dictation.failed": "Spraakherkenning is mislukt. Probeer opnieuw.",
   "mobile.chat.dictation.noWords": "Er zijn geen woorden herkend. Probeer opnieuw.",
+  "mobile.chat.dictation.cancel": "Dicteren annuleren",
+  "mobile.chat.dictation.phase.sending": "Versturen",
+  "mobile.chat.dictation.phase.waiting": "Wacht op versturen",
+  "mobile.chat.dictation.phase.failed": "Niet verstuurd",
+  "mobile.chat.dictation.phase.kept": "Bewaard als concept",
+  "mobile.chat.dictation.phase.empty": "Geen woorden herkend",
   "mobile.chat.routine.invoked": "Routine gestart",
   "mobile.chat.routine.running": "Routine wordt uitgevoerd",
   "mobile.chat.routine.needsAttention": "Routine vraagt aandacht",
@@ -182,6 +190,7 @@ export const messages = {
   "mobile.chat.backdrop.undo": "Ongedaan maken",
   "mobile.chat.backdrop.dismiss": "Sluiten",
   "mobile.chat.attachment.sharingUnavailable": "Bestanden delen is niet beschikbaar op dit apparaat.",
+  "mobile.chat.attachment.missing": "Niet meer beschikbaar. Voeg het opnieuw toe.",
   "mobile.chat.attachment.unavailable": "De bijlage is niet beschikbaar. Probeer opnieuw.",
   "mobile.chat.attachment.downloadStopped": "De download is gestopt. Hij start opnieuw zodra de server verbonden is.",
   "mobile.chat.attachment.openFailed": "Kan bijlage niet openen",
@@ -219,12 +228,14 @@ export const messages = {
   "mobile.chat.attachment.unsupported":
     "{name}: kies afbeeldingen, MP3-audio, MOV- of MP4-video, ZIP-archieven, PDF, Office-documenten, EML, tekst, Markdown, data of bronbestanden.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: de hostcomputer accepteert geen {type}-bestanden. Werk OpenBot daar bij om ze bij te voegen.",
+    "{name}: de hostcomputer accepteert geen {type}-bestanden. Werk Openbot Infinite daar bij om ze bij te voegen.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: de hostcomputer accepteert deze bestanden niet. Werk OpenBot daar bij om ze bij te voegen.",
+    "{name}: de hostcomputer accepteert deze bestanden niet. Werk Openbot Infinite daar bij om ze bij te voegen.",
   "mobile.chat.attachment.nameTooLong": "Kies een bestand met een kortere naam.",
   "mobile.chat.attachment.damaged": "De bijlage is beschadigd. Selecteer de bijlage opnieuw.",
   "mobile.chat.attachment.tooLarge": "{name} is groter dan {limit}.",
+  "mobile.chat.attachment.totalTooLarge":
+    "Op deze telefoon mogen de bestanden in één bericht samen {limit} zijn. Stuur de andere bestanden in een nieuw bericht.",
   "mobile.chat.attachment.cameraPermission": "Sta cameratoegang toe in Instellingen om een foto te maken.",
   "mobile.chat.attachment.cameraUnavailable": "Dit apparaat heeft geen camera.",
   "mobile.chat.attachment.photoNotLoaded":
@@ -251,9 +262,17 @@ export const messages = {
   "mobile.chat.composer.suggestionUse": "Spatie om te gebruiken",
   "mobile.chat.composer.suggestionHint": "Voorgesteld bericht: {text}. Typ een spatie om het te gebruiken.",
   "mobile.chat.voice.listening": "Luisteren…",
+  "mobile.chat.liveVoice.speakerDidNotStart":
+    "De luidspreker is niet gestart. Sluit andere apps die geluid op deze telefoon afspelen of aanpassen, en probeer het opnieuw. Helpt dit niet, start de telefoon dan opnieuw op.",
   "mobile.chat.liveVoice.voiceMissingTitle": "De antwoordstem is niet klaar",
+  "mobile.chat.liveVoice.languageTitle": "Verkeerde taal?",
+  "mobile.chat.liveVoice.languageBody":
+    "Als live spraak je woorden in de verkeerde taal schreef, kies dan de taal die je spreekt. Je volgende gesprek verwacht die taal.",
+  "mobile.chat.liveVoice.languageAction": "Taal kiezen",
   "mobile.chat.liveVoice.voiceModelMissing":
     "Download het spraakmodel in Instellingen > Stem om een spraakgesprek te starten.",
+  "mobile.chat.liveVoice.elevenLabsTimeout":
+    "ElevenLabs antwoordde niet. Controleer je verbinding en probeer het opnieuw.",
   "mobile.chat.liveVoice.wordsKept":
     "De agent heeft je laatste woorden niet ontvangen. Ze staan in het berichtvak van zijn chat.",
   "mobile.chat.liveVoice.gptFailedTitle": "GPT Live Voice kon niet starten",
@@ -313,14 +332,15 @@ export const messages = {
   "mobile.chat.sideQuestion.send": "Zijvraag stellen",
   "mobile.chat.sideQuestion.emptyTitle": "Vraag iets over deze chat",
   "mobile.chat.sideQuestion.emptyBody":
-    "{name} leest deze chat om te antwoorden. Niets hiervan gaat terug naar de chat. Deze vragen en antwoorden zijn tijdelijk en OpenBot bewaart ze niet.",
+    "{name} leest deze chat om te antwoorden. Niets hiervan gaat terug naar de chat. Deze vragen en antwoorden zijn tijdelijk en Openbot Infinite bewaart ze niet.",
   "mobile.chat.sideQuestion.error": "De agent heeft niet geantwoord. Je vraag staat weer in het vak hieronder.",
   "mobile.chat.sideQuestion.delete": "Zijvraag verwijderen",
   "mobile.chat.sideQuestion.deleteTitle": "Deze zijvraag verwijderen?",
   "mobile.chat.sideQuestion.deleteBody":
     "De vragen en antwoorden staan alleen op deze telefoon. Je kunt ze niet terugkrijgen.",
   "mobile.chat.sideQuestion.notFound": "Deze agent staat niet meer op de server.",
-  "mobile.chat.sideQuestion.unsupported": "Deze host kan geen zijvragen beantwoorden. Werk OpenBot bij op de host.",
+  "mobile.chat.sideQuestion.unsupported":
+    "Deze host kan geen zijvragen beantwoorden. Werk Openbot Infinite bij op de host.",
   "mobile.chat.pins.title": "Vastgemaakte berichten",
   "mobile.chat.pins.emptyTitle": "Geen vastgemaakte berichten",
   "mobile.chat.pins.emptyBody": "Houd een bericht ingedrukt en tik op Vastmaken om het hier te bewaren.",
@@ -329,7 +349,7 @@ export const messages = {
   "mobile.chat.pins.unpin": "Losmaken",
   "mobile.chat.pins.failed": "De vastgemaakte status is niet gewijzigd.",
   "mobile.chat.pins.loadFailed": "Kan de vastgemaakte berichten niet laden.",
-  "mobile.chat.pins.unsupported": "Deze host kan geen berichten vastmaken. Werk OpenBot bij op de host.",
+  "mobile.chat.pins.unsupported": "Deze host kan geen berichten vastmaken. Werk Openbot Infinite bij op de host.",
   "mobile.chat.pins.mainChat": "Hoofdchat",
   "mobile.chat.pins.thread": "Zijthread",
   "mobile.chat.pins.pinnedBy": "Vastgemaakt door {name}",
@@ -390,6 +410,7 @@ export const messages = {
   },
   "mobile.chat.message.oneFile": "Eén bestand",
   "mobile.chat.message.text": "Berichttekst",
+  "mobile.chat.message.showFull": "Hele bericht tonen",
   "mobile.chat.message.addReaction": "Voeg reactie toe",
   "mobile.chat.message.react": "Reageer met {emoji}",
   "mobile.chat.message.moreEmoji": "Meer emoji",
@@ -429,7 +450,6 @@ export const messages = {
   "mobile.chat.imageGallery.shareNeedsUpdate":
     "Voor het delen van meerdere afbeeldingen is de nieuwste versie van de app nodig.",
   "mobile.chat.fileGallery.count": { one: "{count} bestand", other: "{count} bestanden" },
-  "mobile.chat.fileGallery.seeAll": { one: "Bekijk {count} bestand", other: "Bekijk alle {count} bestanden" },
   "mobile.chat.fileGallery.position": "{current} van {total}",
   "mobile.chat.fileGallery.options": "Bestandsopties",
   "mobile.chat.fileGallery.downloadAll": "Alles downloaden",
@@ -468,12 +488,13 @@ export const messages = {
   "mobile.chat.browserSecret.ended": "Dit aanmeldverzoek is beëindigd. Vraag de agent het nog eens te proberen.",
   "mobile.chat.browserSecret.oneTimeCode": "Eenmalige code",
   "mobile.chat.browserSecret.takeoverTitle": "Browser overnemen",
-  "mobile.chat.browserSecret.takeoverBody": "Voltooi deze stap in de browser op de computer waarop OpenBot draait.",
+  "mobile.chat.browserSecret.takeoverBody":
+    "Voltooi deze stap in de browser op de computer waarop Openbot Infinite draait.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Log in op je computer",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "Deze site accepteert geen aanmelding vanaf de server. Open deze chat in de OpenBot-desktopapp op je computer en log daar in.",
+    "Deze site accepteert geen aanmelding vanaf de server. Open deze chat in de Openbot Infinite-desktopapp op je computer en log daar in.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot kon het wachtwoord of de code niet helemaal invullen. De velden kunnen weer leeg zijn. Vul alle waarden opnieuw in, rond elke controle op de pagina af en log in. Laad daarna de pagina opnieuw voordat je Ik ben klaar kiest.",
+    "Openbot Infinite kon het wachtwoord of de code niet helemaal invullen. De velden kunnen weer leeg zijn. Vul alle waarden opnieuw in, rond elke controle op de pagina af en log in. Laad daarna de pagina opnieuw voordat je Ik ben klaar kiest.",
   "mobile.chat.browserSecret.takeoverFailed": "Het verzoek kan niet worden voltooid.",
   "mobile.chat.browserSecret.done": "Ik ben klaar",
   "mobile.chat.browserSecret.submitOnce":
@@ -481,17 +502,17 @@ export const messages = {
   "mobile.chat.browserSecret.submitFailed":
     "Het verzoek kan niet worden voltooid. Controleer de verbinding en probeer opnieuw.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "OpenBot heeft je opgeslagen login niet gebruikt, omdat de agent een script op deze pagina heeft uitgevoerd. Vraag de agent de pagina opnieuw te laden en het nog eens te proberen.",
+    "Openbot Infinite heeft je opgeslagen login niet gebruikt, omdat de agent een script op deze pagina heeft uitgevoerd. Vraag de agent de pagina opnieuw te laden en het nog eens te proberen.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "OpenBot heeft je opgeslagen login niet gebruikt, omdat de agent het verkeerde veld op de pagina heeft gekozen.",
+    "Openbot Infinite heeft je opgeslagen login niet gebruikt, omdat de agent het verkeerde veld op de pagina heeft gekozen.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "OpenBot heeft geen opgeslagen login gebruikt, omdat de agent geen van de opgeslagen logins voor deze site heeft gekozen. Vertel de agent welk account hij moet gebruiken.",
+    "Openbot Infinite heeft geen opgeslagen login gebruikt, omdat de agent geen van de opgeslagen logins voor deze site heeft gekozen. Vertel de agent welk account hij moet gebruiken.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "OpenBot heeft je opgeslagen login niet gebruikt, omdat die geen wachtwoord voor deze site heeft.",
+    "Openbot Infinite heeft je opgeslagen login niet gebruikt, omdat die geen wachtwoord voor deze site heeft.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "OpenBot heeft je opgeslagen login niet gebruikt, omdat die geen authenticatorsleutel heeft.",
+    "Openbot Infinite heeft je opgeslagen login niet gebruikt, omdat die geen authenticatorsleutel heeft.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "OpenBot heeft geen opgeslagen login gebruikt, omdat je wachtwoordmanager niet gelezen kon worden.",
+    "Openbot Infinite heeft geen opgeslagen login gebruikt, omdat je wachtwoordmanager niet gelezen kon worden.",
   "mobile.chat.browserSecret.submit": "Versturen",
   "mobile.chat.browserSecret.takeOver": "Overnemen",
   "mobile.chat.starter.title": "Waar zullen we eerst aan werken?",
@@ -532,7 +553,14 @@ export const messages = {
   "mobile.chat.outbox.waitingForFailed": "Wacht op het niet-verstuurde bericht",
   "mobile.chat.outbox.retryHeld": "Het niet-verstuurde bericht opnieuw proberen",
   "mobile.chat.outbox.failed": "Niet verstuurd",
+  "mobile.chat.outbox.expired": "Dit bericht heeft meer dan 24 uur gewacht. Nu versturen?",
+  "mobile.chat.outbox.sendNow": "Nu versturen",
   "mobile.chat.outbox.cancelSend": "Niet versturen",
+  "mobile.chat.outbox.cancelTitle": "Dit bericht niet versturen?",
+  "mobile.chat.outbox.cancelBody":
+    "Het bericht en de bestanden worden van deze telefoon verwijderd. Berichten die erop wachten, kunnen daarna worden verstuurd.",
+  "mobile.chat.outbox.cancelUnconfirmedBody":
+    "De server heeft dit bericht misschien al. Het wordt alleen van deze telefoon verwijderd. Berichten die erop wachten, kunnen daarna worden verstuurd.",
   "mobile.chat.outbox.menuHint": "Toont de opties voor dit bericht.",
   "mobile.chat.outbox.unconfirmed":
     "Niet bevestigd. Controleer de chat en houd daarna het bericht ingedrukt om het te bewerken of te annuleren.",
@@ -548,6 +576,7 @@ export const messages = {
   "mobile.chat.reply.to": "Antwoord op: {text}",
   "mobile.chat.reply.attachment": "Bijlage",
   "mobile.chat.reply.unavailable": "Bericht niet beschikbaar",
+  "mobile.chat.reply.showOriginal": "Oorspronkelijk bericht tonen",
   "mobile.chat.reply.stillWorking": "Werkt hier nog aan",
   "mobile.chat.question.inputRequired": "Invoer nodig. {question}",
   "mobile.chat.activity.waitingForAnswer": "Wacht op je antwoord",
@@ -571,7 +600,7 @@ export const messages = {
   "mobile.chat.approval.effect.permissions":
     "Toestaan geeft {name} deze machtigingen op {server}. Weigeren behoudt de huidige machtigingen.",
   "mobile.chat.approval.partial":
-    "{server} stuurt alleen het begin van dit verzoek naar de telefoon. Werk OpenBot op {server} bij of open deze chat in de OpenBot-desktopapp om het toe te staan. Je kunt het hier weigeren.",
+    "{server} stuurt alleen het begin van dit verzoek naar de telefoon. Werk Openbot Infinite op {server} bij of open deze chat in de Openbot Infinite-desktopapp om het toe te staan. Je kunt het hier weigeren.",
   "mobile.chat.approval.loading": "Volledig verzoek laden…",
   "mobile.chat.approval.loadFailed": "Het volledige verzoek kon niet worden geladen. Je kunt het hier weigeren.",
   "mobile.chat.approval.skill.replaceTitle": "De vaardigheid {skill} vervangen door v{version}?",
@@ -579,11 +608,31 @@ export const messages = {
   "mobile.chat.approval.skill.editsLost": "Je wijzigingen in {files} gaan verloren.",
   "mobile.chat.approval.skill.keepEdits": "Wijzigingen houden",
   "mobile.chat.approval.skill.remove": "Verwijderen",
+  "mobile.chat.approval.workflow.createTitle": "{title} maken?",
+  "mobile.chat.approval.workflow.changeTitle": "{title} wijzigen?",
+  "mobile.chat.approval.workflow.create": "Workflow maken",
+  "mobile.chat.approval.workflow.approve": {
+    one: "{count} wijziging goedkeuren",
+    other: "{count} wijzigingen goedkeuren",
+  },
+  "mobile.chat.approval.workflow.added": "Toegevoegd",
+  "mobile.chat.approval.workflow.changed": "Gewijzigd",
+  "mobile.chat.approval.workflow.removed": "Verwijderd",
+  "mobile.chat.approval.workflow.before": "Voor:",
+  "mobile.chat.approval.workflow.after": "Na:",
+  "mobile.chat.approval.workflow.name": "Naam",
+  "mobile.chat.approval.workflow.connections": "Verbindingen",
+  "mobile.chat.approval.workflow.layout": "Plaats van de stappen",
+  "mobile.chat.approval.workflow.showAll": "Alle wijzigingen tonen",
+  "mobile.chat.approval.workflow.showLess": "Minder tonen",
+  "mobile.chat.approval.workflow.schedule.hourly": "Elk uur om :{minute}",
+  "mobile.chat.approval.workflow.schedule.monthly": "Dag {day} van elke maand om {time}",
+  "mobile.chat.approval.workflow.schedule.cron": "Cron {expression}",
   "mobile.chat.approval.retry": "Opnieuw",
   "mobile.chat.approval.report.bugHeadline": "Een bug gevonden? Laten we hem oplossen.",
   "mobile.chat.approval.report.ideaHeadline": "Een idee? Laten we het waarmaken.",
   "mobile.chat.approval.report.dontSend": "Niet nu",
-  "mobile.chat.approval.report.send": "Naar het OpenBot-team sturen",
+  "mobile.chat.approval.report.send": "Naar het Openbot Infinite-team sturen",
   "mobile.chat.approval.report.phoneAdds": "Deze telefoon voegt aan het rapport toe:",
   "mobile.chat.approval.allow": "Toestaan",
   "mobile.chat.approval.allowForRequest": "Toestaan voor dit verzoek",
@@ -597,10 +646,17 @@ export const messages = {
   "mobile.chat.activity.thinking": "Nadenken…",
   "mobile.chat.activity.starting": "{provider} wordt gestart…",
   "mobile.chat.activity.waitingForProvider": "Wachten op {provider}…",
+  "mobile.chat.activity.backgroundWork": "Wachten op achtergrondwerk…",
   "mobile.chat.providerSilent": {
     one: "{provider} heeft al {count} minuut geen update gestuurd.",
     other: "{provider} heeft al {count} minuten geen update gestuurd.",
   },
+  "mobile.chat.noAnswerTitle": "Nog geen antwoord",
+  "mobile.chat.noAnswerRetry":
+    "{provider} heeft al enkele minuten niets gestuurd. Opnieuw proberen stopt deze beurt en stuurt je bericht nog een keer.",
+  "mobile.chat.noAnswerWorked":
+    "{provider} heeft al enkele minuten niets gestuurd. Opnieuw proberen kan niet, omdat de agent misschien al iets heeft gedaan. Wacht, of stop de agent.",
+  "mobile.chat.noAnswerStop": "Stoppen",
   "mobile.chat.thinking.titleLive": "Nadenken",
   "mobile.chat.thinking.titleDone": "{duration} nagedacht",
   "mobile.chat.thinking.summary": "{duration} nagedacht · {steps}",
@@ -650,6 +706,10 @@ export const messages = {
   "mobile.chat.queue.repliesEnded": "Verzoeken beëindigd",
   "mobile.chat.queue.providerRestart": "Wachten tot {provider} herstart",
   "mobile.chat.queue.signIn": "Wacht op aanmelding bij {provider}",
+  "mobile.chat.queue.serverBusy": "Wachten op vrij geheugen op de host",
+  "mobile.chat.queue.turnLimit": "Wachten op een vrije thread op de host",
+  "mobile.chat.queue.agentBusy": "Wachten op ander werk van deze agent",
+  "mobile.chat.queue.oneTurn": "Wachten op de andere beurt van de agent",
   "mobile.chat.queue.usageLimit": "Gebruikslimiet bereikt",
   "mobile.chat.queue.usageLimitResets": "Gebruikslimiet bereikt · Reset op {time}",
   "mobile.chat.providerSignIn.title": "{provider} is niet aangemeld",
@@ -658,6 +718,7 @@ export const messages = {
   "mobile.chat.queue.replyState.working": "Bezig",
   "mobile.chat.queue.replyState.replied": "Beantwoord",
   "mobile.chat.queue.replyState.failed": "Mislukt",
+  "mobile.chat.queue.replyState.interrupted": "Onderbroken",
   "mobile.chat.queue.repliesReadNext": "{name} leest hierna de antwoorden.",
   "mobile.chat.queue.repliesWaitForAll": "{name} leest de antwoorden als elk teamlid klaar is.",
   "mobile.chat.queue.repliesHide": "Verberg deze lijst",
@@ -687,6 +748,8 @@ export const messages = {
   "mobile.chat.queue.keep": "Behouden",
   "mobile.chat.queue.editedElsewhere": "Een ander apparaat bewerkt dit bericht.",
   "mobile.chat.queue.waitsForAgent": "Wacht op een andere agent",
+  "mobile.chat.queue.waitsForReport": "Na het huidige rapport",
+  "mobile.chat.queue.waitsForReportReason": "De agent leest nu een rapport, dus het bericht wacht in de wachtrij.",
   "mobile.chat.queue.waitsForRoutine": "Wacht op een routine",
   "mobile.chat.queue.waitsForRoutineReason": "Er draait nu een routine, dus het bericht wacht in de wachtrij.",
   "mobile.chat.queue.waitsForAgentReason":
@@ -695,7 +758,7 @@ export const messages = {
   "mobile.chat.queue.sendNowNeedsTurn": "Nu verzenden kan alleen tijdens een lopende beurt.",
   "mobile.chat.queue.stillHoldingTitle": "Bericht wordt nog vastgehouden",
   "mobile.chat.queue.stillHoldingMessage":
-    "OpenBot kan dit bericht niet vrijgeven, dus de agent blijft erop wachten. Probeer opnieuw als de telefoon weer verbonden is.",
+    "Openbot Infinite kan dit bericht niet vrijgeven, dus de agent blijft erop wachten. Probeer opnieuw als de telefoon weer verbonden is.",
   "mobile.chat.queue.keepEditing": "Blijf bewerken",
   "mobile.chat.queue.leaveAnyway": "Toch verlaten",
   "mobile.chat.queue.discardTitle": "Wijzigingen weggooien?",
@@ -705,7 +768,7 @@ export const messages = {
   "mobile.chat.queue.alreadyReceivedKept":
     "De agent heeft dit bericht al ontvangen, dus het kan niet meer worden gewijzigd. Als je dit scherm sluit, gaat je tekst naar het berichtvak.",
   "mobile.chat.queue.holding": "Bericht wordt voor je vastgehouden…",
-  "mobile.chat.queue.holdFailed": "OpenBot kan dit bericht niet vasthouden om het te bewerken.",
+  "mobile.chat.queue.holdFailed": "Openbot Infinite kan dit bericht niet vasthouden om het te bewerken.",
   "mobile.chat.queue.messageLabel": "Bericht",
   "mobile.chat.queue.messagePlaceholder": "Berichttekst",
   "mobile.chat.queue.save": "Bewaar bericht in wachtrij",
@@ -741,15 +804,15 @@ export const messages = {
   "mobile.chat.threads.renameSave": "Bewaren",
   "mobile.chat.threads.name": "Naam van thread",
   "mobile.chat.threads.renameUnavailable":
-    "Je kunt deze thread nu niet hernoemen. Maak verbinding met de server of werk OpenBot op de host bij.",
+    "Je kunt deze thread nu niet hernoemen. Maak verbinding met de server of werk Openbot Infinite op de host bij.",
   "mobile.chat.threads.delete.action": "Verwijderen",
   "mobile.chat.threads.delete.title": "Deze thread verwijderen?",
   "mobile.chat.threads.delete.body":
-    "OpenBot verwijdert de thread, de berichten en de bestanden ervan voorgoed. De hoofdchat verandert niet.",
+    "Openbot Infinite verwijdert de thread, de berichten en de bestanden ervan voorgoed. De hoofdchat verandert niet.",
   "mobile.chat.threads.filesUnsupported":
-    "Deze host kan geen bestanden in een thread ontvangen. Werk OpenBot op de host bij.",
+    "Deze host kan geen bestanden in een thread ontvangen. Werk Openbot Infinite op de host bij.",
   "mobile.chat.threads.unsupported":
-    "Deze host kan threads niet hernoemen of verwijderen. Werk OpenBot op de host bij.",
+    "Deze host kan threads niet hernoemen of verwijderen. Werk Openbot Infinite op de host bij.",
   "mobile.chat.threads.error.rename": "Kon de thread niet hernoemen.",
   "mobile.chat.threads.error.delete": "Kon de thread niet verwijderen.",
   "mobile.chat.channelWork.working": "Bezig in {channel}",
@@ -777,17 +840,23 @@ export const messages = {
   "mobile.chat.locationRequest.shared": "Locatie gedeeld",
   "mobile.chat.locationRequest.declined": "Niet gedeeld",
   "mobile.chat.locationRequest.unavailable": "Je telefoon kon je locatie niet vinden. Probeer het opnieuw.",
-  "mobile.chat.locationRequest.denied": "Sta OpenBot in Instellingen toe je locatie te gebruiken om die te delen.",
+  "mobile.chat.locationRequest.denied":
+    "Sta Openbot Infinite in Instellingen toe je locatie te gebruiken om die te delen.",
   "mobile.chat.healthRequest.appName": "Gezondheid",
   "mobile.chat.healthRequest.share": "Eén keer delen",
   "mobile.chat.healthRequest.save": "Eén keer opslaan",
   "mobile.chat.healthRequest.alwaysAllow": "Altijd toestaan",
+  "mobile.chat.healthRequest.alwaysAllowRoutine": "Deze routine altijd toestaan",
   "mobile.chat.healthRequest.decline": "Niet delen",
   "mobile.chat.healthRequest.declineSave": "Niet opslaan",
   "mobile.chat.healthRequest.alwaysAllowedRead":
     "Deze agent leest je gegevens uit Gezondheid zonder te vragen terwijl je de app gebruikt.",
   "mobile.chat.healthRequest.alwaysAllowedWrite":
     "Deze agent slaat gegevens op in Gezondheid zonder te vragen terwijl je de app gebruikt.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineRead":
+    "Deze routine leest je gegevens uit Gezondheid zonder te vragen terwijl deze chat open is.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineWrite":
+    "Deze routine slaat gegevens op in Gezondheid zonder te vragen terwijl deze chat open is.",
   "mobile.chat.healthRequest.askEveryTime": "Elke keer vragen",
   "mobile.chat.healthRequest.reading": "Gezondheid lezen…",
   "mobile.chat.healthRequest.loading": "Gezondheid-verzoek laden…",
@@ -795,7 +864,7 @@ export const messages = {
   "mobile.chat.healthRequest.saving": "Opslaan in Gezondheid…",
   "mobile.chat.healthRequest.readPrivate":
     "Je telefoon telt deze gegevens op en stuurt het resultaat één keer naar deze agent.",
-  "mobile.chat.healthRequest.writePrivate": "OpenBot slaat deze gegevens op in Gezondheid op deze telefoon.",
+  "mobile.chat.healthRequest.writePrivate": "Openbot Infinite slaat deze gegevens op in Gezondheid op deze telefoon.",
   "mobile.chat.healthRequest.shared": "Gezondheidsgegevens gedeeld",
   "mobile.chat.healthRequest.saved": "Opgeslagen in Gezondheid",
   "mobile.chat.healthRequest.declined": "Niet gedeeld",
@@ -804,7 +873,7 @@ export const messages = {
   "mobile.chat.healthRequest.failed": "Gezondheid gaf geen antwoord. Probeer het opnieuw.",
   "mobile.chat.healthRequest.deniedTitle": "Toegang tot Gezondheid staat uit",
   "mobile.chat.healthRequest.denied":
-    "Sommige gegevens zijn niet opgeslagen. Sta OpenBot toe in de instellingen van Gezondheid om ze op te slaan.",
+    "Sommige gegevens zijn niet opgeslagen. Sta Openbot Infinite toe in de instellingen van Gezondheid om ze op te slaan.",
   "mobile.chat.healthRequest.openSettings": "Open Instellingen",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",
@@ -866,7 +935,7 @@ export const messages = {
   "mobile.chat.appSuggestion.undo": "Ongedaan maken",
   "mobile.chat.appSuggestion.notAllowed": "Alleen de servereigenaar of een beheerder kan {name} verbinden.",
   "mobile.chat.appSuggestion.unavailable": "Deze server kan {name} niet verbinden.",
-  "mobile.chat.appSuggestion.needsMac": "{name} werkt alleen op een Mac waarop OpenBot draait.",
+  "mobile.chat.appSuggestion.needsMac": "{name} werkt alleen op een Mac waarop Openbot Infinite draait.",
   "mobile.chat.mcpSignIn.signInNamed": "Inloggen bij {name}",
   "mobile.chat.mcpSignIn.signedIn": "Ingelogd",
   "mobile.chat.skillSuggestion.saveNamed": "{name} als vaardigheid opslaan",

@@ -7,23 +7,26 @@ export const messages = {
   "error.workflow.annotation": "Testi, note e forme non possono avere connessioni.",
   "error.workflow.port": "Un passaggio non può ricevere questo tipo di input.",
   "error.workflow.unknownValue":
-    "Questo OpenBot non conosce un’impostazione di un passaggio. Aggiorna OpenBot, poi riprova.",
+    "Questo Openbot Infinite non conosce un’impostazione di un passaggio. Aggiorna Openbot Infinite, poi riprova.",
   "error.workflow.branch": "Solo una condizione può avere connessioni sì e no.",
   "error.workflow.conditionBranch": "Ogni connessione da una condizione deve essere sì o no.",
   "error.workflow.duplicateEdge": "Questi due passaggi hanno già questa connessione.",
-  "error.workflow.serverTooOld": "Questo server non supporta i workflow. Aggiorna OpenBot sul computer che lo esegue.",
+  "error.workflow.serverTooOld":
+    "Questo server non supporta i workflow. Aggiorna Openbot Infinite sul computer che lo esegue.",
   "error.workflow.newerSteps":
-    "Questo flusso di lavoro ha passaggi di una versione più recente di OpenBot. Aggiorna OpenBot per modificarlo.",
+    "Questo flusso di lavoro ha passaggi di una versione più recente di Openbot Infinite. Aggiorna Openbot Infinite per modificarlo.",
   "error.workflow.nodeUnsupported":
-    "Questa versione di OpenBot non può ancora eseguire passaggi di immagine, file e messaggio.",
+    "Questa versione di Openbot Infinite non può ancora eseguire passaggi di immagine, file e messaggio.",
   "error.workflow.approvalAlone":
     "Un passaggio di approvazione non può essere eseguito da solo. Esegui il workflow, o eseguilo da questo passaggio.",
-  "error.workflow.interrupted": "OpenBot si è fermato durante questo passaggio. Eseguilo di nuovo.",
+  "error.workflow.interrupted": "Openbot Infinite si è fermato durante questo passaggio. Eseguilo di nuovo.",
   "error.workflow.agentMissing": "Scegli un agente per questo passaggio.",
-  "error.workflow.handoffFailed": "OpenBot non è riuscito a inviare questo passaggio al suo agente.",
+  "error.workflow.handoffFailed": "Openbot Infinite non è riuscito a inviare questo passaggio al suo agente.",
   "error.workflow.agentStepEnded": "Il messaggio all’agente è stato rimosso prima della sua risposta.",
   "error.workflow.agentStepStopped":
     "L’agente si è fermato prima di rispondere a questo passaggio. Esegui di nuovo il passaggio.",
+  "error.workflow.questionClosed":
+    "La domanda di questo passaggio si è chiusa prima di ricevere una risposta. Esegui di nuovo il passaggio.",
   "error.workflow.conditionUnclear": "Il modello non ha risposto sì o no.",
   "error.workflow.answerInvalid":
     "La risposta non conteneva i campi richiesti da questo passaggio: {fields}. Esegui di nuovo il passaggio.",
@@ -56,7 +59,7 @@ export const messages = {
     "{provider} non può eseguire i passaggi dei flussi di lavoro. Scegli un modello di un altro provider per questo passaggio.",
   "error.workflow.providerBusy": "Il provider è occupato. Attendi qualche minuto, poi esegui di nuovo il passaggio.",
   "error.workflow.providerOffline":
-    "OpenBot non è riuscito a raggiungere il provider. Controlla la connessione a internet, poi esegui di nuovo il passaggio.",
+    "Openbot Infinite non è riuscito a raggiungere il provider. Controlla la connessione a internet, poi esegui di nuovo il passaggio.",
   "error.workflow.providerBilling":
     "L’account non ha credito, oppure il suo piano non include questo modello. Controlla il piano, oppure scegli un altro modello.",
   "error.workflow.modelRefused": "Il provider non permette questo modello per questo account. Scegli un altro modello.",
@@ -97,7 +100,7 @@ export const messages = {
   "error.workflow.outputPlaceMissing": "Scegli un luogo di messaggistica per questo output.",
   "error.workflow.outputChannelMissing": "Scegli un canale per questo output.",
   "error.workflow.outputChannelFailed":
-    "OpenBot non è riuscito a pubblicare il risultato nel canale. Esegui di nuovo il passaggio.",
+    "Openbot Infinite non è riuscito a pubblicare il risultato nel canale. Esegui di nuovo il passaggio.",
   "error.workflow.discordNoMessage":
     "Questo output agisce sul messaggio Discord che ha avviato l’esecuzione. Avvia l’esecuzione da una menzione su Discord o scegli Pubblica nel canale.",
   "error.workflow.slackNoMessage":
@@ -110,17 +113,21 @@ export const messages = {
   "error.workflow.emailNoSubject": "Aggiungi un oggetto all’email.",
   "error.workflow.emailMailboxGone": "La casella di questo output è stata rimossa. Scegli di nuovo una casella.",
   "error.workflow.emailOff":
-    "OpenBot non riesce a connettersi alla casella ora. Controlla la casella in Email, poi riprova.",
+    "Openbot Infinite non riesce a connettersi alla casella ora. Controlla la casella in Email, poi riprova.",
   "error.workflow.emailRefused":
     "Il server di posta ha rifiutato l’email. Controlla gli indirizzi e la dimensione dell’email.",
   "error.workflow.emailUncertain":
     "L’email si è fermata durante l’invio. Potrebbe essere stata inviata. Controlla la cartella Inviate prima di riprovare.",
+  "error.workflow.emailSecretDraft":
+    "Openbot Infinite non ha inviato l’email perché contiene una password o una chiave salvata. L’email è nelle Bozze, con [redacted] in quel punto. Controlla la bozza e inviala da lì.",
+  "error.workflow.emailSecretNoDraft":
+    "Openbot Infinite non ha inviato l’email perché contiene una password o una chiave salvata. Non è riuscito neanche a salvare una bozza. Togli la password o la chiave dal workflow e riprova.",
   "error.workflow.emailDisabled":
     "L’email è disattivata su questo server. Un proprietario o un amministratore può attivarla nelle impostazioni del server.",
   "error.workflow.outputConnectionOff":
     "La connessione di messaggistica di questo output è disattivata o rimossa. Scegli di nuovo un luogo.",
   "error.workflow.outputNotRunning": "La connessione di messaggistica non è attiva ora. Riprova quando è attiva.",
-  "error.workflow.outputRefused": "Il luogo ha rifiutato il post. Verifica che OpenBot possa pubblicare lì.",
+  "error.workflow.outputRefused": "Il luogo ha rifiutato il post. Verifica che Openbot Infinite possa pubblicare lì.",
   "error.workflow.outputUncertain":
     "Il post si è fermato a metà. Una parte può essere già nel luogo. Controlla prima di riprovare.",
   "error.workflow.tooLarge":
@@ -142,12 +149,13 @@ export const messages = {
   "error.workflow.githubChoseNothing": "Il modello non ha scelto nessuna etichetta o persona di questo repository.",
   "error.workflow.githubNotConnected": "Collega GitHub sul computer che esegue questo workflow.",
   "error.workflow.githubNoAccess":
-    "La GitHub App di OpenBot non vede questo repository o elemento. Apri GitHub e concedile l'accesso.",
+    "La GitHub App di Openbot Infinite non vede questo repository o elemento. Apri GitHub e concedile l'accesso.",
   "error.workflow.githubNoWrite":
-    "La GitHub App di OpenBot non può modificare questo repository. Apri GitHub e concedile l'accesso.",
+    "La GitHub App di Openbot Infinite non può modificare questo repository. Apri GitHub e concedile l'accesso.",
   "error.workflow.githubLocked": "Questa conversazione è bloccata su GitHub.",
   "error.workflow.githubRefused": "GitHub ha rifiutato la modifica: {detail}",
-  "error.workflow.githubUnreachable": "OpenBot non è riuscito a raggiungere GitHub. Esegui di nuovo il passaggio.",
+  "error.workflow.githubUnreachable":
+    "Openbot Infinite non è riuscito a raggiungere GitHub. Esegui di nuovo il passaggio.",
   "error.workflow.githubUncertain":
     "La modifica si è fermata a metà. Può essere già su GitHub. Controlla lì prima di eseguire di nuovo il passaggio.",
   "error.workflow.githubNoEvent": "Su GitHub non c'è una issue o pull request da cui parte questo trigger.",
@@ -160,7 +168,7 @@ export const messages = {
     "Sunra usa le immagini di input solo con un account personale. Seleziona il tuo account personale in Sunra o rimuovi i collegamenti delle immagini.",
   "error.workflow.sunraFailed": "Sunra non è riuscito a creare il file: {reason}",
   "error.workflow.sunraTimeout":
-    "Sunra non ha finito il file in tempo. Controlla il progetto OpenBot su sunra.ai prima di eseguire di nuovo il passaggio.",
+    "Sunra non ha finito il file in tempo. Controlla il progetto Openbot Infinite su sunra.ai prima di eseguire di nuovo il passaggio.",
   "error.workflow.higgsfieldSignIn": "Accedi a Higgsfield in App per usare i modelli Higgsfield.",
   "error.workflow.higgsfieldNoCredits":
     "Il tuo account Higgsfield non ha crediti sufficienti. Aggiungi crediti su higgsfield.ai/pricing, poi esegui di nuovo il passaggio.",

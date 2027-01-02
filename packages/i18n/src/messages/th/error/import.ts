@@ -3,8 +3,8 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} ไม่ใช่ JSON ที่ถูกต้อง",
-  "error.import.notAgentExport": "{manifest} ไม่ใช่ไฟล์ส่งออกเอเจนต์ของ OpenBot",
-  "error.import.newerExportSkill": "ไฟล์ส่งออกนี้สร้างโดยสกิลส่งออกเวอร์ชันใหม่กว่า อัปเดต OpenBot แล้วลองอีกครั้ง",
+  "error.import.notAgentExport": "{manifest} ไม่ใช่ไฟล์ส่งออกเอเจนต์ของ Openbot Infinite",
+  "error.import.newerExportSkill": "ไฟล์ส่งออกนี้สร้างโดยสกิลส่งออกเวอร์ชันใหม่กว่า อัปเดต Openbot Infinite แล้วลองอีกครั้ง",
   "error.import.noAgents": "ไฟล์ส่งออกไม่มีเอเจนต์",
   "error.import.tooManyAgents": "ไฟล์ส่งออกมีเอเจนต์เกิน {limit} รายการ",
   "error.import.tooManyChannels": "ไฟล์ส่งออกมีช่องเกิน {limit} รายการ",
@@ -17,7 +17,7 @@ export const messages = {
     other: "{name}: ข้ามความจำ {count} รายการ เนื่องจากว่างเปล่าหรือยาวเกิน {limit} อักขระ",
   },
   "error.import.memoryLimit": "{name}: นำเข้าเฉพาะความจำ {limit} รายการแรกเท่านั้น",
-  "error.import.memoryInclusionReset": "{name}: OpenBot กู้คืนความจำที่ใช้ในทุกแชทไม่ได้ จึงเลือกใหม่",
+  "error.import.memoryInclusionReset": "{name}: Openbot Infinite กู้คืนความจำที่ใช้ในทุกแชทไม่ได้ จึงเลือกใหม่",
   "error.import.manifestMissing": "ไฟล์ส่งออกต้องมี {manifest}",
   "error.import.skillFolderMissing": "{name}: โฟลเดอร์สกิล {skill} ไม่มี SKILL.md",
   "error.import.avatarSkipped": "{name}: ข้ามรูปโปรไฟล์ เนื่องจากไม่ใช่ PNG, JPEG หรือ WebP ที่เล็กกว่า 512 KB",
@@ -47,8 +47,16 @@ export const messages = {
   "error.import.fullPathSkillsSkipped": {
     other: "{name}: ไม่รวมสกิล {count} รายการ เพราะชื่อโฟลเดอร์เป็นพาธแบบเต็มของคอมพิวเตอร์",
   },
+  "error.import.agentsWithoutItems": {
+    other:
+      "มีเอเจนต์ {count} ตัวที่ไม่มีสกิลและงานประจำในไฟล์ส่งออก ({names}) หากเดิมเคยมี ให้ส่งออกใหม่แล้วนำเข้าไฟล์นั้นแทน การนำเข้าแต่ละครั้งจะเพิ่มสำเนาใหม่ของเอเจนต์",
+  },
+  "error.import.unlistedSkillsSkipped": {
+    other:
+      "ไม่รวมสกิล {count} รายการ เพราะไม่อยู่ในรายการของไฟล์ส่งออก (เอเจนต์: {names}) หากต้องการสกิลเหล่านี้ ให้ส่งออกใหม่แล้วนำเข้าไฟล์นั้นแทน",
+  },
   "error.import.onlyFullPaths":
-    "ชื่อไฟล์ทั้งหมดในไฟล์ส่งออกเป็นพาธแบบเต็มของคอมพิวเตอร์ จึงนำเข้าอะไรไม่ได้ ส่งออกใหม่อีกครั้งด้วยเอเจนต์ส่งออกของ OpenBot",
+    "ชื่อไฟล์ทั้งหมดในไฟล์ส่งออกเป็นพาธแบบเต็มของคอมพิวเตอร์ จึงนำเข้าอะไรไม่ได้ ส่งออกใหม่อีกครั้งด้วยเอเจนต์ส่งออกของ Openbot Infinite",
   "error.import.transferChannelThreadsLeftOut": "ไม่ย้ายเธรดของ {name} ย้ายเฉพาะแชทหลัก",
   "error.import.transferFoldersLeftOut": "ไม่รวมโฟลเดอร์อย่าง node_modules, .venv และ .git ในไฟล์เวิร์กสเปซ",
   "error.import.empty": "ไฟล์ส่งออกว่างเปล่า",
@@ -57,7 +65,7 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "ไฟล์ส่งออกต้องใช้พื้นที่ดิสก์ว่างบนเซิร์ฟเวอร์ {size} GB แต่มีว่าง {free} GB เพิ่มพื้นที่ว่างบนเซิร์ฟเวอร์ แล้วเลือกไฟล์ส่งออกอีกครั้ง",
   "error.import.remoteZipTooLargeOldHost":
-    "เซิร์ฟเวอร์นี้รับไฟล์ส่งออกได้ไม่เกิน 100 MB อัปเดต OpenBot บนเซิร์ฟเวอร์เพื่อนำเข้าไฟล์ที่ใหญ่กว่า",
+    "เซิร์ฟเวอร์นี้รับไฟล์ส่งออกได้ไม่เกิน 100 MB อัปเดต Openbot Infinite บนเซิร์ฟเวอร์เพื่อนำเข้าไฟล์ที่ใหญ่กว่า",
   "error.import.skillKept": "{name}: เซิร์ฟเวอร์มีสกิล “{skill}” อยู่แล้ว เอเจนต์จึงใช้สกิลนั้น ขอให้ผู้ดูแลอัปเดตสกิล",
   "error.import.skillRenamed": "{name}: ชื่อของสกิล “{skill}” คล้ายกับชื่อสกิลอื่นมากเกินไป จึงบันทึกเป็น “{renamed}”",
   "error.import.hermesNoProfiles": "โฟลเดอร์นี้ไม่มีโปรไฟล์ Hermes เลือกโฟลเดอร์ Hermes ที่มี config.yaml หรือ SOUL.md",
@@ -68,17 +76,21 @@ export const messages = {
   "error.import.hermesSkillSkipped": "{name}: ข้ามสกิล “{skill}” {reason}",
   "error.import.hermesSkillCodeAdded": "สกิลนี้มีโค้ดที่ไม่มีอยู่ตอนอ่านโปรไฟล์ อ่านอีกครั้งเพื่ออนุญาต",
   "error.import.hermesLinkNotSaved":
-    "{name}: OpenBot บันทึกไม่ได้ว่าเอเจนต์ใดมาจากโปรไฟล์นี้ การนำเข้าครั้งถัดไปจึงจะเพิ่มเป็นเอเจนต์ใหม่",
+    "{name}: Openbot Infinite บันทึกไม่ได้ว่าเอเจนต์ใดมาจากโปรไฟล์นี้ การนำเข้าครั้งถัดไปจึงจะเพิ่มเป็นเอเจนต์ใหม่",
   "error.import.transferRemoteTooLarge":
     "ไฟล์ย้ายข้อมูลสำหรับเซิร์ฟเวอร์ที่เข้าร่วมต้องเล็กกว่า 100 MB ปิดไฟล์เวิร์กสเปซ หรือส่งออกเอเจนต์ให้น้อยลง",
-  "error.import.transferNotFile": "ไฟล์นี้ไม่ใช่ไฟล์ย้ายข้อมูลของ OpenBot",
-  "error.import.transferNewer": "ไฟล์นี้สร้างโดย OpenBot เวอร์ชันใหม่กว่า อัปเดต OpenBot แล้วลองอีกครั้ง",
+  "error.import.transferNotFile": "ไฟล์นี้ไม่ใช่ไฟล์ย้ายข้อมูลของ Openbot Infinite",
+  "error.import.transferNewer": "ไฟล์นี้สร้างโดย Openbot Infinite เวอร์ชันใหม่กว่า อัปเดต Openbot Infinite แล้วลองอีกครั้ง",
   "error.import.transferEmpty": "ไฟล์นี้ไม่มีเอเจนต์และไม่มีการตั้งค่า",
   "error.import.transferTooLarge": "ไฟล์ย้ายข้อมูลต้องเล็กกว่า 2 GB และมีไม่ถึง 50,000 ไฟล์ ปิดไฟล์เวิร์กสเปซ หรือส่งออกเอเจนต์ให้น้อยลง",
   "error.import.transferOverLimit":
     "ไฟล์ย้ายข้อมูลต้องเล็กกว่า 64 GB และมีไม่ถึง 500,000 ไฟล์ ปิดไฟล์เวิร์กสเปซ หรือส่งออกเอเจนต์ให้น้อยลง",
   "error.import.transferHostUpdate":
     "เซิร์ฟเวอร์นี้รับไฟล์ย้ายข้อมูลที่เล็กกว่า 2 GB และมีไม่ถึง 50,000 ไฟล์ อัปเดตเซิร์ฟเวอร์เพื่อส่งไฟล์ที่ใหญ่กว่านี้",
+  "error.import.transferCopyHistoryUnavailable":
+    "เซิร์ฟเวอร์เครื่องใดเครื่องหนึ่งคัดลอกประวัติแชทไม่ได้ อัปเดต Openbot Infinite บนเซิร์ฟเวอร์นั้น หรือปิด “ประวัติแชท”",
+  "error.import.transferMessagesHostUpdate":
+    "เซิร์ฟเวอร์นี้ใช้ Openbot Infinite เวอร์ชันเก่าที่นำเข้าข้อความในแชทและช่องไม่ได้ หากต้องการเก็บข้อความไว้ ให้อัปเดตเซิร์ฟเวอร์ก่อนนำเข้าไฟล์นี้",
   "error.import.transferAgentInvalid": "เอเจนต์ที่ {number} ในไฟล์ไม่ถูกต้อง จึงถูกข้าม",
   "error.import.transferSettingsInvalid": "การตั้งค่าแอปในไฟล์ไม่ถูกต้อง จึงไม่ได้นำเข้า",
   "error.import.transferModelMissing":
@@ -105,14 +117,14 @@ export const messages = {
   "error.import.transferRoutineFlowSkipped": "การนำเข้าข้ามโฟลว์ของงานประจำหนึ่งรายการ {reason}",
   "error.import.transferCustomAgentCommand":
     "{name}: ไม่นำเข้าเอเจนต์แบบกำหนดเอง เนื่องจากเอเจนต์เหล่านี้เรียกใช้คำสั่ง ตรวจสอบคำสั่ง “{command}” แล้วเพิ่มเอเจนต์อีกครั้งในการตั้งค่า",
-  "error.import.transferOlderSkillLimit": "OpenBot เวอร์ชันเก่านำเข้าเฉพาะ {limit} สกิลแรกของแต่ละเอเจนต์",
+  "error.import.transferOlderSkillLimit": "Openbot Infinite เวอร์ชันเก่านำเข้าเฉพาะ {limit} สกิลแรกของแต่ละเอเจนต์",
   "error.import.transferSkillLimit":
     "{name}: ไฟล์มีเฉพาะ {limit} สกิลแรกจากทั้งหมด {total} สกิล เนื่องจากเอเจนต์มีสกิลได้ {limit} รายการ",
   "error.import.transferFilesGone": {
     other: "ไฟล์ {count} ไฟล์ถูกลบระหว่างการส่งออก จึงไม่มีอยู่ในไฟล์",
   },
   "error.import.transferFileBusy": "โปรแกรมอื่นกำลังใช้ “{item}” การส่งออกจึงอ่านไม่ได้ ปิดโปรแกรมนั้นแล้วลองอีกครั้ง",
-  "error.import.transferFileNoAccess": "OpenBot ไม่มีสิทธิ์อ่าน “{item}” เปลี่ยนสิทธิ์แล้วลองอีกครั้ง",
+  "error.import.transferFileNoAccess": "Openbot Infinite ไม่มีสิทธิ์อ่าน “{item}” เปลี่ยนสิทธิ์แล้วลองอีกครั้ง",
   "error.import.transferFilePathLong":
     "พาธของ “{item}” ยาวเกินไป การส่งออกจึงอ่านไม่ได้ ย้ายหรือเปลี่ยนชื่อเพื่อให้พาธสั้นลง แล้วลองอีกครั้ง",
   "error.import.transferFileUnreadable": "การส่งออกอ่าน “{item}” ไม่ได้ ปิดโปรแกรมที่ใช้อยู่ หรือย้ายออกจากโฟลเดอร์นี้ แล้วลองอีกครั้ง",
@@ -134,14 +146,16 @@ export const messages = {
   "error.import.transferWorkflowWebhook": "{name}: เวิร์กโฟลว์ต้องมีที่อยู่ webhook ใหม่ เปิดเวิร์กโฟลว์ สร้างที่อยู่อีกครั้ง แล้วส่งให้ผู้ส่ง",
   "error.import.transferWorkflowConnection":
     "{name}: เลือกการเชื่อมต่อ Slack, Discord หรือ Telegram ของเวิร์กโฟลว์อีกครั้งหลังจากเชื่อมต่อที่นี่แล้ว",
-  "error.import.transferWorkflowNewer": "{name}: บางขั้นตอนต้องใช้ OpenBot เวอร์ชันใหม่กว่า จึงเก็บไว้เป็นบันทึกที่ล็อกไว้",
+  "error.import.transferWorkflowNewer": "{name}: บางขั้นตอนต้องใช้ Openbot Infinite เวอร์ชันใหม่กว่า จึงเก็บไว้เป็นบันทึกที่ล็อกไว้",
   "error.import.transferWorkflowNewerSettings":
-    "{name}: การตั้งค่าบางรายการต้องใช้ OpenBot เวอร์ชันใหม่กว่า เปิดเวิร์กโฟลว์แล้วตรวจสอบขั้นตอน",
+    "{name}: การตั้งค่าบางรายการต้องใช้ Openbot Infinite เวอร์ชันใหม่กว่า เปิดเวิร์กโฟลว์แล้วตรวจสอบขั้นตอน",
   "error.import.transferWorkflowPaused": "เวิร์กโฟลว์ที่นำเข้าถูกหยุดชั่วคราว ตรวจสอบแต่ละเวิร์กโฟลว์ แล้วจึงดำเนินการต่อ",
   "error.import.transferHistorySkipped": "{name}: ประวัติแชทในไฟล์ไม่ถูกต้อง จึงไม่ได้นำเข้า",
   "error.import.transferChatsSkipped": {
     other: "{name}: ไม่ได้นำเข้าแชท {count} รายการ",
   },
+  "error.import.transferMessagesMissing": "{name}: บางข้อความไม่มีอยู่ในไฟล์หรืออ่านไม่ได้ ข้อความอื่นจะถูกนำเข้า อย่าเพิ่งลบต้นฉบับ",
+  "error.import.transferMessagesTooLarge": "{name}: บางข้อความใหญ่เกินกว่าจะย้ายได้ จึงไม่อยู่ในไฟล์",
   "error.import.transferLocalScripts": "{name}: เอเจนต์นี้เปิด “สคริปต์ในเครื่อง” ไว้ เปิดอีกครั้งในการตั้งค่าของเอเจนต์หากคุณเชื่อถือไฟล์นี้",
   "error.import.transferAgentNewChats":
     "{name}: เอเจนต์นี้เปิด “เอเจนต์เริ่มแชทใหม่” ไว้ เปิดอีกครั้งในการตั้งค่าของเอเจนต์หากคุณเชื่อถือไฟล์นี้",

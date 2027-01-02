@@ -109,7 +109,7 @@ export const messages = {
     "يشفّر Openbot Infinite الخزنة باستخدام مخزن الأسرار في النظام. أعدّ سلسلة مفاتيح، ثم افتح هذه الصفحة مرة أخرى.",
   "vault.unreadableTitle": "لا يمكن لـ Openbot Infinite قراءة الخزنة",
   "vault.unreadableDescription":
-    "ملف الخزنة موجود على هذا الحاسوب، لكن لا يمكن لـ Openbot Infinite فك تشفيره. قد يحدث ذلك عند تغيّر سلسلة مفاتيح النظام. أعد تعيين الخزنة للبدء من جديد دون عناصر.",
+    "ملف الخزنة ما زال موجودًا، لكن لا يمكن لـ Openbot Infinite فك تشفيره. قد يحدث ذلك عندما تكون سلسلة مفاتيح النظام مقفلة أو عند تغيّرها. على الحاسوب الذي يحفظ هذه الخزنة، افتح قفل سلسلة المفاتيح، ثم أنهِ Openbot Infinite وافتحه من جديد. لا تُعد تعيين الخزنة إلا إذا لم ينجح ذلك.",
   "vault.link.group": "حسابات الدفع",
   "vault.link.name": "Link",
   "vault.link.connect": "ربط",
@@ -123,7 +123,8 @@ export const messages = {
     "لن يتمكن الوكلاء من طلب الدفع عبر Link بعد الآن. يبقى حساب Link وبطاقاته كما هي.",
   "vault.reset": "إعادة تعيين الخزنة",
   "vault.resetTitle": "إعادة تعيين الخزنة؟",
-  "vault.resetDescription": "يحذف Openbot Infinite ملف الخزنة وكل العناصر فيه. لا يمكنك التراجع عن ذلك.",
+  "vault.resetDescription":
+    "قبل إعادة التعيين، افتح قفل سلسلة مفاتيح النظام، ثم أنهِ Openbot Infinite وافتحه من جديد. تحذف إعادة التعيين ملف الخزنة وكل العناصر فيه. لا يمكنك التراجع عن ذلك.",
   "vault.request.private": "يُحفظ في خزنتك. لا يراه {agent} أبدًا.",
   "vault.request.privateUnnamed": "يُحفظ في خزنتك. لا يراه الوكيل أبدًا.",
   "vault.request.addLogin": "إضافة بيانات دخول",
@@ -298,7 +299,7 @@ export const messages = {
   "vault.near.disconnectTitle": "فصل محفظة العملات المشفرة؟",
   "vault.near.disconnectDescription":
     "لن يتمكن الوكلاء من الدفع من هذه المحفظة بعد الآن، وسينساها Openbot Infinite. تبقى الأموال في المحفظة على NEAR Intents.",
-  "vault.near.payment": "{amount} {symbol}",
+  "vault.near.payment": "ادفع {amount} {symbol}",
   "vault.near.overLimit": "تجاوز الحد اليومي",
   "vault.near.approve": "موافقة",
   "vault.near.reject": "رفض",

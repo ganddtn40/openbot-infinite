@@ -7,9 +7,13 @@ export const messages = {
   "status.computerUse.driverNoAnswer": "لم يرد مشغّل التحكم في الحاسوب. {reason}",
   "status.computerUse.driverStopped": "توقف مشغّل التحكم في الحاسوب.",
   "status.computerUse.unsupported": "التحكم في الحاسوب متاح على macOS وWindows وLinux.",
-  "status.computerUse.driverMissing": "لا يتضمن هذا الإصدار من OpenBot مشغّل التحكم في الحاسوب.",
+  "status.computerUse.driverMissing": "لا يتضمن هذا الإصدار من Openbot Infinite مشغّل التحكم في الحاسوب.",
+  "status.computerUse.restartServer":
+    "يمنع macOS النقر والكتابة رغم تفعيل الإذنين. في Openbot Infinite على جهاز Mac هذا، انقر بزر الفأرة الأيمن على هذا الخادم واختر «إعادة تشغيل الخادم». إذا تكرر ذلك، فأزل Openbot Infinite من «إمكانية الوصول» («تجاوز حماية النظام والتطبيقات» في macOS 27)، ثم أضفه مرة أخرى وأعد تشغيل الخادم.",
+  "status.computerUse.restartApp":
+    "يمنع macOS النقر والكتابة رغم تفعيل الإذنين. في Openbot Infinite على جهاز Mac هذا، افتح الإعدادات > التحكم في الحاسوب واختر «إعادة تشغيل Openbot Infinite». إذا تكرر ذلك، فأزل Openbot Infinite من «إمكانية الوصول» («تجاوز حماية النظام والتطبيقات» في macOS 27)، ثم أضفه مرة أخرى وأعد تشغيل Openbot Infinite.",
   "status.computerUse.inputRefused":
-    "على سطح المكتب هذا، لا يستطيع OpenBot الكتابة أو النقر في التطبيقات الأخرى. لمهام المواقع، اطلب من الوكيل استخدام متصفح OpenBot.",
+    "على سطح المكتب هذا، لا يستطيع Openbot Infinite الكتابة أو النقر في التطبيقات الأخرى. لمهام المواقع، اطلب من الوكيل استخدام متصفح Openbot Infinite.",
   "status.computerUse.progressActing": "جارٍ استخدام تطبيق على هذا الحاسوب…",
   "status.computerUse.progressDeciding": "جارٍ تحديد الخطوة التالية في التطبيق…",
 } as const satisfies PartialTranslation<typeof source>;

@@ -4,11 +4,13 @@ import type { messages as source } from "../../en/mobile/chat";
 export const messages = {
   "mobile.chat.dictation.microphoneOffTitle": "マイクへのアクセスがオフです",
   "mobile.chat.dictation.microphoneOffMessage":
-    "メッセージを音声入力するには、設定で OpenBot にマイクと音声認識の使用を許可してください。",
+    "メッセージを音声入力するには、設定で Openbot Infinite にマイクと音声認識の使用を許可してください。",
   "mobile.chat.dictation.stopped": "音声入力が停止しました",
   "mobile.chat.dictation.tryAgain": "もう一度お試しください。",
   "mobile.chat.dictation.microphoneUnavailable":
     "マイクを開始できませんでした。通話または別のアプリがマイクを使用している可能性があります。終了してから、もう一度お試しください。",
+  "mobile.chat.dictation.microphoneDidNotStart":
+    "マイクが起動しませんでした。マイクを使用している、またはこのスマートフォンの音声を変更している他のアプリを閉じてから、もう一度お試しください。解決しない場合は、スマートフォンを再起動してください。",
   "mobile.chat.dictation.unavailable": "音声入力は利用できません",
   "mobile.chat.dictation.languageUnsupported": "音声認識はお使いの言語に対応していません。",
   "mobile.chat.dictation.serviceUnavailable": "このデバイスでは音声認識がオフか、利用できません。",
@@ -16,6 +18,12 @@ export const messages = {
   "mobile.chat.dictation.busy": "別のアプリが音声認識を使用しています。もう一度お試しください。",
   "mobile.chat.dictation.failed": "音声認識に失敗しました。もう一度お試しください。",
   "mobile.chat.dictation.noWords": "言葉を認識できませんでした。もう一度お試しください。",
+  "mobile.chat.dictation.cancel": "音声入力をキャンセル",
+  "mobile.chat.dictation.phase.sending": "送信中",
+  "mobile.chat.dictation.phase.waiting": "送信待ち",
+  "mobile.chat.dictation.phase.failed": "未送信",
+  "mobile.chat.dictation.phase.kept": "下書きに保存しました",
+  "mobile.chat.dictation.phase.empty": "言葉を認識できませんでした",
   "mobile.chat.dictation.modelLoadFailed":
     "音声モデルを読み込めませんでした。設定 > 音声 でモデルを削除し、もう一度ダウンロードしてください。",
   "mobile.chat.dictation.elevenLabsPermission":
@@ -190,6 +198,7 @@ export const messages = {
   "mobile.chat.backdrop.undo": "元に戻す",
   "mobile.chat.backdrop.dismiss": "閉じる",
   "mobile.chat.attachment.sharingUnavailable": "このデバイスではファイルの共有を利用できません。",
+  "mobile.chat.attachment.missing": "利用できなくなりました。もう一度添付してください。",
   "mobile.chat.attachment.unavailable": "添付ファイルを利用できません。もう一度お試しください。",
   "mobile.chat.attachment.downloadStopped": "ダウンロードが止まりました。サーバーに接続すると、もう一度始まります。",
   "mobile.chat.attachment.openFailed": "添付ファイルを開けませんでした",
@@ -227,12 +236,14 @@ export const messages = {
   "mobile.chat.attachment.unsupported":
     "{name}: 画像、MP3 音声、MOV・MP4 動画、ZIP アーカイブ、PDF、Office 文書、EML、テキスト、Markdown、データ、またはソースファイルを選択してください。",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: ホストのコンピューターは {type} ファイルを受け付けません。添付するには、そのコンピューターの OpenBot を更新してください。",
+    "{name}: ホストのコンピューターは {type} ファイルを受け付けません。添付するには、そのコンピューターの Openbot Infinite を更新してください。",
   "mobile.chat.attachment.hostRejects":
-    "{name}: ホストのコンピューターはこれらのファイルを受け付けません。添付するには、そのコンピューターの OpenBot を更新してください。",
+    "{name}: ホストのコンピューターはこれらのファイルを受け付けません。添付するには、そのコンピューターの Openbot Infinite を更新してください。",
   "mobile.chat.attachment.nameTooLong": "名前が短いファイルを選択してください。",
   "mobile.chat.attachment.damaged": "添付ファイルが破損しています。もう一度選択してください。",
   "mobile.chat.attachment.tooLarge": "{name} は {limit} を超えています。",
+  "mobile.chat.attachment.totalTooLarge":
+    "このスマートフォンでは、1 件のメッセージのファイルは合計 {limit} までです。残りは新しいメッセージで送信してください。",
   "mobile.chat.attachment.cameraPermission": "写真を撮るには、設定でカメラへのアクセスを許可してください。",
   "mobile.chat.attachment.cameraUnavailable": "このデバイスにはカメラがありません。",
   "mobile.chat.attachment.photoNotLoaded":
@@ -277,8 +288,14 @@ export const messages = {
   "mobile.chat.liveVoice.notSent": "メッセージを送信できませんでした。もう一度話してください。",
   "mobile.chat.liveVoice.offline": "サーバーに接続していません。再接続すると会話を続けます。",
   "mobile.chat.liveVoice.speakFailed": "返信を読み上げられませんでした。",
+  "mobile.chat.liveVoice.speakerDidNotStart":
+    "スピーカーが起動しませんでした。このスマートフォンで音声を再生または変更している他のアプリを閉じてから、もう一度お試しください。解決しない場合は、スマートフォンを再起動してください。",
   "mobile.chat.liveVoice.voiceNotReady": "設定 > 音声 で返信の声を選んでください。",
   "mobile.chat.liveVoice.voiceMissingTitle": "返信の声の準備ができていません",
+  "mobile.chat.liveVoice.languageTitle": "言語が違いますか？",
+  "mobile.chat.liveVoice.languageBody":
+    "ライブ音声が違う言語で書き取った場合は、話す言語を選んでください。次の通話から、その言語として聞き取ります。",
+  "mobile.chat.liveVoice.languageAction": "言語を選ぶ",
   "mobile.chat.liveVoice.voiceModelMissing":
     "音声会話を始めるには、設定 > 音声 で音声モデルをダウンロードしてください。",
   "mobile.chat.liveVoice.languageUnsupported":
@@ -287,10 +304,12 @@ export const messages = {
   "mobile.chat.liveVoice.elevenLabsPermission":
     "ElevenLabs のキーに権限が不足しています。設定 > 音声 で確認してください。",
   "mobile.chat.liveVoice.networkNeeded": "ElevenLabs にはネットワーク接続が必要です。",
+  "mobile.chat.liveVoice.elevenLabsTimeout":
+    "ElevenLabs から応答がありません。接続を確認してから、もう一度お試しください。",
   "mobile.chat.liveVoice.voiceServerFailed":
     "音声サーバーが返信を読み上げられませんでした。設定 > 音声 で確認してください。",
   "mobile.chat.liveVoice.gptUnsupported":
-    "このサーバーは GPT Live Voice に対応していません。サーバーを実行しているコンピューターの OpenBot を更新してください。",
+    "このサーバーは GPT Live Voice に対応していません。サーバーを実行しているコンピューターの Openbot Infinite を更新してください。",
   "mobile.chat.liveVoice.gptFailed": "GPT Live Voice を開始できませんでした。ミュートを解除して再試行してください。",
   "mobile.chat.liveVoice.gptEnded": "GPT Live Voice が停止しました。ミュートを解除すると再開します。",
   "mobile.chat.liveVoice.wordsKept":
@@ -298,7 +317,7 @@ export const messages = {
   "mobile.chat.liveVoice.gptFailedTitle": "GPT Live Voice を開始できませんでした",
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice が停止しました",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "設定で OpenBot にマイクの使用を許可してから、ミュートを解除して再試行してください。",
+    "設定で Openbot Infinite にマイクの使用を許可してから、ミュートを解除して再試行してください。",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "このサーバーでは GPT ライブ音声を使えません",
   "mobile.chat.liveVoice.gptCodexMissing":
     "このサーバーを実行するコンピューターに ChatGPT がダウンロードされていないため、GPT ライブ音声を開始できません。このチャットではこの電話の音声を使います。",
@@ -354,14 +373,14 @@ export const messages = {
   "mobile.chat.sideQuestion.send": "サイド質問を送信",
   "mobile.chat.sideQuestion.emptyTitle": "このチャットについて質問",
   "mobile.chat.sideQuestion.emptyBody":
-    "{name} はこのチャットを読んで回答します。ここでのやり取りはチャットに追加されません。これらの質問と回答は一時的なもので、OpenBot には保存されません。",
+    "{name} はこのチャットを読んで回答します。ここでのやり取りはチャットに追加されません。これらの質問と回答は一時的なもので、Openbot Infinite には保存されません。",
   "mobile.chat.sideQuestion.error": "エージェントが応答しませんでした。質問は下の入力欄に戻されました。",
   "mobile.chat.sideQuestion.delete": "サイド質問を削除",
   "mobile.chat.sideQuestion.deleteTitle": "このサイド質問を削除しますか？",
   "mobile.chat.sideQuestion.deleteBody": "質問と回答はこのスマートフォンにしかありません。元に戻せません。",
   "mobile.chat.sideQuestion.notFound": "このエージェントはサーバーにもういません。",
   "mobile.chat.sideQuestion.unsupported":
-    "このホストはサイド質問に回答できません。ホストの OpenBot をアップデートしてください。",
+    "このホストはサイド質問に回答できません。ホストの Openbot Infinite をアップデートしてください。",
   "mobile.chat.pins.title": "ピン留めしたメッセージ",
   "mobile.chat.pins.emptyTitle": "ピン留めしたメッセージはありません",
   "mobile.chat.pins.emptyBody": "メッセージを長押しして「ピン留め」をタップすると、ここに表示されます。",
@@ -370,7 +389,8 @@ export const messages = {
   "mobile.chat.pins.unpin": "ピン留めを解除",
   "mobile.chat.pins.failed": "ピン留めは変更されませんでした。",
   "mobile.chat.pins.loadFailed": "ピン留めしたメッセージを読み込めませんでした。",
-  "mobile.chat.pins.unsupported": "このホストはメッセージをピン留めできません。ホストの OpenBot を更新してください。",
+  "mobile.chat.pins.unsupported":
+    "このホストはメッセージをピン留めできません。ホストの Openbot Infinite を更新してください。",
   "mobile.chat.pins.mainChat": "メインチャット",
   "mobile.chat.pins.thread": "サイドスレッド",
   "mobile.chat.pins.pinnedBy": "{name}がピン留め",
@@ -429,6 +449,7 @@ export const messages = {
   "mobile.chat.message.saveImagesToPhotos": { one: "画像を写真に保存", other: "{count} 枚の画像を写真に保存" },
   "mobile.chat.message.oneFile": "ファイルを1つ",
   "mobile.chat.message.text": "メッセージのテキスト",
+  "mobile.chat.message.showFull": "メッセージ全体を表示",
   "mobile.chat.message.addReaction": "リアクションを追加",
   "mobile.chat.message.react": "{emoji} でリアクション",
   "mobile.chat.message.moreEmoji": "その他の絵文字",
@@ -467,7 +488,6 @@ export const messages = {
   "mobile.chat.imageGallery.shareFailed": "画像を共有できませんでした",
   "mobile.chat.imageGallery.shareNeedsUpdate": "複数の画像を共有するには、アプリを最新版に更新してください。",
   "mobile.chat.fileGallery.count": { other: "{count}件のファイル" },
-  "mobile.chat.fileGallery.seeAll": { other: "{count}件のファイルをすべて表示" },
   "mobile.chat.fileGallery.position": "{total} 件中 {current} 件目",
   "mobile.chat.fileGallery.options": "ファイルのオプション",
   "mobile.chat.fileGallery.downloadAll": "すべてダウンロード",
@@ -508,29 +528,29 @@ export const messages = {
   "mobile.chat.browserSecret.oneTimeCode": "ワンタイムコード",
   "mobile.chat.browserSecret.takeoverTitle": "ブラウザーの引き継ぎ",
   "mobile.chat.browserSecret.takeoverBody":
-    "OpenBot を実行しているコンピューターのブラウザーで、この手順を完了してください。",
+    "Openbot Infinite を実行しているコンピューターのブラウザーで、この手順を完了してください。",
   "mobile.chat.browserSecret.signInBlockedTitle": "お使いのコンピューターでサインインしてください",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "このサイトはサーバーからのサインインを受け付けません。お使いのコンピューターの OpenBot デスクトップアプリでこのチャットを開き、そこでサインインしてください。",
+    "このサイトはサーバーからのサインインを受け付けません。お使いのコンピューターの Openbot Infinite デスクトップアプリでこのチャットを開き、そこでサインインしてください。",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot はパスワードまたはコードの入力を完了できませんでした。入力欄が空に戻っている場合があります。すべての値をもう一度入力し、ページの確認があれば完了して、サインインしてください。その後、ページを再読み込みしてから「完了しました」を選択してください。",
+    "Openbot Infinite はパスワードまたはコードの入力を完了できませんでした。入力欄が空に戻っている場合があります。すべての値をもう一度入力し、ページの確認があれば完了して、サインインしてください。その後、ページを再読み込みしてから「完了しました」を選択してください。",
   "mobile.chat.browserSecret.takeoverFailed": "リクエストを完了できませんでした。",
   "mobile.chat.browserSecret.done": "完了しました",
   "mobile.chat.browserSecret.submitOnce": "{origin} に一度だけ送信します。この値はチャットに追加されません。",
   "mobile.chat.browserSecret.submitFailed":
     "リクエストを完了できませんでした。接続を確認して、もう一度お試しください。",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "エージェントがこのページでスクリプトを実行したため、OpenBot は保存したログイン情報を使いませんでした。使うには、ページを再読み込みしてもう一度試すようにエージェントに頼んでください。",
+    "エージェントがこのページでスクリプトを実行したため、Openbot Infinite は保存したログイン情報を使いませんでした。使うには、ページを再読み込みしてもう一度試すようにエージェントに頼んでください。",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "エージェントがページ上の違う欄を選んだため、OpenBot は保存したログイン情報を使いませんでした。",
+    "エージェントがページ上の違う欄を選んだため、Openbot Infinite は保存したログイン情報を使いませんでした。",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "エージェントがこのサイトの保存済みログイン情報を選ばなかったため、OpenBot は保存したログイン情報を使いませんでした。どのアカウントを使うかエージェントに伝えてください。",
+    "エージェントがこのサイトの保存済みログイン情報を選ばなかったため、Openbot Infinite は保存したログイン情報を使いませんでした。どのアカウントを使うかエージェントに伝えてください。",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "このサイトのパスワードがないため、OpenBot は保存したログイン情報を使いませんでした。",
+    "このサイトのパスワードがないため、Openbot Infinite は保存したログイン情報を使いませんでした。",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "認証アプリのキーがないため、OpenBot は保存したログイン情報を使いませんでした。",
+    "認証アプリのキーがないため、Openbot Infinite は保存したログイン情報を使いませんでした。",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "パスワードマネージャーを読み取れなかったため、OpenBot は保存したログイン情報を使いませんでした。",
+    "パスワードマネージャーを読み取れなかったため、Openbot Infinite は保存したログイン情報を使いませんでした。",
   "mobile.chat.browserSecret.submit": "送信",
   "mobile.chat.browserSecret.takeOver": "操作を引き継ぐ",
   "mobile.chat.starter.title": "何から始めますか？",
@@ -565,7 +585,14 @@ export const messages = {
   "mobile.chat.outbox.waitingForFailed": "送信されなかったメッセージを待っています",
   "mobile.chat.outbox.retryHeld": "送信されなかったメッセージを再試行",
   "mobile.chat.outbox.failed": "未送信",
+  "mobile.chat.outbox.expired": "このメッセージは24時間以上待っていました。今すぐ送信しますか？",
+  "mobile.chat.outbox.sendNow": "今すぐ送信",
   "mobile.chat.outbox.cancelSend": "送信しない",
+  "mobile.chat.outbox.cancelTitle": "このメッセージを送信しませんか？",
+  "mobile.chat.outbox.cancelBody":
+    "メッセージとそのファイルをこのスマートフォンから削除します。その後、待機中のメッセージを送信できます。",
+  "mobile.chat.outbox.cancelUnconfirmedBody":
+    "このメッセージはすでにサーバーに届いている可能性があります。このスマートフォンからのみ削除します。その後、待機中のメッセージを送信できます。",
   "mobile.chat.outbox.menuHint": "このメッセージのオプションを表示します。",
   "mobile.chat.outbox.unconfirmed":
     "未確認です。チャットを確認してから、メッセージを長押しして編集またはキャンセルしてください。",
@@ -580,6 +607,7 @@ export const messages = {
   "mobile.chat.reply.to": "返信先: {text}",
   "mobile.chat.reply.attachment": "添付ファイル",
   "mobile.chat.reply.unavailable": "メッセージを利用できません",
+  "mobile.chat.reply.showOriginal": "元のメッセージを表示",
   "mobile.chat.reply.stillWorking": "まだ作業中です",
   "mobile.chat.question.inputRequired": "入力が必要です。{question}",
   "mobile.chat.activity.waitingForAnswer": "回答を待っています",
@@ -603,7 +631,7 @@ export const messages = {
   "mobile.chat.approval.effect.permissions":
     "許可すると {name} に {server} 上のこれらの権限を付与します。拒否すると現在の権限のままです。",
   "mobile.chat.approval.partial":
-    "{server} はこのリクエストの冒頭だけをスマートフォンに送ります。許可するには、{server} の OpenBot を更新するか、OpenBot デスクトップアプリでこのチャットを開いてください。拒否はここでできます。",
+    "{server} はこのリクエストの冒頭だけをスマートフォンに送ります。許可するには、{server} の Openbot Infinite を更新するか、Openbot Infinite デスクトップアプリでこのチャットを開いてください。拒否はここでできます。",
   "mobile.chat.approval.loading": "リクエスト全体を読み込み中…",
   "mobile.chat.approval.loadFailed": "リクエスト全体を読み込めませんでした。拒否はここでできます。",
   "mobile.chat.approval.skill.replaceTitle": "スキル「{skill}」を v{version} に置き換えますか？",
@@ -611,11 +639,28 @@ export const messages = {
   "mobile.chat.approval.skill.editsLost": "{files} の編集内容は失われます。",
   "mobile.chat.approval.skill.keepEdits": "編集を残す",
   "mobile.chat.approval.skill.remove": "削除",
+  "mobile.chat.approval.workflow.createTitle": "{title} を作成しますか？",
+  "mobile.chat.approval.workflow.changeTitle": "{title} を変更しますか？",
+  "mobile.chat.approval.workflow.create": "ワークフローを作成",
+  "mobile.chat.approval.workflow.approve": { other: "{count} 件の変更を承認" },
+  "mobile.chat.approval.workflow.added": "追加",
+  "mobile.chat.approval.workflow.changed": "変更",
+  "mobile.chat.approval.workflow.removed": "削除",
+  "mobile.chat.approval.workflow.before": "変更前:",
+  "mobile.chat.approval.workflow.after": "変更後:",
+  "mobile.chat.approval.workflow.name": "名前",
+  "mobile.chat.approval.workflow.connections": "接続",
+  "mobile.chat.approval.workflow.layout": "ステップの位置",
+  "mobile.chat.approval.workflow.showAll": "すべての変更を表示",
+  "mobile.chat.approval.workflow.showLess": "表示を減らす",
+  "mobile.chat.approval.workflow.schedule.hourly": "毎時 {minute} 分",
+  "mobile.chat.approval.workflow.schedule.monthly": "毎月 {day} 日 {time}",
+  "mobile.chat.approval.workflow.schedule.cron": "Cron {expression}",
   "mobile.chat.approval.retry": "再試行",
   "mobile.chat.approval.report.bugHeadline": "バグを見つけましたか？直しましょう。",
   "mobile.chat.approval.report.ideaHeadline": "アイデアがありますか？形にしましょう。",
   "mobile.chat.approval.report.dontSend": "今はしない",
-  "mobile.chat.approval.report.send": "OpenBot チームに送信",
+  "mobile.chat.approval.report.send": "Openbot Infinite チームに送信",
   "mobile.chat.approval.report.phoneAdds": "このスマートフォンがレポートに追加する情報:",
   "mobile.chat.approval.allow": "許可",
   "mobile.chat.approval.allowForRequest": "この依頼では許可",
@@ -629,9 +674,16 @@ export const messages = {
   "mobile.chat.activity.thinking": "考え中…",
   "mobile.chat.activity.starting": "{provider} を起動しています…",
   "mobile.chat.activity.waitingForProvider": "{provider} を待っています…",
+  "mobile.chat.activity.backgroundWork": "バックグラウンド作業を待っています…",
   "mobile.chat.providerSilent": {
     other: "{provider} からの更新が {count} 分間ありません。",
   },
+  "mobile.chat.noAnswerTitle": "まだ応答がありません",
+  "mobile.chat.noAnswerRetry":
+    "{provider} から数分間何も届いていません。再試行すると、このターンを停止してメッセージをもう一度送信します。",
+  "mobile.chat.noAnswerWorked":
+    "{provider} から数分間何も届いていません。エージェントがすでに一部の作業を行った可能性があるため、再試行できません。待つか、停止してください。",
+  "mobile.chat.noAnswerStop": "停止",
   "mobile.chat.thinking.titleLive": "思考中",
   "mobile.chat.thinking.titleDone": "{duration}思考",
   "mobile.chat.thinking.summary": "{duration}思考 · {steps}",
@@ -680,6 +732,10 @@ export const messages = {
   "mobile.chat.queue.repliesEnded": "依頼が終了しました",
   "mobile.chat.queue.providerRestart": "{provider} の再起動を待っています",
   "mobile.chat.queue.signIn": "{provider} へのサインインを待っています",
+  "mobile.chat.queue.serverBusy": "ホストの空きメモリを待っています",
+  "mobile.chat.queue.turnLimit": "ホストの空きスレッドを待っています",
+  "mobile.chat.queue.agentBusy": "このエージェントの他の作業を待っています",
+  "mobile.chat.queue.oneTurn": "エージェントの他のターンを待っています",
   "mobile.chat.queue.usageLimit": "使用量の上限に達しました",
   "mobile.chat.queue.usageLimitResets": "使用量の上限に達しました · {time} にリセット",
   "mobile.chat.providerSignIn.title": "{provider} にサインインしていません",
@@ -688,6 +744,7 @@ export const messages = {
   "mobile.chat.queue.replyState.working": "作業中",
   "mobile.chat.queue.replyState.replied": "返信済み",
   "mobile.chat.queue.replyState.failed": "失敗",
+  "mobile.chat.queue.replyState.interrupted": "中断",
   "mobile.chat.queue.repliesReadNext": "次に {name} が返信を読みます。",
   "mobile.chat.queue.repliesWaitForAll": "すべてのチームメイトが終わると、{name} が返信を読みます。",
   "mobile.chat.queue.repliesHide": "この一覧を非表示",
@@ -717,6 +774,8 @@ export const messages = {
   "mobile.chat.queue.keep": "残す",
   "mobile.chat.queue.editedElsewhere": "別のデバイスがこのメッセージを編集しています。",
   "mobile.chat.queue.waitsForAgent": "別のエージェントを待機中",
+  "mobile.chat.queue.waitsForReport": "現在の報告の後",
+  "mobile.chat.queue.waitsForReportReason": "エージェントが報告を読んでいるため、メッセージはキューで待ちます。",
   "mobile.chat.queue.waitsForRoutine": "ルーティンを待機中",
   "mobile.chat.queue.waitsForRoutineReason": "ルーティンを実行中のため、メッセージはキューで待ちます。",
   "mobile.chat.queue.waitsForAgentReason": "別のエージェントの依頼を実行中のため、メッセージはキューで待ちます。",
@@ -724,7 +783,7 @@ export const messages = {
   "mobile.chat.queue.sendNowNeedsTurn": "今すぐ送信するには、実行中のターンが必要です。",
   "mobile.chat.queue.stillHoldingTitle": "メッセージはまだ保留中です",
   "mobile.chat.queue.stillHoldingMessage":
-    "OpenBot がこのメッセージの保留を解除できなかったため、エージェントは引き続き待機しています。スマートフォンが再接続したら、もう一度お試しください。",
+    "Openbot Infinite がこのメッセージの保留を解除できなかったため、エージェントは引き続き待機しています。スマートフォンが再接続したら、もう一度お試しください。",
   "mobile.chat.queue.keepEditing": "編集を続ける",
   "mobile.chat.queue.leaveAnyway": "このまま離れる",
   "mobile.chat.queue.discardTitle": "変更を破棄しますか？",
@@ -734,7 +793,7 @@ export const messages = {
   "mobile.chat.queue.alreadyReceivedKept":
     "エージェントはすでにこのメッセージを受け取ったため、編集できません。この画面を閉じると、入力したテキストはメッセージ欄に移ります。",
   "mobile.chat.queue.holding": "メッセージを保留しています…",
-  "mobile.chat.queue.holdFailed": "OpenBot は編集のためにこのメッセージを保留できませんでした。",
+  "mobile.chat.queue.holdFailed": "Openbot Infinite は編集のためにこのメッセージを保留できませんでした。",
   "mobile.chat.queue.messageLabel": "メッセージ",
   "mobile.chat.queue.messagePlaceholder": "メッセージのテキスト",
   "mobile.chat.queue.save": "キューのメッセージを保存",
@@ -767,15 +826,15 @@ export const messages = {
   "mobile.chat.threads.renameSave": "保存",
   "mobile.chat.threads.name": "スレッド名",
   "mobile.chat.threads.renameUnavailable":
-    "このスレッドの名前は今変更できません。サーバーに接続するか、ホストの OpenBot を更新してください。",
+    "このスレッドの名前は今変更できません。サーバーに接続するか、ホストの Openbot Infinite を更新してください。",
   "mobile.chat.threads.delete.action": "削除",
   "mobile.chat.threads.delete.title": "このスレッドを削除しますか？",
   "mobile.chat.threads.delete.body":
-    "OpenBot はスレッド、そのメッセージとファイルを完全に削除します。メインチャットは変わりません。",
+    "Openbot Infinite はスレッド、そのメッセージとファイルを完全に削除します。メインチャットは変わりません。",
   "mobile.chat.threads.filesUnsupported":
-    "このホストはスレッドでファイルを受け取れません。ホストの OpenBot を更新してください。",
+    "このホストはスレッドでファイルを受け取れません。ホストの Openbot Infinite を更新してください。",
   "mobile.chat.threads.unsupported":
-    "このホストはスレッドの名前変更や削除ができません。ホストの OpenBot を更新してください。",
+    "このホストはスレッドの名前変更や削除ができません。ホストの Openbot Infinite を更新してください。",
   "mobile.chat.threads.error.rename": "スレッドの名前を変更できませんでした。",
   "mobile.chat.threads.error.delete": "スレッドを削除できませんでした。",
   "mobile.chat.channelWork.working": "{channel} で作業中",
@@ -792,17 +851,23 @@ export const messages = {
   "mobile.chat.locationRequest.shared": "位置情報を共有しました",
   "mobile.chat.locationRequest.declined": "共有しませんでした",
   "mobile.chat.locationRequest.unavailable": "現在地を取得できませんでした。もう一度お試しください。",
-  "mobile.chat.locationRequest.denied": "位置情報を共有するには、設定で OpenBot に位置情報の使用を許可してください。",
+  "mobile.chat.locationRequest.denied":
+    "位置情報を共有するには、設定で Openbot Infinite に位置情報の使用を許可してください。",
   "mobile.chat.healthRequest.appName": "ヘルスケア",
   "mobile.chat.healthRequest.share": "今回だけ共有",
   "mobile.chat.healthRequest.save": "今回だけ保存",
   "mobile.chat.healthRequest.alwaysAllow": "常に許可",
+  "mobile.chat.healthRequest.alwaysAllowRoutine": "このルーティンを常に許可",
   "mobile.chat.healthRequest.decline": "共有しない",
   "mobile.chat.healthRequest.declineSave": "保存しない",
   "mobile.chat.healthRequest.alwaysAllowedRead":
     "アプリの使用中は、このエージェントが確認なしでヘルスケアのデータを読み取ります。",
   "mobile.chat.healthRequest.alwaysAllowedWrite":
     "アプリの使用中は、このエージェントが確認なしでヘルスケアに保存します。",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineRead":
+    "このチャットを開いている間は、このルーティンが確認なしでヘルスケアのデータを読み取ります。",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineWrite":
+    "このチャットを開いている間は、このルーティンが確認なしでヘルスケアに保存します。",
   "mobile.chat.healthRequest.askEveryTime": "毎回確認する",
   "mobile.chat.healthRequest.reading": "ヘルスケアを読み取っています…",
   "mobile.chat.healthRequest.loading": "ヘルスケアのリクエストを読み込んでいます…",
@@ -810,7 +875,8 @@ export const messages = {
   "mobile.chat.healthRequest.saving": "ヘルスケアに保存しています…",
   "mobile.chat.healthRequest.readPrivate":
     "スマートフォンがこのデータを集計し、結果をこのエージェントに一度だけ送ります。",
-  "mobile.chat.healthRequest.writePrivate": "OpenBot がこれらの項目をこのスマートフォンのヘルスケアに保存します。",
+  "mobile.chat.healthRequest.writePrivate":
+    "Openbot Infinite がこれらの項目をこのスマートフォンのヘルスケアに保存します。",
   "mobile.chat.healthRequest.shared": "ヘルスケアデータを共有しました",
   "mobile.chat.healthRequest.saved": "ヘルスケアに保存しました",
   "mobile.chat.healthRequest.declined": "共有しませんでした",
@@ -819,7 +885,7 @@ export const messages = {
   "mobile.chat.healthRequest.failed": "ヘルスケアから応答がありませんでした。もう一度お試しください。",
   "mobile.chat.healthRequest.deniedTitle": "ヘルスケアへのアクセスがオフです",
   "mobile.chat.healthRequest.denied":
-    "一部の項目を保存できませんでした。保存するには、ヘルスケアの設定で OpenBot を許可してください。",
+    "一部の項目を保存できませんでした。保存するには、ヘルスケアの設定で Openbot Infinite を許可してください。",
   "mobile.chat.healthRequest.openSettings": "設定を開く",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",
@@ -881,7 +947,7 @@ export const messages = {
   "mobile.chat.appSuggestion.undo": "元に戻す",
   "mobile.chat.appSuggestion.notAllowed": "{name} を接続できるのはサーバーの所有者または管理者だけです。",
   "mobile.chat.appSuggestion.unavailable": "このサーバーは {name} を接続できません。",
-  "mobile.chat.appSuggestion.needsMac": "{name} は OpenBot を実行している Mac でのみ動作します。",
+  "mobile.chat.appSuggestion.needsMac": "{name} は Openbot Infinite を実行している Mac でのみ動作します。",
   "mobile.chat.mcpSignIn.signInNamed": "{name} にサインイン",
   "mobile.chat.mcpSignIn.signedIn": "サインイン済み",
   "mobile.chat.skillSuggestion.saveNamed": "{name} をスキルとして保存",

@@ -3,49 +3,56 @@ import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
   "error.provider.mcpConfig":
-    "OpenBot gagal mendaftarkan server MCP di konfigurasi Codex. Pastikan config.toml Codex valid dan dapat ditulisi, lalu mulai ulang OpenBot.",
+    "Openbot Infinite gagal mendaftarkan server MCP di konfigurasi Codex. Pastikan config.toml Codex valid dan dapat ditulisi, lalu mulai ulang Openbot Infinite.",
   "error.provider.computerUseConfig":
-    "OpenBot gagal mendaftarkan Kendali Komputer di konfigurasi Codex. Pastikan config.toml Codex valid dan dapat ditulisi, lalu mulai ulang OpenBot. Anda dapat menonaktifkan Kendali Komputer di pengaturan rekan tim untuk melanjutkan tanpa fitur ini.",
+    "Openbot Infinite gagal mendaftarkan Kendali Komputer di konfigurasi Codex. Pastikan config.toml Codex valid dan dapat ditulisi, lalu mulai ulang Openbot Infinite. Anda dapat menonaktifkan Kendali Komputer di pengaturan rekan tim untuk melanjutkan tanpa fitur ini.",
   "error.provider.codexSettingsRefused":
     "Codex tidak menerima pengaturannya. Perbaiki masalah di bawah, lalu kirim ulang pesan Anda.\n{detail}",
   "error.provider.codexComputerUseSettingsRefused":
     "Codex tidak menerima pengaturannya. Perbaiki masalah di bawah, lalu kirim ulang pesan Anda.\n{detail}\nAnda dapat menonaktifkan Kendali Komputer di pengaturan rekan tim untuk melanjutkan tanpa fitur ini.",
-  "error.provider.codexUnresponsive": "Codex berhenti merespons sehingga OpenBot mengakhiri prosesnya.",
-  "error.provider.acpUnresponsive": "{provider} tidak merespons tepat waktu sehingga OpenBot mengakhiri prosesnya.",
+  "error.provider.codexUnresponsive": "Codex berhenti merespons sehingga Openbot Infinite mengakhiri prosesnya.",
+  "error.provider.acpUnresponsive":
+    "{provider} tidak merespons tepat waktu sehingga Openbot Infinite mengakhiri prosesnya.",
   "error.provider.acpSignInLost":
-    "Sesi masuk {provider} terputus sehingga OpenBot mengakhiri prosesnya. Kirim ulang pesan Anda.",
+    "Sesi masuk {provider} terputus sehingga Openbot Infinite mengakhiri prosesnya. Kirim ulang pesan Anda.",
   "error.provider.acpRefusedUntilRestart":
-    "{provider} menolak pesan sehingga OpenBot mengakhiri prosesnya. Kirim ulang pesan Anda.",
+    "{provider} menolak pesan sehingga Openbot Infinite mengakhiri prosesnya. Kirim ulang pesan Anda.",
   "error.provider.acpServerLost": "Koneksi {provider} terputus. Kirim ulang pesan Anda.",
   "error.provider.accountCheckFailed": "Gagal memverifikasi {provider}. Koneksi yang ada tetap dipertahankan.",
-  "error.provider.acpServerLostEnded": "Koneksi {provider} terputus sehingga OpenBot mengakhiri prosesnya.",
+  "error.provider.acpServerLostEnded": "Koneksi {provider} terputus sehingga Openbot Infinite mengakhiri prosesnya.",
   "error.provider.acpModelLimited":
     "{provider} tidak dapat menjalankan model ini saat ini. Coba lagi sebentar lagi, atau pilih model lain.",
   "error.provider.acpProviderFailed":
     "Terjadi kesalahan di pihak {provider}, jadi balasannya berhenti. Kirim ulang pesan Anda atau pilih model lain.",
   "error.provider.acpStopUnfinished":
-    "{provider} tidak menyelesaikan giliran yang dihentikan sehingga OpenBot mengakhiri prosesnya.",
+    "{provider} tidak menyelesaikan giliran yang dihentikan sehingga Openbot Infinite mengakhiri prosesnya.",
   "error.provider.acpSettingsTimedOut": "{provider} tidak merespons tepat waktu. Coba lagi sebentar lagi.",
   "error.provider.acpPlanUsedUp":
     "Menurut {provider}, kuota paket Anda sudah habis. Pilih model lain atau tingkatkan paket {provider} Anda.",
   "error.provider.acpPaymentNeeded":
     "{provider} meminta metode pembayaran untuk melanjutkan. Periksa penggunaan dan pengaturan pembayaran akun {provider} Anda, atau pilih model lain.",
   "error.provider.acpMcpNotLoaded":
-    "{provider} tidak memuat alat OpenBot sehingga agen ini tidak dapat menggunakannya atau menghubungi rekan timnya. Kebijakan tim {provider} dapat memblokir server MCP lokal. Minta admin tim mengizinkannya, lalu coba lagi.",
+    "{provider} tidak memuat alat Openbot Infinite sehingga agen ini tidak dapat menggunakannya atau menghubungi rekan timnya. Kebijakan tim {provider} dapat memblokir server MCP lokal. Minta admin tim mengizinkannya, lalu coba lagi.",
   "error.provider.acpToolsNotLoaded":
-    "{provider} memproses pesan ini tanpa alat OpenBot sehingga agen tidak dapat menghubungi rekan tim, menggunakan browser, atau melampirkan file. Coba lagi.",
+    "{provider} memproses pesan ini tanpa alat Openbot Infinite sehingga agen tidak dapat menghubungi rekan tim, menggunakan browser, atau melampirkan file. Coba lagi.",
+  "error.provider.acpToolsNotLoadedBeforeStart":
+    "{provider} tidak dapat memuat alat Openbot Infinite, jadi pesan ini tidak dimulai dan tidak ada pekerjaan yang dilakukan. Tunggu sebentar, lalu coba lagi.",
   "error.provider.acpToolsMissingInChat":
-    "{provider} tidak memuat alat OpenBot di obrolan ini sehingga agen tidak dapat menghubungi rekan tim, menggunakan browser, atau melampirkan file di sini. Mulai obrolan baru untuk memuatnya lagi.",
+    "{provider} tidak memuat alat Openbot Infinite di obrolan ini sehingga agen tidak dapat menghubungi rekan tim, menggunakan browser, atau melampirkan file di sini. Mulai obrolan baru untuk memuatnya lagi.",
   "error.provider.acpRefusesOpenBotTools":
-    "{provider} tidak menerima alat OpenBot, jadi agen ini bekerja tanpanya. Agen ini tidak dapat menghubungi rekan timnya, menggunakan browser, melampirkan file, atau menggunakan server MCP Anda.",
+    "{provider} tidak menerima alat Openbot Infinite, jadi agen ini bekerja tanpanya. Agen ini tidak dapat menghubungi rekan timnya, menggunakan browser, melampirkan file, atau menggunakan server MCP Anda.",
+  "error.provider.acpToolsUnreached":
+    "{provider} tidak terhubung ke alat Openbot Infinite, jadi agen ini tidak dapat menghubungi rekan timnya, menggunakan browser, atau melampirkan file. Pastikan agen dapat menggunakan server MCP melalui HTTP, lalu mulai obrolan baru.",
+  "error.provider.acpToolsUnreachedWsl":
+    "{provider} berjalan di WSL dan tidak dapat menjangkau alat Openbot Infinite, jadi agen ini tidak dapat menghubungi rekan timnya, menggunakan browser, atau melampirkan file. Buka WSL Settings, atur Networking mode ke Mirrored, mulai ulang komputer, lalu mulai obrolan baru.",
   "error.provider.acpOwnMcpServerFailed":
-    "{provider} gagal memulai server MCP {name} sehingga balasan terhenti. Server ini ada di pengaturan {provider} Anda sendiri, bukan di OpenBot. Hapus atau perbaiki server di sana, lalu mulai obrolan baru.",
+    "{provider} gagal memulai server MCP {name} sehingga balasan terhenti. Server ini ada di pengaturan {provider} Anda sendiri, bukan di Openbot Infinite. Hapus atau perbaiki server di sana, lalu mulai obrolan baru.",
   "error.provider.endpointsReadOnly":
-    "Endpoint tersimpan ditulis oleh versi OpenBot yang lebih baru atau filenya tidak dapat dibaca. Perbarui OpenBot untuk mengubahnya.",
+    "Endpoint tersimpan ditulis oleh versi Openbot Infinite yang lebih baru atau filenya tidak dapat dibaca. Perbarui Openbot Infinite untuk mengubahnya.",
   "error.provider.endpointsNewer":
-    "Versi OpenBot yang lebih baru menulis endpoint tersimpan. Perbarui OpenBot untuk mengubahnya.",
+    "Versi Openbot Infinite yang lebih baru menulis endpoint tersimpan. Perbarui Openbot Infinite untuk mengubahnya.",
   "error.provider.endpointsUnreadable":
-    "OpenBot tidak dapat membaca endpoint tersimpan, sehingga perubahan tidak disimpan. Di Pengaturan server → Penyedia → Penyedia khusus, mulai daftar baru. Lalu coba lagi.",
+    "Openbot Infinite tidak dapat membaca endpoint tersimpan, sehingga perubahan tidak disimpan. Di Pengaturan server → Penyedia → Penyedia khusus, mulai daftar baru. Lalu coba lagi.",
   "error.provider.endpointNoSecureStorage":
     "Komputer ini tidak memiliki penyimpanan aman sehingga kunci API atau header tidak dapat disimpan. Hapus keduanya atau gunakan endpoint yang tidak memerlukan kredensial.",
   "error.provider.endpointDuplicate":
@@ -56,14 +63,14 @@ export const messages = {
   "error.provider.endpointSecretUnreadable":
     "Komputer ini tidak dapat membaca kunci API dan header yang tersimpan. Masukkan kembali kunci API dan header agar tidak ada yang hilang.",
   "error.provider.discoveryTimeout": "{host} tidak merespons tepat waktu.",
-  "error.provider.discoveryUnreachable": "OpenBot gagal terhubung ke {host}.",
+  "error.provider.discoveryUnreachable": "Openbot Infinite gagal terhubung ke {host}.",
   "error.provider.discoveryRedirect": "{host} mengirim pengalihan. Masukkan alamat akhir server.",
   "error.provider.discoveryRefused": "{host} menolak permintaan. Periksa kunci API dan header.",
   "error.provider.discoveryHttp": "{host} merespons dengan HTTP {status}.",
   "error.provider.discoveryTooLarge": "Daftar model dari {host} terlalu besar.",
   "error.provider.discoveryInvalid": "{host} tidak mengirim daftar model yang kompatibel dengan OpenAI.",
   "error.provider.detectionSettingsReadOnly":
-    "Pengaturan deteksi ditulis oleh versi OpenBot yang lebih baru atau filenya tidak dapat dibaca. Perbarui OpenBot untuk mengubahnya.",
+    "Pengaturan deteksi ditulis oleh versi Openbot Infinite yang lebih baru atau filenya tidak dapat dibaca. Perbarui Openbot Infinite untuk mengubahnya.",
   "error.provider.detectionEntryInvalid":
     "Alamat harus berupa URL http:// atau https:// tanpa kata sandi. Folder harus berupa jalur absolut.",
   "error.provider.detectionEntriesTooMany": "Terlalu banyak alamat atau folder.",
@@ -71,7 +78,8 @@ export const messages = {
   "error.provider.credentialFileTooLarge": "File kredensial penyedia terlalu besar.",
   "error.provider.environmentNameInvalid":
     "{name} bukan nama variabel yang valid. Gunakan huruf, angka, dan _. Jangan awali dengan angka.",
-  "error.provider.environmentNameReserved": "OpenBot menetapkan {name} untuk penyedia ini. Hapus variabel ini.",
+  "error.provider.environmentNameReserved":
+    "Openbot Infinite menetapkan {name} untuk penyedia ini. Hapus variabel ini.",
   "error.provider.environmentNameDuplicate": "{name} muncul lebih dari sekali dalam daftar.",
   "error.provider.environmentValueTooLong": "Nilai {name} terlalu panjang.",
   "error.provider.environmentTooMany": "Satu penyedia dapat memiliki maksimal {limit} variabel.",
@@ -99,15 +107,15 @@ export const messages = {
   "error.provider.bunLicenseChecksum": "Checksum lisensi Bun tidak cocok.",
   "error.provider.bunxDamaged": "Program untuk menjalankan pengelola paket Bun hilang atau rusak.",
   "error.provider.releaseSourcesUnreachable":
-    "OpenBot gagal menghubungi sumber rilis penyedia. Periksa koneksi dan coba lagi.",
+    "Openbot Infinite gagal menghubungi sumber rilis penyedia. Periksa koneksi dan coba lagi.",
   "error.provider.runtimesUnsupported": "Runtime penyedia tidak tersedia di platform ini.",
-  "error.provider.closing": "OpenBot sedang ditutup.",
+  "error.provider.closing": "Openbot Infinite sedang ditutup.",
   "error.provider.removeWhileOn": "Nonaktifkan penyedia sebelum menghapus unduhannya.",
   "error.provider.removeWhileDownloading": "Tunggu hingga unduhan selesai, lalu hapus.",
   "error.provider.removeIncomplete":
     "Ada program yang menggunakan beberapa file CLI ini. Tutup program itu, lalu coba lagi.",
   "error.provider.removeDownloadsFailed": "Gagal menghapus unduhan CLI {providers}.",
-  "error.provider.cliOverride": "Hapus pengaturan jalur CLI manual sebelum memperbarui di OpenBot.",
+  "error.provider.cliOverride": "Hapus pengaturan jalur CLI manual sebelum memperbarui di Openbot Infinite.",
   "error.provider.runtimeUpdateIncomplete": "Pembaruan runtime tidak selesai.",
   "error.provider.downloadHttp": "Unduhan runtime gagal dengan HTTP {status}.",
   "error.provider.downloadNoData": "Unduhan runtime tidak menghasilkan data.",
@@ -121,21 +129,21 @@ export const messages = {
   "error.provider.runtimeFilesInUse":
     "Runtime gagal diinstal karena program lain sedang membuka filenya. Tutup program itu dan coba lagi.",
   "error.provider.runtimeInstallFailed":
-    "Unduhan selesai, tetapi OpenBot gagal menginstal file. Antivirus atau program lain mungkin memblokirnya. Coba lagi.",
+    "Unduhan selesai, tetapi Openbot Infinite gagal menginstal file. Antivirus atau program lain mungkin memblokirnya. Coba lagi.",
   "error.provider.runtimeStartTimedOut":
-    "Unduhan selesai, tetapi program tidak mulai tepat waktu. Komputer mungkin sibuk. Coba lagi. Jika ini terjadi lagi, mulai ulang komputer yang menjalankan OpenBot.",
+    "Unduhan selesai, tetapi program tidak mulai tepat waktu. Komputer mungkin sibuk. Coba lagi. Jika ini terjadi lagi, mulai ulang komputer yang menjalankan Openbot Infinite.",
   "error.provider.runtimeFilesNotInstalled":
-    "Unduhan selesai, tetapi OpenBot gagal menginstal file di komputer ini. Coba lagi. Jika kesalahan berlanjut, laporkan masalah ini ke OpenBot.",
-  "error.provider.runtimeSetupFailed": "OpenBot gagal menyelesaikan penyiapan. Coba lagi.",
+    "Unduhan selesai, tetapi Openbot Infinite gagal menginstal file di komputer ini. Coba lagi. Jika kesalahan berlanjut, laporkan masalah ini ke Openbot Infinite.",
+  "error.provider.runtimeSetupFailed": "Openbot Infinite gagal menyelesaikan penyiapan. Coba lagi.",
   "error.provider.metadataHttp": "Unduhan metadata runtime gagal dengan HTTP {status}.",
   "error.provider.metadataIntegrity": "Metadata runtime gagal dalam pemeriksaan integritas.",
   "error.provider.diskSpace": "Ruang disk yang tersedia tidak cukup untuk penyedia ini.",
   "error.provider.storageLimit":
-    "OpenBot mencapai batas penyimpanannya di komputer ini. Kosongkan ruang, lalu coba lagi.",
+    "Openbot Infinite mencapai batas penyimpanannya di komputer ini. Kosongkan ruang, lalu coba lagi.",
   "error.provider.unexpectedVersion": "Runtime penyedia mengembalikan versi yang tidak sesuai.",
   "error.provider.metadataNoData": "Unduhan metadata runtime tidak menghasilkan data.",
   "error.provider.metadataTooLarge": "Metadata runtime terlalu besar.",
-  "error.provider.requestFailed": "OpenBot gagal mengunduh {url}. {reason}",
+  "error.provider.requestFailed": "Openbot Infinite gagal mengunduh {url}. {reason}",
   "error.provider.installRecordMismatch": "Catatan instalasi runtime tidak cocok.",
   "error.provider.runtimeChecksum": "Checksum runtime penyedia tidak cocok.",
   "error.provider.codexReleaseShape": "Struktur rilis Codex tidak sesuai.",
@@ -180,33 +188,37 @@ export const messages = {
   "error.provider.noModelNamed": "Tidak ada model yang tersedia di {provider}.",
   "error.provider.acpModelsNotLoaded": "{provider} gagal memuat modelnya. Kirim ulang pesan Anda.",
   "error.provider.acpNoModels":
-    "CLI ACP tidak mencantumkan model ACP apa pun. OpenBot tidak akan menebak model cadangan.",
+    "CLI ACP tidak mencantumkan model ACP apa pun. Openbot Infinite tidak akan menebak model cadangan.",
   "error.provider.endpointRemoveBusy":
     "Tunggu hingga giliran aktif dan antrean selesai sebelum menghapus endpoint ini.",
   "error.provider.codexOutdated":
-    "Versi CLI Codex {version} terlalu lama. OpenBot memerlukan versi 0.156.0 atau yang lebih baru.",
+    "Versi CLI Codex {version} terlalu lama. Openbot Infinite memerlukan versi 0.156.0 atau yang lebih baru.",
   "error.provider.codexNotStarted": "CLI Codex ditemukan tetapi gagal dimulai.",
   "error.provider.codexNotStartedHint":
     "CLI Codex ditemukan tetapi gagal dimulai. Jalankan `codex --version` di terminal baru.",
-  "error.provider.codexManagedNotStarted": "ChatGPT sudah diunduh tetapi gagal dimulai. Unduh lagi di OpenBot.",
-  "error.provider.codexMissing": "ChatGPT belum diunduh. Unduh di OpenBot untuk melanjutkan.",
+  "error.provider.codexManagedNotStarted":
+    "ChatGPT sudah diunduh tetapi gagal dimulai. Unduh lagi di Openbot Infinite.",
+  "error.provider.codexMissing": "ChatGPT belum diunduh. Unduh di Openbot Infinite untuk melanjutkan.",
+  "error.provider.codexToolHostMissing":
+    "Codex kekurangan satu komponen untuk menjalankan perintah. Di Pengaturan server > Penyedia > ChatGPT, gunakan versi dari Openbot Infinite, atau instal ulang Codex. Lalu kirim lagi pesannya. Di server, pemilik atau admin yang melakukannya.",
   "error.provider.claudeOutdated":
-    "Versi Claude Code {version} terlalu lama. OpenBot memerlukan versi 2.1.232 atau yang lebih baru.",
+    "Versi Claude Code {version} terlalu lama. Openbot Infinite memerlukan versi 2.1.232 atau yang lebih baru.",
   "error.provider.claudeNotStarted": "CLI Claude ditemukan tetapi gagal dimulai.",
   "error.provider.claudeNotStartedHint":
     "CLI Claude ditemukan tetapi gagal dimulai. Jalankan `claude --version` di terminal baru.",
-  "error.provider.claudeManagedNotStarted": "Claude sudah diunduh tetapi gagal dimulai. Unduh lagi di OpenBot.",
-  "error.provider.claudeMissing": "Claude belum diunduh. Unduh di OpenBot untuk melanjutkan.",
+  "error.provider.claudeManagedNotStarted":
+    "Claude sudah diunduh tetapi gagal dimulai. Unduh lagi di Openbot Infinite.",
+  "error.provider.claudeMissing": "Claude belum diunduh. Unduh di Openbot Infinite untuk melanjutkan.",
   "error.provider.claudeCannotReadOpenBotFiles":
-    'Claude Code ini tidak dapat membuka file yang diberikan OpenBot. Ini dapat terjadi saat berjalan di WSL. Jika Penyedia menampilkan "Gunakan versi dari OpenBot" untuk Claude, pilih itu. Jika tidak, hapus Claude Code ini dari PATH di komputer yang menjalankan OpenBot, lalu mulai ulang OpenBot.',
+    'Claude Code ini tidak dapat membuka file yang diberikan Openbot Infinite. Ini dapat terjadi saat berjalan di WSL. Jika Penyedia menampilkan "Gunakan versi dari Openbot Infinite" untuk Claude, pilih itu. Jika tidak, hapus Claude Code ini dari PATH di komputer yang menjalankan Openbot Infinite, lalu mulai ulang Openbot Infinite.',
   "error.provider.grokOutdated":
-    "Versi CLI Grok {version} terlalu lama. OpenBot memerlukan versi 1.0.5 atau yang lebih baru.",
+    "Versi CLI Grok {version} terlalu lama. Openbot Infinite memerlukan versi 1.0.5 atau yang lebih baru.",
   "error.provider.grokNotStarted": "CLI Grok ditemukan tetapi gagal dimulai.",
   "error.provider.grokNotStartedHint":
     "CLI Grok ditemukan tetapi gagal dimulai. Jalankan `grok --version` di terminal baru.",
-  "error.provider.grokMissing": "Grok belum diunduh. Unduh di OpenBot untuk melanjutkan.",
+  "error.provider.grokMissing": "Grok belum diunduh. Unduh di Openbot Infinite untuk melanjutkan.",
   "error.provider.opencodeNotStarted": "OpenCode gagal dimulai. Jalankan `opencode --version` di terminal.",
-  "error.provider.opencodeMissing": "OpenCode belum diunduh. Unduh di OpenBot untuk melanjutkan.",
+  "error.provider.opencodeMissing": "OpenCode belum diunduh. Unduh di Openbot Infinite untuk melanjutkan.",
   "error.provider.codexVersionUnreadable": "Gagal membaca versi CLI Codex.",
   "error.provider.claudeVersionUnreadable": "Gagal membaca versi CLI Claude.",
   "error.provider.grokVersionUnreadable": "Gagal membaca versi CLI Grok.",
@@ -215,7 +227,7 @@ export const messages = {
   "error.provider.connectBeforeProfile": "Hubungkan penyedia yang dipilih sebelum membuat profil.",
   "error.provider.cliNotReady": "CLI {provider} belum siap atau belum masuk.",
   "error.provider.cliTimedOut":
-    "{provider} tidak merespons tepat waktu. Komputer mungkin sibuk. OpenBot akan mencoba lagi.",
+    "{provider} tidak merespons tepat waktu. Komputer mungkin sibuk. Openbot Infinite akan mencoba lagi.",
   "error.provider.cliTimedOutRefresh":
     "{provider} tidak merespons tepat waktu. Komputer mungkin sibuk. Segarkan daftar penyedia untuk mencoba lagi.",
   "error.provider.stoppedBeforeStart": "{provider} berhenti sebelum pesan ini mulai diproses. Kirim ulang pesan.",
@@ -225,24 +237,28 @@ export const messages = {
     "{provider} tidak dapat memulai tugas ini. Coba lagi, atau mulai ulang {provider} di Penyedia.",
   "error.provider.taskTurnEnded": "{provider} berhenti sebelum menyelesaikan tugas ini. Coba lagi.",
   "error.provider.sessionStartTimedOut":
-    "{provider} tidak membuka obrolan baru tepat waktu sehingga pesan ini belum diproses. Di komputer yang menjalankan OpenBot, buka Penyedia, pilih {provider}, lalu klik Mulai ulang. Setelah itu, coba lagi.",
+    "{provider} tidak membuka obrolan baru tepat waktu sehingga pesan ini belum diproses. Di komputer yang menjalankan Openbot Infinite, buka Penyedia, pilih {provider}, lalu klik Mulai ulang. Setelah itu, coba lagi.",
   "error.provider.sessionResumeTimedOut":
-    "{provider} tidak membuka obrolan ini tepat waktu sehingga pesan ini belum diproses. Di komputer yang menjalankan OpenBot, buka Penyedia, pilih {provider}, lalu klik Mulai ulang. Setelah itu, coba lagi.",
+    "{provider} tidak membuka obrolan ini tepat waktu sehingga pesan ini belum diproses. Di komputer yang menjalankan Openbot Infinite, buka Penyedia, pilih {provider}, lalu klik Mulai ulang. Setelah itu, coba lagi.",
   "error.provider.acpSessionOpenTimedOut":
     "{provider} tidak membuka obrolan ini tepat waktu sehingga pesan ini belum diproses. Kirim ulang pesan.",
   "error.provider.serviceUnreachable":
-    "{provider} tidak dapat terhubung ke layanannya. Periksa koneksi internet Anda. OpenBot akan mencoba lagi.",
+    "{provider} tidak dapat terhubung ke layanannya. Periksa koneksi internet Anda. Openbot Infinite akan mencoba lagi.",
   "error.provider.serviceUnreachableRefresh":
     "{provider} tidak dapat terhubung ke layanannya. Periksa koneksi internet Anda, lalu segarkan daftar penyedia.",
   "error.provider.serviceUnreachableTryAgain":
     "{provider} tidak dapat terhubung ke layanannya. Periksa koneksi internet Anda, lalu coba lagi.",
+  "error.provider.serviceUnreachableCheckComputer":
+    "{provider} tidak dapat terhubung ke layanannya. Periksa koneksi internet komputer yang menjalankan agen ini, serta VPN, proksi, atau firewall di komputer itu jika ada. Lalu coba lagi.\n{detail}",
   "error.provider.acpStartTimedOut": "{provider} belum selesai dimulai dalam {seconds} detik. Komputer mungkin sibuk.",
   "error.provider.acpModelsTimedOut":
     "{provider} tidak menampilkan daftar model dalam {seconds} detik. Komputer mungkin sibuk.",
+  "error.provider.acpChatUnsupported":
+    "{provider} tidak dapat memulai obrolan. Versi {provider} ini tidak mendukung obrolan di Openbot Infinite. Buka Penyedia, pilih {provider}, lalu hapus. Anda dapat menginstalnya lagi setelah pembuatnya merilis versi baru.",
   "error.provider.startStopped":
-    "{provider} gagal dimulai beberapa kali berturut-turut sehingga OpenBot berhenti mencoba. Segarkan daftar penyedia untuk mencoba lagi.",
+    "{provider} gagal dimulai beberapa kali berturut-turut sehingga Openbot Infinite berhenti mencoba. Segarkan daftar penyedia untuk mencoba lagi.",
   "error.provider.startPaused":
-    "{provider} gagal dimulai beberapa kali berturut-turut. OpenBot akan mencoba lagi pada pesan atau rutinitas berikutnya. Untuk mencoba sekarang, segarkan daftar penyedia.",
+    "{provider} gagal dimulai beberapa kali berturut-turut. Openbot Infinite akan mencoba lagi pada pesan atau rutinitas berikutnya. Untuk mencoba sekarang, segarkan daftar penyedia.",
   "error.provider.tempDiskSpace":
     "{provider} memerlukan setidaknya 1 GB ruang disk kosong untuk memulai. Kosongkan ruang, lalu segarkan daftar penyedia.",
   "error.provider.noCodeSignIn": "Anda tidak dapat masuk ke {provider} dengan kode.",
@@ -255,11 +271,11 @@ export const messages = {
   "error.provider.codeLoginUnsupported":
     "Server ini tidak dapat menggunakan kode yang ditempel untuk masuk. Masuk melalui browser di komputer server.",
   "error.provider.claudeLoginNotSaved":
-    "Claude gagal menyimpan data masuk di Mac. Mulai ulang Mac yang menjalankan OpenBot, lalu hubungkan kembali Claude.",
+    "Claude gagal menyimpan data masuk di Mac. Mulai ulang Mac yang menjalankan Openbot Infinite, lalu hubungkan kembali Claude.",
   "error.provider.cliBusyRetry": "CLI {provider} sedang memproses giliran. Tunggu hingga selesai, lalu coba lagi.",
   "error.provider.cliSigningIn":
     "CLI {provider} sedang dalam proses masuk. Selesaikan atau batalkan proses masuk, lalu perbarui.",
-  "error.provider.cliSelectFailed": "OpenBot gagal memilih CLI terkelola yang terinstal.",
+  "error.provider.cliSelectFailed": "Openbot Infinite gagal memilih CLI terkelola yang terinstal.",
   "error.provider.noAuthenticatedAccount": "{provider} tidak memberikan akun yang terautentikasi.",
   "error.provider.codexModelProvider":
     "Codex di komputer ini menggunakan penyedia model lain yang tidak menggunakan akun ChatGPT atau kunci API OpenAI. Agen ChatGPT kini dapat menggunakan penyedia itu. Untuk menggunakan akun ChatGPT Anda, kembalikan pengaturan penyedia model Codex ke OpenAI.",
@@ -268,17 +284,17 @@ export const messages = {
     "Claude tidak dapat memperbarui sesi masuknya karena foldernya {path} tidak tersedia. Hubungkan drive yang berisi folder ini, atau ganti nama tautannya agar Claude dapat membuat folder baru. Lalu coba lagi.",
   "error.provider.claudeFolderReadOnly":
     "Claude tidak dapat memperbarui sesi masuknya karena tidak dapat menulis ke foldernya {path}. Beri akun pengguna Anda akses tulis ke folder ini, lalu kirim pesan Anda lagi.",
-  "error.provider.cliActivateFailed": "OpenBot gagal mengaktifkan CLI terkelola.",
+  "error.provider.cliActivateFailed": "Openbot Infinite gagal mengaktifkan CLI terkelola.",
   "error.provider.noMainlandChinaSignIn": "{provider} tidak menyediakan metode masuk untuk Tiongkok daratan.",
   "error.provider.cliNewVersionNotStarted": "Versi baru gagal dimulai.",
   "error.provider.cliVersionNotStarted":
-    "Versi {version} tidak dapat dimulai di komputer ini. OpenBot tetap memakai versi yang berfungsi.",
+    "Versi {version} tidak dapat dimulai di komputer ini. Openbot Infinite tetap memakai versi yang berfungsi.",
   "error.provider.cliBusyReconnect":
     "CLI {provider} sedang memproses giliran. Tunggu hingga selesai, lalu hubungkan kembali.",
   "error.provider.signOutBusyAgents":
     "Agen berikut masih menggunakan {provider}: {agents}. Hentikan pekerjaannya atau tunggu hingga selesai, lalu putuskan koneksi. Agen tidak dapat memutuskan koneksi penyedia yang digunakannya.",
   "error.provider.signOutBusyBackground":
-    "OpenBot masih menggunakan {provider} untuk pekerjaan di latar belakang. Tunggu sebentar, lalu putuskan koneksi.",
+    "Openbot Infinite masih menggunakan {provider} untuk pekerjaan di latar belakang. Tunggu sebentar, lalu putuskan koneksi.",
   "error.provider.opencodeCredentialsRejected":
     "Penyedia model menolak kunci API. Perbaiki kunci OpenCode di Pengaturan atau kunci penyedia dengan `opencode auth login`. Lalu coba lagi atau pilih model lain.\n{detail}",
   "error.provider.opencodeAuthRequired":
@@ -289,6 +305,8 @@ export const messages = {
     "Penyedia model “{provider}” menolak permintaan. OpenCode memiliki kunci untuk penyedia ini sehingga penyebabnya mungkin jaringan Anda. Beberapa penyedia memblokir VPN, proksi, atau negara tertentu. Nonaktifkan VPN atau gunakan jaringan lain, lalu coba lagi. Jika kesalahan berlanjut, kunci mungkin salah. Jalankan `opencode auth login` di terminal dan masukkan kembali kunci.",
   "error.provider.opencodeProviderKeyRefused":
     "Penyedia model “{provider}” menolak kunci API yang disimpan OpenCode untuknya. Jalankan `opencode auth login` di terminal dan masukkan kunci yang benar untuk penyedia ini. Lalu coba lagi.",
+  "error.provider.opencodeProviderRefusedReason":
+    "Penyedia model “{provider}” menolak permintaan. Periksa paket, saldo, dan kunci API Anda di sana, atau pilih model lain. Alasan:\n{detail}",
   "error.provider.opencodeFreeModelRefused":
     "OpenCode menolak model gratis ini. Beberapa model gratis tidak tersedia di semua negara. Pilih model lain berlabel Gratis atau tempelkan kunci OpenCode Go di pengaturan OpenCode dan pilih model OpenCode Go.",
   "error.provider.customEndpointKeyRefused":
@@ -301,35 +319,40 @@ export const messages = {
     "Endpoint “{provider}” memerlukan kunci API. Tambahkan kunci di Pengaturan server → Penyedia, lalu coba lagi.",
   "error.provider.customEndpointEffortRefused":
     "Endpoint “{provider}” menolak tingkat upaya penalaran model ini. Di Pengaturan server → Penyedia, edit “{provider}”. Di bagian Tingkat upaya, sisakan hanya tingkat yang diterima model ini atau pilih Tanpa penalaran. Lalu coba lagi.",
+  "error.provider.customEndpointThinkingLimit":
+    "Model ini memerlukan batas keluaran di atas {tokens} token untuk berpikir. Di Pengaturan server → Penyedia, edit “{provider}”, lalu atur Jendela konteks dan Output maksimum yang lebih besar. Atau pilih tingkat upaya lebih rendah atau model lain.",
   "error.provider.customEndpointEffortNeeded":
     "Model ini memerlukan salah satu tingkat upaya penalaran ini: {levels}. Di Pengaturan server → Penyedia, edit “{provider}”. Di bagian Tingkat upaya, pilih hanya tingkat ini. Lalu coba lagi.",
   "error.provider.customEndpointNotFound":
-    "OpenBot tidak dapat menemukan {host}, alamat endpoint “{provider}”. Periksa URL dasar di Pengaturan server → Penyedia. Jika alamatnya benar, periksa koneksi jaringan komputer yang menjalankan OpenBot. Lalu coba lagi.\n{detail}",
+    "Openbot Infinite tidak dapat menemukan {host}, alamat endpoint “{provider}”. Periksa URL dasar di Pengaturan server → Penyedia. Jika alamatnya benar, periksa koneksi jaringan komputer yang menjalankan Openbot Infinite. Lalu coba lagi.\n{detail}",
   "error.provider.customEndpointRefused":
     "Endpoint “{provider}” di {host} tidak menerima koneksi atau menutupnya. Pastikan servernya berjalan dan firewall atau proksi tidak memblokirnya. Lalu coba lagi.\n{detail}",
   "error.provider.customEndpointCertificate":
-    "Sertifikat keamanan endpoint “{provider}” di {host} tidak dipercaya oleh komputer yang menjalankan OpenBot. Di Pengaturan server → Penyedia, gunakan alamat dengan sertifikat tepercaya atau tambahkan sertifikat ke komputer itu. Lalu coba lagi.\n{detail}",
+    "Sertifikat keamanan endpoint “{provider}” di {host} tidak dipercaya oleh komputer yang menjalankan Openbot Infinite. Di Pengaturan server → Penyedia, gunakan alamat dengan sertifikat tepercaya atau tambahkan sertifikat ke komputer itu. Lalu coba lagi.\n{detail}",
   "error.provider.customEndpointRequestNotFound":
     "Endpoint “{provider}” di {host} tidak dapat menemukan model ini atau alamat permintaan. Di Pengaturan server → Penyedia, periksa URL dasar dan ID model “{provider}”. Atau pilih model lain. Lalu coba lagi.\n{detail}",
   "error.provider.customEndpointUnreachable":
-    "OpenBot gagal terhubung ke endpoint “{provider}” di {host}. Periksa URL dasar di Pengaturan server → Penyedia dan koneksi jaringan komputer yang menjalankan OpenBot. Lalu coba lagi.\n{detail}",
+    "Openbot Infinite gagal terhubung ke endpoint “{provider}” di {host}. Periksa URL dasar di Pengaturan server → Penyedia dan koneksi jaringan komputer yang menjalankan Openbot Infinite. Lalu coba lagi.\n{detail}",
   "error.provider.opencodeKeyExpired":
     "Kunci API OpenCode Anda kedaluwarsa. Buat kunci baru di OpenCode Console, tempelkan di pengaturan OpenCode, lalu coba lagi.",
   "error.provider.opencodeKeyRefused":
     "OpenCode Go menolak kunci API yang tersimpan. Kunci mungkin kedaluwarsa. Buat kunci baru di OpenCode Console, tempelkan di pengaturan OpenCode, lalu coba lagi.",
   "error.provider.opencodeOwnGoKeyRefused":
-    "OpenCode tidak menggunakan kunci yang Anda simpan di OpenBot. OpenCode menggunakan kunci OpenCode Go lain yang disimpannya sendiri dan OpenCode Go menolak kunci itu. Untuk menghapusnya, jalankan `opencode auth logout opencode-go` di terminal pada komputer yang menjalankan agen dan pilih kuncinya. Lalu coba lagi.",
+    "OpenCode tidak menggunakan kunci yang Anda simpan di Openbot Infinite. OpenCode menggunakan kunci OpenCode Go lain yang disimpannya sendiri dan OpenCode Go menolak kunci itu. Untuk menghapusnya, jalankan `opencode auth logout opencode-go` di terminal pada komputer yang menjalankan agen dan pilih kuncinya. Lalu coba lagi.",
   "error.provider.opencodeGoRequestRefused":
     "OpenCode Go menolak permintaan. Kunci API baru tidak akan mengatasinya. Paket OpenCode Go Anda mungkin tidak aktif atau OpenCode Go memblokir jaringan Anda. Beberapa layanan memblokir VPN, proksi, atau negara tertentu. Pastikan paket Anda aktif di OpenCode Console atau nonaktifkan VPN, lalu coba lagi. Anda juga dapat memilih model lain.",
   "error.provider.opencodeGoRefusalReason":
     "OpenCode Go menolak permintaan. Periksa paket dan kunci API Anda di OpenCode Console, atau pilih model lain.\n{detail}",
+  "error.provider.opencodeAccountRenewalFailed":
+    "OpenCode tidak dapat memperbarui sesi masuk akun OpenCode Anda saat ini. Kirim lagi pesan Anda sebentar lagi. Jika kesalahan berlanjut, periksa koneksi internet komputer yang menjalankan agen.",
   "error.provider.opencodeServiceFailure":
     "OpenCode gagal menyelesaikan giliran ini karena layanan lokalnya bermasalah. Coba lagi. Jika kesalahan berlanjut, hubungkan kembali OpenCode di Pengaturan.",
   "error.provider.opencodeStorageFailure":
     "OpenCode gagal menyimpan giliran ini di penyimpanannya sendiri sehingga giliran terhenti. Kirim ulang pesan Anda. Jika ini sering terjadi, kurangi jumlah agen OpenCode yang bekerja bersamaan dan pastikan ada ruang disk kosong.",
   "error.provider.opencodeEventTooLarge":
     "OpenCode berhenti karena agen membuka file yang terlalu besar. Akibatnya, pekerjaan semua agen OpenCode terhenti bersamaan. Kirim ulang pesan Anda. Minta agen Anda untuk tidak membuka file yang ukurannya melebihi sekitar 7 MB.",
-  "error.provider.opencodeStillStarting": "OpenCode tidak selesai dimuat tepat waktu. OpenBot akan mencoba lagi.",
+  "error.provider.opencodeStillStarting":
+    "OpenCode tidak selesai dimuat tepat waktu. Openbot Infinite akan mencoba lagi.",
   "error.provider.opencodeLocalServiceBlocked":
     "OpenCode tidak dapat terhubung ke layanan lokalnya sendiri di komputer yang menjalankannya. Firewall, aplikasi keamanan, atau aplikasi proksi atau VPN dapat memblokirnya. Izinkan OpenCode di aplikasi tersebut, lalu coba lagi.",
   "error.provider.opencodeRateLimited":
@@ -343,17 +366,25 @@ export const messages = {
   "error.provider.opencodeInvalidUpload":
     "Penyedia model OpenCode melaporkan permintaan unggahan yang tidak valid. Pilih model lain dan lanjutkan. Periksa rutinitas yang tersimpan sebelum membuatnya kembali.\n{detail}",
   "error.provider.opencodeUnreadableContent":
-    "Model ini tidak dapat membaca file atau gambar di obrolan ini. OpenBot memulai sesi OpenCode baru dengan riwayat obrolan. Kirim ulang pesan tanpa file atau pilih model yang dapat membaca file. Jika Anda menambahkan model ini ke penyedia khusus, hapus centang Gambar di bagian Input pada pengaturannya.",
+    "Model ini tidak dapat membaca file atau gambar di obrolan ini. Openbot Infinite memulai sesi OpenCode baru dengan riwayat obrolan. Kirim ulang pesan tanpa file atau pilih model yang dapat membaca file. Jika Anda menambahkan model ini ke penyedia khusus, hapus centang Gambar di bagian Input pada pengaturannya.",
   "error.provider.opencodeOutOfMemory":
-    "Server model kehabisan memori untuk obrolan ini. Mulai obrolan baru atau muat model dengan konteks lebih pendek dan masukkan ukuran jendela yang sama di pengaturan penyedianya di OpenBot.",
+    "Server model kehabisan memori untuk obrolan ini. Mulai obrolan baru atau muat model dengan konteks lebih pendek dan masukkan ukuran jendela yang sama di pengaturan penyedianya di Openbot Infinite.",
+  "error.provider.modelServerContextFull":
+    "Server model kehabisan konteks kosong, mungkin karena obrolan lain memakainya pada saat yang sama. Tunggu sampai selesai, lalu coba lagi. Jika ini terjadi lagi dan Anda menjalankan modelnya sendiri, muat model dengan konteks lebih panjang.",
   "error.provider.opencodeContextTooSmall":
-    "Obrolan ini melebihi kapasitas jendela konteks model. Di Ollama atau LM Studio, muat model dengan konteks lebih panjang dan masukkan ukuran jendela yang sama di pengaturan penyedianya di OpenBot. Anda juga dapat memilih model lebih besar.",
+    "Obrolan ini melebihi kapasitas jendela konteks model. Di Ollama atau LM Studio, muat model dengan konteks lebih panjang dan masukkan ukuran jendela yang sama di pengaturan penyedianya di Openbot Infinite. Anda juga dapat memilih model lebih besar.",
   "error.provider.customEndpointContextTooSmall":
-    "Obrolan ini melebihi kapasitas jendela konteks model. Masukkan jendela konteks model yang sebenarnya di pengaturan penyedianya di OpenBot, atau pilih model dengan jendela lebih besar.",
+    "Obrolan ini melebihi kapasitas jendela konteks model. Masukkan jendela konteks model yang sebenarnya di pengaturan penyedianya di Openbot Infinite, atau pilih model dengan jendela lebih besar.",
+  "error.provider.customEndpointContextOverflow":
+    "Instruksi dan alat agen serta obrolan ini melebihi jendela konteks “{provider}”. Muat model di sana dengan konteks lebih panjang dan masukkan ukuran jendela yang sama di Openbot Infinite. Atau pilih model lebih besar.",
+  "error.provider.contextOverflow":
+    "Instruksi dan alat agen serta obrolan ini melebihi jendela konteks model. Pilih model lebih besar. Jika Anda menjalankan model sendiri, Anda juga dapat memuatnya dengan konteks lebih panjang dan memasukkan ukuran jendela yang sama di pengaturan penyedianya di Openbot Infinite.",
   "error.provider.opencodeTokensPerMinuteTooSmall":
     "Paket penyedia model hanya menerima {limit} token per menit. Pesan ini memerlukan {requested} token karena juga memuat instruksi dan alat agen. Menunggu atau mempersingkat pesan tidak akan membantu. Pilih model lain atau paket yang lebih besar di akun penyedia.",
   "error.provider.opencodeFreeLimit":
     "Model gratis OpenCode telah mencapai batas penggunaan. Semua model gratis berbagi batas ini. Untuk melanjutkan, tempelkan kunci OpenCode Go di pengaturan OpenCode atau pilih model dari penyedia lain.",
+  "error.provider.opencodeFreeLimitWithGo":
+    "Model gratis OpenCode telah mencapai batas penggunaan. Semua model gratis berbagi batas ini. Ruang kerja Anda memiliki OpenCode Go. Untuk melanjutkan, pilih model OpenCode Go atau model dari penyedia lain.",
   "error.provider.opencodeFreeLimitResetMinutes": {
     other:
       "Model gratis OpenCode telah mencapai batas penggunaan. Semua model gratis berbagi batas ini, dan batas ini tidak terkait dengan akun mana pun. Batas direset dalam sekitar {count} menit. Untuk melanjutkan sekarang, tempelkan kunci OpenCode Go di pengaturan OpenCode atau pilih model dari penyedia lain.",
@@ -372,6 +403,8 @@ export const messages = {
     "Balasan model terpotong atau tidak valid. Kirim ulang pesan Anda atau pilih model lain.\n{detail}",
   "error.provider.opencodeOutputLimit":
     "Balasan model tiga kali melebihi batas keluaran sehingga giliran terhenti. Pilih tingkat upaya lebih rendah atau model lain, lalu kirim ulang pesan Anda.",
+  "error.provider.opencodeThinkingLimit":
+    "Model ini memerlukan batas keluaran di atas {tokens} token untuk berpikir. Pilih tingkat upaya lebih rendah atau model lain, atau atur batas keluaran yang lebih besar untuk model ini di konfigurasi OpenCode Anda. Lalu coba lagi.",
   "error.provider.opencodeOutputLimitEndpoint":
     "Balasan model tiga kali melebihi batas keluaran sehingga giliran terhenti. Di Pengaturan, buka Penyedia khusus, klik Edit pada endpoint ini, lalu naikkan Output maksimum model ini. Anda juga dapat memilih tingkat upaya lebih rendah atau model lain.",
   "error.provider.opencodeOutputLimitEndpointNoLowerEffort":
@@ -382,6 +415,8 @@ export const messages = {
     "Obrolan ini memenuhi jendela konteks model, sehingga model tidak punya ruang untuk menjawab. Padatkan konteks atau mulai obrolan baru, lalu kirim ulang pesan Anda.",
   "error.provider.opencodeReasoningOverlap":
     "OpenCode gagal membaca penalaran model ini pada tingkat upaya ini. Pilih tingkat upaya lebih rendah atau model lain, lalu kirim ulang pesan Anda.",
+  "error.provider.opencodeModelNeedsOtherApi":
+    "Model ini tidak berfungsi melalui penyedia ini. Pilih model lain, lalu kirim pesan Anda lagi.\n{detail}",
   "error.provider.opencodeModelNotServed":
     "Penyedia model saat ini tidak menawarkan model ini untuk akun Anda. Pilih model lain, lalu kirim ulang pesan Anda.",
   "error.provider.opencodeToolFormatRefused":
@@ -389,7 +424,7 @@ export const messages = {
   "error.provider.opencodeSafetyBlocked":
     "Penyedia model memblokir pesan ini karena aturan keamanannya. Kirim ulang permintaan dengan kata-kata lain. Jika pesan berikutnya juga diblokir, mulai obrolan baru atau pilih model lain.",
   "error.provider.opencodeNetwork":
-    "OpenCode gagal terhubung ke penyedia model. Periksa koneksi jaringan komputer yang menjalankan OpenBot, lalu coba lagi.\n{detail}",
+    "OpenCode gagal terhubung ke penyedia model. Periksa koneksi jaringan komputer yang menjalankan Openbot Infinite, lalu coba lagi.\n{detail}",
   "error.provider.opencodeConnectionClosed":
     "Penyedia model menutup koneksi sebelum menjawab. Ini lebih sering terjadi di obrolan yang sangat panjang. Tunggu beberapa menit, lalu kirim ulang pesan Anda. Jika gagal lagi, mulai obrolan baru atau tambahkan model cadangan di pengaturan agen.\n{detail}",
   "error.provider.codexStateBusy":
@@ -403,14 +438,14 @@ export const messages = {
   "error.provider.codexManagedPolicyRefused":
     "Kebijakan Codex organisasi Anda tidak mengizinkan akses yang digunakan agen ini. Minta administrator mengubah kebijakan itu, atau pilih penyedia lain untuk agen ini.",
   "error.provider.realtimeLimitZero":
-    "Linux menghentikan penyedia karena sistem Anda menetapkan batas CPU waktu nyata OpenBot sebesar 0. Instal dan mulai rtkit (`rtkit-daemon`), jalankan `systemctl --user restart xdg-desktop-portal`, lalu mulai ulang OpenBot. Memulai ulang xdg-desktop-portal saja tidak akan membantu jika rtkit belum terinstal.",
+    "Linux menghentikan penyedia karena sistem Anda menetapkan batas CPU waktu nyata Openbot Infinite sebesar 0. Instal dan mulai rtkit (`rtkit-daemon`), jalankan `systemctl --user restart xdg-desktop-portal`, lalu mulai ulang Openbot Infinite. Memulai ulang xdg-desktop-portal saja tidak akan membantu jika rtkit belum terinstal.",
   "error.provider.cpuUnsupported": "Prosesor komputer ini tidak dapat menjalankan penyedia ini. Gunakan penyedia lain.",
   "error.provider.programNotAllowed":
-    "Komputer ini tidak mengizinkan OpenBot memulai program dari folder datanya. Minta orang yang mengelola komputer ini untuk mengizinkannya.",
+    "Komputer ini tidak mengizinkan Openbot Infinite memulai program dari folder datanya. Minta orang yang mengelola komputer ini untuk mengizinkannya.",
   "error.provider.programRefused":
     "Sistem operasi komputer ini tidak dapat memulai penyedia ini. Gunakan penyedia lain.",
   "error.provider.programRefusedUpdate":
-    "Sistem operasi komputer ini tidak dapat memulai versi baru {provider}. OpenBot tetap menggunakan versi saat ini.",
+    "Sistem operasi komputer ini tidak dapat memulai versi baru {provider}. Openbot Infinite tetap menggunakan versi saat ini.",
   "error.provider.largeMemoryPages":
     "Penyedia ini tidak dapat berjalan di kernel Linux ini karena kernel menggunakan halaman memori lebih besar dari 4 KiB, seperti pada Raspberry Pi 5 atau Asahi Linux. Gunakan kernel dengan halaman 4 KiB atau penyedia lain.",
   "error.provider.ipv6Missing":
@@ -418,9 +453,11 @@ export const messages = {
   "error.provider.windowsBlocked":
     "Pengaturan keamanan Windows seperti Smart App Control mencegah penyedia ini dimulai. Gunakan penyedia lain.",
   "error.provider.windowsBlockedStart":
-    "Windows atau program keamanan di komputer yang menjalankan OpenBot mungkin mencegah {provider} dimulai, misalnya Smart App Control atau program antivirus. Coba lagi. Jika gagal lagi, gunakan penyedia lain.",
+    "Windows atau program keamanan di komputer yang menjalankan Openbot Infinite mungkin mencegah {provider} dimulai, misalnya Smart App Control atau program antivirus. Coba lagi. Jika gagal lagi, gunakan penyedia lain.",
+  "error.provider.processLimitStart":
+    "{provider} tidak dapat dimulai karena komputer atau server yang menjalankan Openbot Infinite tidak dapat memulai proses lain saat ini. Tunggu hingga agen lain selesai, lalu coba lagi. Jika terus terjadi, mulai ulang Openbot Infinite atau naikkan batas proses komputer atau server itu.",
   "error.provider.windowsBlockedUpdate":
-    "Windows atau program keamanan di komputer ini, seperti Smart App Control atau program antivirus, memblokir sebuah file dari versi baru {provider}. OpenBot tetap menggunakan versi saat ini.",
+    "Windows atau program keamanan di komputer ini, seperti Smart App Control atau program antivirus, memblokir sebuah file dari versi baru {provider}. Openbot Infinite tetap menggunakan versi saat ini.",
   "error.provider.opencodeDatabaseNewer":
     "OpenCode gagal membuka database karena telah diubah oleh versi OpenCode yang lebih baru. Perbarui OpenCode ke versi 2 atau yang lebih baru, lalu coba lagi.",
   "error.provider.grokDefaultModelNotAllowed":
@@ -444,6 +481,8 @@ export const messages = {
     "{provider} menjalankan beberapa langkah tetapi tidak menjawab. Tanyakan kepada agen apa yang telah dilakukannya sebelum mencoba lagi.",
   "error.provider.routineNoReport":
     "{provider} menjalankan beberapa langkah tetapi tidak mengirim laporan. Buka pelaksanaan untuk melihat tindakan agen sebelum menjalankan rutinitas lagi.",
+  "error.provider.workflowStepNoAnswer":
+    "{provider} mengerjakan sesuatu tetapi tidak menulis jawaban untuk langkah ini. Buka chat agen untuk melihat apa yang dilakukannya sebelum menjalankan langkah ini lagi.",
   "error.provider.acpRefusedNoReason": "{provider} berhenti tanpa jawaban. Kirim ulang pesan.",
   "error.provider.channelNoAnswer":
     "{provider} mengakhiri giliran tanpa jawaban. Di saluran, klik Lanjutkan untuk menjalankan tugas lagi atau Alihkan untuk memberikannya kepada anggota lain.",
@@ -458,20 +497,20 @@ export const messages = {
     "{provider} berhenti saat memori server ini hampir habis. Kurangi jumlah agen yang bekerja bersamaan, lalu kirim ulang pesan. Paket yang lebih besar menyediakan lebih banyak memori untuk server.",
   "error.provider.lowMemoryStoppedComputer":
     "{provider} berhenti saat memori komputer ini hampir habis. Kurangi jumlah agen yang bekerja bersamaan, lalu kirim ulang pesan.",
-  "error.provider.chatgptPageFailed": "OpenBot gagal membuka halaman koneksi ChatGPT.",
+  "error.provider.chatgptPageFailed": "Openbot Infinite gagal membuka halaman koneksi ChatGPT.",
   "error.provider.noneReady": "Belum ada penyedia agen yang siap.",
   "error.provider.claudeTurnActive": "Tunggu hingga giliran aktif Claude selesai sebelum menyegarkan konteksnya.",
   "error.provider.codexLoginRequired":
     "Codex mengharuskan Anda masuk dengan akun berlangganan ChatGPT. Jalankan `codex login`.",
-  "error.provider.cliUpdateFailed": "OpenBot gagal memperbarui CLI {provider}. {reason}",
+  "error.provider.cliUpdateFailed": "Openbot Infinite gagal memperbarui CLI {provider}. {reason}",
   "error.provider.tryAgain": "Coba lagi.",
   "error.provider.noAgentProcess": "Tidak ada proses {provider} yang berjalan untuk agen ini.",
   "error.provider.stoppedBeforeAgentProcess": "{provider} berhenti sebelum proses agen dimulai.",
   "error.provider.archiveUnreadable": "Arsip runtime tidak dapat dibaca atau menggunakan format yang tidak didukung.",
-  "error.provider.antigravityMissing": "Gemini belum diunduh. Unduh di OpenBot untuk melanjutkan.",
+  "error.provider.antigravityMissing": "Gemini belum diunduh. Unduh di Openbot Infinite untuk melanjutkan.",
   "error.provider.antigravityNotStarted": "Server Gemini ditemukan, tetapi versinya tidak dapat dibaca.",
   "error.provider.antigravityOverrideInvalid":
-    "Server Gemini di OPENBOT_ANTIGRAVITY_PATH tidak ada atau tidak dapat dijalankan. Perbaiki jalurnya atau hapus variabel tersebut, lalu mulai ulang OpenBot.",
+    "Server Gemini di OPENBOT_ANTIGRAVITY_PATH tidak ada atau tidak dapat dijalankan. Perbaiki jalurnya atau hapus variabel tersebut, lalu mulai ulang Openbot Infinite.",
   "error.provider.antigravityVersionUnreadable": "Gagal membaca versi server Gemini.",
   "error.provider.antigravitySignIn": "Masuk dengan Google untuk menggunakan Gemini.",
   "error.provider.antigravityModelAtCapacity":
@@ -494,11 +533,13 @@ export const messages = {
     "Gemini menolak permintaan ini. Pilih model lain, lalu kirim ulang pesan Anda. Jika gagal lagi, mulai obrolan baru.\n{detail}",
   "error.provider.antigravityNetwork": "Koneksi Gemini terputus. Kirim ulang pesan Anda. ({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini menolak permintaan ini tanpa memberikan alasan. OpenBot memulai sesi Gemini baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain.",
+    "Gemini menolak permintaan ini tanpa memberikan alasan. Openbot Infinite memulai sesi Gemini baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain.",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini gagal membaca riwayat tersimpan obrolan ini. OpenBot memulai sesi Gemini baru dengan riwayat obrolan. Kirim ulang pesan Anda.",
+    "Gemini gagal membaca riwayat tersimpan obrolan ini. Openbot Infinite memulai sesi Gemini baru dengan riwayat obrolan. Kirim ulang pesan Anda.",
+  "error.provider.antigravityStoppedInNewSession":
+    "Gemini berhenti sebelum menjawab, juga dalam sesi Gemini baru. Program yang dimulai Gemini di komputer yang menjalankan agen ini dapat menjadi penyebabnya. Pilih model atau penyedia lain, lalu kirim ulang pesan Anda.",
   "error.provider.acpTurnStuck":
-    "{provider} belum mengakhiri giliran sebelumnya sehingga tidak menerima pesan ini. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Kirim ulang pesan Anda.",
+    "{provider} belum mengakhiri giliran sebelumnya sehingga tidak menerima pesan ini. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Kirim ulang pesan Anda.",
   "error.provider.antigravityLicenseRefused":
     "Menurut Google, akun Anda tidak memiliki lisensi untuk menggunakan model ini. Pilih model lain, lalu kirim ulang pesan Anda.\n{detail}",
   "error.provider.antigravityLocationUnsupported":
@@ -507,18 +548,20 @@ export const messages = {
     "Gemini berhenti karena kesalahan. Kirim ulang pesan Anda. Jika berhenti lagi, pilih model atau penyedia lain.",
   "error.provider.antigravityConnectionLost":
     "Koneksi Gemini ke agennya terputus dan Gemini berhenti. Kirim pesan untuk melanjutkan.",
-  "error.provider.grokServiceFailure":
-    "Layanan Grok sedang sibuk atau mengalami kesalahan. Coba lagi dalam beberapa menit atau pilih model lain.",
   "error.provider.grokConnectionFailed":
     "Grok tidak dapat terhubung ke layanannya. Periksa koneksi internet, lalu kirim ulang pesan.",
   "error.provider.grokRefused":
     "Model Grok menolak permintaan ini. Ubah permintaan atau pilih model lain untuk agen ini, lalu coba lagi.\n{detail}",
+  "error.provider.grokRequestRefused":
+    "Penyedia model menolak obrolan ini. Openbot Infinite memulai sesi Grok baru dengan riwayat obrolan. Jika kesalahan ini muncul lagi, kirim pesan di utas baru atau pilih model lain.\n{detail}",
+  "error.provider.kiroNeedsV3Engine":
+    '{provider} tidak dapat menggunakan alat agen ini dengan mesin lamanya. Edit agen ACP khusus ini, tambahkan "--agent-engine=v3" di akhir Argumen, lalu kirim ulang pesan Anda. Ini memerlukan Kiro CLI 2.36 atau yang lebih baru.',
   "error.provider.antigravityRemoteWindowsSignIn":
     "Di host Windows, Gemini membuka halaman Google di host itu sendiri. Hubungkan Gemini di komputer host.",
   "error.provider.cursorArchivePath": "Arsip Cursor berisi file yang tidak sesuai.",
   "error.provider.cursorChecksum": "Checksum runtime Cursor tidak cocok.",
   "error.provider.cursorReleaseShape": "Struktur rilis Cursor tidak sesuai.",
-  "error.provider.cursorMissing": "Cursor belum diunduh. Unduh di OpenBot untuk melanjutkan.",
+  "error.provider.cursorMissing": "Cursor belum diunduh. Unduh di Openbot Infinite untuk melanjutkan.",
   "error.provider.cursorNotStarted": "Agen Cursor ditemukan, tetapi versinya tidak dapat dibaca.",
   "error.provider.cursorVersionUnreadable": "Gagal membaca versi agen Cursor.",
   "error.provider.cursorSignIn": "Masuk dengan Cursor atau atur CURSOR_API_KEY untuk menggunakan Cursor.",
@@ -526,6 +569,8 @@ export const messages = {
     "Cursor gagal terhubung ke servernya dengan data masuk Anda. Periksa koneksi internet, lalu masuk lagi ke Cursor.",
   "error.provider.copilotAccountRefused":
     "GitHub tidak mengizinkan akun ini menggunakan CLI Copilot. Masuk lagi tidak akan membantu. Minta administrator organisasi GitHub Anda mengaktifkan kebijakan CLI Copilot atau periksa paket Copilot Anda.",
+  "error.provider.cursorCommandNoResult":
+    "Cursor tidak memberikan hasil untuk perintah ini. Perintah ini mungkin tidak dijalankan.",
   "error.provider.cursorNoModels":
     "Cursor tidak mengirim daftar modelnya. Pilih Hubungkan untuk masuk lagi ke Cursor. Jika pesan ini tetap muncul, pastikan paket Cursor Anda mencakup model.",
   "error.provider.geminiNoModels":
@@ -538,21 +583,21 @@ export const messages = {
   "error.provider.clinePackageMismatch": "Paket Cline tidak sesuai dengan katalog runtime.",
   "error.provider.clineChecksum": "Checksum runtime Cline tidak cocok.",
   "error.provider.clineLicenseChecksum": "Checksum lisensi Cline tidak cocok.",
-  "error.provider.clineMissing": "Cline belum diunduh. Unduh di OpenBot untuk melanjutkan.",
+  "error.provider.clineMissing": "Cline belum diunduh. Unduh di Openbot Infinite untuk melanjutkan.",
   "error.provider.clineOutdated":
-    "Versi CLI Cline {version} terlalu lama. OpenBot memerlukan versi 3.0.68 atau yang lebih baru.",
+    "Versi CLI Cline {version} terlalu lama. Openbot Infinite memerlukan versi 3.0.68 atau yang lebih baru.",
   "error.provider.clineNotStarted": "Cline gagal dimulai. Jalankan `cline --version` di terminal.",
   "error.provider.clineVersionUnreadable": "Gagal membaca versi CLI Cline.",
   "error.provider.clineSignIn": "Masuk dengan Cline atau atur CLINE_API_KEY untuk menggunakan Cline.",
   "error.provider.kimiArchivePath": "Arsip Kimi memiliki jalur yang tidak sesuai.",
   "error.provider.kimiChecksum": "Checksum runtime Kimi tidak cocok.",
   "error.provider.kimiLicenseChecksum": "Checksum lisensi Kimi tidak cocok.",
-  "error.provider.kimiMissing": "Kimi belum diunduh. Unduh di OpenBot untuk melanjutkan.",
+  "error.provider.kimiMissing": "Kimi belum diunduh. Unduh di Openbot Infinite untuk melanjutkan.",
   "error.provider.kimiOutdated":
-    "Versi CLI Kimi {version} terlalu lama. OpenBot memerlukan versi 1.52.0 atau yang lebih baru.",
+    "Versi CLI Kimi {version} terlalu lama. Openbot Infinite memerlukan versi 1.52.0 atau yang lebih baru.",
   "error.provider.kimiNotStarted": "Kimi gagal dimulai. Jalankan `kimi --version` di terminal.",
   "error.provider.kimiNeedsGit":
-    "Kimi tidak dimulai karena memerlukan Git for Windows. Instal Git for Windows dari gitforwindows.org di komputer yang menjalankan OpenBot, lalu coba lagi.",
+    "Kimi tidak dimulai karena memerlukan Git for Windows. Instal Git for Windows dari gitforwindows.org di komputer yang menjalankan Openbot Infinite, lalu coba lagi.",
   "error.provider.kimiVersionUnreadable": "Gagal membaca versi CLI Kimi.",
   "error.provider.kimiSignIn": "Masuk dengan Kimi Code untuk menggunakan Kimi.",
   "error.provider.kimiAccessDenied":
@@ -566,7 +611,7 @@ export const messages = {
   "error.provider.hermesMissing": "Hermes Agent belum terinstal. Instal, lalu coba lagi.",
   "error.provider.hermesNotStarted": "Hermes Agent gagal dimulai. Jalankan `hermes --version` di terminal.",
   "error.provider.hermesOutdated":
-    "Hermes Agent {version} tidak dapat terhubung ke OpenBot di Windows. Jalankan `hermes update` di terminal untuk memperbaruinya ke versi 0.23.6 atau yang lebih baru, lalu mulai ulang OpenBot.",
+    "Hermes Agent {version} tidak dapat terhubung ke Openbot Infinite di Windows. Jalankan `hermes update` di terminal untuk memperbaruinya ke versi 0.23.6 atau yang lebih baru, lalu mulai ulang Openbot Infinite.",
   "error.provider.hermesVersionUnreadable": "Gagal membaca versi Hermes Agent.",
   "error.provider.hermesSignIn":
     "Masuk dengan Nous Portal atau jalankan `hermes setup` di terminal untuk menggunakan Hermes.",
@@ -579,28 +624,32 @@ export const messages = {
   "error.provider.hermesProviderFailed":
     "Hermes gagal menyelesaikan giliran ini karena penyedia modelnya mengembalikan kesalahan. Ikuti petunjuk dalam pesan penyedia di bawah atau pilih model lain untuk agen ini, lalu kirim ulang pesan Anda.\n{detail}",
   "error.provider.hermesRefused":
-    "Hermes menolak pesan ini sebelum mulai memprosesnya. Kirim ulang pesan. Jika Hermes menolak setiap pesan, mulai ulang OpenBot di komputer yang menjalankan agen ini.",
+    "Hermes menolak pesan ini sebelum mulai memprosesnya. Kirim ulang pesan. Jika Hermes menolak setiap pesan, mulai ulang Openbot Infinite di komputer yang menjalankan agen ini.",
   "error.provider.hermesConnectionLost":
     "Koneksi Hermes terputus saat memproses pesan ini sehingga Hermes tidak tahu apakah pekerjaan sudah selesai. Periksa apa yang telah dilakukan agen sebelum mengirim ulang pesan.",
   "error.provider.hermesModelSwitchFailed":
     "Hermes gagal beralih ke model itu. Periksa nama model dan penyedia dalam pesan Anda atau pilih model untuk agen ini di pemilih model.",
+  "error.provider.hermesBackgroundTaskOff":
+    "Hermes tidak dapat dimulai karena tugas latar belakangnya dimatikan di Windows. Buka Task Scheduler, klik kanan tugas Hermes, lalu pilih Enable. Kemudian mulai ulang Openbot Infinite.",
+  "error.provider.hermesBackgroundServiceUnavailable":
+    "Hermes tidak dapat memulai layanan latar belakangnya sehingga agen Hermes tidak dapat bekerja sekarang. Agen Anda yang lain tetap berfungsi. Periksa instalasi Hermes di komputer yang menjalankannya, lalu mulai ulang Openbot Infinite.",
   "error.provider.copilotThinkingRejected":
     "GitHub Copilot gagal menggunakan model ini karena model tidak menerima pengaturan penalarannya. Pilih model lain untuk agen ini, lalu kirim ulang pesan Anda.",
   "error.provider.copilotAnswerIncomplete":
     "Model berhenti sebelum jawabannya selesai. Kirim ulang pesan Anda atau pilih model lain untuk agen ini.",
   "error.provider.usageLimitReached": "Akun mencapai batas penggunaan.",
   "error.provider.claudeContextFull":
-    "Obrolan ini terlalu panjang untuk Claude. OpenBot memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi.",
+    "Obrolan ini terlalu panjang untuk Claude. Openbot Infinite memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.claudeCompactionStopped":
     "Claude berulang kali memadatkan obrolan ini, tetapi tetap terlalu penuh. Pesan berikutnya memulai sesi Claude baru. Agen mungkin melupakan detail, jadi ulangi hal penting. Jika terjadi lagi dan model mendukung, perbesar “Padatkan obrolan saat mencapai” di Pengaturan server → Penyedia.",
   "error.provider.codexContextFull":
-    "Obrolan ini terlalu panjang untuk {provider}. OpenBot memulai sesi {provider} baru dengan riwayat obrolan terbaru. Kirim ulang pesan Anda. Jika pesan ini muncul lagi, buka pengaturan agen dan mulai obrolan baru.",
+    "Obrolan ini terlalu panjang untuk {provider}. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan terbaru. Kirim ulang pesan Anda. Jika pesan ini muncul lagi, buka pengaturan agen dan mulai obrolan baru.",
   "error.provider.codexContextRestarted":
-    "Obrolan ini terlalu panjang untuk {provider}. OpenBot memulai sesi {provider} baru dengan riwayat obrolan terbaru dan mengirim ulang pesan Anda.",
+    "Obrolan ini terlalu panjang untuk {provider}. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan terbaru dan mengirim ulang pesan Anda.",
   "error.provider.codexCompactionRefused":
-    "{provider} menolak memadatkan obrolan ini. OpenBot memulai sesi {provider} baru dengan riwayat obrolan terbaru. Agen mungkin melupakan detail lama. Kirim ulang pesan Anda. Jika pesan ini muncul lagi, mulai obrolan baru.",
+    "{provider} menolak memadatkan obrolan ini. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan terbaru. Agen mungkin melupakan detail lama. Kirim ulang pesan Anda. Jika pesan ini muncul lagi, mulai obrolan baru.",
   "error.provider.codexCompactionRestarted":
-    "{provider} menolak memadatkan obrolan ini. OpenBot memulai sesi {provider} baru dengan riwayat obrolan terbaru dan mengirim ulang pesan Anda. Agen mungkin melupakan detail lama.",
+    "{provider} menolak memadatkan obrolan ini. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan terbaru dan mengirim ulang pesan Anda. Agen mungkin melupakan detail lama.",
   "error.provider.claudeApiKeyNoCredit":
     "Saldo kredit kunci API Anthropic terlalu rendah. Paket Claude tidak menanggung biaya permintaan dengan kunci API. Tambahkan kredit di Anthropic Console atau masuk ke Claude di Pengaturan dan pilih akun Claude di menu model agen.",
   "error.provider.claudeAccountNoCredit":
@@ -608,15 +657,15 @@ export const messages = {
   "error.provider.claudeSpendLimitReached":
     "Organisasi Claude Anda menetapkan batas pengeluaran untuk akun Claude Anda, dan batas itu sudah tercapai. Minta admin organisasi Claude Anda untuk menaikkannya. Untuk melanjutkan sekarang, Anda dapat memilih model dari penyedia atau akun Claude lain di menu model agen.",
   "error.provider.claudeEnvTokenRefused":
-    "Claude menolak token masuk di CLAUDE_CODE_OAUTH_TOKEN. Masuk lagi tidak menggantikannya. Hapus atau ganti variabel itu di lingkungan atau pengaturan Claude Code pada komputer yang menjalankan OpenBot, lalu mulai ulang OpenBot.",
+    "Claude menolak token masuk di CLAUDE_CODE_OAUTH_TOKEN. Masuk lagi tidak menggantikannya. Hapus atau ganti variabel itu di lingkungan atau pengaturan Claude Code pada komputer yang menjalankan Openbot Infinite, lalu mulai ulang Openbot Infinite.",
   "error.provider.claudeEnvTokenRefusedSetting":
     "Claude menolak token masuk di CLAUDE_CODE_OAUTH_TOKEN, di bagian Lingkungan pada pengaturan Claude. Masuk lagi tidak menggantikannya. Hapus atau ganti variabel itu di sana, lalu kirim pesan Anda lagi.",
   "error.provider.codexWorkspaceNoCredit":
-    "Ruang kerja ChatGPT Anda kehabisan kredit. Ini kredit ChatGPT, bukan kredit OpenBot. Tambahkan kredit ke ruang kerja di akun ChatGPT Anda atau pilih model lain di menu model agen.",
+    "Ruang kerja ChatGPT Anda kehabisan kredit. Ini kredit ChatGPT, bukan kredit Openbot Infinite. Tambahkan kredit ke ruang kerja di akun ChatGPT Anda atau pilih model lain di menu model agen.",
   "error.provider.codexWorkspaceMemberNoCredit":
-    "Ruang kerja ChatGPT Anda kehabisan kredit. Ini kredit ChatGPT, bukan kredit OpenBot. Minta pemilik ruang kerja ChatGPT untuk menambahkan kredit atau pilih model lain di menu model agen.",
+    "Ruang kerja ChatGPT Anda kehabisan kredit. Ini kredit ChatGPT, bukan kredit Openbot Infinite. Minta pemilik ruang kerja ChatGPT untuk menambahkan kredit atau pilih model lain di menu model agen.",
   "error.provider.claudeExternalApiKeyRefused":
-    "Claude Code menggunakan kunci API Anthropic yang tidak valid sebagai pengganti paket Claude Anda. Hapus kunci dari pengaturan Claude Code atau variabel lingkungan, lalu mulai ulang OpenBot.",
+    "Claude Code menggunakan kunci API Anthropic yang tidak valid sebagai pengganti paket Claude Anda. Hapus kunci dari pengaturan Claude Code atau variabel lingkungan, lalu mulai ulang Openbot Infinite.",
   "error.provider.claudeCustomEndpointBilling":
     "Claude Code mengirim permintaan ke {host}, bukan ke Anthropic. Alamat API ini ditetapkan di pengaturan Claude Code atau variabel lingkungan. {host} menolak permintaan karena saldo akun, bukan karena paket Claude Anda. Tambahkan dana ke akun {host} atau pilih model lain di menu model agen.\n{detail}",
   "error.provider.claudeCustomEndpointAccountBilling":
@@ -624,19 +673,29 @@ export const messages = {
   "error.provider.claudeServiceBlocked":
     "Layanan Claude memblokir permintaan ini. Biasanya ini masalah singkat di pihak Claude, bukan masalah akun Anda. Kirim ulang pesan dalam beberapa menit.",
   "error.provider.foreignReasoning":
-    "{provider} tidak menerima penalaran sebelumnya dalam obrolan ini karena penalaran itu diterima oleh akun atau kunci API lain. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "{provider} tidak menerima penalaran sebelumnya dalam obrolan ini karena penalaran itu diterima oleh akun atau kunci API lain. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.pinnedReasoning":
     "{provider} tidak dapat mengirim obrolan ini ke penyedia model yang diizinkan oleh pengaturan {provider} Anda karena hanya penyedia yang membuat penalaran sebelumnya dalam obrolan ini yang dapat membacanya. Kirim ulang pesan Anda untuk memulai sesi {provider} baru dengan riwayat obrolan.",
   "error.provider.blankHistoryText":
-    "Model tidak menerima obrolan ini karena riwayat tersimpannya memuat pesan kosong. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Model tidak menerima obrolan ini karena riwayat tersimpannya memuat pesan kosong. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.duplicateToolResult":
-    "Model tidak menerima obrolan ini karena riwayat tersimpannya memuat dua hasil untuk satu panggilan alat. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Model tidak menerima obrolan ini karena riwayat tersimpannya memuat dua hasil untuk satu panggilan alat. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+  "error.provider.incompleteToolCall":
+    "Model tidak menerima obrolan ini karena riwayat tersimpannya memuat panggilan alat yang tidak lengkap. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.codexHistoryItemMissing":
-    "Codex gagal melanjutkan obrolan ini karena ada item yang hilang dari riwayat tersimpan. OpenBot memulai sesi Codex baru dengan riwayat obrolan. Coba lagi.",
+    "Codex gagal melanjutkan obrolan ini karena ada item yang hilang dari riwayat tersimpan. Openbot Infinite memulai sesi Codex baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.codexHistoryStepIncomplete":
     "Codex gagal melanjutkan obrolan ini karena ada langkah yang belum lengkap di riwayat tersimpan. Pesan Anda berikutnya masuk ke sesi Codex baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.codexRequestRefused":
-    "{provider} menolak permintaan untuk obrolan ini tanpa memberikan alasan. Ini dapat terjadi pada obrolan panjang dengan banyak gambar. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "{provider} menolak permintaan untuk obrolan ini tanpa memberikan alasan. Ini dapat terjadi pada obrolan panjang dengan banyak gambar. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+  "error.provider.codexSafetyBlockedAdvice":
+    "{provider} memblokir pesan ini karena aturan keamanannya: {reason} Kirim ulang permintaan dengan kata-kata lain. Jika {provider} juga memblokir pesan berikutnya, mulai obrolan baru.",
+  "error.provider.codexSafetyBlockedThreadAdvice":
+    "{provider} memblokir pesan ini karena aturan keamanannya: {reason} Kirim ulang permintaan dengan kata-kata lain. Jika {provider} juga memblokir pesan berikutnya, gunakan obrolan utama atau utas samping baru.",
+  "error.provider.codexSafetyBlockedChannelAdvice":
+    "{provider} memblokir pesan ini karena aturan keamanannya: {reason} Kirim ulang permintaan dengan kata-kata lain. Jika {provider} juga memblokir pesan berikutnya, mulai percakapan baru di pengaturan saluran.",
+  "error.provider.codexSafetyBlockedLinkedChatAdvice":
+    "{provider} memblokir pesan ini karena aturan keamanannya: {reason} Kirim ulang permintaan dengan kata-kata lain. Jika {provider} juga memblokir pesan berikutnya, pilih penyedia lain untuk agen.",
   "error.provider.codexSafetyBlocked":
     "{provider} memblokir pesan ini karena aturan keamanannya: {reason} Agen kini tidak melihat pesan ini sehingga pesan berikutnya tidak terhambat. Kirim ulang permintaan dengan kata-kata lain.",
   "error.provider.codexSafetyBlockedKept":
@@ -660,48 +719,48 @@ export const messages = {
   "error.provider.claudeSafetyBlockedLinkedChatAdvice":
     "{provider} memblokir pesan ini karena aturan keamanannya. Kirim ulang permintaan dengan kata-kata lain. Jika {provider} juga memblokir pesan berikutnya, pilih penyedia lain untuk agen.",
   "error.provider.codexAudioRefused":
-    "Model ini tidak dapat mendengarkan audio sehingga tidak menerima suara dalam obrolan ini. OpenBot memulai sesi Codex baru dengan riwayat obrolan. Untuk melanjutkan, kirim ulang permintaan dan minta agen bekerja tanpa suara tersebut. Untuk memeriksa suara, pilih model yang dapat mendengarkan audio di menu model agen.",
+    "Model ini tidak dapat mendengarkan audio sehingga tidak menerima suara dalam obrolan ini. Openbot Infinite memulai sesi Codex baru dengan riwayat obrolan. Untuk melanjutkan, kirim ulang permintaan dan minta agen bekerja tanpa suara tersebut. Untuk memeriksa suara, pilih model yang dapat mendengarkan audio di menu model agen.",
   "error.provider.codexAudioUnreadable":
-    "Model gagal membaca audio dalam obrolan ini. OpenBot memulai sesi Codex baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim file audio, kirim file lain.",
+    "Model gagal membaca audio dalam obrolan ini. Openbot Infinite memulai sesi Codex baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim file audio, kirim file lain.",
   "error.provider.codexAccountSettingsUnreadable":
     "Codex gagal memuat pengaturan akun ChatGPT Anda sehingga agen berhenti. Coba lagi. Jika berhenti lagi, pilih Hubungkan kembali untuk ChatGPT di Pengaturan server → Penyedia.",
   "error.provider.imageTooSmall":
-    "Model tidak menerima salah satu gambar di obrolan ini karena ukurannya terlalu kecil. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Model tidak menerima salah satu gambar di obrolan ini karena ukurannya terlalu kecil. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.imageTooLarge":
-    "Model tidak menerima salah satu gambar di obrolan ini karena ukurannya terlalu besar. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Model tidak menerima salah satu gambar di obrolan ini karena ukurannya terlalu besar. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.imageCountLimit":
-    "Model tidak menerima obrolan ini karena terlalu banyak gambar. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Model tidak menerima obrolan ini karena terlalu banyak gambar. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.imageCountLimitRepeated":
     "Model kembali menolak obrolan ini karena terlalu banyak gambar. Satu tugas membuka lebih banyak gambar daripada yang diterima model ini sehingga sesi baru tidak akan membantu. Pilih Obrolan baru dan minta agen membuka lebih sedikit gambar di setiap langkah, atau pilih model yang menerima lebih banyak gambar.",
   "error.provider.imageUnreadable":
-    "Model gagal membaca gambar di obrolan ini. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim gambar, kirim gambar lain.",
+    "Model gagal membaca gambar di obrolan ini. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim gambar, kirim gambar lain.",
   "error.provider.mediaUnreadable":
-    "Model gagal membaca file di obrolan ini. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim gambar atau file, kirim file lain. Jika kesalahan berlanjut, pilih model lain.",
+    "Model gagal membaca file di obrolan ini. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi. Jika Anda mengirim gambar atau file, kirim file lain. Jika kesalahan berlanjut, pilih model lain.",
   "error.provider.requestTooLarge":
-    "Ukuran obrolan ini terlalu besar untuk dikirim ke model. Penyebabnya sering kali gambar di obrolan. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Ukuran obrolan ini terlalu besar untuk dikirim ke model. Penyebabnya sering kali gambar di obrolan. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.opencodeSessionRejected":
-    "OpenCode menolak permintaan tanpa memberikan alasan. Ini dapat terjadi pada obrolan panjang atau setelah pergantian model. OpenBot memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain atau tingkat upaya lebih rendah.",
+    "OpenCode menolak permintaan tanpa memberikan alasan. Ini dapat terjadi pada obrolan panjang atau setelah pergantian model. Openbot Infinite memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain atau tingkat upaya lebih rendah.",
   "error.provider.opencodeRequestRefused":
-    "Penyedia model menolak obrolan ini. OpenBot memulai sesi OpenCode baru dengan riwayat obrolan. Jika kesalahan ini muncul lagi, kirim pesan di utas baru atau pilih model lain.\n{detail}",
+    "Penyedia model menolak obrolan ini. Openbot Infinite memulai sesi OpenCode baru dengan riwayat obrolan. Jika kesalahan ini muncul lagi, kirim pesan di utas baru atau pilih model lain.\n{detail}",
   "error.provider.opencodeInputRefused":
-    "Model menolak isi obrolan ini tanpa memberikan alasan. Penyebabnya mungkin file dalam obrolan, seperti PDF atau gambar. OpenBot memulai sesi OpenCode baru dengan riwayat obrolan. Kirim ulang pesan tanpa file atau pilih model lain.",
+    "Model menolak isi obrolan ini tanpa memberikan alasan. Penyebabnya mungkin file dalam obrolan, seperti PDF atau gambar. Openbot Infinite memulai sesi OpenCode baru dengan riwayat obrolan. Kirim ulang pesan tanpa file atau pilih model lain.",
   "error.provider.opencodeImageRequestCancelled":
-    "Penyedia model menghentikan permintaan dengan gambar Anda tanpa memberikan alasan. OpenBot melanjutkan obrolan ini tanpa gambar tersebut. Kirim ulang pesan tanpa gambar atau pilih model yang dapat membaca gambar.",
+    "Penyedia model menghentikan permintaan dengan gambar Anda tanpa memberikan alasan. Openbot Infinite melanjutkan obrolan ini tanpa gambar tersebut. Kirim ulang pesan tanpa gambar atau pilih model yang dapat membaca gambar.",
   "error.provider.opencodeCompactionFailed":
-    "Model gagal merangkum obrolan panjang ini untuk menyediakan ruang di jendela konteksnya. OpenBot memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model yang lebih canggih.",
+    "Model gagal merangkum obrolan panjang ini untuk menyediakan ruang di jendela konteksnya. Openbot Infinite memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model yang lebih canggih.",
   "error.provider.museMcpStartupFault":
-    "Muse Code gagal memulai server MCP dan memblokir MCP dalam sesi ini. OpenBot memulai sesi Muse Code baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, nonaktifkan Kendali Komputer atau server MCP yang gagal untuk agen ini.",
+    "Muse Code gagal memulai server MCP dan memblokir MCP dalam sesi ini. Openbot Infinite memulai sesi Muse Code baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, nonaktifkan Kendali Komputer atau server MCP yang gagal untuk agen ini.",
   "error.provider.claudeSessionMissing":
-    "Claude Code gagal menemukan sesi tersimpan obrolan ini. OpenBot memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi.",
+    "Claude Code gagal menemukan sesi tersimpan obrolan ini. Openbot Infinite memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.claudeMcpHistoryRefused":
-    "Model gagal membaca panggilan alat sebelumnya di obrolan ini. OpenBot memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain.",
+    "Model gagal membaca panggilan alat sebelumnya di obrolan ini. Openbot Infinite memulai sesi Claude Code baru dengan riwayat obrolan. Coba lagi. Jika kesalahan berlanjut, pilih model lain.",
   "error.provider.opencodeSessionMissing":
-    "OpenCode gagal menemukan sesi tersimpan obrolan ini. OpenBot memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi.",
+    "OpenCode gagal menemukan sesi tersimpan obrolan ini. Openbot Infinite memulai sesi OpenCode baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.sessionTurnLimit":
-    "Layanan model membatasi jumlah giliran per sesi dan obrolan ini telah mencapai batas tersebut. OpenBot memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
+    "Layanan model membatasi jumlah giliran per sesi dan obrolan ini telah mencapai batas tersebut. Openbot Infinite memulai sesi {provider} baru dengan riwayat obrolan. Coba lagi.",
   "error.provider.grokSignIn": "Jalankan `grok login` atau atur XAI_API_KEY untuk menggunakan Grok.",
   "error.provider.acpSignInNoStart":
-    "Penyedia gagal dimulai sehingga proses masuk tidak dapat dimulai. Coba lagi atau mulai ulang OpenBot.",
+    "Penyedia gagal dimulai sehingga proses masuk tidak dapat dimulai. Coba lagi atau mulai ulang Openbot Infinite.",
   "error.provider.acpSignInTimedOut": "Waktu masuk habis.",
   "error.provider.acpSignInStopped": "Proses masuk terhenti sebelum selesai.",
   "error.provider.geminiNoBrowserUseCode":
@@ -717,9 +776,9 @@ export const messages = {
   "error.provider.acpSignInFailed": "Proses masuk tidak selesai.",
   "error.provider.acpSignInFailedReason": "Proses masuk tidak selesai: {reason}",
   "error.provider.acpSignInNetwork":
-    "Proses masuk gagal menghubungi server penyedia. Periksa koneksi jaringan dan pengaturan DNS komputer yang menjalankan OpenBot, lalu coba lagi.",
+    "Proses masuk gagal menghubungi server penyedia. Periksa koneksi jaringan dan pengaturan DNS komputer yang menjalankan Openbot Infinite, lalu coba lagi.",
   "error.provider.cursorBrowserOpenFailed":
-    "Cursor gagal membuka halaman masuk di browser Anda. Pilih Masuk dengan kode untuk membuka halaman dari OpenBot, atau hubungkan dengan kunci API Cursor.",
+    "Cursor gagal membuka halaman masuk di browser Anda. Pilih Masuk dengan kode untuk membuka halaman dari Openbot Infinite, atau hubungkan dengan kunci API Cursor.",
   "error.provider.cursorSignInUnfinished":
     "Proses masuk Cursor tidak selesai. Coba lagi. Jika gagal lagi, pastikan VPN atau program antivirus tidak memblokir Cursor di komputer ini.",
   "error.provider.acpSignOutFailed": "Proses keluar tidak selesai.",
@@ -731,12 +790,14 @@ export const messages = {
     "Gemini menolak kunci API yang tersimpan. Ganti atau hapus kunci di Pengaturan, lalu hubungkan kembali.",
   "error.provider.geminiKeyRateLimited":
     "Gemini menolak permintaan karena kunci API Gemini yang tersimpan mencapai batas laju permintaan atau kuotanya. Kunci tersebut digunakan sebagai pengganti paket Google Anda. Tunggu beberapa menit atau pilih model lain, lalu coba lagi. Untuk menggunakan paket Google Anda, hapus kunci di Pengaturan.\n{detail}",
+  "error.provider.geminiKeyCreditsDepleted":
+    "Kredit kunci API Gemini yang tersimpan habis. Kunci tersebut digunakan sebagai pengganti paket Google Anda. Tambahkan kredit ke kunci di AI Studio, atau hapus kunci di Pengaturan untuk menggunakan paket Google Anda.\n{detail}",
   "error.provider.geminiKeyQuotaZero":
     "Kunci API Gemini yang tersimpan tidak memiliki kuota untuk model ini. Kunci tersebut digunakan sebagai pengganti paket Google Anda. Pilih model lain atau hapus kunci di Pengaturan untuk menggunakan paket Google Anda.\n{detail}",
   "error.provider.geminiAccountSettingsUnreadable":
     "Gemini tidak dapat membuka file pengaturan akun ini sehingga tidak dapat masuk. Hapus akun ini dan tambahkan kembali.",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini tidak dapat membuka file pengaturannya di komputer ini sehingga tidak dapat masuk. Tutup aplikasi lain yang menggunakan Gemini, lalu tutup dan buka kembali OpenBot.",
+    "Gemini tidak dapat membuka file pengaturannya di komputer ini sehingga tidak dapat masuk. Tutup aplikasi lain yang menggunakan Gemini, lalu tutup dan buka kembali Openbot Infinite.",
   "error.provider.geminiAccountDisabled":
     "Google menonaktifkan akun Google ini untuk Gemini. Pemblokiran berlaku untuk akun, bukan untuk pesan Anda. Pilih model dari penyedia lain, atau minta Google mengaktifkan kembali akun ini: {link}",
   "error.provider.geminiVerificationRequired":
@@ -746,9 +807,9 @@ export const messages = {
   "error.provider.geminiSignInAccountRefused":
     "Google tidak mengizinkan akun Google ini menggunakan Gemini. Tab Antigravity pertama di browser Anda menunjukkan alasannya. Perbaiki masalah di halaman itu, atau gunakan akun Google lain. Lalu coba lagi.",
   "error.provider.geminiSignInCheckUnreachable":
-    "Gemini tidak dapat menghubungi Google untuk memeriksa status masuk. Periksa koneksi jaringan komputer yang menjalankan OpenBot, dan VPN atau proksinya jika digunakan. Lalu coba lagi.",
+    "Gemini tidak dapat menghubungi Google untuk memeriksa status masuk. Periksa koneksi jaringan komputer yang menjalankan Openbot Infinite, dan VPN atau proksinya jika digunakan. Lalu coba lagi.",
   "error.provider.geminiSignInGoogleUnreachable":
-    "Google menerima proses masuk, tetapi setelah itu Gemini tidak dapat menghubungi Google. Periksa koneksi jaringan komputer yang menjalankan OpenBot, dan proksinya jika digunakan. Lalu coba lagi.",
+    "Google menerima proses masuk, tetapi setelah itu Gemini tidak dapat menghubungi Google. Periksa koneksi jaringan komputer yang menjalankan Openbot Infinite, dan proksinya jika digunakan. Lalu coba lagi.",
   "error.provider.geminiSignInSetupFailed":
     "Google menerima proses masuk, tetapi tidak dapat menyiapkan Gemini untuk akun ini. Coba lagi nanti.",
   "error.provider.keyProviderRefused":
@@ -757,6 +818,8 @@ export const messages = {
     "Akun {provider} untuk kunci API yang tersimpan tidak memiliki saldo. Tambahkan kredit ke akun, lalu coba lagi.",
   "error.provider.keyProviderLowCredit":
     "Kredit akun {provider} untuk kunci API yang tersimpan tidak cukup untuk mendapatkan balasan dari model ini. Tambahkan kredit ke akun atau pilih model lain, lalu coba lagi.",
+  "error.provider.modelServiceFailure":
+    "Layanan {provider} sedang sibuk atau mengalami kesalahan. Coba lagi dalam beberapa menit atau pilih model lain.",
   "error.provider.modelServiceRefused":
     "Layanan model menolak permintaan. Pilih model lain atau periksa akses Anda ke model ini di layanan tersebut.",
   "error.provider.modelServiceRefusedReason":
@@ -766,7 +829,7 @@ export const messages = {
   "error.provider.openrouterGuardrailBlockedPatterns":
     "Perlindungan OpenRouter terhadap injeksi prompt memblokir permintaan ini. Kunci Anda berfungsi. Di openrouter.ai, atur Prompt injection detection ke Flag atau Off. Obrolan atau utas ini menyimpan teks yang diblokir. Jika tidak bisa mengubah setelan ini, lanjutkan di yang baru.\nPola: {patterns}",
   "error.provider.messageTooLarge":
-    "OpenBot menghentikan {provider} karena mengirim pesan berukuran lebih dari {limit} MB.",
+    "Openbot Infinite menghentikan {provider} karena mengirim pesan berukuran lebih dari {limit} MB.",
   "error.provider.customAgentIdInvalid":
     "ID agen hanya boleh berisi huruf kecil, angka, atau `-` dan tidak boleh sama dengan ID penyedia bawaan.",
   "error.provider.customAgentEnvInvalid":
@@ -778,24 +841,26 @@ export const messages = {
   "error.provider.customAgentArgsInvalid": "Argumen tidak boleh berisi baris baru. Gunakan maksimal 32 argumen.",
   "error.provider.customAgentWindowsScript":
     "Argumen perintah .cmd atau .bat hanya boleh berisi huruf, angka, dan - _ . , : = @ + / \\.",
-  "error.provider.customAgentNotFound": "OpenBot tidak dapat menemukan {command}. Masukkan jalur lengkap perintah.",
+  "error.provider.customAgentNotFound":
+    "Openbot Infinite tidak dapat menemukan {command}. Masukkan jalur lengkap perintah.",
   "error.provider.customAgentProgramMissing":
-    "OpenBot tidak dapat menemukan program {agent}. Di Pengaturan server → Penyedia, instal lagi dari Registri ACP, atau ubah perintahnya di Agen khusus.",
+    "Openbot Infinite tidak dapat menemukan program {agent}. Di Pengaturan server → Penyedia, instal lagi dari Registri ACP, atau ubah perintahnya di Agen khusus.",
   "error.provider.customAgentCheckTimedOut": "Agen tidak menjawab dalam 20 detik.",
   "error.provider.customAgentCheckStopped": "Agen berhenti sebelum menjawab.",
-  "error.provider.customAgentProtocolVersion": "Agen menggunakan ACP versi {version}. OpenBot menggunakan versi 1.",
+  "error.provider.customAgentProtocolVersion":
+    "Agen menggunakan ACP versi {version}. Openbot Infinite menggunakan versi 1.",
   "error.provider.customAgentCheckFailed": "Agen tidak menjawab sebagai agen ACP.",
   "error.provider.customAgentRequestRefused":
-    "{agent} tidak menerima permintaan sesi dari OpenBot. Perbarui {agent}, atau ubah perintahnya di Agen khusus.",
+    "{agent} tidak menerima permintaan sesi dari Openbot Infinite. Perbarui {agent}, atau ubah perintahnya di Agen khusus.",
   "error.provider.customAgentRemoveBusy":
     "Tunggu hingga giliran aktif dan antrean selesai sebelum menghapus agen khusus ini.",
   "error.provider.customAgentNone": "Tidak ada agen khusus yang tersimpan.",
   "error.provider.customAgentsUnavailable":
-    "Server ini tidak dapat mengubah agen khususnya. Perbarui OpenBot di server tersebut.",
+    "Server ini tidak dapat mengubah agen khususnya. Perbarui Openbot Infinite di server tersebut.",
   "error.provider.customAgentMissing": "Agen khusus ini belum tersimpan. Pilih model lain.",
   "error.provider.customAgentSignIn": "Masuk dengan perintah milik agen itu sendiri, lalu coba lagi.",
   "error.provider.customAgentsReadOnly":
-    "Agen khusus yang tersimpan ditulis oleh versi OpenBot yang lebih baru atau filenya tidak dapat dibaca. Perbarui OpenBot untuk mengubahnya.",
+    "Agen khusus yang tersimpan ditulis oleh versi Openbot Infinite yang lebih baru atau filenya tidak dapat dibaca. Perbarui Openbot Infinite untuk mengubahnya.",
   "error.provider.customAgentNoSecureStorage":
     "Komputer ini tidak memiliki penyimpanan aman sehingga nilai variabel lingkungan tidak dapat disimpan. Hapus nilainya dan coba lagi.",
   "error.provider.customAgentNotSaved": "Agen khusus ini belum disimpan. Segarkan daftar dan coba lagi.",
@@ -808,18 +873,18 @@ export const messages = {
   "error.provider.customAgentModelsNotListed": "{agent} tidak menampilkan daftar modelnya. {reason}",
   "error.provider.customAgentTooMany": "Anda dapat menyimpan maksimal {count} agen khusus.",
   "error.provider.customAgentEnvValueMissing": "Masukkan nilai untuk {name}.",
-  "error.provider.off": "{provider} nonaktif di OpenBot. Aktifkan terlebih dahulu di pengaturan penyedia.",
+  "error.provider.off": "{provider} nonaktif di Openbot Infinite. Aktifkan terlebih dahulu di pengaturan penyedia.",
   "error.provider.inUse": "Ada agen yang menggunakan {provider}. Ganti modelnya sebelum menonaktifkan penyedia ini.",
   "error.provider.useBusy": "Tunggu hingga pemeriksaan penyedia atau proses masuk selesai, lalu coba lagi.",
   "error.provider.useSettingsReadOnly":
-    "Pengaturan penyedia yang tersimpan tidak dapat dibaca. Perbarui OpenBot sebelum mengubahnya.",
-  "error.provider.useChangeFailed": "OpenBot gagal mengubah pengaturan penyedia.",
+    "Pengaturan penyedia yang tersimpan tidak dapat dibaca. Perbarui Openbot Infinite sebelum mengubahnya.",
+  "error.provider.useChangeFailed": "Openbot Infinite gagal mengubah pengaturan penyedia.",
   "error.provider.accountsUnsupported": "{provider} hanya dapat menyimpan satu akun.",
   "error.provider.accountPoolUnsupported":
     "{provider} tidak dapat berbagi agen antar akun. Pilih akun untuk setiap agen.",
   "error.provider.accountNeedsConnection": "Hubungkan {provider} sebelum menambahkan akun lain.",
   "error.provider.usageResetUnsupported": "{provider} tidak dapat mereset batas penggunaan.",
-  "error.provider.signOutUnsupported": "OpenBot tidak dapat memutuskan sesi masuk {provider}.",
+  "error.provider.signOutUnsupported": "Openbot Infinite tidak dapat memutuskan sesi masuk {provider}.",
   "error.provider.usageResetNotConnected": "Masuk lagi ke akun {provider} ini sebelum mereset penggunaannya.",
   "error.provider.accountLimit": "{provider} dapat menyimpan maksimal {limit} akun.",
   "error.provider.accountNotFound": "Akun {provider} ini tidak ada di komputer ini. Segarkan dan coba lagi.",
@@ -840,15 +905,15 @@ export const messages = {
   "error.provider.accountUsesKey":
     "Akun {provider} ini menggunakan kunci API yang tersimpan dan tidak memiliki sesi masuk. Ubah kunci di Pengaturan server → Penyedia.",
   "error.provider.accountNeedsKey":
-    "Ada akun {provider} selain akun pertama yang menggunakan kunci API. Perbarui OpenBot di perangkat ini, lalu coba lagi.",
+    "Ada akun {provider} selain akun pertama yang menggunakan kunci API. Perbarui Openbot Infinite di perangkat ini, lalu coba lagi.",
   "error.provider.accountKeyRefused": "{provider} tidak menerima kunci API ini. Periksa kunci, lalu coba lagi.",
   "error.provider.accountKeyUnreachable":
-    "OpenBot gagal menghubungi {provider} untuk memeriksa kunci API. Periksa koneksi internet, lalu coba lagi.",
+    "Openbot Infinite gagal menghubungi {provider} untuk memeriksa kunci API. Periksa koneksi internet, lalu coba lagi.",
   "error.provider.accountKeySignedOut":
     "{provider} tidak lagi menerima kunci API akun ini. Berikan kunci baru untuk akun tersebut.",
   "error.provider.accountInUse": "Ada agen yang sedang bekerja di akun ini. Coba lagi setelah agen berhenti.",
   "error.provider.accountsReadOnly":
-    "Akun penyedia yang tersimpan tidak dapat dibaca. Perbarui OpenBot sebelum mengubahnya.",
+    "Akun penyedia yang tersimpan tidak dapat dibaca. Perbarui Openbot Infinite sebelum mengubahnya.",
   "error.provider.accountSignedOut": "Anda sudah keluar dari akun {provider} ini. Masuk lagi.",
   "error.provider.poolSignedOut": "Akun 1 {provider} sudah keluar. {reason}",
   "error.provider.poolSignedOutNamed": "Akun {provider} “{account}” sudah keluar. {reason}",
@@ -872,14 +937,14 @@ export const messages = {
     "Versi Pi {version} terlalu lama. Instal Pi 1.1.0 atau yang lebih baru untuk dukungan RPC dan MCP bawaan.",
   "error.provider.nativeMissing": "CLI {provider} belum terinstal. Unduh di Pengaturan.",
   "error.provider.nativeNotStarted":
-    "OpenBot menemukan {provider} yang Anda instal, tetapi gagal memulainya. Perbarui atau instal ulang {provider}, lalu coba lagi.",
+    "Openbot Infinite menemukan {provider} yang Anda instal, tetapi gagal memulainya. Perbarui atau instal ulang {provider}, lalu coba lagi.",
   "error.provider.nativeManagedNotStarted":
-    "{provider} gagal dimulai di komputer yang menjalankan server ini. Mulai ulang OpenBot di komputer itu. Jika masih gagal dimulai, pilih Bantuan > Laporkan masalah.",
+    "{provider} gagal dimulai di komputer yang menjalankan server ini. Mulai ulang Openbot Infinite di komputer itu. Jika masih gagal dimulai, pilih Bantuan > Laporkan masalah.",
   "error.provider.nativeVersionUnreadable": "Gagal membaca versi CLI {provider}.",
   "error.provider.piSessionBusy": "Tunggu hingga giliran Pi saat ini selesai.",
   "error.provider.acpSessionBusy": "{provider} masih menyelesaikan giliran yang dihentikan. Coba lagi sebentar lagi.",
   "error.provider.acpSettingsConflict":
-    "{provider} mengubah obrolan ini saat OpenBot menerapkan pengaturannya. Coba lagi.",
+    "{provider} mengubah obrolan ini saat Openbot Infinite menerapkan pengaturannya. Coba lagi.",
   "error.provider.acpSessionStale": "{provider} gagal memuat versi terbaru obrolan ini. Kirim ulang pesan Anda.",
   "error.provider.acpModelNotOffered":
     "{provider} sedang tidak menawarkan {model}. Pilih model lain untuk agen ini, lalu coba lagi.",
@@ -902,7 +967,7 @@ export const messages = {
     "Model tidak dapat merangkum obrolan ini, jadi obrolan tidak berubah. Pilih model lain di Pengaturan agen, atau mulai obrolan baru.",
   "error.provider.piModelInvalid": "Pilih model Pi yang mencantumkan penyedianya.",
   "error.provider.piNetwork":
-    "OpenBot gagal terhubung ke penyedia model. Periksa koneksi jaringan komputer yang menjalankan OpenBot, lalu coba lagi.\n{detail}",
+    "Openbot Infinite gagal terhubung ke penyedia model. Periksa koneksi jaringan komputer yang menjalankan Openbot Infinite, lalu coba lagi.\n{detail}",
   "error.provider.piToolInvalid": "Alat mengembalikan hasil yang tidak valid.",
   "error.provider.piSignIn": "Gunakan /login di Pi pada komputer host. Tutup Pi setelah proses masuk selesai.",
   "error.provider.piSetup":
@@ -922,9 +987,9 @@ export const messages = {
     "Koneksi Muse Code gagal. Lanjutkan percakapan untuk memulihkan riwayat yang tersimpan.",
   "error.provider.museChatStopped": "Muse Code berhenti saat menulis balasan ini. Kirim ulang pesan Anda.",
   "error.provider.museSessionInUse":
-    "Muse Code masih membuka obrolan ini dari proses sebelumnya, jadi belum bisa melanjutkannya sekarang. Tunggu satu menit, lalu kirim ulang pesan Anda. Jika tidak berhasil, mulai ulang OpenBot di komputer yang menjalankan agen ini.",
+    "Muse Code masih membuka obrolan ini dari proses sebelumnya, jadi belum bisa melanjutkannya sekarang. Tunggu satu menit, lalu kirim ulang pesan Anda. Jika tidak berhasil, mulai ulang Openbot Infinite di komputer yang menjalankan agen ini.",
   "error.provider.museUnknownSession": "Sesi Muse Code tidak dikenal.",
-  "error.provider.museInvalidToolResult": "Hasil alat OpenBot tidak valid.",
+  "error.provider.museInvalidToolResult": "Hasil alat Openbot Infinite tidak valid.",
   "error.provider.museMcpRequired": "Muse Code harus mendukung server MCP sesi.",
   "error.provider.museSessionMismatch": "Muse Code mengembalikan sesi yang berbeda.",
   "error.provider.museCompactRejected": "Muse Code tidak menerima pemadatan.",

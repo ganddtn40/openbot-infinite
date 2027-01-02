@@ -24,6 +24,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "最新版本的 Openbot Infinite 未能打开",
   "startup.newerDataLoopBody":
     "较新版本的 Openbot Infinite 保存了你的数据，此版本（{version}）无法打开这些数据。Openbot Infinite {loopVersion} 连续多次在打开前停止，因此不会再次安装它。\n\n请在有比 {loopVersion} 更新的版本时安装它。如需帮助，请打开指南。\n\n你的本地数据未被重置或覆盖。",
+  "startup.missingDataTitle": "Openbot Infinite 找不到你的智能体和聊天",
+  "startup.missingDataBody":
+    "此电脑上有之前使用 Openbot Infinite 时留下的智能体文件夹，但 Openbot Infinite 数据文件缺失。如果继续，Openbot Infinite 启动后将没有智能体和聊天。智能体文件夹会保留。\n\n如果你有备份，请先退出 Openbot Infinite 并恢复 Openbot Infinite 数据文件夹。",
+  "startup.missingDataStart": "空白启动",
   "startup.newerDataReleases": "查看版本",
   "startup.windowBlockedTitle": "Openbot Infinite 无法打开窗口",
   "startup.windowBlockedBody":
@@ -33,7 +37,7 @@ export const messages = {
   "startup.recoveryWindowTitle": "Openbot Infinite 恢复",
   "startup.recoveryTitle": "Openbot Infinite 未能打开",
   "startup.recoveryBody": {
-    other: "OpenBot {version} 在打开前已连续 {count} 次停止。你的本地数据没有被重置或覆盖。",
+    other: "Openbot Infinite {version} 在打开前已连续 {count} 次停止。你的本地数据没有被重置或覆盖。",
   },
   "startup.recoveryHint": "请重试，或安装上一个能打开的版本。如需帮助，请导出诊断信息，并将文件随报告一起发送。",
   "startup.recoveryHintLatest":
@@ -48,6 +52,10 @@ export const messages = {
   "startup.recoveryQuit": "退出",
   "startup.recoveryDiagnosticsSaved": "诊断文件已保存。",
   "startup.recoveryActionFailed": "Openbot Infinite 无法执行此操作。",
-  "startup.databaseCheckTitle": "正在检查数据库",
-  "startup.databaseCheckBody": "Openbot Infinite 会在打开前检查你的数据。数据库较大时，这可能需要几分钟。",
+  "startup.databaseTitle": "正在准备你的数据",
+  "startup.databaseBody": "完成后 Openbot Infinite 会自动打开。",
+  "startup.databaseReading": "正在读取你的数据",
+  "startup.databaseReadAmount": "{read}，共 {total}",
+  "startup.databaseUpdating": "正在为此版本更新你的数据",
+  "startup.databaseChecking": "正在检查你的数据是否损坏",
 } as const satisfies PartialTranslation<typeof source>;

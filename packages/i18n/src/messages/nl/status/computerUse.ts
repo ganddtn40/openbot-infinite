@@ -8,9 +8,13 @@ export const messages = {
   "status.computerUse.driverNoAnswer": "De driver voor Computerbesturing reageerde niet. {reason}",
   "status.computerUse.driverStopped": "De driver voor Computerbesturing is gestopt.",
   "status.computerUse.unsupported": "Computerbesturing is beschikbaar op macOS, Windows en Linux.",
-  "status.computerUse.driverMissing": "Deze build van OpenBot bevat geen driver voor Computerbesturing.",
+  "status.computerUse.driverMissing": "Deze build van Openbot Infinite bevat geen driver voor Computerbesturing.",
+  "status.computerUse.restartServer":
+    "macOS blokkeert klikken en typen, hoewel beide machtigingen aanstaan. Klik in Openbot Infinite op deze Mac met de rechtermuisknop op deze server en kies ‘Server herstarten’. Gebeurt het weer, verwijder Openbot Infinite dan uit ‘Toegankelijkheid’ (‘Opheffing systeem- en appbeveiliging’ in macOS 27), voeg het opnieuw toe en herstart de server.",
+  "status.computerUse.restartApp":
+    "macOS blokkeert klikken en typen, hoewel beide machtigingen aanstaan. Open in Openbot Infinite op deze Mac Instellingen > PC-besturing en kies ‘Openbot Infinite opnieuw starten’. Gebeurt het weer, verwijder Openbot Infinite dan uit ‘Toegankelijkheid’ (‘Opheffing systeem- en appbeveiliging’ in macOS 27), voeg het opnieuw toe en start Openbot Infinite opnieuw.",
   "status.computerUse.inputRefused":
-    "Op dit bureaublad kan OpenBot niet typen of klikken in andere apps. Vraag de agent voor taken op websites om de OpenBot-browser te gebruiken.",
+    "Op dit bureaublad kan Openbot Infinite niet typen of klikken in andere apps. Vraag de agent voor taken op websites om de Openbot Infinite-browser te gebruiken.",
   "status.computerUse.progressActing": "Gebruikt een app op deze computer…",
   "status.computerUse.progressDeciding": "Bepaalt de volgende stap in de app…",
 } as const satisfies PartialTranslation<typeof source>;

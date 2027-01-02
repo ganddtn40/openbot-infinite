@@ -17,12 +17,12 @@ export const messages = {
   "error.voice.modelUnavailable": "音声モデルを使用できません。",
   "error.voice.transcriptionTimedOut": "音声文字起こしがタイムアウトしました。",
   "error.voice.prepareRequired":
-    "ローカル音声文字起こしを使用できません。`bun run voice:prepare` を実行し、OpenBot を再起動してください。",
+    "ローカル音声文字起こしを使用できません。`bun run voice:prepare` を実行し、Openbot Infinite を再起動してください。",
   "error.voice.runtimeLoadFailed":
-    "ローカル音声文字起こしを開始できませんでした。OpenBot を更新するか、設定 → 音声 でクラウドの音声入力モデルまたは音声サーバーを選択してください。",
-  "error.voice.transcriptionFailed": "OpenBot はこの録音を文字起こしできませんでした。",
+    "ローカル音声文字起こしを開始できませんでした。Openbot Infinite を更新するか、設定 → 音声 でクラウドの音声入力モデルまたは音声サーバーを選択してください。",
+  "error.voice.transcriptionFailed": "Openbot Infinite はこの録音を文字起こしできませんでした。",
   "error.voice.notUnderstood":
-    "OpenBot はこの録音を聞き取れませんでした。もう一度話すか、設定 → 音声 で言語と音声認識モデルを確認してください。",
+    "Openbot Infinite はこの録音を聞き取れませんでした。もう一度話すか、設定 → 音声 で言語と音声認識モデルを確認してください。",
   "error.voice.videoModelMissing": "設定 → 音声 で録音用の音声認識モデルが設定されていません。",
   "error.voice.videoModelMissingServer":
     "このサーバーには音声認識モデルが設定されていません。オーナーまたは管理者が、サーバーの設定の「音声認識」でモデルを設定できます。",
@@ -38,9 +38,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "このプラットフォームではローカル音声合成を利用できません。",
   "error.voice.speech.modelRequired": "設定 → 音声 で音声合成モデルをダウンロードしてください。",
   "error.voice.speech.timedOut": "返信の読み上げがタイムアウトしました。",
-  "error.voice.speech.failed": "OpenBot は返信を読み上げられませんでした。",
+  "error.voice.speech.failed": "Openbot Infinite は返信を読み上げられませんでした。",
   "error.voice.speech.providerRefused": "{provider} が音声の作成を拒否しました: {reason}",
-  "error.voice.recordingNotKept": "OpenBot は音声録音を保存できませんでした。",
+  "error.voice.recordingNotKept": "Openbot Infinite は音声録音を保存できませんでした。",
   "error.voice.live.timedOut":
     "Codex ライブ音声が時間内に開始しませんでした。インターネット接続を確認してもう一度お試しいただくか、設定 でライブ音声をオフにして音声で話してください。",
   "error.voice.live.failed": "ライブ音声が停止しました: {reason}",
@@ -48,13 +48,15 @@ export const messages = {
   "error.voice.live.connectionLost": "ライブ音声の接続が切れました。マイクのミュートを解除すると再開します。",
   "error.voice.live.startFailed":
     "ライブ音声を開始できませんでした。しばらくしてからもう一度お試しいただくか、設定 でライブ音声をオフにして音声で話してください。理由: {reason}",
+  "error.voice.live.startFailedNoReason":
+    "ライブ音声を開始できませんでした。しばらくしてからもう一度お試しいただくか、設定 でライブ音声をオフにして音声で話してください。",
   "error.voice.live.hostFailed":
-    "サーバーがライブ音声を開始できませんでした。サーバーの OpenBot が古いバージョンの場合は、オーナーにそのコンピューターの OpenBot を更新するよう依頼してから、もう一度お試しください。または、設定 でライブ音声をオフにして音声で話してください。",
+    "サーバーがライブ音声を開始できませんでした。サーバーの Openbot Infinite が古いバージョンの場合は、オーナーにそのコンピューターの Openbot Infinite を更新するよう依頼してから、もう一度お試しください。または、設定 でライブ音声をオフにして音声で話してください。",
   "error.voice.live.signIn": "ライブ音声を使うには、ChatGPT アカウントで Codex にサインインしてください。",
   "error.voice.live.chooseAccount":
-    "この ChatGPT アカウントではライブ音声を使えません。設定 → 音声で、プランに音声が含まれるアカウントを選んでください。",
+    "OpenAI がこの ChatGPT アカウントを拒否しました。別のアカウントを選ぶか、もう一度サインインしてください。",
   "error.voice.live.unavailable":
-    "OpenAI がライブ音声を開始できませんでした。OpenAI 側の問題です。しばらくしてからもう一度お試しください。",
+    "OpenAI がライブ音声を開始できませんでした。ChatGPT アカウントまたは OpenAI 側の問題が原因の可能性があります。しばらくしてからもう一度お試しいただくか、設定 でライブ音声をオフにして音声で話してください。",
   "error.voice.live.refused":
     "OpenAI がライブ音声の開始を拒否しました。しばらくしてからもう一度お試しいただくか、設定 でライブ音声をオフにして音声で話してください。",
   "error.voice.live.signInRefused":
@@ -62,6 +64,9 @@ export const messages = {
   "error.voice.live.limited":
     "ライブ音声が上限に達しました。しばらくしてからもう一度お試しいただくか、設定 でライブ音声をオフにして音声で話してください。",
   "error.voice.live.off": "Codex ライブ音声はオフです。設定 → 音声 でオンにしてください。",
+  "error.voice.layered.off": "高速音声はオフです。設定 → 音声 でオンにしてください。",
+  "error.voice.layered.noModel":
+    "高速音声は Claude、GPT、Gemini のエージェントでのみ使えます。このエージェントのプロバイダーが接続されているか確認してください。",
   "error.voice.geminiLive.off": "Gemini ライブ音声はオフです。設定 → 音声 でオンにしてください。",
   "error.voice.geminiLive.serverKeyRequired":
     "このサーバーには Gemini API キーがありません。オーナーまたは管理者が、サーバーの設定 → エージェントのデフォルト で追加します。",
@@ -69,9 +74,16 @@ export const messages = {
     "Google はこのサーバーの Gemini API キーを受け付けませんでした。オーナーまたは管理者が、サーバーの設定 → エージェントのデフォルト で変更します。",
   "error.voice.geminiLive.unavailable": "この Gemini API キーでは Gemini 4 Live を使えません。",
   "error.voice.geminiLive.failed": "Gemini ライブ音声を開始できませんでした: {reason}",
-  "error.voice.geminiLive.badAnswer": "Google から OpenBot が読み取れない応答が届きました。もう一度お試しください。",
+  "error.voice.geminiLive.badAnswer":
+    "Google から Openbot Infinite が読み取れない応答が届きました。もう一度お試しください。",
   "error.voice.geminiLive.connectionLost":
     "Gemini ライブ音声の接続が切れました。マイクのミュートを解除すると再開します。",
+  "error.voice.server.routeOff": "音声サーバーはこの用途に設定されていません。設定 → 音声 を確認してください。",
+  "error.voice.server.keyRefused": "{host} が API キーを拒否しました。",
+  "error.voice.server.invalidAnswer": "{host} は OpenAI 互換の応答を返しませんでした。",
+  "error.voice.server.invalidAudio":
+    "{host} が送った音声を Openbot Infinite は再生できません。WAV を送るサーバーを使ってください。",
+  "error.voice.server.tooLarge": "{host} の応答が大きすぎます。",
   "error.voice.server.modelUnsupported":
     "{host} は {model} で文字起こしできません。設定 → 音声 で、音声サーバーの別の音声入力モデルを選んでください。",
   "error.voice.server.speechModelUnsupported":

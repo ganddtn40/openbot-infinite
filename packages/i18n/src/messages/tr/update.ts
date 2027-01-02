@@ -35,6 +35,12 @@ export const messages = {
   "update.scheduled.title": "{name}, bir Openbot Infinite güncellemesi zamanladı",
   "update.scheduled.automaticTitle": "Openbot Infinite bir güncelleme kuruyor",
   "update.scheduled.whenIdle": "Ajanlar boşta olduğunda Openbot Infinite yeniden başlar.",
+  "update.scheduled.whenAway": "Siz uzaktayken ve ajanlar boştayken Openbot Infinite yeniden başlar.",
+  "update.automatic.onTitle": "Openbot Infinite artık güncellemeleri siz uzaktayken kuruyor",
+  "update.automatic.onDescription":
+    "Ajanlar boşta olana ve açık ya da kaydedilmemiş bir şey kalmayana kadar bekler. Bunu kapatabilirsiniz.",
+  "update.automatic.offerTitle": "Openbot Infinite güncellemeleri siz uzaktayken kurabilir",
+  "update.automatic.offerDescription": "Her zaman en son düzeltmeleri almak için otomatik güncellemeleri açın.",
   "update.scheduled.now": "Güncelleme indirildiğinde Openbot Infinite yeniden başlar.",
   "update.scheduled.cancel": "Güncellemeden vazgeç",
   "update.scheduled.cancelFailed": "Güncellemeden vazgeçilemedi.",

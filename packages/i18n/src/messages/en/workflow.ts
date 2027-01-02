@@ -431,6 +431,10 @@ export const messages = defineMessages("workflow", {
   "workflow.github.alert.missing": "Openbot Infinite cannot see {repository} on GitHub.",
   "workflow.github.alert.readOnly": "Openbot Infinite cannot change issues and pull requests in {repository}.",
   "workflow.github.alert.eventsOff": "GitHub does not send events from {repository} yet.",
+  "workflow.github.alert.hostRemoved":
+    "This Openbot Infinite was removed from your account, so it gets no GitHub events.",
+  "workflow.github.alert.reconnecting":
+    "No events arrive from {repository} now. Openbot Infinite tries to connect again by itself.",
   "workflow.github.alert.notReceiving":
     "Openbot Infinite does not get events from {repository} now. New events do not start runs until it connects again.",
   "workflow.github.alert.noEvent":
@@ -544,6 +548,8 @@ export const messages = defineMessages("workflow", {
   "workflow.canvas.label": "Workflow canvas: {name}",
   "workflow.canvas.untitled": "Untitled workflow",
   "workflow.canvas.opening": "Opening workflow…",
+  "workflow.canvas.failed.title": "This workflow could not open",
+  "workflow.canvas.failed.open": "Open {name}",
   "workflow.canvas.updating": "Updating…",
   "workflow.canvas.copyOf": "{name} copy",
   "workflow.canvas.step": "Step",
@@ -772,11 +778,6 @@ export const messages = defineMessages("workflow", {
   "workflow.canvas.deleteUndo.action": "Undo",
   "workflow.canvas.deleteConfirm.title": "Delete {name}?",
   "workflow.canvas.deleteConfirm.body": "The workflow and its runs are deleted for each member of the server.",
-  "workflow.canvas.none.lead": "Set up the steps once.",
-  "workflow.canvas.none.title": "Let it {run}.",
-  "workflow.canvas.none.run": "run",
-  "workflow.canvas.none.trigger": "A trigger starts the workflow.",
-  "workflow.canvas.none.handoff": "Each step sends its result to the next.",
   "workflow.builder.minimize": "Minimize the workflow chat",
   "workflow.builder.expand": "Expand the workflow chat",
   "workflow.builder.title": "Workflow chat",
@@ -798,7 +799,7 @@ export const messages = defineMessages("workflow", {
   "workflow.builder.change.linked": "Connected",
   "workflow.page.failed": "Openbot Infinite could not do this. Try again.",
   "workflow.page.needsNewerApp":
-    "This workflow has steps from a newer Openbot Infinite. Update Openbot Infinite to change it.",
+    "This workflow has steps from a newer Openbot Infinite. Update the Openbot Infinite app on this computer to change it.",
   "workflow.page.needsReload": "This workflow has steps from a newer Openbot Infinite. Reload this page to change it.",
   "workflow.page.manageOnly": "To change this workflow, you need “Can manage” on each of its agents.",
 });

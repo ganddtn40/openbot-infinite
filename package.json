@@ -2,7 +2,7 @@
   "name": "openbot",
   "productName": "Openbot Infinite",
   "desktopName": "openbot.desktop",
-  "version": "0.0.15",
+  "version": "0.0.16",
   "description": "Openbot Infinite: a local-first desktop workspace with OpenCode Infinite, Auto JB, agents, automations and updates.",
   "author": {
     "name": "Lune"
@@ -37,7 +37,7 @@
       "@cloudflare/workers-types": "5.20261023.1",
       "@fontsource-variable/inter": "5.3.0",
       "@kobalte/core": "2.0.0-alpha.0",
-      "@norbert_bodziony/bloub": "0.9.0",
+      "@norbert_bodziony/bloub": "0.10.0",
       "@openpanel/web": "1.4.2",
       "@solidjs/signals": "2.0.3",
       "@solidjs/testing-library": "1.0.0-rc.2",
@@ -157,7 +157,7 @@
     "electron-updater": "6.8.11",
     "koffi": "3.3.5",
     "solid-js": "2.0.3",
-    "ws": "8.23.0"
+    "ws": "8.23.4"
   },
   "devDependencies": {
     "@agentclientprotocol/sdk": "1.9.0",
@@ -218,7 +218,6 @@
     "isomorphic-git": "1.45.14",
     "jose": "catalog:",
     "jsdom": "catalog:",
-    "katex": "catalog:",
     "knip": "6.42.1",
     "long": "catalog:",
     "lru-cache": "catalog:",
@@ -257,17 +256,19 @@
     "zod": "catalog:"
   },
   "patchedDependencies": {
+    "@norbert_bodziony/bloub@0.10.0": "patches/@norbert_bodziony%2Fbloub@0.10.0.patch",
     "@kobalte/core@2.0.0-alpha.0": "patches/@kobalte%2Fcore@2.0.0-alpha.0.patch",
     "dmg-builder@26.18.0": "patches/dmg-builder@26.18.0.patch",
     "solid-recharts@1.0.1": "patches/solid-recharts@1.0.1.patch",
     "expo@58.1.2": "patches/expo@58.1.2.patch",
     "expo-splash-screen@58.0.15": "patches/expo-splash-screen@58.0.15.patch",
-    "react-native-keyboard-controller@1.22.7": "patches/react-native-keyboard-controller@1.22.7.patch",
+    "react-native-keyboard-controller@1.22.8": "patches/react-native-keyboard-controller@1.22.8.patch",
     "@react-native-masked-view/masked-view@0.3.2": "patches/@react-native-masked-view%2Fmasked-view@0.3.2.patch",
     "react-native-reserved-regions@0.2.0": "patches/react-native-reserved-regions@0.2.0.patch",
     "cuelume@0.2.8": "patches/cuelume@0.2.8.patch",
     "react-native-screens@4.31.0": "patches/react-native-screens@4.31.0.patch",
     "storybook-solidjs-vite@10.7.1": "patches/storybook-solidjs-vite@10.7.1.patch",
+    "react-native@0.88.2": "patches/react-native@0.88.2.patch",
     "react-native-reanimated@4.7.1": "patches/react-native-reanimated@4.7.1.patch",
     "expo-widgets@58.0.32": "patches/expo-widgets@58.0.32.patch",
     "react-native-worklets@0.13.0": "patches/react-native-worklets@0.13.0.patch",
@@ -291,7 +292,11 @@
     "expo-sharing@58.0.24": "patches/expo-sharing@58.0.24.patch",
     "@legendapp/list@3.10.0": "patches/@legendapp%2Flist@3.10.0.patch",
     "electron-vite@6.0.0": "patches/electron-vite@6.0.0.patch",
-    "electron-updater@6.8.11": "patches/electron-updater@6.8.11.patch"
+    "electron-updater@6.8.11": "patches/electron-updater@6.8.11.patch",
+    "expo-updates@58.0.23": "patches/expo-updates@58.0.23.patch",
+    "expo-modules-core@58.2.1": "patches/expo-modules-core@58.2.1.patch",
+    "react-native-webview@14.0.1": "patches/react-native-webview@14.0.1.patch",
+    "react-native-svg@15.16.0": "patches/react-native-svg@15.16.0.patch"
   },
   "trustedDependencies": [
     "electron-winstaller",
@@ -303,28 +308,28 @@
     "proxy-addr": "2.0.8",
     "cross-spawn": "7.1.2",
     "@cloudflare/vite-plugin": {
-      "ws": "8.23.0"
+      "ws": "8.23.4"
     },
     "@react-native/dev-middleware": {
-      "ws": "7.5.14"
+      "ws": "7.5.16"
     },
     "app-builder-lib": {
       "tar": "8.1.6"
     },
     "metro": {
-      "ws": "7.5.14"
+      "ws": "7.5.16"
     },
     "miniflare": {
-      "ws": "8.23.0"
+      "ws": "8.23.4"
     },
     "node-gyp": {
       "tar": "8.1.6"
     },
     "react-devtools-core": {
-      "ws": "7.5.14"
+      "ws": "7.5.16"
     },
     "react-native": {
-      "ws": "7.5.14"
+      "ws": "7.5.16"
     }
   },
   "contributors": [

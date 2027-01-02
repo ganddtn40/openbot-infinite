@@ -18,6 +18,7 @@ type Options = {
   attempts?: number
   rotateForever?: boolean
   autoResumeGoal?: boolean
+  sessionIdentityRewrite?: boolean
   autoRoute?: boolean
   warpStable?: boolean
   failClosed?: boolean
@@ -130,6 +131,7 @@ function statusText(s: Status): string {
     `spent exits: ${s.burned}`,
     `auto-rotate: ${o.auto === false ? "off" : "on"} / attempts: ${o.attempts ?? 15}`,
     `rotate until it works: ${o.rotateForever ? "on" : "off"} / auto-resume goal: ${o.autoResumeGoal ? "on" : "off"}`,
+    `session ID rewrite: ${o.sessionIdentityRewrite === false ? "off" : "on"}`,
     `warp stable: ${o.warpStable ? "on" : "off"} / fail closed: ${o.failClosed ? "on" : "off"}`,
     `warp tunnel: ${s.warp ? "ready" : "not available"} / tor: ${s.tor ? "active" : "not active"} / auto route: ${o.autoRoute ? "on" : "off"}`,
     s.routes
@@ -364,6 +366,7 @@ export default Plugin.define({
         { value: "opt:autoRoute", label: `Auto route: ${on(o.autoRoute)}` },
         { value: "opt:rotateForever", label: `Rotate until it works: ${on(o.rotateForever)}` },
         { value: "opt:autoResumeGoal", label: `Auto-resume goal: ${on(o.autoResumeGoal)}` },
+        { value: "opt:sessionIdentityRewrite", label: `Rewrite session IDs: ${o.sessionIdentityRewrite === false ? "off" : "on"}` },
         { value: "opt:warpStable", label: `Warp stable: ${on(o.warpStable)}` },
         { value: "opt:failClosed", label: `Fail closed: ${on(o.failClosed)}` },
         { value: "opt:chainProxiesViaWarp", label: `Chain proxies via WARP: ${on(o.chainProxiesViaWarp)}` },
@@ -379,7 +382,7 @@ export default Plugin.define({
       }
       const key = picked.slice(4) as keyof Options
       const current = s.options?.[key]
-      const next = !(current === true)
+      const next = key === "sessionIdentityRewrite" || key === "auto" ? current === false : !(current === true)
       await setOptions({ [key]: next } as Partial<Options>)
     }
 

@@ -25,8 +25,10 @@ export const messages = {
   "mcp.local.docs": "מדריך הגדרה",
   "mcp.signIn.description":
     "יש להתחבר לחשבון {name} שלך. Openbot Infinite מקבל את הכלים שהחשבון הזה יכול להגיע אליהם, ולא סיסמה.",
+  "mcp.signIn.preparing": "מכין את ההתחברות…",
   "mcp.signIn.waiting": "ממתין לדפדפן…",
   "mcp.signIn.continue": "המשך אל {name}",
+  "mcp.signIn.connectAgain": "חיבור מחדש",
   "mcp.signIn.pageDescription": "הדף הזה פתוח בדפדפן ב-{host}. יש להתחבר כאן.",
   "mcp.signIn.copyHint": "אם הדף לא נטען, יש להעתיק את הקישור ולפתוח אותו בדפדפן אחר.",
   "mcp.signIn.copyLink": "העתקת קישור",
@@ -110,15 +112,15 @@ export const messages = {
   "mcp.panel.signInAppNeeded":
     "שרת ההתחברות אינו יכול לרשום את Openbot Infinite כאפליקציה. כדי להתחבר, יש להוסיף אפליקציית התחברות בקטע אפליקציית התחברות.",
   "mcp.panel.signInAppNeededTools": {
-    one: "השרת עונה ויש לו כלי אחד. שרת ההתחברות שלו אינו יכול לרשום את OpenBot כאפליקציה. כדי להתחבר, יש להוסיף אפליקציית התחברות בקטע אפליקציית התחברות.",
-    two: "השרת עונה ויש לו שני כלים. שרת ההתחברות שלו אינו יכול לרשום את OpenBot כאפליקציה. כדי להתחבר, יש להוסיף אפליקציית התחברות בקטע אפליקציית התחברות.",
+    one: "השרת עונה ויש לו כלי אחד. שרת ההתחברות שלו אינו יכול לרשום את Openbot Infinite כאפליקציה. כדי להתחבר, יש להוסיף אפליקציית התחברות בקטע אפליקציית התחברות.",
+    two: "השרת עונה ויש לו שני כלים. שרת ההתחברות שלו אינו יכול לרשום את Openbot Infinite כאפליקציה. כדי להתחבר, יש להוסיף אפליקציית התחברות בקטע אפליקציית התחברות.",
     other:
-      "השרת עונה ויש לו {count} כלים. שרת ההתחברות שלו אינו יכול לרשום את OpenBot כאפליקציה. כדי להתחבר, יש להוסיף אפליקציית התחברות בקטע אפליקציית התחברות.",
+      "השרת עונה ויש לו {count} כלים. שרת ההתחברות שלו אינו יכול לרשום את Openbot Infinite כאפליקציה. כדי להתחבר, יש להוסיף אפליקציית התחברות בקטע אפליקציית התחברות.",
   },
   "mcp.panel.signInWaiting": {
-    one: "יש לסיים את ההתחברות בדפדפן. OpenBot מפסיק להמתין אחרי דקה.",
-    two: "יש לסיים את ההתחברות בדפדפן. OpenBot מפסיק להמתין אחרי שתי דקות.",
-    other: "יש לסיים את ההתחברות בדפדפן. OpenBot מפסיק להמתין אחרי {count} דקות.",
+    one: "יש לסיים את ההתחברות בדפדפן. Openbot Infinite מפסיק להמתין אחרי דקה.",
+    two: "יש לסיים את ההתחברות בדפדפן. Openbot Infinite מפסיק להמתין אחרי שתי דקות.",
+    other: "יש לסיים את ההתחברות בדפדפן. Openbot Infinite מפסיק להמתין אחרי {count} דקות.",
   },
   "mcp.panel.addSignInApp": "הוספת אפליקציית התחברות",
   "mcp.panel.appTitle": "אפליקציית התחברות",
@@ -156,6 +158,10 @@ export const messages = {
   "mcp.signIn.relayPasteHint": "אם הדפדפן לא חוזר ל-Openbot Infinite, יש להעתיק את הכתובת שהוא מציג ולהדביק אותה כאן.",
   "mcp.signIn.relayPasteRequired":
     "Openbot Infinite לא יכול לקבל את ההתחברות מהדפדפן בעצמו. כשמסיימים, יש להעתיק את הכתובת שהדפדפן מציג ולהדביק אותה כאן.",
+  "mcp.signIn.relayStepAllow": "יש להתחבר ולאשר גישה.",
+  "mcp.signIn.relayStepNotLoaded": "הדף האחרון לא נטען. זה תקין.",
+  "mcp.signIn.relayStepCopy": "יש ללחוץ על שורת הכתובת ולהעתיק את הכתובת המלאה.",
+  "mcp.signIn.relayStepPaste": "יש לחזור ל-Openbot Infinite ולהדביק את הכתובת למטה.",
   "mcp.signIn.relayAddress": "כתובת הדפדפן",
   "mcp.signIn.relaySend": "שליחה",
   "mcp.panel.callbackUrlRelayed":

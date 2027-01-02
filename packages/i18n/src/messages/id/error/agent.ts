@@ -12,7 +12,7 @@ export const messages = {
   "error.agent.toolRequestInvalid":
     "Argumen pencarian alat tidak valid. Gunakan skema yang ditetapkan dan nama lengkap asli alat.",
   "error.agent.mcpTaskToolsOff":
-    "Alat tidak dijalankan. Alat OpenBot nonaktif dalam tugas yang dikirim oleh server lain atau aplikasi. Hanya delegasi yang berjalan, jika akses pengirim mengizinkannya. Jangan mencoba alat OpenBot lain dalam tugas ini. Berikan jawaban Anda sebagai teks.",
+    "Alat tidak dijalankan. Alat Openbot Infinite nonaktif dalam tugas yang dikirim oleh server lain atau aplikasi. Hanya delegasi yang berjalan, jika akses pengirim mengizinkannya. Jangan mencoba alat Openbot Infinite lain dalam tugas ini. Berikan jawaban Anda sebagai teks.",
   "error.agent.toolCallArgumentsNotObject":
     "Alat tidak dijalankan. Dalam tool_call, nilai arguments harus berupa objek JSON, bukan teks. Kirim ulang panggilan dengan objek sebagai nilai arguments.",
   "error.agent.toolCallDiscoveryTool":
@@ -28,7 +28,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "Alat tidak dijalankan. {name} memerlukan objek atau daftar di {paths}, tetapi semua item daftar ini diterima sebagai null. Kirim ulang panggilan dengan setiap item tersebut dalam bentuk string yang berisi JSON-nya.",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe tidak menemukan alat OpenBot bernama {names}. Alat ini hanya menjelaskan alat OpenBot dan browser yang tercantum di openbot.tool_search, bukan alat MCP.",
+    "tool_describe tidak menemukan alat Openbot Infinite bernama {names}. Alat ini hanya menjelaskan alat Openbot Infinite dan browser yang tercantum di openbot.tool_search, bukan alat MCP.",
   "error.agent.toolDescribeDiscoveryNames":
     "Panggil {names} secara langsung. tool_describe tidak menjelaskan alat pencarian alat.",
   "error.agent.routineScheduleArgumentsInvalid":
@@ -51,14 +51,14 @@ export const messages = {
   "error.agent.instructionsTooLarge":
     "File instruksi terlalu besar untuk dibuka di sini. Persingkat isinya di editor teks.",
   "error.agent.instructionsOutside":
-    "File instruksi mengarah ke lokasi di luar ruang kerja agen sehingga OpenBot tidak membukanya.",
+    "File instruksi mengarah ke lokasi di luar ruang kerja agen sehingga Openbot Infinite tidak membukanya.",
   "error.agent.instructionsReadFailed": "Gagal membaca file instruksi.",
   "error.agent.instructionsSaveFailed": "Gagal menyimpan file instruksi.",
   "error.agent.profileGenerationBusy": "Pembuatan profil sedang sibuk. Coba lagi sebentar lagi.",
   "error.agent.instructionsHiddenSecrets":
-    "Instruksi berisi rahasia yang tidak dapat dilihat skrip. Ubah instruksi di pengaturan agen di OpenBot.",
+    "Instruksi berisi rahasia yang tidak dapat dilihat skrip. Ubah instruksi di pengaturan agen di Openbot Infinite.",
   "error.agent.routineHiddenText":
-    "Rutinitas ini memiliki bagian yang tidak dapat dilihat skrip, seperti alamat email atau kunci, dan perubahan ini akan menghapusnya. Kirim teks dengan nilai aslinya, atau ubah rutinitas di OpenBot.",
+    "Rutinitas ini memiliki bagian yang tidak dapat dilihat skrip, seperti alamat email atau kunci, dan perubahan ini akan menghapusnya. Kirim teks dengan nilai aslinya, atau ubah rutinitas di Openbot Infinite.",
   "error.agent.instructionsChanged":
     "Agen mengubah file instruksi. Perubahan terakhir Anda tidak tersimpan. Ulangi perubahan itu.",
   "error.agent.initialMessageRequired": "Masukkan pesan awal.",
@@ -87,6 +87,8 @@ export const messages = {
     "Model agen “{model}” yang dipilih tidak tersedia karena tidak tercantum di {provider}. Gunakan salah satu nilai yang dicantumkan {provider} untuk model ini: {models}.",
   "error.agent.modelProviderMismatch": "Model yang dipilih bukan milik penyedia itu.",
   "error.agent.modelNotListed": "Model “{model}” tidak tersedia. Model yang tersedia: {models}.",
+  "error.agent.modelOnOtherAccounts":
+    "{reason} Akun terhubung yang dapat menjalankannya: {accounts}. Untuk memakai salah satunya, panggil start_task lagi dengan provider dan providerAccountId akun itu.",
   "error.agent.modelEndpointLoading": "Model “{model}” belum tersedia. {reason} Setelah itu, coba lagi.",
   "error.agent.endpointLoading": "{runner} membaca perubahan terakhir endpoint ini setelah tugasnya saat ini selesai.",
   "error.agent.endpointWaitsForAgents":
@@ -105,7 +107,7 @@ export const messages = {
   "error.agent.reasoningEffortNotConfigurable":
     "Model “{model}” tidak memiliki pengaturan upaya penalaran sehingga tingkat upayanya tidak dapat diubah.",
   "error.agent.reasoningEffortsPending":
-    "OpenBot belum membaca tingkat upaya penalaran model “{model}”. Atur model sekarang tanpa tingkat upaya, lalu atur lagi tingkat upayanya dalam beberapa menit.",
+    "Openbot Infinite belum membaca tingkat upaya penalaran model “{model}”. Atur model sekarang tanpa tingkat upaya, lalu atur lagi tingkat upayanya dalam beberapa menit.",
   "error.agent.providerNotConnected": "{provider} belum terhubung. Hubungkan di Pengaturan server → Penyedia.",
   "error.agent.noStartingModelInSettings":
     "Tidak ada model yang tersedia di {provider} maupun di penyedia lain yang sudah Anda masuki. Masuk ke penyedia atau ubah penyedia bawaan di Pengaturan server → Penyedia.",
@@ -117,9 +119,17 @@ export const messages = {
   "error.agent.waitBeforeClearContext": "Tunggu hingga giliran aktif dan antrean selesai sebelum memulai obrolan baru.",
   "error.agent.stopBeforeClearContext":
     "Agen sedang bekerja, atau ada pesan yang menunggu di antreannya. Hentikan agen dan hapus pesan yang menunggu, atau tunggu hingga agen selesai. Lalu mulai obrolan baru.",
+  "error.agent.compactWhileWorking":
+    "Agen sedang bekerja. Untuk memadatkan konteks, tunggu hingga agen selesai atau hentikan agen.",
+  "error.agent.stopBeforeCompactContext":
+    "Agen sedang bekerja atau memadatkan konteksnya, atau ada pesan yang menunggu di antreannya. Hentikan agen dan hapus pesan yang menunggu, atau tunggu hingga agen selesai. Lalu padatkan konteks.",
   "error.agent.waitBeforeCompactContext": "Tunggu hingga giliran aktif dan antrean selesai sebelum memadatkan konteks.",
   "error.agent.waitBeforeDeleteHistory": "Tunggu hingga giliran aktif dan antrean selesai sebelum menghapus riwayat.",
   "error.agent.compactContextUnavailable": "Agen ini tidak dapat memadatkan konteksnya saat ini.",
+  "error.agent.endpointReloadWaits":
+    "{provider} dimulai ulang saat tugas yang berjalan selesai. Coba lagi setelah itu.",
+  "error.agent.compactProviderUnavailable":
+    "Penyedia agen ini sedang tidak berfungsi. Segarkan daftar penyedia, lalu coba padatkan konteks lagi.",
   "error.agent.unknown": "Agen tidak dikenal: {id}",
   "error.agent.onlyUserWidensSettings":
     "Hanya pengguna yang dapat memberi agen Akses penuh atau mengaktifkan Kendali Komputer. Minta pengguna mengubahnya di pengaturan agen.",
@@ -129,41 +139,43 @@ export const messages = {
   "error.agent.changedWhileDuplicating": "Agen berubah saat diduplikasi. Coba lagi.",
   "error.agent.duplicatedAgentGone": "Salinan agen sudah tidak ada.",
   "error.agent.stateCorrupt":
-    "Data status agen rusak atau berasal dari versi OpenBot yang lebih baru. OpenBot tidak akan menimpanya.",
+    "Data status agen rusak atau berasal dari versi Openbot Infinite yang lebih baru. Openbot Infinite tidak akan menimpanya.",
   "error.agent.oldRoleField":
-    "Profil agen yang tersimpan menggunakan kolom role lama. Perbarui data sebelum memulai OpenBot.",
-  "error.agent.duplicateIds": "Data status agen berisi ID agen duplikat. OpenBot tidak akan menimpanya.",
-  "error.agent.copyNameFailed": "OpenBot gagal membuat nama unik untuk salinan agen.",
+    "Profil agen yang tersimpan menggunakan kolom role lama. Perbarui data sebelum memulai Openbot Infinite.",
+  "error.agent.duplicateIds": "Data status agen berisi ID agen duplikat. Openbot Infinite tidak akan menimpanya.",
+  "error.agent.copyNameFailed": "Openbot Infinite gagal membuat nama unik untuk salinan agen.",
   "error.agent.endpointRemoved": "Endpoint yang digunakan agen ini telah dihapus. Pilih model lain untuk agen ini.",
   "error.agent.turnStalled":
-    "{provider} berhenti merespons sehingga OpenBot mengakhiri giliran ini. Kirim ulang pesan atau pilih model lain.",
+    "{provider} berhenti merespons sehingga Openbot Infinite mengakhiri giliran ini. Kirim ulang pesan atau pilih model lain.",
   "error.agent.endpointUnreachable":
-    "Komputer yang menjalankan agen ini tidak dapat terhubung ke {provider}, jadi OpenBot mengakhiri giliran ini. Pastikan {provider} berjalan dan komputer ini dapat menjangkaunya, atau pilih model lain.",
+    "Komputer yang menjalankan agen ini tidak dapat terhubung ke {provider}, jadi Openbot Infinite mengakhiri giliran ini. Pastikan {provider} berjalan dan komputer ini dapat menjangkaunya, atau pilih model lain.",
   "error.agent.stepStalled":
-    "Langkah “{detail}” tidak menunjukkan kemajuan dalam waktu lama sehingga OpenBot mengakhiri giliran ini. Kirim ulang pesan.",
+    "Langkah “{detail}” tidak menunjukkan kemajuan dalam waktu lama sehingga Openbot Infinite mengakhiri giliran ini. Kirim ulang pesan.",
   "error.agent.promptCancelled": "{provider} membatalkan pesan ini sebelum mulai memprosesnya. Kirim ulang pesan.",
   "error.agent.toolLoopStopped":
-    "{provider} berkali-kali mengulangi langkah yang gagal sehingga OpenBot menghentikan giliran ini. Kirim ulang pesan atau pilih model lain.",
+    "{provider} berkali-kali mengulangi langkah yang gagal sehingga Openbot Infinite menghentikan giliran ini. Kirim ulang pesan atau pilih model lain.",
   "error.agent.repeatedStepStopped":
-    "{provider} mengulangi langkah yang sama berkali-kali sehingga OpenBot menghentikan giliran ini. Kirim ulang pesan atau pilih model lain.",
+    "{provider} mengulangi langkah yang sama berkali-kali sehingga Openbot Infinite menghentikan giliran ini. Kirim ulang pesan atau pilih model lain.",
   "error.agent.repetitionStopped":
-    "{provider} terus-menerus menulis teks yang sama sehingga OpenBot menghentikan giliran ini. Kirim ulang pesan atau pilih model lain.",
+    "{provider} terus-menerus menulis teks yang sama sehingga Openbot Infinite menghentikan giliran ini. Kirim ulang pesan atau pilih model lain.",
   "error.agent.answerCutOff":
     "Agen berhenti sebelum menyelesaikan jawabannya sehingga jawaban tidak lengkap. Kirim ulang pesan.",
   "error.agent.routineProviderStopped":
     "Rutinitas ini berhenti karena {provider} berhenti secara tak terduga. Pekerjaannya mungkin belum selesai. Minta agen untuk menyelesaikannya, atau jalankan lagi rutinitas ini.",
   "error.agent.routineRestarted":
-    "Rutinitas ini berhenti karena OpenBot dimulai ulang. Pekerjaannya mungkin belum selesai. Minta agen untuk menyelesaikannya, atau jalankan lagi rutinitas ini.",
+    "Rutinitas ini berhenti karena Openbot Infinite dimulai ulang. Pekerjaannya mungkin belum selesai. Minta agen untuk menyelesaikannya, atau jalankan lagi rutinitas ini.",
   "error.agent.compactionConnectionLost":
     "Koneksi terputus saat agen memadatkan konteksnya sehingga tugas berhenti. Periksa koneksi internet, lalu kirim pesan untuk melanjutkan.",
   "error.agent.compactionConnectionLostAddress":
     "Koneksi terputus saat agen memadatkan konteksnya sehingga tugas berhenti. Periksa koneksi internet. Pastikan juga nilai {variable} di bagian Variabel dalam pengaturan {provider} adalah alamat API layanan model Anda, yang biasanya berakhiran /v1. Lalu kirim pesan.",
+  "error.agent.offlineRunsAgain":
+    "{provider} tidak dapat membalas karena komputer ini tidak memiliki koneksi internet. Pesan akan dijalankan lagi saat koneksi kembali.",
   "error.agent.compactionLoopStopped":
-    "{provider} berkali-kali memadatkan konteks, tetapi konteks tetap terlalu penuh untuk melanjutkan. OpenBot menghentikan giliran ini. Pilih model dengan jendela konteks yang lebih besar. Jika Anda atau agen mengubah waktu pemadatan {provider}, batalkan perubahan itu.",
+    "{provider} berkali-kali memadatkan konteks, tetapi konteks tetap terlalu penuh untuk melanjutkan. Openbot Infinite menghentikan giliran ini. Pilih model dengan jendela konteks yang lebih besar. Jika Anda atau agen mengubah waktu pemadatan {provider}, batalkan perubahan itu.",
   "error.agent.compactionLoopFreshSession":
-    "{provider} berkali-kali memadatkan konteks, tetapi konteks tetap terlalu penuh untuk melanjutkan. OpenBot menghentikan giliran ini. Pesan Anda berikutnya akan memulai sesi {provider} baru di obrolan ini. Agen mungkin melupakan beberapa detail pekerjaan sebelumnya, jadi ulangi informasi penting.",
+    "{provider} berkali-kali memadatkan konteks, tetapi konteks tetap terlalu penuh untuk melanjutkan. Openbot Infinite menghentikan giliran ini. Pesan Anda berikutnya akan memulai sesi {provider} baru di obrolan ini. Agen mungkin melupakan beberapa detail pekerjaan sebelumnya, jadi ulangi informasi penting.",
   "error.agent.compactionRepeatStopped":
-    "{provider} harus berulang kali mempersingkat obrolan ini dalam satu giliran karena file atau hasil alat terlalu besar untuk jendela konteks model. OpenBot menghentikan giliran ini. Minta agen membaca bagian file yang lebih kecil atau pilih model dengan jendela konteks yang lebih besar.",
+    "{provider} harus berulang kali mempersingkat obrolan ini dalam satu giliran karena file atau hasil alat terlalu besar untuk jendela konteks model. Openbot Infinite menghentikan giliran ini. Minta agen membaca bagian file yang lebih kecil atau pilih model dengan jendela konteks yang lebih besar.",
   "error.agent.selectedGone": "Agen yang dipilih sudah tidak ada.",
   "error.agent.profileEndpointsChanged": "Endpoint khusus berubah selama proses pembuatan. Coba lagi.",
   "error.agent.profileInvalid": "Penyedia mengembalikan profil yang tidak valid. Coba ubah prompt Anda.",
@@ -178,32 +190,34 @@ export const messages = {
   "error.agent.deletionBusy": "Penghapusan agen sedang berlangsung.",
   "error.agent.stopBeforeDelete": "Hentikan agen dan batalkan pesan dalam antreannya sebelum menghapus agen.",
   "error.agent.setupGuideProtected":
-    "Anda dapat menyembunyikan atau memindahkan agen OpenBot. Anda tidak dapat menghapusnya.",
+    "Anda dapat menyembunyikan atau memindahkan agen Openbot Infinite. Anda tidak dapat menghapusnya.",
   "error.agent.deleteIncomplete": "Sebagian data agen gagal dihapus. Coba hapus agen lagi.",
   "error.agent.deleteDataDamaged":
-    "Data OpenBot di komputer yang menjalankan agen ini rusak, sehingga agen tidak dapat dihapus. Mencoba lagi tidak akan membantu. Beberapa file agen ini mungkin sudah terhapus. Simpan salinan folder data OpenBot di komputer tersebut.",
+    "Data Openbot Infinite di komputer yang menjalankan agen ini rusak, sehingga agen tidak dapat dihapus. Mencoba lagi tidak akan membantu. Beberapa file agen ini mungkin sudah terhapus. Simpan salinan folder data Openbot Infinite di komputer tersebut.",
   "error.agent.deleteRepairLater":
-    "Data OpenBot di komputer yang menjalankan agen ini rusak dan OpenBot tidak dapat memperbaikinya sekarang. Agen tidak dihapus, tetapi beberapa filenya mungkin sudah terhapus. Pastikan komputer tersebut memiliki ruang disk kosong dan tidak sedang sibuk, lalu hapus agen lagi nanti.",
+    "Data Openbot Infinite di komputer yang menjalankan agen ini rusak dan Openbot Infinite tidak dapat memperbaikinya sekarang. Agen tidak dihapus, tetapi beberapa filenya mungkin sudah terhapus. Pastikan komputer tersebut memiliki ruang disk kosong dan tidak sedang sibuk, lalu hapus agen lagi nanti.",
   "error.agent.deleteFolderInUse":
-    "Agen lain masih menggunakan folder agen ini untuk tugasnya. Hapus lagi agen ini setelah tugas itu selesai atau setelah Anda memulai ulang OpenBot.",
+    "Agen lain masih menggunakan folder agen ini untuk tugasnya. Hapus lagi agen ini setelah tugas itu selesai atau setelah Anda memulai ulang Openbot Infinite.",
   "error.agent.deleteFolderLocked":
     "Program lain masih menggunakan folder agen ini, misalnya program yang dimulai oleh agen. Tutup program itu atau mulai ulang komputer yang menjalankan agen ini, lalu hapus agen lagi.",
   "error.agent.deleteFolderNoPermission":
-    "OpenBot tidak memiliki izin untuk menghapus beberapa file di folder agen ini. Minta administrator komputer yang menjalankan agen ini untuk menghapus file tersebut, lalu hapus agen lagi.",
+    "Openbot Infinite tidak memiliki izin untuk menghapus beberapa file di folder agen ini. Minta administrator komputer yang menjalankan agen ini untuk menghapus file tersebut, lalu hapus agen lagi.",
+  "error.agent.deleteFolderPartlyRefused":
+    "Openbot Infinite tidak memiliki izin untuk menghapus beberapa file di folder agen ini. Agen tidak dihapus, tetapi beberapa filenya mungkin sudah terhapus. Minta administrator komputer yang menjalankan agen ini untuk menghapus sisanya, lalu hapus agen lagi.",
   "error.agent.deletedFolderHeld":
-    "Program lain masih menggunakan folder agen yang sudah dihapus. Tutup program itu, lalu OpenBot akan menghapus foldernya secara otomatis.",
+    "Program lain masih menggunakan folder agen yang sudah dihapus. Tutup program itu, lalu Openbot Infinite akan menghapus foldernya secara otomatis.",
   "error.agent.deletedFolderRefused":
-    "Windows menolak penghapusan beberapa file agen yang sudah dihapus. Tutup program yang dimulai agen itu, atau mulai ulang komputernya, lalu OpenBot akan menghapus filenya secara otomatis. Jika masih ada file di folder Agents milik OpenBot, minta administrator menghapusnya.",
+    "Windows menolak penghapusan beberapa file agen yang sudah dihapus. Tutup program yang dimulai agen itu, atau mulai ulang komputernya, lalu Openbot Infinite akan menghapus filenya secara otomatis. Jika masih ada file di folder Agents milik Openbot Infinite, minta administrator menghapusnya.",
   "error.agent.deleteWhenFolderFree":
-    "Tugas lain di OpenBot masih menggunakan folder agen ini. OpenBot akan menghapus agen ini setelah tugas itu selesai. Jika OpenBot ditutup atau dimulai ulang sebelum itu, hapus agen ini lagi.",
+    "Tugas lain di Openbot Infinite masih menggunakan folder agen ini. Openbot Infinite akan menghapus agen ini setelah tugas itu selesai. Jika Openbot Infinite ditutup atau dimulai ulang sebelum itu, hapus agen ini lagi.",
   "error.agent.duplicationBusy": "Agen ini sedang diduplikasi.",
   "error.agent.waitBeforeDuplicate": "Tunggu hingga agen selesai dan antreannya kosong sebelum menduplikasinya.",
   "error.agent.saveOtherAgent": "Data tersimpan ini milik agen lain.",
   "error.agent.savedGone": "Agen yang disimpan sudah tidak ada.",
   "error.agent.storedProfileUnreadable":
-    "Nilai “{field}” pada salah satu profil agen yang tersimpan tidak dapat dibaca. Perbarui data sebelum memulai OpenBot.",
+    "Nilai “{field}” pada salah satu profil agen yang tersimpan tidak dapat dibaca. Perbarui data sebelum memulai Openbot Infinite.",
   "error.agent.storedProfileUnreadableId":
-    "Nilai “{field}” pada profil agen {id} yang tersimpan tidak dapat dibaca. Perbarui data sebelum memulai OpenBot.",
+    "Nilai “{field}” pada profil agen {id} yang tersimpan tidak dapat dibaca. Perbarui data sebelum memulai Openbot Infinite.",
   "error.agent.queueEditRejected": "Perubahan antrean ditolak: {reason}",
   "error.agent.computerUseLocalOnly": "Kendali Komputer hanya dapat diubah di komputer yang menjalankan agen.",
   "error.agent.automationLocalOnly": "Skrip lokal hanya dapat diizinkan di komputer yang menjalankan agen.",
@@ -222,7 +236,7 @@ export const messages = {
     "{provider} menolak pencarian web. Layanan ini mungkin memblokir jaringan ini: beberapa layanan memblokir VPN, proksi, atau negara tertentu. Akun ini mungkin juga tidak diizinkan untuk mencari. Nonaktifkan VPN atau gunakan jaringan lain, lalu cari lagi. Jika gagal lagi, periksa akun {provider}.",
   "error.agent.webSearchProviderBusy": "{provider} sedang sibuk. Tunggu beberapa menit, lalu cari lagi.",
   "error.agent.webSearchOffline":
-    "OpenBot gagal terhubung ke {provider} untuk pencarian web. Periksa koneksi internet, lalu cari lagi.",
+    "Openbot Infinite gagal terhubung ke {provider} untuk pencarian web. Periksa koneksi internet, lalu cari lagi.",
   "error.agent.webSearchUnavailable": "{provider} gagal melakukan pencarian web.",
   "error.agent.busyMessageModeLocalOnly":
     "Cara menangani pesan saat agen bekerja hanya dapat diatur di komputer yang menjalankan agen.",
@@ -232,13 +246,13 @@ export const messages = {
   "error.agent.backupModelsWorkspaceOnly":
     "Belum ada model cadangan yang dapat mengambil alih. Di Windows dan Linux, model cadangan agen ini tidak berfungsi dengan izin Hanya ruang kerja. Untuk langsung melanjutkan, ubah Izin menjadi Akses penuh di pengaturan agen, tambahkan model cadangan dari Claude atau ChatGPT, atau tunggu hingga batas direset.",
   "error.agent.backupModelsProviderPaused":
-    "Belum ada model cadangan yang dapat mengambil alih: penyedia model cadangan gagal dimulai beberapa kali berturut-turut. OpenBot mencoba memulainya lagi. Setelah dimulai, kirim ulang pesan Anda. Jika gagal, segarkan daftar penyedia atau tunggu hingga batas direset.",
+    "Belum ada model cadangan yang dapat mengambil alih: penyedia model cadangan gagal dimulai beberapa kali berturut-turut. Openbot Infinite mencoba memulainya lagi. Setelah dimulai, kirim ulang pesan Anda. Jika gagal, segarkan daftar penyedia atau tunggu hingga batas direset.",
   "error.agent.backupNoteAtLimit":
     "{detail}\n\nTidak ada model cadangan yang mengambil alih: semuanya sedang mencapai batas atau baru saja gagal. Tambahkan satu dari penyedia lain di pengaturan agen.",
   "error.agent.backupNoteWorkspaceOnly":
     "{detail}\n\nTidak ada model cadangan yang mengambil alih: model cadangan tidak berfungsi di sini dengan izin Hanya ruang kerja. Tambahkan model cadangan dari Claude atau ChatGPT di pengaturan agen.",
   "error.agent.backupNoteProviderPaused":
-    "{detail}\n\nTidak ada model cadangan yang mengambil alih: penyedia model cadangan gagal dimulai beberapa kali berturut-turut. OpenBot mencoba memulainya lagi.",
+    "{detail}\n\nTidak ada model cadangan yang mengambil alih: penyedia model cadangan gagal dimulai beberapa kali berturut-turut. Openbot Infinite mencoba memulainya lagi.",
   "error.agent.backupNoteStarting":
     "{detail}\n\nTidak ada model cadangan yang mengambil alih: penyedia model cadangan masih dalam proses mulai. Coba lagi sebentar lagi.",
   "error.agent.backupNoteSignIn":
@@ -248,12 +262,15 @@ export const messages = {
     "{detail}\n\nTidak ada model cadangan yang mengambil alih: tidak ada yang tersedia saat ini. Periksa Model cadangan di pengaturan agen.",
   "error.agent.taskLimitLocalOnly": "Batas tugas hanya dapat diatur di komputer yang menjalankan agen.",
   "error.agent.localScriptsOff": "Agen ini tidak mengizinkan skrip lokal.",
+  "error.agent.localScriptsViewOnly": "Agen ini hanya mengizinkan skrip lokal melihat nama, avatar, dan statusnya.",
   "error.agent.localScriptsRateLimited":
     "Dalam satu jam terakhir, skrip lokal mengirim {limit} permintaan pesan atau rutinitas ke agen ini. Coba lagi nanti.",
   "error.agent.automationOff": "Agen ini tidak mengizinkan skrip lokal menjalankan rutinitasnya.",
   "error.agent.automationPayloadTooLong": "Panjang data melebihi {limit} karakter.",
   "error.agent.automationRateLimited":
     "Dalam satu jam terakhir, skrip lokal menjalankan rutinitas agen ini {limit} kali. Coba lagi nanti.",
+  "error.agent.workspaceOnlyNeedsMac":
+    "Hanya ruang kerja hanya tersedia di macOS untuk penyedia ini. Pilih Tanya dulu atau Akses penuh di pengaturan agen.",
   "error.agent.workspaceOnlyMacOnly":
     "Untuk penyedia ini, izin Hanya ruang kerja hanya tersedia di macOS. Pilih Akses penuh di pengaturan agen.",
   "error.agent.lowMemory":
@@ -263,11 +280,11 @@ export const messages = {
   "error.agent.lowMemoryComputer":
     "Memori komputer ini hampir habis. Pesan Anda masuk antrean dan mulai diproses saat memori tersedia. Tutup aplikasi yang tidak Anda gunakan untuk membebaskan memori.",
   "error.agent.workspaceOnlyToolMissing":
-    "Izin Hanya ruang kerja memerlukan {tool}, tetapi OpenBot tidak menemukannya. Instal alat tersebut atau pilih Akses penuh di pengaturan agen.",
+    "Izin Hanya ruang kerja memerlukan {tool}, tetapi Openbot Infinite tidak menemukannya. Instal alat tersebut atau pilih Akses penuh di pengaturan agen.",
   "error.agent.codexSandboxUnavailable":
     "Izin Hanya ruang kerja memerlukan sandbox Codex. Codex tidak dapat memulainya di komputer ini sehingga perintah agen gagal. Pilih Tanya dulu atau Akses penuh di pengaturan agen.",
   "error.agent.codexSandboxFolderRefused":
-    'Izin Hanya ruang kerja tidak dapat digunakan untuk folder "{folder}": Windows tidak mengizinkan Codex melindunginya. OpenBot mengecualikannya, jadi kirim pesanmu lagi. Agar agen dapat mengubah file di sana, pilih Tanya dulu atau Akses penuh di pengaturan agen.',
+    'Izin Hanya ruang kerja tidak dapat digunakan untuk folder "{folder}": Windows tidak mengizinkan Codex melindunginya. Openbot Infinite mengecualikannya, jadi kirim pesanmu lagi. Agar agen dapat mengubah file di sana, pilih Tanya dulu atau Akses penuh di pengaturan agen.',
   "error.agent.codexSandboxFoldersFailed":
     "Izin Hanya ruang kerja tidak dapat menyiapkan folder agen ini sehingga perintahnya gagal. Di pengaturan agen, hapus folder yang tidak berada di disk komputer ini, atau pilih Tanya dulu atau Akses penuh.",
   "error.agent.codexSandboxLinkRefused":
@@ -291,7 +308,7 @@ export const messages = {
     "Tangkapan layar tidak dapat diambil dalam percakapan Slack, Discord, atau Telegram karena orang lain menerima file percakapan tersebut.",
   "error.agent.screenCaptureDeclined": "Pengguna tidak mengizinkan tangkapan layar ini. Tidak ada gambar yang diambil.",
   "error.agent.creditMediaDeclined": "Pengguna tidak mengizinkan pembuatan ini. Tidak ada kredit yang digunakan.",
-  "error.agent.creditMediaNotSaved": "File berhasil dibuat, tetapi OpenBot gagal menyimpannya di obrolan.",
+  "error.agent.creditMediaNotSaved": "File berhasil dibuat, tetapi Openbot Infinite gagal menyimpannya di obrolan.",
   "error.agent.mcpServerDeclined": "Pengguna tidak mengizinkan perubahan server MCP ini. Tidak ada yang berubah.",
   "error.agent.mcpToolDeclined": "Pengguna tidak mengizinkan panggilan alat MCP ini. Alat tidak dijalankan.",
   "error.agent.mcpServerNotForAgent":
@@ -302,9 +319,9 @@ export const messages = {
   "error.agent.mcpServerHeadersNeedHttp":
     "Server MCP {name} menjalankan perintah lokal sehingga tidak menerima header. Minta pengguna memasukkan kuncinya di Marketplace > Aplikasi > {name}.",
   "error.agent.mcpServerHeadersNeedPerson":
-    "Hanya pengguna OpenBot ini yang sedang mengobrol dengan Anda yang dapat memberikan kunci server MCP {name}. Minta pengguna memasukkannya di Marketplace > Aplikasi > {name}.",
+    "Hanya pengguna Openbot Infinite ini yang sedang mengobrol dengan Anda yang dapat memberikan kunci server MCP {name}. Minta pengguna memasukkannya di Marketplace > Aplikasi > {name}.",
   "error.agent.mcpServerBuiltIn":
-    "{name} merupakan bagian dari OpenBot sehingga alat MCP tidak dapat menguji, mengaktifkan, menonaktifkan, atau menghapusnya. Pengguna mengaturnya di komputer yang menjalankan OpenBot. Koneksi GitHub ada di Marketplace > Aplikasi > GitHub, dan Kendali Komputer di Pengaturan > Kendali Komputer.",
+    "{name} merupakan bagian dari Openbot Infinite sehingga alat MCP tidak dapat menguji, mengaktifkan, menonaktifkan, atau menghapusnya. Pengguna mengaturnya di komputer yang menjalankan Openbot Infinite. Koneksi GitHub ada di Marketplace > Aplikasi > GitHub, dan Kendali Komputer di Pengaturan > Kendali Komputer.",
   "error.agent.mcpServerUnknown":
     "Tidak ada server MCP bernama {name}. Panggil list_mcp_servers untuk melihat daftar nama.",
   "error.agent.screenCaptureWindowMissing":
@@ -314,19 +331,33 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "Area tersebut tidak berada dalam satu layar. Gunakan titik desktop di dalam batas satu layar dari list_capture_sources.",
   "error.agent.screenCapturePermissionMissing":
-    "OpenBot tidak memiliki izin Perekaman Layar. Minta pengguna membuka Pengaturan Sistem > Privasi & Keamanan > Perekaman Layar & Audio Sistem, mengaktifkan OpenBot, lalu menutup dan membuka kembali OpenBot.",
+    "Openbot Infinite tidak memiliki izin Perekaman Layar. Minta pengguna membuka Pengaturan Sistem > Privasi & Keamanan > Perekaman Layar & Audio Sistem, mengaktifkan Openbot Infinite, lalu menutup dan membuka kembali Openbot Infinite.",
+  "error.agent.screenPermissionForUser":
+    "Izinkan Perekaman Layar untuk Openbot Infinite di Pengaturan Sistem. Lalu tutup dan buka kembali Openbot Infinite.",
   "error.agent.screenCaptureListPermission":
-    "OpenBot belum memiliki izin Perekaman Layar sehingga tidak dapat menampilkan daftar jendela. Untuk mengambil tangkapan layar, panggil capture_screen dengan target screen. Pengguna menyetujui pengambilan gambar terlebih dahulu, lalu macOS dapat meminta izin tersebut.",
+    "Openbot Infinite belum memiliki izin Perekaman Layar sehingga tidak dapat menampilkan daftar jendela. Untuk mengambil tangkapan layar, panggil capture_screen dengan target screen. Pengguna menyetujui pengambilan gambar terlebih dahulu, lalu macOS dapat meminta izin tersebut.",
   "error.agent.screenCaptureEmptyWindows":
     "Windows memberikan gambar kosong. Minta pengguna membuka kunci komputer dan menutup konten yang dilindungi. Kebijakan organisasi juga dapat mencegah pengambilan tangkapan layar.",
   "error.agent.screenCaptureFailed": "Gagal mengambil tangkapan layar. Coba lagi.",
   "error.agent.screenCaptureDenied":
-    "Desktop Anda tidak mengizinkan OpenBot mengambil tangkapan layar. Izinkan OpenBot mengambil tangkapan layar di pengaturan privasi desktop, lalu coba lagi.",
+    "Desktop Anda tidak mengizinkan Openbot Infinite mengambil tangkapan layar. Izinkan Openbot Infinite mengambil tangkapan layar di pengaturan privasi desktop, lalu coba lagi.",
   "error.agent.screenCaptureMonitorUnknown":
-    "OpenBot tidak dapat menentukan monitor mana yang diambil sistem. Sebagai gantinya, lampirkan tangkapan layar ke obrolan.",
+    "Openbot Infinite tidak dapat menentukan monitor mana yang diambil sistem. Sebagai gantinya, lampirkan tangkapan layar ke obrolan.",
   "error.agent.terminalNoAgent": "Folder agen ini tidak ada di komputer ini.",
   "error.agent.terminalFailed": "Terminal gagal dimulai.",
   "error.agent.retryUnavailable": "Giliran ini belum dapat dicoba lagi.",
+  "error.agent.retryAfterWork":
+    "Agen sudah melakukan sebagian pekerjaan di giliran ini. Hentikan, lalu kirim ulang pesannya.",
+  "error.agent.retryWorksAgain": "Agen bekerja lagi. Pesan tidak dikirim ulang.",
   "error.agent.retryModelUnavailable": "Model ini belum tersedia untuk agen ini.",
   "error.agent.memorySourceAccount": "Masuk dahulu ke aplikasi memori untuk agen ini.",
+  "error.agent.subagentTimedOut": "Waktu subagen habis.",
+  "error.agent.subagentStartFailed": "Gagal memulai thread subagen.",
+  "error.agent.subagentDisconnected": "Penyedia subagen terputus.",
+  "error.agent.subagentFailed": "Subagen gagal.",
+  "error.agent.subagentReadOnlyUnavailable":
+    "{provider} tidak dapat menjalankan tugas hanya baca dengan alat di komputer ini. Gunakan model ChatGPT atau Claude untuk subagen, jalankan tanpa alat, atau biarkan agen mengerjakan tugas itu sendiri.",
+  "error.agent.subagentReadOnlyToolsRequired":
+    "{provider} tidak dapat menjalankan tugas hanya baca dengan alat di komputer ini. Gunakan model ChatGPT atau Claude untuk subagen, atau biarkan agen mengerjakan tugas itu sendiri.",
+  "error.agent.subagentNoAnswer": "Subagen berakhir tanpa jawaban. Sebagian pekerjaan mungkin sudah dilakukan.",
 } as const satisfies PartialTranslation<typeof source>;

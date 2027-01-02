@@ -2,7 +2,8 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/crm";
 
 export const messages = {
-  "error.crm.serverTooOld": "Server ini tidak mendukung CRM. Perbarui OpenBot di komputer yang menjalankannya.",
+  "error.crm.serverTooOld":
+    "Server ini tidak mendukung CRM. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "error.crm.tooLargeToSend": "Halaman CRM ini terlalu besar untuk dikirim ke klien ini.",
   "error.crm.customerMissing": "Pelanggan ini sudah tidak ada.",
   "error.crm.planMissing": "Paket ini sudah tidak ada.",
@@ -23,7 +24,7 @@ export const messages = {
   "error.crm.badCursor": "Halaman ini sudah tidak valid. Muat ulang daftar.",
   "error.crm.invalidChange": "Perubahan ini tidak valid.",
   "error.crm.agentNotAllowed":
-    "Agen ini tidak dapat menggunakan CRM. Pemilik atau admin dapat memberikan akses. Buka halaman CRM, klik Saran, klik tombol yang menampilkan jumlah agen, lalu aktifkan agen ini.",
+    "Agen ini tidak dapat menggunakan CRM. Pemilik atau admin dapat memberikan akses. Buka halaman CRM, klik Saran, klik tombol yang menampilkan jumlah agen, lalu pilih Sarankan perubahan untuk agen ini.",
   "error.crm.tooManyProposals":
     "Terlalu banyak saran yang menunggu keputusan. Tunggu hingga seseorang mengambil keputusan.",
   "error.crm.amountInvalid": "Tulis jumlah dalam bentuk angka, misalnya 129.00.",
@@ -39,9 +40,9 @@ export const messages = {
   "error.crm.sourcePermission":
     "Kunci ini tidak dapat membaca pelanggan, faktur, langganan, peristiwa, dan produk. Berikan akses baca untuk semuanya.",
   "error.crm.sourceRateLimited": "Stripe menerima terlalu banyak permintaan. Coba lagi dalam satu menit.",
-  "error.crm.sourceNetwork": "OpenBot tidak dapat terhubung ke Stripe. Periksa koneksi internet.",
-  "error.crm.sourceFailed": "Stripe mengirim respons yang tidak dapat dibaca OpenBot. Coba lagi nanti.",
-  "error.crm.sourceKeySaveFailed": "OpenBot tidak dapat menyimpan kunci Stripe di komputer ini.",
+  "error.crm.sourceNetwork": "Openbot Infinite tidak dapat terhubung ke Stripe. Periksa koneksi internet.",
+  "error.crm.sourceFailed": "Stripe mengirim respons yang tidak dapat dibaca Openbot Infinite. Coba lagi nanti.",
+  "error.crm.sourceKeySaveFailed": "Openbot Infinite tidak dapat menyimpan kunci Stripe di komputer ini.",
   "error.crm.off": "CRM nonaktif. Pemilik atau admin dapat mengaktifkannya di Pengaturan server > Eksperimental.",
-  "error.crm.settingsSaveFailed": "OpenBot tidak dapat menyimpan pengaturan CRM di server ini.",
+  "error.crm.settingsSaveFailed": "Openbot Infinite tidak dapat menyimpan pengaturan CRM di server ini.",
 } as const satisfies PartialTranslation<typeof source>;

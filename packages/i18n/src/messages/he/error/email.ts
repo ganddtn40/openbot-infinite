@@ -2,15 +2,23 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/email";
 
 export const messages = {
-  "error.email.serverTooOld": "השרת הזה אינו תומך בדואר. יש לעדכן את OpenBot במחשב שמפעיל אותו.",
+  "error.email.serverTooOld": "השרת הזה אינו תומך בדואר. יש לעדכן את Openbot Infinite במחשב שמפעיל אותו.",
   "error.email.tooLargeToSend": "האימייל הזה גדול מכדי לשלוח אותו ללקוח הזה.",
   "error.email.auth": "שרת הדואר לא מקבל את שם המשתמש והסיסמה האלה.",
+  "error.email.imapOff":
+    "הגישה ב-IMAP כבויה בתיבת הדואר הזו, ולכן Openbot Infinite לא יכול לקרוא אותה. יש להפעיל IMAP בהגדרות של ספק הדואר, או לבדוק שתוכנית הדואר כוללת אותו.",
   "error.email.appPassword":
     "הספק הזה צריך סיסמת אפליקציה, לא את הסיסמה הרגילה שלך. יש ליצור סיסמת אפליקציה בהגדרות החשבון ולהשתמש בה כאן.",
   "error.email.appPasswordRefused":
     "הספק לא קיבל את שם המשתמש או את סיסמת האפליקציה. כדאי לבדוק את שניהם: סיסמה רגילה לא תעבוד, ושם המשתמש תחת „הגדרות שרת” יכול להיות שונה מכתובת האימייל שלך.",
-  "error.email.oauthOnly": "הספק הזה מקבל רק את הכניסה שלו, לא סיסמה. OpenBot עדיין לא יכול להתחבר אליו.",
-  "error.email.network": "OpenBot לא יכול להתחבר לשרת הדואר. יש לבדוק את שם השרת, את הפורט ואת החיבור לאינטרנט.",
+  "error.email.oauthOnly": "הספק הזה מקבל רק את הכניסה שלו, לא סיסמה. Openbot Infinite עדיין לא יכול להתחבר אליו.",
+  "error.email.signInAgain": "Microsoft סיימה את הכניסה לתיבת הדואר הזו. יש להיכנס מחדש בדף הדואר.",
+  "error.email.microsoftRefused":
+    "Microsoft לא פתחה את תיבת הדואר הזו. יש לבחור את חשבון Microsoft של הכתובת הזו ולבדוק ש-IMAP מופעל בהגדרות Outlook. בחשבון של עבודה או לימודים, יש לבקש ממנהל המערכת להפעיל IMAP.",
+  "error.email.microsoftDeclined":
+    "הכניסה עם Microsoft לא הושלמה. בחשבון של עבודה או לימודים, ייתכן שמנהל מערכת צריך קודם לאשר את Openbot Infinite.",
+  "error.email.network":
+    "Openbot Infinite לא יכול להתחבר לשרת הדואר. יש לבדוק את שם השרת, את הפורט ואת החיבור לאינטרנט.",
   "error.email.tls": "שרת הדואר לא סיפק חיבור מאובטח תקין. יש לבדוק את שם השרת ואת הגדרת האבטחה.",
   "error.email.timeout": "שרת הדואר לא ענה בזמן. יש לנסות שוב.",
   "error.email.server": "שרת הדואר דחה את הבקשה. יש לנסות שוב מאוחר יותר.",
@@ -27,7 +35,7 @@ export const messages = {
   "error.email.missing": "זה כבר לא קיים. יש לטעון את הדואר שוב.",
   "error.email.tooLarge": "הקבצים גדולים מדי. יש לשלוח פחות קבצים או קבצים קטנים יותר.",
   "error.email.filesGone": "הקבצים המצורפים כבר לא נמצאים בשרת. הסר אותם וצרף אותם שוב.",
-  "error.email.secretStorage": "OpenBot לא יכול לשמור את סיסמת הדואר במחשב הזה.",
-  "error.email.saveFailed": "OpenBot לא יכול לשמור את הגדרות האימייל במחשב הזה.",
+  "error.email.secretStorage": "Openbot Infinite לא יכול לשמור את סיסמת הדואר במחשב הזה.",
+  "error.email.saveFailed": "Openbot Infinite לא יכול לשמור את הגדרות האימייל במחשב הזה.",
   "error.email.noReply": "המודל לא כתב תשובה. נסה שוב.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/crm";
 
 export const messages = {
-  "error.crm.serverTooOld": "השרת הזה אינו תומך ב-CRM. יש לעדכן את OpenBot במחשב שמפעיל אותו.",
+  "error.crm.serverTooOld": "השרת הזה אינו תומך ב-CRM. יש לעדכן את Openbot Infinite במחשב שמפעיל אותו.",
   "error.crm.tooLargeToSend": "דף ה-CRM הזה גדול מדי לשליחה לאפליקציה הזו.",
   "error.crm.customerMissing": "הלקוח הזה כבר לא קיים.",
   "error.crm.planMissing": "התוכנית הזו כבר לא קיימת.",
@@ -23,7 +23,7 @@ export const messages = {
   "error.crm.badCursor": "הדף הזה כבר לא תקף. יש לטעון את הרשימה מחדש.",
   "error.crm.invalidChange": "השינוי הזה אינו תקף.",
   "error.crm.agentNotAllowed":
-    "הסוכן הזה לא יכול להשתמש ב-CRM. בעלים או מנהל יכולים לתת לו גישה: יש לפתוח את דף ה-CRM, ללחוץ על הצעות, ללחוץ על הכפתור עם מספר הסוכנים ולהפעיל את הסוכן הזה.",
+    'הסוכן הזה לא יכול להשתמש ב-CRM. בעלים או מנהל יכולים לתת לו גישה: יש לפתוח את דף ה-CRM, ללחוץ על הצעות, ללחוץ על הכפתור עם מספר הסוכנים ולבחור "הצעת שינויים" עבור הסוכן הזה.',
   "error.crm.tooManyProposals": "יותר מדי הצעות ממתינות להחלטה. יש להמתין עד שמישהו יחליט עליהן.",
   "error.crm.amountInvalid": "יש לכתוב את הסכום כמספר, למשל 129.00.",
   "error.crm.amountDecimals": "לסכום יש יותר מדי ספרות אחרי הנקודה העשרונית עבור {currency}.",
@@ -37,9 +37,9 @@ export const messages = {
   "error.crm.sourcePermission":
     "המפתח הזה לא יכול לקרוא לקוחות, חשבוניות, מנויים, אירועים ומוצרים. יש לתת לו הרשאת קריאה אליהם.",
   "error.crm.sourceRateLimited": "Stripe קיבל יותר מדי בקשות. יש לנסות שוב בעוד דקה.",
-  "error.crm.sourceNetwork": "OpenBot לא מצליח להתחבר ל-Stripe. יש לבדוק את החיבור לאינטרנט.",
-  "error.crm.sourceFailed": "Stripe שלח תשובה ש-OpenBot לא מצליח לקרוא. יש לנסות שוב מאוחר יותר.",
-  "error.crm.sourceKeySaveFailed": "OpenBot לא מצליח לשמור את מפתח ה-Stripe במחשב הזה.",
+  "error.crm.sourceNetwork": "Openbot Infinite לא מצליח להתחבר ל-Stripe. יש לבדוק את החיבור לאינטרנט.",
+  "error.crm.sourceFailed": "Stripe שלח תשובה ש-Openbot Infinite לא מצליח לקרוא. יש לנסות שוב מאוחר יותר.",
+  "error.crm.sourceKeySaveFailed": "Openbot Infinite לא מצליח לשמור את מפתח ה-Stripe במחשב הזה.",
   "error.crm.off": "ה-CRM כבוי. בעלים או מנהל יכולים להפעיל אותו בהגדרות השרת > ניסיוני.",
-  "error.crm.settingsSaveFailed": "OpenBot לא יכול לשמור את הגדרת ה-CRM בשרת הזה.",
+  "error.crm.settingsSaveFailed": "Openbot Infinite לא יכול לשמור את הגדרת ה-CRM בשרת הזה.",
 } as const satisfies PartialTranslation<typeof source>;

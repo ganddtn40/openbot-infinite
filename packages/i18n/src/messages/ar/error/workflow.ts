@@ -6,19 +6,23 @@ export const messages = {
   "error.workflow.versionMissing": "لم يعد هذا الإصدار من سير العمل موجودًا.",
   "error.workflow.annotation": "لا يمكن أن تكون للنصوص والملاحظات والأشكال اتصالات.",
   "error.workflow.port": "لا يمكن للخطوة أن تأخذ هذا النوع من المدخلات.",
-  "error.workflow.unknownValue": "لا يعرف OpenBot هذا أحد إعدادات خطوة. حدّث OpenBot، ثم أعد المحاولة.",
+  "error.workflow.unknownValue":
+    "لا يعرف Openbot Infinite هذا أحد إعدادات خطوة. حدّث Openbot Infinite، ثم أعد المحاولة.",
   "error.workflow.branch": "الشرط وحده يمكن أن تكون له اتصالات «نعم» و«لا».",
   "error.workflow.conditionBranch": "يجب أن يكون كل اتصال من شرط «نعم» أو «لا».",
   "error.workflow.duplicateEdge": "لهاتين الخطوتين هذا الاتصال بالفعل.",
-  "error.workflow.serverTooOld": "لا يدعم هذا الخادم مسارات العمل. حدّث OpenBot على الحاسوب الذي يشغّله.",
-  "error.workflow.newerSteps": "يحتوي سير العمل هذا على خطوات من إصدار أحدث من OpenBot. حدّث OpenBot لتغييره.",
-  "error.workflow.nodeUnsupported": "لا يستطيع هذا الإصدار من OpenBot تشغيل خطوات الصور والملفات والرسائل بعد.",
+  "error.workflow.serverTooOld": "لا يدعم هذا الخادم مسارات العمل. حدّث Openbot Infinite على الحاسوب الذي يشغّله.",
+  "error.workflow.newerSteps":
+    "يحتوي سير العمل هذا على خطوات من إصدار أحدث من Openbot Infinite. حدّث Openbot Infinite لتغييره.",
+  "error.workflow.nodeUnsupported":
+    "لا يستطيع هذا الإصدار من Openbot Infinite تشغيل خطوات الصور والملفات والرسائل بعد.",
   "error.workflow.approvalAlone": "لا يمكن تشغيل خطوة الموافقة وحدها. شغّل سير العمل، أو شغّله من هذه الخطوة.",
-  "error.workflow.interrupted": "توقف OpenBot أثناء تشغيل هذه الخطوة. شغّلها مرة أخرى.",
+  "error.workflow.interrupted": "توقف Openbot Infinite أثناء تشغيل هذه الخطوة. شغّلها مرة أخرى.",
   "error.workflow.agentMissing": "اختر وكيلًا لهذه الخطوة.",
-  "error.workflow.handoffFailed": "تعذّر على OpenBot إرسال هذه الخطوة إلى وكيلها.",
+  "error.workflow.handoffFailed": "تعذّر على Openbot Infinite إرسال هذه الخطوة إلى وكيلها.",
   "error.workflow.agentStepEnded": "أُزيلت رسالة الوكيل لهذه الخطوة قبل أن يجيب.",
   "error.workflow.agentStepStopped": "توقّف الوكيل قبل أن يجيب عن هذه الخطوة. شغّل الخطوة مرة أخرى.",
+  "error.workflow.questionClosed": "أُغلق سؤال هذه الخطوة قبل أن يجيب عنه أحد. شغّل الخطوة مرة أخرى.",
   "error.workflow.conditionUnclear": "لم يجب النموذج بـ «نعم» أو «لا».",
   "error.workflow.answerInvalid": "لم تتضمن الإجابة الحقول التي تطلبها هذه الخطوة: {fields}. شغّل الخطوة مرة أخرى.",
   "error.workflow.answerSetup":
@@ -43,7 +47,7 @@ export const messages = {
   "error.workflow.providerNoSteps": "لا يمكن لـ {provider} تشغيل خطوات سير العمل. اختر نموذجًا من مزوّد آخر لهذه الخطوة.",
   "error.workflow.providerBusy": "المزوّد مشغول. انتظر بضع دقائق، ثم شغّل الخطوة مرة أخرى.",
   "error.workflow.providerOffline":
-    "تعذّر على OpenBot الوصول إلى المزوّد. تحقّق من الاتصال بالإنترنت، ثم شغّل الخطوة مرة أخرى.",
+    "تعذّر على Openbot Infinite الوصول إلى المزوّد. تحقّق من الاتصال بالإنترنت، ثم شغّل الخطوة مرة أخرى.",
   "error.workflow.providerBilling":
     "لا يوجد رصيد في الحساب، أو أن خطته لا تشمل هذا النموذج. تحقّق من الخطة، أو اختر نموذجًا آخر.",
   "error.workflow.modelRefused": "لا يسمح المزوّد بهذا النموذج لهذا الحساب. اختر نموذجًا آخر.",
@@ -74,7 +78,7 @@ export const messages = {
   "error.workflow.noDecision": "لا تنتظر هذه الخطوة قرارًا.",
   "error.workflow.outputPlaceMissing": "اختر مكان مراسلة لهذا المُخرَج.",
   "error.workflow.outputChannelMissing": "اختر قناة لهذا المُخرَج.",
-  "error.workflow.outputChannelFailed": "لم يتمكن OpenBot من نشر النتيجة في القناة. شغّل الخطوة مرة أخرى.",
+  "error.workflow.outputChannelFailed": "لم يتمكن Openbot Infinite من نشر النتيجة في القناة. شغّل الخطوة مرة أخرى.",
   "error.workflow.discordNoMessage":
     "يعمل هذا المُخرَج على رسالة Discord التي بدأت التشغيل. ابدأ التشغيل من إشارة في Discord، أو اختر «النشر في القناة».",
   "error.workflow.slackNoMessage":
@@ -87,14 +91,18 @@ export const messages = {
   "error.workflow.emailNoSubject": "أضف موضوعًا للرسالة.",
   "error.workflow.emailMailboxGone": "صندوق البريد لهذا المُخرَج محذوف. اختر صندوق بريد مرة أخرى.",
   "error.workflow.emailOff":
-    "لا يستطيع OpenBot الاتصال بصندوق البريد الآن. تحقّق من صندوق البريد في «البريد»، ثم أعد المحاولة.",
+    "لا يستطيع Openbot Infinite الاتصال بصندوق البريد الآن. تحقّق من صندوق البريد في «البريد»، ثم أعد المحاولة.",
   "error.workflow.emailRefused": "رفض خادم البريد الرسالة. تحقّق من العناوين وحجم الرسالة.",
   "error.workflow.emailUncertain": "توقفت الرسالة في الطريق. ربما أُرسلت. تحقّق من مجلد «المرسلة» قبل أن تعيد المحاولة.",
+  "error.workflow.emailSecretDraft":
+    "لم يرسل Openbot Infinite الرسالة لأنها تحتوي على كلمة مرور أو مفتاح محفوظ. الرسالة في المسودات، وفي ذلك الموضع [redacted]. راجع المسودة وأرسلها من هناك.",
+  "error.workflow.emailSecretNoDraft":
+    "لم يرسل Openbot Infinite الرسالة لأنها تحتوي على كلمة مرور أو مفتاح محفوظ. وتعذّر أيضًا حفظ مسودة. احذف كلمة المرور أو المفتاح من سير العمل ثم حاول مرة أخرى.",
   "error.workflow.emailDisabled":
     "البريد الإلكتروني متوقف على هذا الخادم. يمكن للمالك أو المسؤول تشغيله في إعدادات الخادم.",
   "error.workflow.outputConnectionOff": "اتصال المراسلة لهذا المُخرَج متوقف أو محذوف. اختر مكانًا مرة أخرى.",
   "error.workflow.outputNotRunning": "اتصال المراسلة لا يعمل الآن. أعد المحاولة عندما يعمل.",
-  "error.workflow.outputRefused": "رفض المكان المنشور. تأكد من أن OpenBot يستطيع النشر هناك.",
+  "error.workflow.outputRefused": "رفض المكان المنشور. تأكد من أن Openbot Infinite يستطيع النشر هناك.",
   "error.workflow.outputUncertain":
     "توقف المنشور في الطريق. قد يكون جزء منه في المكان. تحقق هناك قبل أن تعيد المحاولة.",
   "error.workflow.tooLarge": "سير العمل هذا أكبر من أن يُحفَظ. أزل بعض الرسومات أو النصوص الطويلة، ثم أعد المحاولة.",
@@ -113,11 +121,12 @@ export const messages = {
   "error.workflow.githubChoseNothing": "لم يختر النموذج أي تسمية أو شخص من هذا المستودع.",
   "error.workflow.githubNotConnected": "اربط GitHub على الحاسوب الذي يشغّل سير العمل هذا.",
   "error.workflow.githubNoAccess":
-    "لا يستطيع تطبيق OpenBot على GitHub رؤية هذا المستودع أو العنصر. افتح GitHub وامنحه الوصول.",
-  "error.workflow.githubNoWrite": "لا يستطيع تطبيق OpenBot على GitHub تغيير هذا المستودع. افتح GitHub وامنحه الوصول.",
+    "لا يستطيع تطبيق Openbot Infinite على GitHub رؤية هذا المستودع أو العنصر. افتح GitHub وامنحه الوصول.",
+  "error.workflow.githubNoWrite":
+    "لا يستطيع تطبيق Openbot Infinite على GitHub تغيير هذا المستودع. افتح GitHub وامنحه الوصول.",
   "error.workflow.githubLocked": "هذه المحادثة مقفلة على GitHub.",
   "error.workflow.githubRefused": "رفض GitHub التغيير: {detail}",
-  "error.workflow.githubUnreachable": "تعذّر على OpenBot الوصول إلى GitHub. شغّل الخطوة مرة أخرى.",
+  "error.workflow.githubUnreachable": "تعذّر على Openbot Infinite الوصول إلى GitHub. شغّل الخطوة مرة أخرى.",
   "error.workflow.githubUncertain":
     "توقف التغيير في الطريق. قد يكون على GitHub. تحقق هناك قبل أن تشغّل الخطوة مرة أخرى.",
   "error.workflow.githubNoEvent": "لا توجد على GitHub مشكلة أو طلب سحب يبدأ عليه هذا المشغّل.",
@@ -130,7 +139,7 @@ export const messages = {
     "يستخدم Sunra صور الإدخال مع الحساب الشخصي فقط. اختر حسابك الشخصي في Sunra أو أزل اتصالات الصور.",
   "error.workflow.sunraFailed": "تعذّر على Sunra إنشاء الملف: {reason}",
   "error.workflow.sunraTimeout":
-    "لم يُنهِ Sunra الملف في الوقت المحدد. راجع مشروع OpenBot على sunra.ai قبل تشغيل الخطوة مرة أخرى.",
+    "لم يُنهِ Sunra الملف في الوقت المحدد. راجع مشروع Openbot Infinite على sunra.ai قبل تشغيل الخطوة مرة أخرى.",
   "error.workflow.higgsfieldSignIn": "سجّل الدخول إلى Higgsfield في «التطبيقات» لاستخدام نماذج Higgsfield.",
   "error.workflow.higgsfieldNoCredits":
     "لا يحتوي حسابك في Higgsfield على أرصدة كافية. أضف أرصدة من higgsfield.ai/pricing، ثم شغّل الخطوة مرة أخرى.",

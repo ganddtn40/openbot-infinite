@@ -4,11 +4,11 @@ import type { messages as source } from "../../en/error/kind";
 export const messages = {
   "error.kind.network": "Bağlanılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
   "error.kind.timeout": "İstek çok uzun sürdü. Tekrar denemeden önce işlemin tamamlanıp tamamlanmadığını kontrol edin.",
-  "error.kind.storage": "Depolama alanı yetersiz. OpenBot'u çalıştıran bilgisayarda yer açıp tekrar deneyin.",
+  "error.kind.storage": "Depolama alanı yetersiz. Openbot Infinite'u çalıştıran bilgisayarda yer açıp tekrar deneyin.",
   "error.kind.databaseBusy":
-    "Veritabanı meşgul olduğu için OpenBot kaydedemedi. Biraz bekleyip tekrar deneyin. OpenBot'u çalıştıran bilgisayardaki başka bir program buna neden olabilir.",
+    "Veritabanı meşgul olduğu için Openbot Infinite kaydedemedi. Biraz bekleyip tekrar deneyin. Openbot Infinite'u çalıştıran bilgisayardaki başka bir program buna neden olabilir.",
   "error.kind.filePermission":
-    "OpenBot'un bu işlemi tamamlama izni yok. Dosya veya klasör izinlerini kontrol edip tekrar deneyin.",
+    "Openbot Infinite'un bu işlemi tamamlama izni yok. Dosya veya klasör izinlerini kontrol edip tekrar deneyin.",
   "error.kind.notFound":
     "Gerekli bir dosya veya klasör bulunamadı. Onu geri yükleyin veya başkasını seçip tekrar deneyin.",
   "error.kind.readOnly": "Bu klasör salt okunur. Yazabileceğiniz bir klasör seçip tekrar deneyin.",
@@ -19,6 +19,6 @@ export const messages = {
   "error.kind.rateLimit": "Çok fazla istek. Biraz bekleyip tekrar deneyin.",
   "error.kind.service": "Hizmet kullanılamıyor. Biraz bekleyip tekrar deneyin.",
   "error.kind.clock":
-    "OpenBot'u çalıştıran bilgisayarın tarihi veya saati muhtemelen yanlış olduğu için güvenli bağlantı kurulamadı. Tarihi ve saati düzeltin, ardından tekrar deneyin.",
+    "Openbot Infinite'u çalıştıran bilgisayarın tarihi veya saati muhtemelen yanlış olduğu için güvenli bağlantı kurulamadı. Tarihi ve saati düzeltin, ardından tekrar deneyin.",
   "error.kind.interrupted": "Yanıt bitmeden bağlantı kapandı. Mesajınızı yeniden gönderin.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -29,7 +29,7 @@ export const messages = {
   "error.skill.removeModified": "توجد تغييرات محلية في هذه المهارة. أكّد الإزالة لحذفها.",
   "error.skill.notFound": "لم يتم العثور على المهارة.",
   "error.skill.folderSkillToggle":
-    "لم يثبّت OpenBot هذه المهارة، لذلك لا يمكنه تشغيلها أو إيقافها. عدّلها أو أزلها في {location}.",
+    "لم يثبّت Openbot Infinite هذه المهارة، لذلك لا يمكنه تشغيلها أو إيقافها. عدّلها أو أزلها في {location}.",
   "error.skill.disableModified": "توجد تغييرات محلية في هذه المهارة. احفظ نسختي المزوّدين أو وفّق بينهما قبل تعطيلها.",
   "error.skill.disableDifferentChanges":
     "تم تغيير هذه المهارة بطريقتين مختلفتين. اطلب من الوكيل الإبقاء على نسخة واحدة فقط، ثم أوقف المهارة مرة أخرى.",
@@ -41,6 +41,10 @@ export const messages = {
   "error.skill.lockInvalid": "سجل المهارة المثبّتة غير صالح. تُرك دون تغيير.",
   "error.skill.recordDamaged": "سجل تثبيت هذه المهارة تالف. أصلح المهارة أو أزلها.",
   "error.skill.installPathSymlink": "لا يمكن أن تحتوي مسارات تثبيت المهارات على روابط رمزية.",
+  "error.skill.installPathLinked":
+    "لا يستطيع Openbot Infinite تغيير هذه المهارة، لأن {path} في مجلد الوكيل رابط. إذا لم تكن بحاجة إلى الرابط، فاستبدله بنسخة من الملفات التي يشير إليها، ثم حاول مرة أخرى.",
+  "error.skill.agentFolderLinkBroken":
+    "لا يستطيع Openbot Infinite تغيير هذه المهارة، لأن مجلد الوكيل رابط لا يفتح أي مجلد. استعد المجلد الذي يشير إليه، ثم حاول مرة أخرى.",
   "error.skill.duplicateSlug": "توجد مهارتان باسم «{slug}». أعد تسمية إحداهما قبل النشر.",
   "error.skill.publishNeedsRepair": "توجد تغييرات محلية في {name} أو يحتاج إلى إصلاح قبل النشر.",
   "error.skill.publishUntracked": "تم تثبيت {name} قبل تتبّع النسخ الدقيقة. حدّثه أو أصلحه قبل النشر.",
@@ -49,10 +53,14 @@ export const messages = {
     "لدى هذا الوكيل بالفعل مهارة خاصة به باسم {slug}. اطلب من الوكيل إعادة تسمية تلك المهارة أو حذفها، ثم أضف هذه المهارة مرة أخرى.",
   "error.skill.ownCopyOlder":
     "مهارة {slug} الخاصة بهذا الوكيل هي مراجعة أقدم من هذه المهارة. استبدل ملفاتها بهذه المراجعة، ثم أضف المهارة مرة أخرى.",
-  "error.skill.managedSlug": "يمنح OpenBot كل وكيل مهارة {slug} خاصة به. أعطِ هذه المهارة اسمًا مختلفًا.",
+  "error.skill.managedSlug": "يمنح Openbot Infinite كل وكيل مهارة {slug} خاصة به. أعطِ هذه المهارة اسمًا مختلفًا.",
+  "error.skill.managedReadOnly":
+    "المهارة المضمّنة {slug} للقراءة فقط. لإضافة قواعد شخصية، افتح «التعليمات» في إعدادات الوكيل.",
   "error.skill.templateMarkdownTooLarge": "{name}: حجم SKILL.md أكبر من 64 KB. اختصره قبل النشر.",
   "error.skill.localNoRevisions": "لا توجد مراجعات منشورة للمهارة المحلية.",
   "error.skill.localNotFound": "هذه المهارة المحلية غير موجودة. تحقّق من معرّفها في قائمة المهارات المحلية.",
+  "error.skill.localIdNear":
+    "لا توجد مهارة محلية بالمعرّف {id}. للمهارة {name} المعرّف {nearId}، وهو مشابه جدًا. إذا كنت تقصد هذه المهارة، فحاول مرة أخرى بمعرّفها.",
   "error.skill.localRevisionNotFound": "لا توجد للمهارة المحلية المراجعة {revision}. أحدث مراجعة لها هي {latest}.",
   "error.skill.localRevisionDamaged":
     "المراجعة {revision} من هذه المهارة تالفة. احفظ المهارة مجددًا من مجلدها. إذا فشل ذلك، فانسخ مجلدها، ثم أزل تثبيت المهارة وأنشئها من جديد من النسخة.",
@@ -71,11 +79,12 @@ export const messages = {
   "error.skill.pathSymlink": "لا يمكن أن تحتوي مسارات المهارات على روابط رمزية.",
   "error.skill.folderNotRead": "لا يقرأ {provider} المجلد {folder}. انسخ هذا المجلد إلى {target}.",
   "error.skill.githubLinkInvalid": "الصق رابطًا إلى مستودع أو مجلد على GitHub.",
-  "error.skill.githubNotFound": "لا يستطيع OpenBot فتح {repository}. المستودع خاص أو غير موجود.",
+  "error.skill.githubNotFound": "لا يستطيع Openbot Infinite فتح {repository}. المستودع خاص أو غير موجود.",
   "error.skill.githubNoSkills": "لا يوجد SKILL.md في {folder}.",
-  "error.skill.githubUnavailable": "لا يستطيع OpenBot قراءة GitHub الآن. حاول مرة أخرى لاحقًا.",
-  "error.skill.githubRateLimited": "يحدّ GitHub من عدد مرات قراءة OpenBot له بدون حساب. حاول مرة أخرى بعد ساعة.",
-  "error.skill.githubTooLarge": "لا يستطيع OpenBot قراءة كل ملفات {repository}. المستودع كبير جدًا.",
+  "error.skill.githubUnavailable": "لا يستطيع Openbot Infinite قراءة GitHub الآن. حاول مرة أخرى لاحقًا.",
+  "error.skill.githubRateLimited":
+    "يحدّ GitHub من عدد مرات قراءة Openbot Infinite له بدون حساب. حاول مرة أخرى بعد ساعة.",
+  "error.skill.githubTooLarge": "لا يستطيع Openbot Infinite قراءة كل ملفات {repository}. المستودع كبير جدًا.",
   "error.skill.githubHostTooOld": "حدّث هذا الخادم لإضافة مهارات من GitHub.",
   "error.skill.publishGithub": "{name} من GitHub. يمكنك نشر المهارات التي أنشأتها فقط.",
 } as const satisfies PartialTranslation<typeof source>;

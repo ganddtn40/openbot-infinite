@@ -1,7 +1,8 @@
 import { defineMessages } from "../../../message";
 
 export const messages = defineMessages("error.crm", {
-  "error.crm.serverTooOld": "This server does not support the CRM. Update OpenBot on the computer that runs it.",
+  "error.crm.serverTooOld":
+    "This server does not support the CRM. Update Openbot Infinite on the computer that runs it.",
   "error.crm.tooLargeToSend": "This CRM page is too large to send to this client.",
   "error.crm.customerMissing": "This customer no longer exists.",
   "error.crm.planMissing": "This plan no longer exists.",
@@ -22,7 +23,7 @@ export const messages = defineMessages("error.crm", {
   "error.crm.badCursor": "This page is no longer valid. Load the list again.",
   "error.crm.invalidChange": "This change is not valid.",
   "error.crm.agentNotAllowed":
-    "This agent cannot use the CRM. An owner or admin can let it in: open the CRM page, click Suggestions, click the button with the number of agents, and turn on this agent.",
+    "This agent cannot use the CRM. An owner or admin can let it in: open the CRM page, click Suggestions, click the button with the number of agents, and choose Suggest changes for this agent.",
   "error.crm.tooManyProposals":
     "There are too many suggestions that wait for a decision. Wait until a person decides them.",
   "error.crm.amountInvalid": "Write the amount as a number, such as 129.00.",
@@ -37,9 +38,9 @@ export const messages = defineMessages("error.crm", {
   "error.crm.sourcePermission":
     "This key cannot read customers, invoices, subscriptions, events and products. Give it read access to them.",
   "error.crm.sourceRateLimited": "Stripe got too many requests. Try again in a minute.",
-  "error.crm.sourceNetwork": "OpenBot cannot connect to Stripe. Check the internet connection.",
-  "error.crm.sourceFailed": "Stripe sent an answer that OpenBot cannot read. Try again later.",
-  "error.crm.sourceKeySaveFailed": "OpenBot cannot save the Stripe key on this computer.",
+  "error.crm.sourceNetwork": "Openbot Infinite cannot connect to Stripe. Check the internet connection.",
+  "error.crm.sourceFailed": "Stripe sent an answer that Openbot Infinite cannot read. Try again later.",
+  "error.crm.sourceKeySaveFailed": "Openbot Infinite cannot save the Stripe key on this computer.",
   "error.crm.off": "The CRM is off. An owner or admin can turn it on in Server Settings > Experimental.",
-  "error.crm.settingsSaveFailed": "OpenBot cannot save the CRM setting on this server.",
+  "error.crm.settingsSaveFailed": "Openbot Infinite cannot save the CRM setting on this server.",
 });

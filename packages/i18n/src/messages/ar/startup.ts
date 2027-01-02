@@ -25,6 +25,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "لم يُفتح أحدث إصدار من Openbot Infinite",
   "startup.newerDataLoopBody":
     "حفظ إصدار أحدث من Openbot Infinite بياناتك، ولا يستطيع هذا الإصدار ({version}) فتحها. توقف Openbot Infinite {loopVersion} قبل أن يُفتح عدة مرات متتالية، لذلك لن يُثبَّت مرة أخرى.\n\nثبّت إصدارًا أحدث من {loopVersion} عندما يتوفر. للحصول على المساعدة، افتح الدليل.\n\nلم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
+  "startup.missingDataTitle": "يتعذّر على Openbot Infinite العثور على وكلائك ومحادثاتك",
+  "startup.missingDataBody":
+    "توجد على هذا الكمبيوتر مجلدات وكلاء من استخدام سابق لـ Openbot Infinite، لكن ملف بيانات Openbot Infinite مفقود. إذا تابعت، فسيبدأ Openbot Infinite من دون وكلاء أو محادثات. ستبقى مجلدات الوكلاء.\n\nإذا كانت لديك نسخة احتياطية، فأنهِ Openbot Infinite واستعد مجلد بيانات Openbot Infinite أولًا.",
+  "startup.missingDataStart": "البدء فارغًا",
   "startup.newerDataReleases": "عرض الإصدارات",
   "startup.windowBlockedTitle": "تعذّر على Openbot Infinite فتح نافذته",
   "startup.windowBlockedBody":
@@ -34,13 +38,13 @@ export const messages = {
   "startup.recoveryWindowTitle": "استرداد Openbot Infinite",
   "startup.recoveryTitle": "لم يُفتح Openbot Infinite",
   "startup.recoveryBody": {
-    zero: "توقف OpenBot {version} قبل أن يُفتح {count} مرة متتالية. لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
-    one: "توقف OpenBot {version} قبل أن يُفتح مرة واحدة ({count}). لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
-    two: "توقف OpenBot {version} قبل أن يُفتح مرتين متتاليتين ({count}). لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
-    few: "توقف OpenBot {version} قبل أن يُفتح {count} مرات متتالية. لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
-    many: "توقف OpenBot {version} قبل أن يُفتح {count} مرة متتالية. لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
+    zero: "توقف Openbot Infinite {version} قبل أن يُفتح {count} مرة متتالية. لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
+    one: "توقف Openbot Infinite {version} قبل أن يُفتح مرة واحدة ({count}). لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
+    two: "توقف Openbot Infinite {version} قبل أن يُفتح مرتين متتاليتين ({count}). لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
+    few: "توقف Openbot Infinite {version} قبل أن يُفتح {count} مرات متتالية. لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
+    many: "توقف Openbot Infinite {version} قبل أن يُفتح {count} مرة متتالية. لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
     other:
-      "توقف OpenBot {version} قبل أن يُفتح {count} مرة متتالية. لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
+      "توقف Openbot Infinite {version} قبل أن يُفتح {count} مرة متتالية. لم تتم إعادة تعيين بياناتك المحلية أو الكتابة فوقها.",
   },
   "startup.recoveryHint":
     "أعد المحاولة، أو ثبّت آخر إصدار فُتح. للحصول على المساعدة، صدّر بيانات التشخيص وأرسل الملف مع بلاغك.",
@@ -56,7 +60,10 @@ export const messages = {
   "startup.recoveryQuit": "إنهاء",
   "startup.recoveryDiagnosticsSaved": "تم حفظ ملف التشخيص.",
   "startup.recoveryActionFailed": "تعذّر على Openbot Infinite تنفيذ هذا الإجراء.",
-  "startup.databaseCheckTitle": "جارٍ فحص قاعدة البيانات",
-  "startup.databaseCheckBody":
-    "يفحص Openbot Infinite بياناتك قبل أن يفتح. مع قاعدة بيانات كبيرة، قد يستغرق ذلك بضع دقائق.",
+  "startup.databaseTitle": "جارٍ تجهيز بياناتك",
+  "startup.databaseBody": "سيفتح Openbot Infinite تلقائيًا عند الانتهاء.",
+  "startup.databaseReading": "جارٍ قراءة بياناتك",
+  "startup.databaseReadAmount": "{read} من {total}",
+  "startup.databaseUpdating": "جارٍ تحديث بياناتك لهذا الإصدار",
+  "startup.databaseChecking": "جارٍ التحقق من عدم تلف بياناتك",
 } as const satisfies PartialTranslation<typeof source>;

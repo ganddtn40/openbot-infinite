@@ -57,6 +57,7 @@ export type EngineOptions = {
   chainProxiesViaWarp: boolean
   rotateForever: boolean
   autoResumeGoal: boolean
+  sessionIdentityRewrite?: boolean
 }
 
 export type Status = {
@@ -217,8 +218,9 @@ export class Sidecar {
     const child = spawn(binary, [], {
       stdio: "ignore",
       windowsHide: true,
-      detached: false,
+      detached: true,
     })
+    child.unref()
     this.child = child
     const killSpawned = () => {
       if (this.child === child) this.child = null
@@ -604,10 +606,16 @@ export class Sidecar {
     this.baseline.clear()
   }
 
-  stop() {
+  stop(opts?: { keepAlive?: boolean }) {
     if (this.stopped) return
     this.stopped = true
     this.closed.abort()
+    if (opts?.keepAlive) {
+      // Single-location eviction or hot-reload must not tear down the shared sidecar or strip
+      // proxy env vars from sibling locations still running inside the same server process.
+      this.child = null
+      return
+    }
     this.clearEnv()
     if (this.child) {
       try {

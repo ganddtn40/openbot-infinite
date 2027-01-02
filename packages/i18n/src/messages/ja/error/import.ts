@@ -3,9 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} は有効な JSON ではありません。",
-  "error.import.notAgentExport": "{manifest} は OpenBot のエージェントのエクスポートではありません。",
+  "error.import.notAgentExport": "{manifest} は Openbot Infinite のエージェントのエクスポートではありません。",
   "error.import.newerExportSkill":
-    "このエクスポートは、より新しいエクスポート用スキルで作成されました。OpenBot をアップデートしてから、もう一度お試しください。",
+    "このエクスポートは、より新しいエクスポート用スキルで作成されました。Openbot Infinite をアップデートしてから、もう一度お試しください。",
   "error.import.noAgents": "エクスポートにエージェントが含まれていません。",
   "error.import.tooManyAgents": "エクスポートに含まれるエージェントが {limit} 個を超えています。",
   "error.import.tooManyChannels": "エクスポートに含まれるチャンネルが {limit} 個を超えています。",
@@ -21,7 +21,7 @@ export const messages = {
   },
   "error.import.memoryLimit": "{name}: 最初の {limit} 件のメモリーのみをインポートします。",
   "error.import.memoryInclusionReset":
-    "{name}: すべてのチャットで使うメモリーを復元できなかったため、OpenBot が選び直しました。",
+    "{name}: すべてのチャットで使うメモリーを復元できなかったため、Openbot Infinite が選び直しました。",
   "error.import.manifestMissing": "エクスポートには {manifest} が必要です。",
   "error.import.skillFolderMissing": "{name}: スキルフォルダー {skill} に SKILL.md がありません。",
   "error.import.avatarSkipped": "{name}: 512 KB 未満の PNG、JPEG、WebP ではないため、アバターをスキップします。",
@@ -54,8 +54,16 @@ export const messages = {
   "error.import.fullPathSkillsSkipped": {
     other: "{name}：フォルダー名がコンピューターの完全なパスのため、{count} 個のスキルを除外しました。",
   },
+  "error.import.agentsWithoutItems": {
+    other:
+      "エクスポート内でスキルもルーティンもないエージェントが {count} 個あります（{names}）。元はあった場合は、もう一度エクスポートして、代わりにそのファイルをインポートしてください。インポートするたびに、エージェントの新しいコピーが追加されます。",
+  },
+  "error.import.unlistedSkillsSkipped": {
+    other:
+      "エクスポートの一覧にないため、{count} 個のスキルを除外しました（エージェント：{names}）。追加するには、もう一度エクスポートして、代わりにそのファイルをインポートしてください。",
+  },
   "error.import.onlyFullPaths":
-    "エクスポート内のすべてのファイル名がコンピューターの完全なパスのため、何もインポートできません。OpenBot のエクスポートエージェントでもう一度エクスポートしてください。",
+    "エクスポート内のすべてのファイル名がコンピューターの完全なパスのため、何もインポートできません。Openbot Infinite のエクスポートエージェントでもう一度エクスポートしてください。",
   "error.import.transferChannelThreadsLeftOut": "{name} のスレッドは移行されません。メインチャットだけが移行されます。",
   "error.import.transferFoldersLeftOut":
     "node_modules、.venv、.git などのフォルダーはワークスペースのファイルから除外されます。",
@@ -66,16 +74,17 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "このエクスポートにはサーバーに {size} GB の空き容量が必要ですが、空きは {free} GB です。サーバーの空き容量を増やしてから、もう一度エクスポートを選んでください。",
   "error.import.remoteZipTooLargeOldHost":
-    "このサーバーが受け付けるエクスポートは 100 MB までです。より大きなエクスポートをインポートするには、サーバーの OpenBot をアップデートしてください。",
+    "このサーバーが受け付けるエクスポートは 100 MB までです。より大きなエクスポートをインポートするには、サーバーの Openbot Infinite をアップデートしてください。",
   "error.import.skillKept":
     "{name}: サーバーにはすでにスキル「{skill}」があるため、エージェントはそのスキルを使います。更新は管理者に依頼してください。",
   "error.import.skillRenamed":
     "{name}: スキル「{skill}」の名前は別のスキルの名前に似すぎているため、「{renamed}」として保存されます。",
+  "error.import.hermesSkillSkipped": "{name}: スキル「{skill}」はスキップされます。{reason}",
   "error.import.transferRemoteTooLarge":
     "参加しているサーバーの移行ファイルは 100 MB 未満である必要があります。ワークスペースのファイルをオフにするか、エクスポートするエージェントを減らしてください。",
-  "error.import.transferNotFile": "このファイルは OpenBot の移行ファイルではありません。",
+  "error.import.transferNotFile": "このファイルは Openbot Infinite の移行ファイルではありません。",
   "error.import.transferNewer":
-    "このファイルは新しいバージョンの OpenBot で作成されました。OpenBot をアップデートしてから、もう一度お試しください。",
+    "このファイルは新しいバージョンの Openbot Infinite で作成されました。Openbot Infinite をアップデートしてから、もう一度お試しください。",
   "error.import.transferEmpty": "このファイルにはエージェントも設定も含まれていません。",
   "error.import.transferTooLarge":
     "移行ファイルは 2 GB 未満、かつ 50,000 ファイル未満である必要があります。ワークスペースのファイルをオフにするか、エクスポートするエージェントを減らしてください。",
@@ -83,6 +92,10 @@ export const messages = {
     "移行ファイルは 64 GB 未満、かつ 500,000 ファイル未満である必要があります。ワークスペースのファイルをオフにするか、エクスポートするエージェントを減らしてください。",
   "error.import.transferHostUpdate":
     "このサーバーが受け付ける移行ファイルは 2 GB 未満、かつ 50,000 ファイル未満です。より大きなファイルを送るには、サーバーを更新してください。",
+  "error.import.transferCopyHistoryUnavailable":
+    "これらのサーバーのいずれかはチャット履歴をコピーできません。そのサーバーの Openbot Infinite を更新するか、「チャット履歴」をオフにしてください。",
+  "error.import.transferMessagesHostUpdate":
+    "このサーバーの Openbot Infinite は以前のバージョンのため、チャットとチャンネルのメッセージをインポートできません。メッセージを残すには、このファイルをインポートする前にサーバーを更新してください。",
   "error.import.transferAgentInvalid": "ファイル内のエージェント {number} は無効なため、スキップされます。",
   "error.import.transferSettingsInvalid": "ファイル内のアプリ設定は無効なため、インポートされません。",
   "error.import.transferModelMissing":
@@ -109,7 +122,7 @@ export const messages = {
   "error.import.transferCustomAgentCommand":
     "{name}: カスタムエージェントはコマンドを実行するため、インポートされません。コマンド「{command}」を確認し、設定でエージェントを追加し直してください。",
   "error.import.transferOlderSkillLimit":
-    "以前のバージョンの OpenBot は、各エージェントの最初の {limit} 個のスキルだけを取り込みます。",
+    "以前のバージョンの Openbot Infinite は、各エージェントの最初の {limit} 個のスキルだけを取り込みます。",
   "error.import.transferSkillLimit":
     "{name}: エージェントが持てるスキルは {limit} 個までのため、{total} 個のスキルのうち最初の {limit} 個だけがファイルに含まれています。",
   "error.import.transferFilesGone": {
@@ -118,7 +131,7 @@ export const messages = {
   "error.import.transferFileBusy":
     "別のプログラムが「{item}」を使用しているため、エクスポートで読み取れません。そのプログラムを閉じてから、もう一度お試しください。",
   "error.import.transferFileNoAccess":
-    "OpenBot には「{item}」を読み取る権限がありません。権限を変更してから、もう一度お試しください。",
+    "Openbot Infinite には「{item}」を読み取る権限がありません。権限を変更してから、もう一度お試しください。",
   "error.import.transferFilePathLong":
     "「{item}」のパスが長すぎるため、エクスポートで読み取れません。移動するか名前を変更してパスを短くしてから、もう一度お試しください。",
   "error.import.transferFileUnreadable":
@@ -136,6 +149,10 @@ export const messages = {
   },
   "error.import.transferPartSkipped":
     "ファイルの一部をインポートできませんでした。ほかの部分はこのサーバーにあるため、ファイルを再度インポートしないでください。",
+  "error.import.transferMessagesMissing":
+    "{name}: 一部のメッセージがファイルにないか、読み取れません。ほかのメッセージはインポートされます。元のデータはまだ削除しないでください。",
+  "error.import.transferMessagesTooLarge":
+    "{name}: 一部のメッセージは大きすぎて移行できないため、ファイルに含まれていません。",
   "error.import.transferStalled":
     "サーバーが応答しなかったため、アップロードが止まりました。接続を確認してから、もう一度お試しください。",
   "error.import.transferDiskFull":

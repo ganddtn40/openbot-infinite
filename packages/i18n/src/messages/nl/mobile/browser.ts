@@ -17,7 +17,7 @@ export const messages = {
   "mobile.browser.siteData.body":
     "Hiermee meld je je af bij {site} en worden de cookies en opgeslagen gegevens van die site in dit browserprofiel verwijderd. Andere sites blijven aangemeld. De geopende pagina's van {site} worden opnieuw geladen.",
   "mobile.browser.siteData.confirm": "Gegevens wissen",
-  "mobile.browser.siteData.failed": "OpenBot kon de sitegegevens niet wissen.",
+  "mobile.browser.siteData.failed": "Openbot Infinite kon de sitegegevens niet wissen.",
   "mobile.browser.previousPage": "Vorige pagina",
   "mobile.browser.nextPage": "Volgende pagina",
   "mobile.browser.share": "Delen",
@@ -57,13 +57,16 @@ export const messages = {
   "mobile.browser.status.offline": "De server is niet verbonden.",
   "mobile.browser.status.noTab": "{name} heeft geen browsertabblad open.",
   "mobile.browser.status.unsupported":
-    "Deze server kan zijn browser niet op een telefoon tonen. Werk OpenBot bij op deze server.",
+    "Deze server kan zijn browser niet op een telefoon tonen. Werk Openbot Infinite bij op deze server.",
   "mobile.browser.status.off": "De browser is niet beschikbaar in deze versie van de app.",
   "mobile.browser.notice.copied": "Gekopieerd naar je telefoon.",
   "mobile.browser.notice.nothingSelected": "Er is niets geselecteerd op de pagina.",
   "mobile.browser.notice.copyFailed": "Kan niet kopiëren van de pagina.",
   "mobile.browser.notice.copyTooLarge": "De selectie is te lang om te kopiëren.",
   "mobile.browser.notice.clipboardEmpty": "Je klembord is leeg.",
+  "mobile.browser.appLink.title": "App niet geopend",
+  "mobile.browser.appLink.description":
+    "Deze pagina probeerde een app te openen, maar de Openbot Infinite-browser kan geen apps openen. Kun je op de pagina doorgaan in de browser? Gebruik dan die optie. Begin anders opnieuw op een apparaat met de app.",
   "mobile.browser.notice.pasteFailed": "Kan je klembord niet lezen.",
   "mobile.browser.notice.handBackFailed": "Kan de browser niet teruggeven. Probeer opnieuw.",
   "mobile.browser.notice.navigateFailed": "De pagina reageert niet. Probeer opnieuw.",
@@ -111,9 +114,11 @@ export const messages = {
   "mobile.browser.location.answerFailed": "Kan het locatieverzoek niet beantwoorden.",
   "mobile.browser.httpSignIn.title": "Inloggen bij {site}",
   "mobile.browser.httpSignIn.description": "Deze site vraagt om een eigen gebruikersnaam en wachtwoord.",
+  "mobile.browser.httpSignIn.notSecure":
+    "Deze site vraagt via een onbeveiligde verbinding om een eigen gebruikersnaam en wachtwoord. Meld je alleen aan bij een apparaat in je eigen netwerk.",
   "mobile.browser.httpSignIn.refused": "De site heeft deze gebruikersnaam of dit wachtwoord niet geaccepteerd.",
   "mobile.browser.httpSignIn.username": "Gebruikersnaam",
   "mobile.browser.httpSignIn.password": "Wachtwoord",
   "mobile.browser.httpSignIn.submit": "Inloggen",
-  "mobile.browser.httpSignIn.failed": "OpenBot kon de login niet versturen.",
+  "mobile.browser.httpSignIn.failed": "Openbot Infinite kon de login niet versturen.",
 } as const satisfies PartialTranslation<typeof source>;
