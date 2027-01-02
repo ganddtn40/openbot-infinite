@@ -3,13 +3,15 @@ import type { messages as source } from "../../en/error/auth";
 
 export const messages = {
   "error.auth.serviceUnavailable":
-    "OpenBot konnte den Kontodienst nicht erreichen. Prüfe, ob die API läuft, und versuche es erneut.",
+    "Openbot Infinite konnte den Kontodienst nicht erreichen. Prüfe, ob die API läuft, und versuche es erneut.",
   "error.auth.sessionTimeout":
-    "OpenBot hat nicht rechtzeitig geantwortet. Prüfe deine Internetverbindung und versuche es dann erneut.",
+    "Openbot Infinite hat nicht rechtzeitig geantwortet. Prüfe deine Internetverbindung und versuche es dann erneut.",
   "error.auth.networkBlocked":
-    "Eine Firewall oder ein Proxy in diesem Netzwerk hat den Zugriff von OpenBot auf {host} blockiert. Bitte deinen Netzwerkadministrator, {host} zu erlauben, und versuche es erneut.",
-  "error.auth.signInFirst": "Melde dich zuerst bei OpenBot an.",
+    "Eine Firewall oder ein Proxy in diesem Netzwerk hat den Zugriff von Openbot Infinite auf {host} blockiert. Bitte deinen Netzwerkadministrator, {host} zu erlauben, und versuche es erneut.",
+  "error.auth.signInFirst": "Melde dich zuerst bei Openbot Infinite an.",
   "error.auth.signInRequired": "Eine Anmeldung ist erforderlich.",
+  "error.auth.accountNotSaved":
+    "Openbot Infinite konnte dieses Konto nicht speichern. Versuche, dich erneut anzumelden.",
   "error.auth.chatColorUnavailable": "Der Kontodienst unterstützt noch keine Chatfarben. Versuche es später erneut.",
   "error.auth.accountChangedDuringRegister":
     "Das angemeldete Konto wurde während der Registrierung dieses Servers geändert.",
@@ -19,21 +21,24 @@ export const messages = {
   "error.auth.earlierCodeExpired": "Dieser Code ist abgelaufen. Verwende den Code aus deiner neuesten E-Mail.",
   "error.auth.serviceError": "Der Kontodienst hat einen Fehler zurückgegeben.",
   "error.auth.serviceUnreachable":
-    "OpenBot konnte den Kontodienst nicht erreichen. Prüfe deine Verbindung und versuche es erneut.",
+    "Openbot Infinite konnte den Kontodienst nicht erreichen. Prüfe deine Verbindung und versuche es erneut.",
   "error.auth.serviceTimeout": "Der Kontodienst hat nicht rechtzeitig geantwortet. Versuche es erneut.",
   "error.auth.serviceStatus": "Der Kontodienst hat einen Fehler zurückgegeben ({status}). Versuche es später erneut.",
   "error.auth.invalidHostedServer": "Der Kontodienst hat einen ungültigen gehosteten Server zurückgegeben.",
   "error.auth.invalidServerClaim": "Der Kontodienst hat einen ungültigen Server-Code zurückgegeben.",
   "error.auth.invalidAccountDeletion": "Der Kontodienst hat einen ungültigen Status der Kontolöschung zurückgegeben.",
-  "error.auth.codeNotSent": "OpenBot konnte den Anmeldecode nicht senden.",
+  "error.auth.codeNotSent": "Openbot Infinite konnte den Anmeldecode nicht senden.",
+  "error.auth.computerLinkLimit": "Du hast diese E-Mail zu oft angefordert. Versuche es später erneut.",
+  "error.auth.computerLinkUnavailable": "Dieser Kontodienst kann keine E-Mails senden.",
+  "error.auth.computerLinkFailed": "Openbot Infinite konnte die E-Mail nicht senden. Versuche es später erneut.",
   "error.auth.emailUndeliverable":
     "E-Mails an diese Adresse kommen nicht an. Prüfe die Adresse oder verwende eine andere E-Mail-Adresse.",
   "error.auth.hostedServerSessionProtected":
     "Die Sitzung dieses Servers kann nicht getrennt werden. Um den Server zu löschen, öffne Abrechnung.",
   "error.auth.deliveryTimeout":
-    "OpenBot konnte die Zustellung nicht rechtzeitig bestätigen. Der Code kann noch eintreffen. Prüfe die Zustellung, bevor du ihn erneut sendest.",
+    "Openbot Infinite konnte die Zustellung nicht rechtzeitig bestätigen. Der Code kann noch eintreffen. Prüfe die Zustellung, bevor du ihn erneut sendest.",
   "error.auth.deliveryInterrupted":
-    "Die Verbindung wurde beendet, bevor OpenBot die Zustellung bestätigt hat. Prüfe die Zustellung, um keinen weiteren Code zu senden.",
+    "Die Verbindung wurde beendet, bevor Openbot Infinite die Zustellung bestätigt hat. Prüfe die Zustellung, um keinen weiteren Code zu senden.",
   "error.auth.deliveryUnknown":
-    "OpenBot konnte nicht bestätigen, ob der Anmeldecode gesendet wurde. Prüfe die Zustellung, bevor du ihn erneut sendest.",
+    "Openbot Infinite konnte nicht bestätigen, ob der Anmeldecode gesendet wurde. Prüfe die Zustellung, bevor du ihn erneut sendest.",
 } as const satisfies PartialTranslation<typeof source>;

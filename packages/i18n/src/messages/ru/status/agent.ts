@@ -6,6 +6,12 @@ export const messages = {
   "status.agent.followUpsFailedReason": "Проверка GitHub для последнего коммита завершилась ошибкой.",
   "status.agent.followUpsMeetingReason": "Участники: {people}",
   "status.agent.mcpToolApproval": "Использовать приложение {app}: {tool}",
+  "status.agent.choiceLimit": {
+    one: "Выберите не более {count}.",
+    few: "Выберите не более {count}.",
+    many: "Выберите не более {count}.",
+    other: "Выберите не более {count}.",
+  },
   "status.agent.mcpConsentAllowOnce": "Разрешить один раз",
   "status.agent.mcpConsentAllowOnceDetail": "Разрешить этот запрос {name}.",
   "status.agent.mcpConsentAllowAlways": "Всегда разрешать",
@@ -14,6 +20,9 @@ export const messages = {
     "Больше не спрашивать об этом инструменте. Другие инструменты {name} могут по-прежнему спрашивать.",
   "status.agent.mcpConsentDecline": "Не разрешать",
   "status.agent.mcpConsentDeclineDetail": "Доступ останется заблокированным.",
+  "status.agent.appConsentQuestion": "Разрешить {name} использовать приложение {app}?",
+  "status.agent.appConsentAllowOnceDetail": "Только в этот раз.",
+  "status.agent.appConsentDeclineDetail": "Это не будет выполнено.",
   "status.agent.claudeWriteOutside":
     "Запись в {path}: это вне рабочего пространства агента, общей папки и временных папок.",
   "status.agent.contextCleared": "Контекст сброшен. С этого места начинается новый чат.",
@@ -34,10 +43,38 @@ export const messages = {
   "status.agent.routineSkippedRunWaitsUsageLimit": "Пропущено: предыдущий запуск ждёт окончания лимита использования",
   "status.agent.routineSkippedRunWaitsSignIn": "Пропущено: предыдущий запуск ждёт входа у провайдера",
   "status.agent.routineSkippedRunWaitsComputer":
-    "Пропущено: предыдущий запуск ждёт свободных ресурсов на компьютере, где работает OpenBot",
+    "Пропущено: предыдущий запуск ждёт свободных ресурсов на компьютере, где работает Openbot Infinite",
   "status.agent.routineSkippedRunWaitsProvider": "Пропущено: предыдущий запуск ждёт запуска провайдера",
   "status.agent.routineSkippedUsageLimit": "Пропущено: достигнут лимит использования",
-  "status.agent.routineSkippedNotRunning": "Пропущено: OpenBot не был запущен",
+  "status.agent.routineSkippedTooLate":
+    "Пропущено: следующее время запуска наступило раньше, чем этот запуск смог начаться",
+  "status.agent.routineSkippedNotRunning": "Пропущено: Openbot Infinite не был запущен",
+  "status.agent.routineSkippedFailures":
+    "Пропущено: последние запуски завершились с ошибкой, поэтому Openbot Infinite запускает эту задачу реже",
+  "status.agent.routinePausedNotice":
+    "Openbot Infinite приостановил регулярную задачу «{name}», потому что её запуски постоянно завершались с ошибкой.",
+  "status.agent.routinePausedAlert":
+    "Openbot Infinite приостановил регулярную задачу, потому что её запуски постоянно завершались с ошибкой.",
+  "status.agent.routinePausedHold":
+    "Openbot Infinite приостановил эту регулярную задачу, потому что её запуски постоянно завершались с ошибкой.",
+  "status.agent.routineSlowedHold":
+    "Openbot Infinite запускает эту регулярную задачу реже, потому что последние запуски завершились с ошибкой.",
+  "status.agent.routineSlowedNext": "Следующий запуск: {time}.",
+  "status.agent.routineCauseSignIn": "Нужно снова войти в аккаунт провайдера ИИ.",
+  "status.agent.routineCauseBilling": "В аккаунте провайдера ИИ нет кредитов или активного тарифа.",
+  "status.agent.routineCauseModel": "Модель ИИ недоступна.",
+  "status.agent.routineCauseTemporary": "Провайдер ИИ не ответил, или достигнут его лимит использования.",
+  "status.agent.routineCauseReported": "Агент сообщил, что не смог выполнить задачу.",
+  "status.agent.routineCauseOther": "Последняя ошибка показана в истории запусков.",
+  "status.agent.routineFixSignIn": "Войдите, и Openbot Infinite снова включит регулярную задачу.",
+  "status.agent.routineFixModel":
+    "Выберите другого провайдера или другую модель, и Openbot Infinite снова включит регулярную задачу.",
+  "status.agent.routineFixOpen": "Откройте регулярную задачу, устраните проблему и снова включите её.",
+  "status.agent.routineFixResume": "Снова включите регулярную задачу, когда провайдер заработает.",
+  "status.agent.routineActionSignIn": "Войти",
+  "status.agent.routineActionModel": "Сменить модель",
+  "status.agent.routineActionOpen": "Открыть задачу",
+  "status.agent.routineActionResume": "Включить снова",
   "status.agent.modelSwitchedForError": "Ошибка провайдера. Переключено на {model}.",
   "status.agent.modelSwitchedForErrorReason": "Переключено на {model} после ошибки провайдера: {reason}",
   "status.agent.modelSwitchCauseOutputLimit": "Ответ модели три раза превысил её лимит вывода.",
@@ -56,9 +93,13 @@ export const messages = {
   "status.agent.modelSwitchCauseGeminiKeyRefused": "Gemini отклонил сохранённый ключ API.",
   "status.agent.modelSwitchCauseGeminiVerification":
     "Google нужно подтвердить ваш аккаунт, прежде чем Gemini сможет ответить.",
+  "status.agent.modelSwitchCauseGeminiLocation":
+    "Google не разрешает Gemini работать из сетевого местоположения компьютера, на котором работает этот агент.",
   "status.agent.modelSwitchedForNoAnswer": "{previous} завершил ход без ответа. Переключено на {model}.",
   "status.agent.modelSwitchedForSpentBalance":
     "У {previous} закончились кредиты. Выполнено переключение на {model}. Чтобы снова использовать эту модель, пополните кредиты и выберите её.",
+  "status.agent.modelSwitchedForSpentKey":
+    "У сохранённого ключа Gemini API закончились кредиты. Выполнено переключение на {model}. Ключ используется вместо вашего тарифа Google. Пополните кредиты ключа или удалите ключ в настройках, чтобы использовать тариф Google. Затем снова выберите {previous}.",
   "status.agent.modelSwitchedForDisabledAccount":
     "Google отключил этот аккаунт Google для Gemini. Выполнено переключение на {model}. Чтобы попросить Google снова включить аккаунт: {link}",
   "status.agent.modelSwitchedForNoLicense":
@@ -83,8 +124,11 @@ export const messages = {
   "status.agent.creditMediaChannel":
     "Результат появится в канале {channel}, и его увидит каждый участник этого сервера, который читает канал.",
   "status.agent.creditsHoldBalance": "Будет потрачено кредитов: {credits}. Баланс: {balance}.",
+  "status.agent.creditsHoldPaidOnly":
+    "Будет потрачено кредитов: {credits}. Баланс: {balance}. Бесплатные кредиты ({free}) не подходят для {model}.",
   "status.agent.creditsHoldAgentsOff": "Агенты на этом сервере не могут использовать кредиты.",
-  "status.agent.screenCapturePermissionNext": "Затем macOS может попросить вас разрешить OpenBot запись экрана.",
+  "status.agent.screenCapturePermissionNext":
+    "Затем macOS может попросить вас разрешить Openbot Infinite запись экрана.",
   "status.agent.screenCaptureDisplay": "Сделать снимок дисплея {name} и отправить изображение модели агента.",
   "status.agent.screenCaptureWindow": "Сделать снимок окна {name} и отправить изображение модели агента.",
   "status.agent.screenCaptureRegion":
@@ -103,25 +147,26 @@ export const messages = {
   "status.agent.sendIdea": "Это станет публичным issue на GitHub. Ваше имя не показывается.",
   "status.agent.feedbackRecentErrors": "Последние ошибки в чате:",
   "status.agent.feedbackSameAs": "Добавляется к issue #{issue}",
-  "status.agent.feedbackKnown": "Отправлено команде OpenBot: {title}\nУже сообщали",
-  "status.agent.feedbackKnownIssue": "Отправлено команде OpenBot: {title}\nУже отслеживается в issue #{issue}",
-  "status.agent.feedbackDone": "Отправлено команде OpenBot: {title}\nГотово",
-  "status.agent.feedbackDoneVersion": "Отправлено команде OpenBot: {title}\nГотово в OpenBot {version}",
-  "status.agent.feedbackSent": "Отправлено команде OpenBot: {title}",
+  "status.agent.feedbackKnown": "Отправлено команде Openbot Infinite: {title}\nУже сообщали",
+  "status.agent.feedbackKnownIssue": "Отправлено команде Openbot Infinite: {title}\nУже отслеживается в issue #{issue}",
+  "status.agent.feedbackDone": "Отправлено команде Openbot Infinite: {title}\nГотово",
+  "status.agent.feedbackDoneVersion":
+    "Отправлено команде Openbot Infinite: {title}\nГотово в Openbot Infinite {version}",
+  "status.agent.feedbackSent": "Отправлено команде Openbot Infinite: {title}",
   "status.agent.feedbackWithdrawn": "Удалено с GitHub: {title}",
   "status.agent.feedbackWithdrawCommand": "Удалить отчёт #{issue} с GitHub",
   "status.agent.feedbackWithdrawReason":
     "Этот отчёт больше никто не увидит на GitHub. Это нельзя отменить. Чтобы исправить отчёт, агент может отправить исправленный.",
   "status.agent.feedbackWithdrawing": "Удаление отчёта с GitHub…",
   "status.agent.serverInstallCommand":
-    "Создать одноразовую команду, которая устанавливает OpenBot на другой компьютер как сервер {name} и подключает его к вашему аккаунту. Агент запускает её там.",
+    "Создать одноразовую команду, которая устанавливает Openbot Infinite на другой компьютер как сервер {name} и подключает его к вашему аккаунту. Агент запускает её там.",
   "status.agent.serverInstallCard": "Команда установки для сервера {name}",
   "status.agent.browserProfileNamed":
     "Перенести {agents} в профиль браузера {profile}. Они получат его входы в аккаунты и файлы cookie. Их открытые вкладки закроются.",
-  "status.agent.commitCoAuthorOff": "Больше не добавлять OpenBot как соавтора в коммиты всех агентов.",
-  "status.agent.commitCoAuthorOn": "Снова добавлять OpenBot как соавтора в коммиты всех агентов.",
+  "status.agent.commitCoAuthorOff": "Больше не добавлять Openbot Infinite как соавтора в коммиты всех агентов.",
+  "status.agent.commitCoAuthorOn": "Снова добавлять Openbot Infinite как соавтора в коммиты всех агентов.",
   "status.agent.whatsappReadOnly":
-    "Сделать {place} только для чтения на номере WhatsApp {number}. OpenBot продолжит читать, но больше не будет писать и отвечать там.",
+    "Сделать {place} только для чтения на номере WhatsApp {number}. Openbot Infinite продолжит читать, но больше не будет писать и отвечать там.",
   "status.agent.browserProfileNew":
     "Создать новый профиль браузера {profile} и перенести в него {agents}. В нём нет входов в аккаунты. Их открытые вкладки закроются.",
   "status.agent.browserProfileShared":
@@ -130,7 +175,9 @@ export const messages = {
     "Дать каждому из {agents} собственный профиль браузера. Их открытые вкладки закроются.",
   "status.agent.addFolders": "Разрешить {agent} изменять файлы в {folders}.",
   "status.agent.newAgentFolders": "Создать агента {agent} и разрешить ему изменять файлы в {folders}.",
-  "status.agent.feedbackSending": "Отправка отзыва команде OpenBot…",
+  "status.agent.feedbackSending": "Отправка отзыва команде Openbot Infinite…",
+  "status.agent.workflowCreate": "Создать рабочий процесс {title} с указанными шагами.",
+  "status.agent.workflowChange": "Изменить рабочий процесс {title}, как указано в списке.",
   "status.agent.workflowDelete":
     "Удалить рабочий процесс {title} вместе с его запусками и версиями. Его открытые шаги остановятся.",
   "status.agent.deleteAgents": "Удалить {agents} вместе с их чатами и файлами. Это нельзя отменить.",
@@ -138,8 +185,8 @@ export const messages = {
     "Удалить {agents} вместе с их чатами, файлами и историей провайдера. Codex только архивирует свои чаты, и часть истории провайдера может остаться. Это нельзя отменить.",
   "status.agent.skillReplaceEdits": "Заменить навык {skill} версией v{version}? Ваши правки в {files} будут потеряны.",
   "status.agent.skillRemoveEdits": "Удалить навык {skill}? Ваши правки в {files} будут потеряны.",
-  "status.agent.nearSignatureReceived": "OpenBot получил подпись. Эту вкладку можно закрыть.",
-  "status.agent.nearSignatureUnknown": "OpenBot не ждёт эту подпись. Начните её заново в OpenBot.",
+  "status.agent.nearSignatureReceived": "Openbot Infinite получил подпись. Эту вкладку можно закрыть.",
+  "status.agent.nearSignatureUnknown": "Openbot Infinite не ждёт эту подпись. Начните её заново в Openbot Infinite.",
   "status.agent.nearPayment":
     "Заплатить {amount} {symbol} получателю {recipient} из криптокошелька, для {domain}: {reason}",
   "status.agent.nearPaymentSending": "Оплата {amount} для {domain}: {reason}",
@@ -147,14 +194,14 @@ export const messages = {
   "status.agent.nearPaymentNotPaid": "Не оплачено: {amount} для {domain}: {reason}",
   "status.agent.nearPaymentUncertain": "Не подтверждено: {amount} для {domain}: {reason}",
   "status.agent.nearSummaryCreate":
-    "Все агенты могут платить до {amount} USD в день. Это можно изменить позже в OpenBot.",
+    "Все агенты могут платить до {amount} USD в день. Это можно изменить позже в Openbot Infinite.",
   "status.agent.nearSummaryGrant":
-    "Разрешить этому приложению OpenBot платить из кошелька {days} дней в рамках ваших правил.",
+    "Разрешить этому приложению Openbot Infinite платить из кошелька {days} дней в рамках ваших правил.",
   "status.agent.nearSummaryBudget": "Изменить дневной бюджет кошелька на {amount} USD.",
   "status.agent.nearSummaryAutoPay":
-    "Разрешить OpenBot платить без вашей подписи, когда это позволяет правило платежей. О других платежах вас по-прежнему спросят в чате.",
+    "Разрешить Openbot Infinite платить без вашей подписи, когда это позволяет правило платежей. О других платежах вас по-прежнему спросят в чате.",
   "status.agent.nearSummaryManualPay":
-    "Правил платежей больше нет. OpenBot снова будет запрашивать вашу подпись для каждого платежа.",
+    "Правил платежей больше нет. Openbot Infinite снова будет запрашивать вашу подпись для каждого платежа.",
   "status.agent.nearSummaryPayment": "Одобрить платёж {amount} получателю {recipient}.",
   "status.agent.nearSummaryFreeze": "Агенты не смогут платить из этого кошелька, пока вы не возобновите платежи.",
   "status.agent.nearSummaryUnfreeze": "Агенты снова смогут платить из этого кошелька в рамках ваших правил.",
@@ -172,6 +219,10 @@ export const messages = {
   "status.agent.meetStepOpen": "Открытие встречи.",
   "status.agent.meetStepName": "Ввод имени гостя {guest}.",
   "status.agent.meetStepRequest": "Запрос доступа к Google Meet от имени {guest}.",
+  "status.agent.meetRefused":
+    "Google Meet отклонил гостя и не указал причину. Нажмите «Reconnect», чтобы повторить попытку.",
+  "status.agent.meetRecorded":
+    "Google Meet записывает или расшифровывает этот звонок, поэтому агент не может присоединиться. Попросите организатора остановить запись или расшифровку, затем нажмите «Reconnect».",
   "status.agent.meetNotStarted": "Звонок Google Meet не начался. Повторите попытку через несколько минут.",
   "status.agent.meetStoppedAt": "Google Meet остановился на этом шаге: {detail}",
   "status.agent.meetStoppedWaiting": "Google Meet остановился во время ожидания подключения: {guest}.",
@@ -183,6 +234,8 @@ export const messages = {
   "status.agent.browserPaying": "Отправка платежа…",
   "status.agent.browserReviewing": "Просмотр веб-страницы…",
   "status.agent.sharedComputerWaiting": "Ожидание {computer}. Если там появится запрос, разрешите действие там.",
+  "status.agent.nextStepWaiting": "Ожидание перед следующим шагом…",
+  "status.agent.thinkingAgain": "Размышляю…",
   "status.agent.memoriesSearching": "Поиск в памяти…",
   "status.agent.chatsSearching": "Поиск в прошлых чатах…",
   "status.agent.memoriesSearched": {
@@ -242,6 +295,7 @@ export const messages = {
   "status.agent.teammateAnswered": "На этот вопрос отвечает {name}.",
   "status.agent.uiBlockClosedByMessage": "Закрыто новым сообщением",
   "status.agent.emailClosedByMessage": "Письмо не отправлено. Закрыто новым сообщением.",
+  "status.agent.emailNotSent": "Openbot Infinite не отправил это письмо. {reason}",
   "status.agent.vaultPasswordNotSaved": "Пароль не сохранён в Vault: {name}",
   "status.agent.apiKeyScope.label": "Сохранить для",
   "status.agent.apiKeyScope.vault": "Все агенты (Vault)",
@@ -256,6 +310,9 @@ export const messages = {
   "status.agent.health.submit": "Отправить",
   "status.agent.health.shared": "Данные о здоровье отправлены",
   "status.agent.health.saved": "Сохранено в «Здоровье»",
+  "status.agent.health.lateDenied": "Нет разрешения в «Здоровье»: {entries}",
+  "status.agent.health.lateFailed": "Не сохранено в «Здоровье»: {entries}",
+  "status.agent.health.lateTyped": "Ответ введён в карточке. Спросите меня о нём в этом чате.",
   "status.agent.nextStepContinues": "Агент остановился перед следующим шагом. Он продолжает ({current} из {limit}).",
   "status.agent.planContinues": "В плане есть незавершённые шаги. Агент продолжает ({current} из {limit}).",
   "status.agent.planStopped":
@@ -270,11 +327,11 @@ export const messages = {
   "status.agent.turnStoppedMediaNotMade":
     "Агент остановился. Начатое им видео или изображение не создано, кредиты не потрачены.",
   "status.agent.turnStoppedMediaMissing":
-    "Агент остановился. OpenBot не смог получить начатое им видео или изображение. {reason}",
-  "status.agent.turnStoppedMediaPart": "{detail} Другое начатое им видео или изображение OpenBot не получил.",
+    "Агент остановился. Openbot Infinite не смог получить начатое им видео или изображение. {reason}",
+  "status.agent.turnStoppedMediaPart": "{detail} Другое начатое им видео или изображение Openbot Infinite не получил.",
   "status.agent.restartStopped":
-    "OpenBot перезапустился до того, как агент закончил. Отправьте сообщение, чтобы продолжить.",
-  "status.agent.restartContinues": "OpenBot перезапустился до того, как агент закончил. Агент продолжает.",
+    "Openbot Infinite перезапустился до того, как агент закончил. Отправьте сообщение, чтобы продолжить.",
+  "status.agent.restartContinues": "Openbot Infinite перезапустился до того, как агент закончил. Агент продолжает.",
   "status.agent.continuationLimitReached":
     "Агент остановился, не завершив запрос. Он больше не может продолжить сам. Отправьте сообщение, чтобы продолжить.",
   "status.agent.compactionContinues": "Соединение прервалось, пока агент сжимал контекст. Агент продолжает.",
@@ -306,6 +363,12 @@ export const messages = {
   "status.agent.gmailSend.cancel": "Не отправлять",
   "status.agent.gmailSend.sendAlways": "Отправить и больше не спрашивать",
   "status.agent.gmailSend.automaticTitle": "Отправка этого письма",
+  "status.agent.emailSend.signature": "Подпись",
+  "status.agent.emailSend.noSignature": "Нет. У этого почтового ящика нет подписи по умолчанию.",
+  "status.agent.emailSend.signatureUnread": "Нет. Openbot Infinite не смог прочитать подписи.",
+  "status.agent.emailSend.original": "Исходное сообщение",
+  "status.agent.emailSend.originalNewPeople": "Не добавлено. Одного из получателей нет в исходном письме.",
+  "status.agent.emailSend.originalTooLong": "Не добавлено. Для него не хватает места.",
   "status.agent.questionLateSkipped": "Пропускаю этот вопрос.",
   "status.agent.channelAssignedTo": "Назначено: {name}.",
   "status.agent.channelContinuedWith": "{name} продолжает текущую работу.",

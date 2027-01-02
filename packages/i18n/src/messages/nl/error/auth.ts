@@ -3,13 +3,14 @@ import type { messages as source } from "../../en/error/auth";
 
 export const messages = {
   "error.auth.serviceUnavailable":
-    "OpenBot kan de accountservice niet bereiken. Controleer of de API draait en probeer het opnieuw.",
+    "Openbot Infinite kan de accountservice niet bereiken. Controleer of de API draait en probeer het opnieuw.",
   "error.auth.sessionTimeout":
-    "OpenBot reageerde niet op tijd. Controleer je internetverbinding en probeer het daarna opnieuw.",
+    "Openbot Infinite reageerde niet op tijd. Controleer je internetverbinding en probeer het daarna opnieuw.",
   "error.auth.networkBlocked":
-    "Een firewall of proxy op dit netwerk blokkeert de verbinding van OpenBot met {host}. Vraag je netwerkbeheerder om {host} toe te staan en probeer het opnieuw.",
-  "error.auth.signInFirst": "Log eerst in bij OpenBot.",
+    "Een firewall of proxy op dit netwerk blokkeert de verbinding van Openbot Infinite met {host}. Vraag je netwerkbeheerder om {host} toe te staan en probeer het opnieuw.",
+  "error.auth.signInFirst": "Log eerst in bij Openbot Infinite.",
   "error.auth.signInRequired": "Inloggen is verplicht.",
+  "error.auth.accountNotSaved": "Openbot Infinite kon dit account niet opslaan. Probeer opnieuw in te loggen.",
   "error.auth.chatColorUnavailable": "De accountservice ondersteunt nog geen chatkleuren. Probeer het later opnieuw.",
   "error.auth.accountChangedDuringRegister":
     "Het ingelogde account is gewijzigd terwijl deze server werd geregistreerd.",
@@ -19,21 +20,24 @@ export const messages = {
   "error.auth.earlierCodeExpired": "Deze code is verlopen. Gebruik de code uit je nieuwste e-mail.",
   "error.auth.serviceError": "De accountservice gaf een fout.",
   "error.auth.serviceUnreachable":
-    "OpenBot kan de accountservice niet bereiken. Controleer je verbinding en probeer het opnieuw.",
+    "Openbot Infinite kan de accountservice niet bereiken. Controleer je verbinding en probeer het opnieuw.",
   "error.auth.serviceTimeout": "De accountservice reageerde niet op tijd. Probeer het opnieuw.",
   "error.auth.serviceStatus": "De accountservice gaf een fout ({status}). Probeer het later opnieuw.",
   "error.auth.invalidHostedServer": "De accountservice gaf een ongeldige gehoste server terug.",
   "error.auth.invalidServerClaim": "De accountservice gaf een ongeldige servercode terug.",
   "error.auth.invalidAccountDeletion": "De accountservice gaf een ongeldige status van de accountverwijdering terug.",
-  "error.auth.codeNotSent": "OpenBot kon de inlogcode niet versturen.",
+  "error.auth.codeNotSent": "Openbot Infinite kon de inlogcode niet versturen.",
+  "error.auth.computerLinkLimit": "Je hebt te vaak om deze e-mail gevraagd. Probeer het later opnieuw.",
+  "error.auth.computerLinkUnavailable": "Deze accountservice kan geen e-mails versturen.",
+  "error.auth.computerLinkFailed": "Openbot Infinite kon de e-mail niet versturen. Probeer het later opnieuw.",
   "error.auth.emailUndeliverable":
     "E-mail naar dit adres kwam niet aan. Controleer het adres of gebruik een ander e-mailadres.",
   "error.auth.hostedServerSessionProtected":
     "De sessie van deze server kan niet worden verbroken. Open Facturering om de server te verwijderen.",
   "error.auth.deliveryTimeout":
-    "OpenBot kon de bezorging niet op tijd bevestigen. De code kan nog aankomen; controleer de bezorging voordat je opnieuw verstuurt.",
+    "Openbot Infinite kon de bezorging niet op tijd bevestigen. De code kan nog aankomen; controleer de bezorging voordat je opnieuw verstuurt.",
   "error.auth.deliveryInterrupted":
-    "De verbinding werd verbroken voordat OpenBot de bezorging bevestigde. Controleer de bezorging om te voorkomen dat je nog een code verstuurt.",
+    "De verbinding werd verbroken voordat Openbot Infinite de bezorging bevestigde. Controleer de bezorging om te voorkomen dat je nog een code verstuurt.",
   "error.auth.deliveryUnknown":
-    "OpenBot kon niet bevestigen of de inlogcode is verstuurd. Controleer de bezorging voordat je opnieuw verstuurt.",
+    "Openbot Infinite kon niet bevestigen of de inlogcode is verstuurd. Controleer de bezorging voordat je opnieuw verstuurt.",
 } as const satisfies PartialTranslation<typeof source>;

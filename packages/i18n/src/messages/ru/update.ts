@@ -35,6 +35,14 @@ export const messages = {
   "update.scheduled.title": "Обновление Openbot Infinite запланировано: {name}",
   "update.scheduled.automaticTitle": "Установка обновления Openbot Infinite",
   "update.scheduled.whenIdle": "Openbot Infinite перезапустится, как только агенты закончат работу.",
+  "update.scheduled.whenAway":
+    "Openbot Infinite перезапустится, когда вас не будет за компьютером, а агенты закончат работу.",
+  "update.automatic.onTitle": "Теперь Openbot Infinite устанавливает обновления, пока вас нет",
+  "update.automatic.onDescription":
+    "Он ждёт, пока агенты закончат работу и не останется ничего открытого или несохранённого. Это можно отключить.",
+  "update.automatic.offerTitle": "Openbot Infinite может устанавливать обновления, пока вас нет",
+  "update.automatic.offerDescription":
+    "Включите автоматические обновления, чтобы всегда получать последние исправления.",
   "update.scheduled.now": "Openbot Infinite перезапустится, когда обновление скачается.",
   "update.scheduled.cancel": "Не обновлять",
   "update.scheduled.cancelFailed": "Отменить обновление не удалось.",

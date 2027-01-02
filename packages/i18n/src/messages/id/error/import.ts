@@ -3,9 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} bukan JSON yang valid.",
-  "error.import.notAgentExport": "{manifest} bukan hasil ekspor agen OpenBot.",
+  "error.import.notAgentExport": "{manifest} bukan hasil ekspor agen Openbot Infinite.",
   "error.import.newerExportSkill":
-    "Ekspor ini dibuat dengan keahlian ekspor yang lebih baru. Perbarui OpenBot dan coba lagi.",
+    "Ekspor ini dibuat dengan keahlian ekspor yang lebih baru. Perbarui Openbot Infinite dan coba lagi.",
   "error.import.noAgents": "Tidak ada agen dalam ekspor.",
   "error.import.tooManyAgents": "Ekspor berisi lebih dari {limit} agen.",
   "error.import.tooManyChannels": "Ekspor berisi lebih dari {limit} saluran.",
@@ -20,7 +20,7 @@ export const messages = {
   },
   "error.import.memoryLimit": "{name}: hanya {limit} memori pertama yang diimpor.",
   "error.import.memoryInclusionReset":
-    "{name}: OpenBot tidak dapat memulihkan memori mana yang digunakan di setiap obrolan, jadi OpenBot memilihnya lagi.",
+    "{name}: Openbot Infinite tidak dapat memulihkan memori mana yang digunakan di setiap obrolan, jadi Openbot Infinite memilihnya lagi.",
   "error.import.manifestMissing": "Ekspor harus memuat {manifest}.",
   "error.import.skillFolderMissing": "{name}: tidak ada SKILL.md di folder keahlian {skill}.",
   "error.import.avatarSkipped":
@@ -54,8 +54,16 @@ export const messages = {
   "error.import.fullPathSkillsSkipped": {
     other: "{name}: {count} keahlian tidak disertakan karena nama foldernya berupa path lengkap komputer.",
   },
+  "error.import.agentsWithoutItems": {
+    other:
+      "{count} agen tidak memiliki keahlian dan rutinitas dalam ekspor ({names}). Jika sebelumnya ada, buat ekspor baru lalu impor file itu sebagai gantinya. Setiap impor menambahkan salinan agen baru.",
+  },
+  "error.import.unlistedSkillsSkipped": {
+    other:
+      "{count} keahlian tidak disertakan karena tidak tercantum dalam ekspor (agen: {names}). Untuk mendapatkannya, buat ekspor baru lalu impor file itu sebagai gantinya.",
+  },
   "error.import.onlyFullPaths":
-    "Semua nama file dalam ekspor berupa path lengkap komputer sehingga tidak ada yang dapat diimpor. Buat ekspor lagi dengan agen ekspor OpenBot.",
+    "Semua nama file dalam ekspor berupa path lengkap komputer sehingga tidak ada yang dapat diimpor. Buat ekspor lagi dengan agen ekspor Openbot Infinite.",
   "error.import.transferChannelThreadsLeftOut": "Utas {name} tidak dipindahkan, hanya obrolan utamanya.",
   "error.import.transferFoldersLeftOut":
     "Folder seperti node_modules, .venv, dan .git tidak disertakan dalam file ruang kerja.",
@@ -66,7 +74,7 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "Ekspor memerlukan ruang disk kosong sebesar {size} GB di server, sedangkan yang tersedia {free} GB. Kosongkan ruang di server, lalu pilih ekspor lagi.",
   "error.import.remoteZipTooLargeOldHost":
-    "Server ini menerima ekspor hingga 100 MB. Perbarui OpenBot di server untuk mengimpor ekspor yang lebih besar.",
+    "Server ini menerima ekspor hingga 100 MB. Perbarui Openbot Infinite di server untuk mengimpor ekspor yang lebih besar.",
   "error.import.skillKept":
     "{name}: server sudah memiliki keahlian “{skill}” sehingga agen menggunakan keahlian itu. Minta admin memperbaruinya.",
   "error.import.skillRenamed":
@@ -81,11 +89,12 @@ export const messages = {
   "error.import.hermesSkillCodeAdded":
     "Ada kode yang belum ada saat profil dibaca. Baca ulang profil untuk mengizinkannya.",
   "error.import.hermesLinkNotSaved":
-    "{name}: OpenBot gagal mencatat agen yang berasal dari profil ini sehingga impor berikutnya akan menambahkannya sebagai agen baru.",
+    "{name}: Openbot Infinite gagal mencatat agen yang berasal dari profil ini sehingga impor berikutnya akan menambahkannya sebagai agen baru.",
   "error.import.transferRemoteTooLarge":
     "Ukuran file transfer untuk server yang Anda ikuti harus kurang dari 100 MB. Nonaktifkan file ruang kerja atau kurangi jumlah agen yang diekspor.",
-  "error.import.transferNotFile": "File ini bukan file transfer OpenBot.",
-  "error.import.transferNewer": "File ini dibuat oleh versi OpenBot yang lebih baru. Perbarui OpenBot dan coba lagi.",
+  "error.import.transferNotFile": "File ini bukan file transfer Openbot Infinite.",
+  "error.import.transferNewer":
+    "File ini dibuat oleh versi Openbot Infinite yang lebih baru. Perbarui Openbot Infinite dan coba lagi.",
   "error.import.transferEmpty": "File tidak berisi agen maupun pengaturan.",
   "error.import.transferTooLarge":
     "Ukuran file transfer harus kurang dari 2 GB dan isinya kurang dari 50.000 file. Nonaktifkan file ruang kerja atau kurangi jumlah agen yang diekspor.",
@@ -93,6 +102,10 @@ export const messages = {
     "Ukuran file transfer harus kurang dari 64 GB dan isinya kurang dari 500.000 file. Nonaktifkan file ruang kerja atau kurangi jumlah agen yang diekspor.",
   "error.import.transferHostUpdate":
     "Server ini menerima file transfer berukuran kurang dari 2 GB dengan isi kurang dari 50.000 file. Perbarui server untuk mengirim file yang lebih besar.",
+  "error.import.transferCopyHistoryUnavailable":
+    "Salah satu server ini tidak dapat menyalin riwayat obrolan. Perbarui Openbot Infinite di server itu, atau matikan “Riwayat obrolan”.",
+  "error.import.transferMessagesHostUpdate":
+    "Server ini menjalankan versi Openbot Infinite lama yang tidak dapat mengimpor pesan obrolan dan saluran. Agar pesan tetap ada, perbarui server sebelum mengimpor file ini.",
   "error.import.transferAgentInvalid": "Agen nomor {number} dalam file tidak valid sehingga dilewati.",
   "error.import.transferSettingsInvalid": "Pengaturan aplikasi dalam file tidak valid sehingga tidak diimpor.",
   "error.import.transferModelMissing":
@@ -120,7 +133,7 @@ export const messages = {
   "error.import.transferCustomAgentCommand":
     "{name}: agen khusus tidak diimpor karena menjalankan perintah. Periksa perintah “{command}” dan tambahkan kembali agen di Pengaturan.",
   "error.import.transferOlderSkillLimit":
-    "Versi OpenBot yang lebih lama hanya mengimpor {limit} keahlian pertama dari setiap agen.",
+    "Versi Openbot Infinite yang lebih lama hanya mengimpor {limit} keahlian pertama dari setiap agen.",
   "error.import.transferSkillLimit":
     "{name}: hanya {limit} keahlian pertama dari {total} keahlian yang disertakan dalam file karena satu agen dapat memiliki {limit} keahlian.",
   "error.import.transferFilesGone": {
@@ -129,7 +142,7 @@ export const messages = {
   "error.import.transferFileBusy":
     "Program lain sedang menggunakan “{item}”, sehingga ekspor tidak dapat membacanya. Tutup program tersebut, lalu coba lagi.",
   "error.import.transferFileNoAccess":
-    "OpenBot tidak memiliki izin untuk membaca “{item}”. Ubah izinnya, lalu coba lagi.",
+    "Openbot Infinite tidak memiliki izin untuk membaca “{item}”. Ubah izinnya, lalu coba lagi.",
   "error.import.transferFilePathLong":
     "Jalur “{item}” terlalu panjang, sehingga ekspor tidak dapat membacanya. Pindahkan atau ganti namanya agar jalurnya lebih pendek, lalu coba lagi.",
   "error.import.transferFileUnreadable":
@@ -157,12 +170,16 @@ export const messages = {
   "error.import.transferWorkflowConnection":
     "{name}: pilih ulang koneksi Slack, Discord, atau Telegram untuk alur kerja setelah Anda menghubungkannya di sini.",
   "error.import.transferWorkflowNewer":
-    "{name}: beberapa langkah memerlukan versi OpenBot yang lebih baru. Langkah tersebut disimpan sebagai catatan terkunci.",
+    "{name}: beberapa langkah memerlukan versi Openbot Infinite yang lebih baru. Langkah tersebut disimpan sebagai catatan terkunci.",
   "error.import.transferWorkflowNewerSettings":
-    "{name}: beberapa pengaturan memerlukan versi OpenBot yang lebih baru. Buka alur kerja dan periksa langkahnya.",
+    "{name}: beberapa pengaturan memerlukan versi Openbot Infinite yang lebih baru. Buka alur kerja dan periksa langkahnya.",
   "error.import.transferWorkflowPaused": "Alur kerja yang diimpor dijeda. Periksa setiap alur kerja, lalu lanjutkan.",
   "error.import.transferHistorySkipped": "{name}: riwayat obrolan dalam file tidak valid sehingga tidak diimpor.",
   "error.import.transferChatsSkipped": { other: "{name}: {count} obrolan tidak diimpor." },
+  "error.import.transferMessagesMissing":
+    "{name}: beberapa pesan tidak ada dalam file atau tidak dapat dibaca. Pesan lainnya diimpor. Jangan hapus yang asli dulu.",
+  "error.import.transferMessagesTooLarge":
+    "{name}: beberapa pesan terlalu besar untuk dipindahkan, sehingga tidak ada dalam file.",
   "error.import.transferLocalScripts":
     "{name}: “Skrip lokal” sebelumnya aktif untuk agen ini. Aktifkan kembali di pengaturan agen jika Anda memercayai file ini.",
   "error.import.transferAgentNewChats":

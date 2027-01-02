@@ -6,10 +6,20 @@ export const messages = {
   "notification.needsApproval": "Heeft je goedkeuring nodig.",
   "notification.needsBrowserStep": "Je moet een stap in de browser afronden.",
   "notification.waitsForSignIn": "Wacht op aanmelding bij {provider}.",
+  "notification.requestReminder.one": "Wacht nog op je: {request}",
+  "notification.requestReminder.many": {
+    one: "{count} verzoek wacht nog op je.",
+    other: "{count} verzoeken wachten nog op je.",
+  },
+  "notification.requestReminder.agents": {
+    one: "{count} agent wacht op je",
+    other: "{count} agents wachten op je",
+  },
   "notification.needsApprovalFor": "Heeft je goedkeuring nodig: {action}",
   "notification.finished": "Klaar met werken.",
   "notification.workflowApproval": "Een stap wacht op je goedkeuring.",
   "notification.workflowOutput": "Een workflow heeft een nieuw resultaat.",
+  "notification.workflowFailed": "De workflow is mislukt. Open de workflow om te zien waarom.",
   "notification.failed": "Gestopt met een fout.",
   "notification.workStopped": "Het werk is gestopt voordat het klaar was. Ga verder of wijs het opnieuw toe.",
   "notification.subagentFailed": "Een subagent is gestopt met een fout.",
@@ -18,8 +28,8 @@ export const messages = {
   "notification.channelMessage": "Heeft een bericht gestuurd.",
   "notification.usageLimit.title": "Account van {provider} heeft de limiet bereikt",
   "notification.usageLimit.body": {
-    one: "{count} agent wacht. OpenBot probeert het later opnieuw.",
-    other: "{count} agents wachten. OpenBot probeert het later opnieuw.",
+    one: "{count} agent wacht. Openbot Infinite probeert het later opnieuw.",
+    other: "{count} agents wachten. Openbot Infinite probeert het later opnieuw.",
   },
   "notification.usageLimit.bodyResets": {
     one: "{count} agent wacht. Reset op {reset}.",

@@ -17,7 +17,7 @@ export const messages = {
   "mobile.browser.siteData.body":
     "このブラウザープロファイルで {site} からサインアウトし、その Cookie と保存データを削除します。ほかのサイトはサインインしたままです。開いている {site} のページは再読み込みされます。",
   "mobile.browser.siteData.confirm": "データを消去",
-  "mobile.browser.siteData.failed": "OpenBot はサイトデータを消去できませんでした。",
+  "mobile.browser.siteData.failed": "Openbot Infinite はサイトデータを消去できませんでした。",
   "mobile.browser.previousPage": "前のページ",
   "mobile.browser.nextPage": "次のページ",
   "mobile.browser.share": "共有",
@@ -57,13 +57,16 @@ export const messages = {
   "mobile.browser.status.offline": "サーバーに接続されていません。",
   "mobile.browser.status.noTab": "{name} には開いているブラウザータブがありません。",
   "mobile.browser.status.unsupported":
-    "このサーバーはスマートフォンにブラウザーを表示できません。このサーバーの OpenBot をアップデートしてください。",
+    "このサーバーはスマートフォンにブラウザーを表示できません。このサーバーの Openbot Infinite をアップデートしてください。",
   "mobile.browser.status.off": "このバージョンのアプリではブラウザーを使用できません。",
   "mobile.browser.notice.copied": "スマートフォンにコピーしました。",
   "mobile.browser.notice.nothingSelected": "ページで何も選択されていません。",
   "mobile.browser.notice.copyFailed": "ページからコピーできませんでした。",
   "mobile.browser.notice.copyTooLarge": "選択範囲が長すぎてコピーできません。",
   "mobile.browser.notice.clipboardEmpty": "クリップボードが空です。",
+  "mobile.browser.appLink.title": "アプリは開かれませんでした",
+  "mobile.browser.appLink.description":
+    "このページはアプリを開こうとしましたが、Openbot Infinite のブラウザではアプリを開けません。ページにブラウザで続ける方法があれば、それを使ってください。ない場合は、そのアプリがあるデバイスで最初からやり直してください。",
   "mobile.browser.notice.pasteFailed": "クリップボードを読み取れませんでした。",
   "mobile.browser.notice.handBackFailed": "ブラウザーを戻せませんでした。もう一度お試しください。",
   "mobile.browser.notice.navigateFailed": "ページが応答しませんでした。もう一度お試しください。",
@@ -110,9 +113,11 @@ export const messages = {
   "mobile.browser.location.answerFailed": "位置情報のリクエストに応答できませんでした。",
   "mobile.browser.httpSignIn.title": "{site} にサインイン",
   "mobile.browser.httpSignIn.description": "このサイトは独自のユーザー名とパスワードを求めています。",
+  "mobile.browser.httpSignIn.notSecure":
+    "このサイトは安全でない接続で独自のユーザー名とパスワードを求めています。自分のネットワーク上の機器にだけサインインしてください。",
   "mobile.browser.httpSignIn.refused": "サイトはこのユーザー名またはパスワードを受け付けませんでした。",
   "mobile.browser.httpSignIn.username": "ユーザー名",
   "mobile.browser.httpSignIn.password": "パスワード",
   "mobile.browser.httpSignIn.submit": "サインイン",
-  "mobile.browser.httpSignIn.failed": "OpenBot はサインインを送信できませんでした。",
+  "mobile.browser.httpSignIn.failed": "Openbot Infinite はサインインを送信できませんでした。",
 } as const satisfies PartialTranslation<typeof source>;

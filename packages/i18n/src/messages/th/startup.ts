@@ -24,6 +24,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "Openbot Infinite เวอร์ชันล่าสุดเปิดไม่สำเร็จ",
   "startup.newerDataLoopBody":
     "Openbot Infinite เวอร์ชันที่ใหม่กว่าได้บันทึกข้อมูลของคุณไว้ และเวอร์ชันนี้ ({version}) เปิดข้อมูลนั้นไม่ได้ Openbot Infinite {loopVersion} หยุดทำงานก่อนเปิดเสร็จหลายครั้งติดต่อกัน จึงจะไม่ติดตั้งซ้ำอีก\n\nติดตั้งเวอร์ชันที่ใหม่กว่า {loopVersion} เมื่อมีให้ใช้ หากต้องการความช่วยเหลือ ให้เปิดคู่มือ\n\nข้อมูลในเครื่องของคุณไม่ได้ถูกรีเซ็ตหรือเขียนทับ",
+  "startup.missingDataTitle": "Openbot Infinite ไม่พบเอเจนต์และแชตของคุณ",
+  "startup.missingDataBody":
+    "คอมพิวเตอร์นี้มีโฟลเดอร์เอเจนต์จากการใช้ Openbot Infinite ครั้งก่อน แต่ไฟล์ข้อมูลของ Openbot Infinite หายไป หากดำเนินการต่อ Openbot Infinite จะเริ่มโดยไม่มีเอเจนต์และแชต โฟลเดอร์เอเจนต์จะยังอยู่\n\nหากคุณมีข้อมูลสำรอง ให้ออกจาก Openbot Infinite แล้วกู้คืนโฟลเดอร์ข้อมูลของ Openbot Infinite ก่อน",
+  "startup.missingDataStart": "เริ่มแบบว่าง",
   "startup.newerDataReleases": "แสดงรุ่นที่เผยแพร่",
   "startup.windowBlockedTitle": "Openbot Infinite เปิดหน้าต่างไม่ได้",
   "startup.windowBlockedBody":
@@ -33,7 +37,7 @@ export const messages = {
   "startup.recoveryWindowTitle": "การกู้คืน Openbot Infinite",
   "startup.recoveryTitle": "Openbot Infinite เปิดไม่สำเร็จ",
   "startup.recoveryBody": {
-    other: "OpenBot {version} หยุดทำงานก่อนเปิดเสร็จ {count} ครั้งติดต่อกัน ข้อมูลในเครื่องของคุณไม่ได้ถูกรีเซ็ตหรือเขียนทับ",
+    other: "Openbot Infinite {version} หยุดทำงานก่อนเปิดเสร็จ {count} ครั้งติดต่อกัน ข้อมูลในเครื่องของคุณไม่ได้ถูกรีเซ็ตหรือเขียนทับ",
   },
   "startup.recoveryHint":
     "ลองอีกครั้ง หรือติดตั้งเวอร์ชันล่าสุดที่เคยเปิดได้ หากต้องการความช่วยเหลือ ให้ส่งออกข้อมูลวินิจฉัยแล้วส่งไฟล์มาพร้อมรายงานของคุณ",
@@ -49,6 +53,10 @@ export const messages = {
   "startup.recoveryQuit": "ออก",
   "startup.recoveryDiagnosticsSaved": "บันทึกไฟล์ข้อมูลวินิจฉัยแล้ว",
   "startup.recoveryActionFailed": "Openbot Infinite ไม่สามารถดำเนินการนี้ได้",
-  "startup.databaseCheckTitle": "กำลังตรวจสอบฐานข้อมูล",
-  "startup.databaseCheckBody": "Openbot Infinite ตรวจสอบข้อมูลของคุณก่อนเปิด หากฐานข้อมูลมีขนาดใหญ่ อาจใช้เวลาสองสามนาที",
+  "startup.databaseTitle": "กำลังเตรียมข้อมูลของคุณ",
+  "startup.databaseBody": "Openbot Infinite จะเปิดเองเมื่อเสร็จแล้ว",
+  "startup.databaseReading": "กำลังอ่านข้อมูลของคุณ",
+  "startup.databaseReadAmount": "{read} จาก {total}",
+  "startup.databaseUpdating": "กำลังอัปเดตข้อมูลของคุณสำหรับเวอร์ชันนี้",
+  "startup.databaseChecking": "กำลังตรวจสอบว่าข้อมูลของคุณเสียหายหรือไม่",
 } as const satisfies PartialTranslation<typeof source>;

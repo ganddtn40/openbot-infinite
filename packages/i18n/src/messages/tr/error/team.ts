@@ -2,8 +2,8 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/team";
 
 export const messages = {
-  "error.team.ownerNotLinked": "Bu ana makine bir OpenBot sahip hesabına bağlı değil.",
-  "error.team.ownerEmailRequired": "Bu ana makineyi oluşturan OpenBot e-postasıyla oturum açın.",
+  "error.team.ownerNotLinked": "Bu ana makine bir Openbot Infinite sahip hesabına bağlı değil.",
+  "error.team.ownerEmailRequired": "Bu ana makineyi oluşturan Openbot Infinite e-postasıyla oturum açın.",
   "error.team.hostNotConfigured": "Ekip ana makinesi yapılandırılmadı.",
   "error.team.alreadyConfigured": "Ekip sunucusu zaten yapılandırıldı.",
   "error.team.accountChangedDuringCreate": "Bu sunucu oluşturulurken oturum açılan hesap değişti.",
@@ -20,15 +20,15 @@ export const messages = {
   "error.team.inviteInvalid": "Bu davet geçerli değil ya da süresi geçmiş.",
   "error.team.inviteEmailMismatch": "Bu davet başka bir e-posta adresine ait.",
   "error.team.inviteEmailRateLimited": {
-    one: "OpenBot şu anda daha fazla e-posta gönderemiyor. {count} dakika bekleyin, ardından daveti yeniden gönderin.",
+    one: "Openbot Infinite şu anda daha fazla e-posta gönderemiyor. {count} dakika bekleyin, ardından daveti yeniden gönderin.",
     other:
-      "OpenBot şu anda daha fazla e-posta gönderemiyor. {count} dakika bekleyin, ardından daveti yeniden gönderin.",
+      "Openbot Infinite şu anda daha fazla e-posta gönderemiyor. {count} dakika bekleyin, ardından daveti yeniden gönderin.",
   },
   "error.team.memberDisabled": "Bu ekip üyesi devre dışı.",
   "error.team.memberLimit": "Bir ana makinede en fazla {limit} üye olabilir.",
-  "error.team.accountNotMember": "Bu OpenBot hesabı ekibin üyesi değil.",
+  "error.team.accountNotMember": "Bu Openbot Infinite hesabı ekibin üyesi değil.",
   "error.team.usernameTaken": "Bu kullanıcı adı zaten kullanılıyor.",
-  "error.team.inviteRequiresAccount": "Bu davet için doğrulanmış bir OpenBot hesabı gerekir.",
+  "error.team.inviteRequiresAccount": "Bu davet için doğrulanmış bir Openbot Infinite hesabı gerekir.",
   "error.team.loginIncorrect": "Kullanıcı adı veya parola hatalı.",
   "error.team.currentPasswordIncorrect": "Geçerli parola hatalı.",
   "error.team.memberNotFound": "Böyle bir ekip üyesi yok.",
@@ -50,7 +50,7 @@ export const messages = {
   "error.team.usernameInvalid": "Kullanıcı adı 3 ile 32 arasında harf, rakam, nokta, tire veya alt çizgi içermelidir.",
   "error.team.passwordLength": "Parola 12 ile 256 karakter arasında olmalıdır.",
   "error.team.bindFailed": "Ekip API'sine bağlanılamadı.",
-  "error.team.signInRequired": "OpenBot oturumu açmak gerekiyor.",
+  "error.team.signInRequired": "Openbot Infinite oturumu açmak gerekiyor.",
   "error.team.authenticationRequired": "Kimlik doğrulama gerekiyor.",
   "error.team.agentNotFound": "Böyle bir ajan yok.",
   "error.team.routeNotFound": "Böyle bir rota yok.",
@@ -61,17 +61,18 @@ export const messages = {
     "Bu tarayıcı profilinin proxy'si yanıt vermediği veya oturum açmayı reddettiği için sayfa açılmadı. Bir sahip veya yönetici proxy'yi kontrol edebilir.",
   "error.team.tooManySignInAttempts": "Çok fazla oturum açma denemesi yapıldı. Daha sonra tekrar deneyin.",
   "error.team.newAddressSignInLimit":
-    "Bu e-posta adresinin henüz bir OpenBot hesabı yok, bu yüzden yalnızca birkaç oturum açma kodu alır. Daha sonra tekrar deneyin.",
-  "error.team.clientUpdateRequired": "Bu ana makineyle bağlantı kurmadan önce OpenBot istemcisi güncellenmeli.",
-  "error.team.hostUpdateRequired": "Bağlanmak için önce ana makinedeki OpenBot'u güncelleyin.",
-  "error.team.serverSafeMode": "OpenBot bu sunucuda başlamadığı için sunucu güvenli moddadır.",
+    "Bu e-posta adresinin henüz bir Openbot Infinite hesabı yok, bu yüzden yalnızca birkaç oturum açma kodu alır. Daha sonra tekrar deneyin.",
+  "error.team.clientUpdateRequired":
+    "Bu ana makineyle bağlantı kurmadan önce Openbot Infinite istemcisi güncellenmeli.",
+  "error.team.hostUpdateRequired": "Bağlanmak için önce ana makinedeki Openbot Infinite'u güncelleyin.",
+  "error.team.serverSafeMode": "Openbot Infinite bu sunucuda başlamadığı için sunucu güvenli moddadır.",
   "error.team.serverSafeModeNewerDatabase":
-    "Bu sunucudaki OpenBot {version}, verilerini açamıyor çünkü onları daha yeni bir OpenBot sürümü kaydetti. Sunucudaki daha yeni bir OpenBot sürümü bunu düzeltir.",
+    "Bu sunucudaki Openbot Infinite {version}, verilerini açamıyor çünkü onları daha yeni bir Openbot Infinite sürümü kaydetti. Sunucudaki daha yeni bir Openbot Infinite sürümü bunu düzeltir.",
   "error.team.serverSafeModeStartFailed":
-    "Bu sunucudaki OpenBot {version}, birçok kez başlatılamadıktan sonra durdu. Sunucudaki daha yeni bir OpenBot sürümü bunu düzeltir.",
+    "Bu sunucudaki Openbot Infinite {version}, birçok kez başlatılamadıktan sonra durdu. Sunucudaki daha yeni bir Openbot Infinite sürümü bunu düzeltir.",
   "error.team.sidebarLayoutUnavailable": "Kenar çubuğu düzenine şu anda erişilemiyor.",
   "error.team.providersUnsupported": "Sağlayıcı ayarları bu bağlantıda desteklenmiyor.",
-  "error.team.providerNotManaged": "OpenBot bu sağlayıcının komut satırı aracını yönetmiyor.",
+  "error.team.providerNotManaged": "Openbot Infinite bu sağlayıcının komut satırı aracını yönetmiyor.",
   "error.team.channelsUnsupported": "Kanal sohbetleri bu bağlantıda desteklenmiyor.",
   "error.team.channelContextUnsupported": "Bu bağlantı kanalda yeni konuşmayı veya sıkıştırmayı desteklemiyor.",
   "error.team.channelPictureUnsupported": "Kanal resimleri bu bağlantı tarafından desteklenmiyor.",
@@ -96,6 +97,8 @@ export const messages = {
   "error.team.chatColorsUnsupported": "Sohbet renkleri bu bağlantı tarafından desteklenmiyor.",
   "error.team.routineRunPlaceUnsupported": "Bu bağlantı bir rutinin nerede çalıştığını değiştiremez.",
   "error.team.routinePauseReasonsUnsupported": "Bu bağlantı bir rutinin neden duraklatıldığını gösteremez.",
+  "error.team.routineFailureHoldsUnsupported":
+    "Bu bağlantı, Openbot Infinite'un hangi rutinleri yavaşlattığını veya duraklattığını gösteremez.",
   "error.team.activeQueuesUnsupported": "Bu bağlantı tüm ajanların kuyruklarını gösteremez.",
   "error.team.routinesOnceUnsupported": "Bu bağlantı bir kez çalışan rutinleri kaydedemez.",
   "error.team.routineRunCommandUnsupported": "Bu bağlantı bir rutinin çalıştırma komutunu veremez.",
@@ -119,11 +122,11 @@ export const messages = {
   "error.team.dashboardPagesUnsupported": "Pano sayfaları bu bağlantı tarafından desteklenmiyor.",
   "error.team.workflowFoldersUnsupported": "Bu bağlantı iş akışı klasörlerini desteklemiyor.",
   "error.team.agentNotificationLevelsUnsupported":
-    "Bu sunucu her ajan için kendi bildirim düzeyinizi saklayamıyor. Sunucuyu çalıştıran bilgisayarda OpenBot'u güncelleyin.",
+    "Bu sunucu her ajan için kendi bildirim düzeyinizi saklayamıyor. Sunucuyu çalıştıran bilgisayarda Openbot Infinite'u güncelleyin.",
   "error.team.notificationRulesUnsupported":
-    "Bu sunucu bildirim kurallarınızı saklayamıyor. Sunucuyu çalıştıran bilgisayarda OpenBot'u güncelleyin.",
+    "Bu sunucu bildirim kurallarınızı saklayamıyor. Sunucuyu çalıştıran bilgisayarda Openbot Infinite'u güncelleyin.",
   "error.team.sidebarPinsUnsupported":
-    "Bu sunucu sabitlenmiş sohbetlerinizi tüm cihazlarınız için saklayamaz. Sunucuyu çalıştıran bilgisayarda OpenBot'u güncelleyin.",
+    "Bu sunucu sabitlenmiş sohbetlerinizi tüm cihazlarınız için saklayamaz. Sunucuyu çalıştıran bilgisayarda Openbot Infinite'u güncelleyin.",
   "error.team.agentInstructionsUnsupported": "Ajan talimatlarını düzenleme bu bağlantı tarafından desteklenmiyor.",
   "error.team.agentPublishUnsupported": "Ajan yayımlama bu bağlantıda desteklenmiyor.",
   "error.team.agentUpdateUnsupported": "Ajan güncelleme bu bağlantıda desteklenmiyor.",
@@ -136,14 +139,16 @@ export const messages = {
   "error.team.threadMessageSearchUnsupported": "Yan konularda arama bu bağlantı tarafından desteklenmiyor.",
   "error.team.sideQuestionUnsupported": "Yan sorular bu bağlantı tarafından desteklenmiyor.",
   "error.team.liveVoiceUnsupported":
-    "Bu sunucu Codex canlı sesi desteklemiyor. Sunucuyu çalıştıran bilgisayardaki OpenBot'u güncelleyin.",
+    "Bu sunucu Codex canlı sesi desteklemiyor. Sunucuyu çalıştıran bilgisayardaki Openbot Infinite'u güncelleyin.",
   "error.team.geminiLiveVoiceUnsupported":
-    "Bu sunucu Gemini canlı sesi desteklemiyor. Sunucuyu çalıştıran bilgisayardaki OpenBot'u güncelleyin.",
+    "Bu sunucu Gemini canlı sesi desteklemiyor. Sunucuyu çalıştıran bilgisayardaki Openbot Infinite'u güncelleyin.",
+  "error.team.layeredVoiceUnsupported":
+    "Bu sunucu hızlı sesi desteklemiyor. Sunucuyu çalıştıran bilgisayarda Openbot Infinite’u güncelleyin.",
   "error.team.clientComputerUnsupported":
-    "Bu sunucu paylaşılan bilgisayarları desteklemiyor. Sunucuyu çalıştıran bilgisayardaki OpenBot'u güncelleyin.",
+    "Bu sunucu paylaşılan bilgisayarları desteklemiyor. Sunucuyu çalıştıran bilgisayardaki Openbot Infinite'u güncelleyin.",
   "error.team.clientComputerCommandUnknown": "Ajan artık bilgisayarınızdaki bu işlemi beklemiyor.",
   "error.team.routineFlowsUnsupported":
-    "Bu sunucu rutin akışlarını desteklemiyor. Sunucuyu çalıştıran bilgisayardaki OpenBot'u güncelleyin.",
+    "Bu sunucu rutin akışlarını desteklemiyor. Sunucuyu çalıştıran bilgisayardaki Openbot Infinite'u güncelleyin.",
   "error.team.routineCanvasTooLarge":
     "Bu rutin tuvali bu cihaza gönderilemeyecek kadar büyük. Sunucuyu çalıştıran bilgisayarda rutin talimatlarını kısaltın.",
   "error.team.conversationPageTooLarge":
@@ -199,14 +204,14 @@ export const messages = {
   "error.team.browserSessionNotFound": "Tarayıcı görünümü oturumu yok.",
   "error.team.mcpUnsupported": "MCP sunucuları bu bağlantıda desteklenmiyor.",
   "error.team.mcpServerListNeedsUpdate":
-    "Bu sunucuda {limit} sayısından fazla MCP sunucusu kullanmak için bu cihazdaki OpenBot'u güncelleyin.",
+    "Bu sunucuda {limit} sayısından fazla MCP sunucusu kullanmak için bu cihazdaki Openbot Infinite'u güncelleyin.",
   "error.team.providerAccountListNeedsUpdate":
-    "Bu sunucuda bir sağlayıcının {limit} sayısından fazla hesabını kullanmak için bu cihazdaki OpenBot'u güncelleyin.",
+    "Bu sunucuda bir sağlayıcının {limit} sayısından fazla hesabını kullanmak için bu cihazdaki Openbot Infinite'u güncelleyin.",
   "error.team.storageUnsupported": "Depolama bu bağlantıda desteklenmiyor.",
   "error.team.machineResourcesUnsupported": "Makine kullanımı bu bağlantı tarafından desteklenmiyor.",
   "error.team.machineAlertMemberInvalid": "Makine uyarılarını yalnızca bu sunucunun sahibi veya yöneticisi alabilir.",
   "error.team.hostedSitesUnsupported": "Siteler bu bağlantıda desteklenmiyor.",
-  "error.team.hostedSitesUnregistered": "Bu sunucu OpenBot'a kayıtlı olmadığı için sitesi yok.",
+  "error.team.hostedSitesUnregistered": "Bu sunucu Openbot Infinite'a kayıtlı olmadığı için sitesi yok.",
   "error.team.hostedSiteNotFound": "Böyle bir site yok.",
   "error.team.markUnreadUnsupported": "Bu istemcide konuşmaları okunmadı yapma desteklenmiyor.",
   "error.team.inviteServiceUnavailable": "Davet hizmeti kullanılamıyor.",
@@ -230,11 +235,13 @@ export const messages = {
   "error.team.mcpServerNotYours": "Bu MCP sunucusunu yalnızca onu ekleyen kişi veya bir yönetici değiştirebilir.",
   "error.team.ownerRequired": "Bunu yalnızca bu sunucunun sahibi yapabilir.",
   "error.team.requestTooLarge": "İstek içeriği fazla büyük.",
-  "error.team.signInRelayUnsupported": "Bu sunucu oturum açmaları aktaramaz. Ana makinedeki OpenBot'u güncelleyin.",
+  "error.team.signInRelayUnsupported":
+    "Bu sunucu oturum açmaları aktaramaz. Ana makinedeki Openbot Infinite'u güncelleyin.",
   "error.team.connectorsUnsupported":
-    "Bu sunucunun bağlantıları buradan yönetilemez. Ana makinedeki OpenBot'u güncelleyin.",
-  "error.team.discordAccessUnsupported": "Bu sunucu Discord rollerini ayarlayamıyor. Sunucudaki OpenBot'u güncelleyin.",
-  "error.team.connectorPageRefused": "Sunucu, OpenBot'un açmadığı bir sayfa gönderdi.",
+    "Bu sunucunun bağlantıları buradan yönetilemez. Ana makinedeki Openbot Infinite'u güncelleyin.",
+  "error.team.discordAccessUnsupported":
+    "Bu sunucu Discord rollerini ayarlayamıyor. Sunucudaki Openbot Infinite'u güncelleyin.",
+  "error.team.connectorPageRefused": "Sunucu, Openbot Infinite'un açmadığı bir sayfa gönderdi.",
   "error.team.signInRelayUnknown": "Bu oturum açma sona erdi veya mevcut değil.",
   "error.team.signInRelayUsed": "Bu oturum açma zaten gönderildi.",
   "error.team.signInRelayMismatch": "Bu adres bu oturum açmaya ait değil.",
@@ -253,11 +260,11 @@ export const messages = {
   "error.team.providerUseUnsupported": "Bu bağlantı sağlayıcıları açıp kapatmayı desteklemiyor.",
   "error.team.providerUseInvalid": "Bu sağlayıcının açma/kapatma anahtarı yok.",
   "error.team.mediaApprovalChoiceUnsupported":
-    "Bu sunucu medya onaylarında model seçimini desteklemiyor. Sunucudaki OpenBot'u güncelleyin.",
+    "Bu sunucu medya onaylarında model seçimini desteklemiyor. Sunucudaki Openbot Infinite'u güncelleyin.",
   "error.team.mediaApprovalChoiceInvalid": "Medya onayı seçimi geçerli değil.",
   "error.team.remoteChatContentUnsupported":
-    "Bu bağlantı uzak içerik ayarını desteklemiyor. Sunucudaki OpenBot'u güncelleyin.",
+    "Bu bağlantı uzak içerik ayarını desteklemiyor. Sunucudaki Openbot Infinite'u güncelleyin.",
   "error.team.remoteChatContentRequired": "Uzak içerik ayarı açık veya kapalı olmalıdır.",
-  "error.team.turnRetryUnsupported": "Bu sunucu bir turu yeniden deneyemez. Sunucudaki OpenBot'u güncelleyin.",
+  "error.team.turnRetryUnsupported": "Bu sunucu bir turu yeniden deneyemez. Sunucudaki Openbot Infinite'u güncelleyin.",
   "error.team.retryModelInvalid": "Yeniden deneme modeli geçerli değil.",
 } as const satisfies PartialTranslation<typeof source>;

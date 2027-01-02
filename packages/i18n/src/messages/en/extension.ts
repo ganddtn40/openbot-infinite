@@ -2,8 +2,8 @@ import { defineMessages } from "../../message";
 
 export const messages = defineMessages("extension", {
   "extension.signIn.title": "Sign in to Openbot Infinite",
-  "extension.signIn.withWeb": "Sign in with Openbot Infinite.run",
-  "extension.signIn.waiting": "Finish in the Openbot Infinite.run window…",
+  "extension.signIn.withWeb": "Sign in with openbot.run",
+  "extension.signIn.waiting": "Finish in the openbot.run window…",
   "extension.signIn.withCode": "Use an email code instead",
   "extension.signIn.cancelled": "The sign-in was cancelled.",
   "extension.signIn.failed": "Sign-in failed.",
@@ -19,7 +19,7 @@ export const messages = defineMessages("extension", {
   "extension.signIn.tipFirewall": "Let Chrome through your firewall.",
   "extension.signIn.connected": "Connected to Openbot Infinite",
   "extension.signIn.companyUnsupported":
-    "This email signs in through your company. Go back and use Sign in with Openbot Infinite.run.",
+    "This email signs in through your company. Go back and use Sign in with openbot.run.",
   "extension.connection.connecting": "Connecting to {server}…",
   "extension.connection.offline": "{server} is offline.",
   "extension.connection.changed": "The server changed. Try again.",
@@ -61,6 +61,10 @@ export const messages = defineMessages("extension", {
   "extension.chat.loadFailed": "Could not load this chat.",
   "extension.chat.sendFailed": "The message was not sent.",
   "extension.chat.queued": "Queued",
+  "extension.browserStep.title": "{name} is waiting for you",
+  "extension.browserStep.body": "Open this chat on openbot.run and finish the browser step there.",
+  "extension.browserStep.desktopBody":
+    "This site does not accept a sign-in from the server. Open this chat in the Openbot Infinite desktop app on your computer, and sign in there.",
   "extension.chat.sendNowFailed": "The message could not be sent now. The agent gets it when it finishes.",
   "extension.chat.dictation.start": "Dictate message",
   "extension.chat.dictation.stop": "Stop dictation",

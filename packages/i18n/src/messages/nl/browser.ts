@@ -29,6 +29,8 @@ export const messages = {
   "browser.panel.label": "Browser",
   "browser.empty.title": "Open een pagina",
   "browser.empty.description": "De agent kan hier browsen terwijl hij werkt.",
+  "browser.pageStopped.title": "De pagina is gestopt",
+  "browser.pageStopped.description": "Laad de pagina opnieuw om verder te gaan.",
   "browser.address.label": "Browseradres",
   "browser.address.placeholder": "Zoek met Google of voer een URL in",
   "browser.tabs.label": "Browsertabbladen",
@@ -63,6 +65,9 @@ export const messages = {
   "browser.window.openFailed": "Openbot Infinite kon het browservenster niet openen.",
   "browser.popupBlocked.title": "Pop-up geblokkeerd",
   "browser.popupBlocked.dismiss": "Pop-upmelding sluiten",
+  "browser.appLink.title": "App niet geopend",
+  "browser.appLink.description":
+    "Deze pagina probeerde een app te openen, maar de Openbot Infinite-browser kan geen apps openen. Kun je op de pagina doorgaan in de browser? Gebruik dan die optie. Begin anders opnieuw op een apparaat met de app.",
   "browser.liveView.label": "Live weergave van de pagina op de server",
   "browser.liveView.connecting": "Verbinden met de pagina op de server…",
   "browser.liveView.failed": "Deze pagina kan niet live worden getoond.",
@@ -97,6 +102,7 @@ export const messages = {
   "browser.secret.submitOnce": "Eenmalig versturen naar {origin}",
   "browser.secret.notAddedToChat": "Deze waarde wordt niet aan de chat toegevoegd.",
   "browser.secret.codeLength": "Code van {digits} cijfers",
+  "browser.secret.codeCharacters": "Code van {digits} tekens",
   "browser.secret.password": "Wachtwoord",
   "browser.secret.saveToVaultOn": "Opslaan in de kluis op {server}",
   "browser.secret.saveToVaultLocal": "Opslaan in de kluis op deze computer",
@@ -214,6 +220,8 @@ export const messages = {
   "browser.signIn.failed": "Openbot Infinite kon de login niet versturen.",
   "browser.httpSignIn.title": "Inloggen bij {site}",
   "browser.httpSignIn.description": "Deze site vraagt om een eigen gebruikersnaam en wachtwoord.",
+  "browser.httpSignIn.notSecure":
+    "Deze site vraagt via een onbeveiligde verbinding om een eigen gebruikersnaam en wachtwoord. Meld je alleen aan bij een apparaat in je eigen netwerk.",
   "browser.httpSignIn.refused": "De site heeft deze gebruikersnaam of dit wachtwoord niet geaccepteerd.",
   "browser.httpSignIn.username": "Gebruikersnaam",
   "browser.httpSignIn.password": "Wachtwoord",
@@ -271,6 +279,7 @@ export const messages = {
   "browser.proxies.unknownComputer": "Computer van een lid",
   "browser.proxies.useComputer": "Je computer gebruiken…",
   "browser.proxies.computerSummary": "{state} · {profiles}",
+  "browser.proxies.allAgents": "Alle agenten",
   "browser.proxies.online": "Online",
   "browser.proxies.offline": "Offline",
   "browser.proxies.offlineBadge": "{name} is offline",
@@ -317,5 +326,5 @@ export const messages = {
   "browser.elementNotes.message.text": "Tekst",
   "browser.elementNotes.message.source": "Bron",
   "browser.elementNotes.message.hint":
-    "Roep Openbot Infinite_browser aan op dit tabblad met het doel css: en de selector van de notitie om iets met een element te doen.",
+    "Roep openbot_browser aan op dit tabblad met het doel css: en de selector van de notitie om iets met een element te doen.",
 } as const satisfies PartialTranslation<typeof source>;

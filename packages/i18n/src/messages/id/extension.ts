@@ -3,8 +3,8 @@ import type { messages as source } from "../en/extension";
 
 export const messages = {
   "extension.signIn.title": "Masuk ke Openbot Infinite",
-  "extension.signIn.withWeb": "Masuk dengan Openbot Infinite.run",
-  "extension.signIn.waiting": "Selesaikan di jendela Openbot Infinite.run…",
+  "extension.signIn.withWeb": "Masuk dengan openbot.run",
+  "extension.signIn.waiting": "Selesaikan di jendela openbot.run…",
   "extension.signIn.withCode": "Gunakan kode email saja",
   "extension.signIn.cancelled": "Proses masuk dibatalkan.",
   "extension.signIn.failed": "Gagal masuk.",
@@ -20,7 +20,7 @@ export const messages = {
   "extension.signIn.tipFirewall": "Izinkan Chrome melalui firewall.",
   "extension.signIn.connected": "Terhubung ke Openbot Infinite",
   "extension.signIn.companyUnsupported":
-    "Alamat email ini menggunakan sistem masuk perusahaan Anda. Kembali dan pilih Masuk dengan Openbot Infinite.run.",
+    "Alamat email ini menggunakan sistem masuk perusahaan Anda. Kembali dan pilih Masuk dengan openbot.run.",
   "extension.connection.connecting": "Menghubungkan ke {server}…",
   "extension.connection.offline": "{server} sedang offline.",
   "extension.connection.changed": "Server berubah. Coba lagi.",
@@ -62,6 +62,10 @@ export const messages = {
   "extension.chat.loadFailed": "Gagal memuat obrolan ini.",
   "extension.chat.sendFailed": "Pesan tidak terkirim.",
   "extension.chat.queued": "Dalam antrean",
+  "extension.browserStep.title": "{name} menunggu Anda",
+  "extension.browserStep.body": "Buka obrolan ini di openbot.run dan selesaikan langkah browser di sana.",
+  "extension.browserStep.desktopBody":
+    "Situs ini tidak menerima proses masuk dari server. Buka obrolan ini di aplikasi desktop Openbot Infinite di komputer Anda dan masuk di sana.",
   "extension.chat.sendNowFailed": "Pesan tidak dapat dikirim sekarang. Agen akan menerimanya setelah selesai.",
   "extension.chat.dictation.start": "Diktekan pesan",
   "extension.chat.dictation.stop": "Hentikan dikte",

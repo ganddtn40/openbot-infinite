@@ -13,7 +13,7 @@ function fakeClient(resumesAfterLimit: boolean): ProfileCompletionClient & Event
 describe("profile generation usage limits", () => {
   it("waits for the synthetic OpenCode continuation after a limit failure", async () => {
     const client = fakeClient(true);
-    const provider = { last: null, causeCode: null };
+    const provider = { last: null, causeCode: null, activeThread: null };
     const completion = Effect.runPromise(profileCompletion(client, provider));
 
     client.emit("notification", {
@@ -38,7 +38,7 @@ describe("profile generation usage limits", () => {
 
   it("still fails when the client does not resume after a limit", async () => {
     const client = fakeClient(false);
-    const provider = { last: null, causeCode: null };
+    const provider = { last: null, causeCode: null, activeThread: null };
     const completion = Effect.runPromise(profileCompletion(client, provider));
 
     client.emit("notification", {

@@ -3,48 +3,54 @@ import type { messages as source } from "../../en/error/provider";
 
 export const messages = {
   "error.provider.mcpConfig":
-    "OpenBot לא הצליח לרשום שרתי MCP בהגדרות של Codex. יש לוודא שהקובץ config.toml של Codex תקין וניתן לכתיבה, ואז להפעיל מחדש את OpenBot.",
+    "Openbot Infinite לא הצליח לרשום שרתי MCP בהגדרות של Codex. יש לוודא שהקובץ config.toml של Codex תקין וניתן לכתיבה, ואז להפעיל מחדש את Openbot Infinite.",
   "error.provider.computerUseConfig":
-    "OpenBot לא הצליח לרשום את שליטה במחשב בהגדרות של Codex. יש לוודא שהקובץ config.toml של Codex תקין וניתן לכתיבה, ואז להפעיל מחדש את OpenBot. אפשר לכבות את שליטה במחשב בהגדרות הסוכן כדי להמשיך בלעדיה.",
+    "Openbot Infinite לא הצליח לרשום את שליטה במחשב בהגדרות של Codex. יש לוודא שהקובץ config.toml של Codex תקין וניתן לכתיבה, ואז להפעיל מחדש את Openbot Infinite. אפשר לכבות את שליטה במחשב בהגדרות הסוכן כדי להמשיך בלעדיה.",
   "error.provider.codexSettingsRefused":
     "Codex לא קיבל את ההגדרות שלו. יש לתקן את הבעיה שלמטה, ואז לשלוח את ההודעה שוב.\n{detail}",
   "error.provider.codexComputerUseSettingsRefused":
     "Codex לא קיבל את ההגדרות שלו. יש לתקן את הבעיה שלמטה, ואז לשלוח את ההודעה שוב.\n{detail}\nאפשר לכבות את שליטה במחשב בהגדרות הסוכן כדי להמשיך בלעדיה.",
-  "error.provider.codexUnresponsive": "Codex הפסיק להגיב, ולכן OpenBot סיים את התהליך שלו.",
-  "error.provider.acpUnresponsive": "{provider} לא הגיב בזמן, ולכן OpenBot סיים את התהליך שלו.",
+  "error.provider.codexUnresponsive": "Codex הפסיק להגיב, ולכן Openbot Infinite סיים את התהליך שלו.",
+  "error.provider.acpUnresponsive": "{provider} לא הגיב בזמן, ולכן Openbot Infinite סיים את התהליך שלו.",
   "error.provider.acpSignInLost":
-    "ההתחברות של {provider} אבדה, ולכן OpenBot סיים את התהליך שלו. יש לשלוח את ההודעה שוב.",
+    "ההתחברות של {provider} אבדה, ולכן Openbot Infinite סיים את התהליך שלו. יש לשלוח את ההודעה שוב.",
   "error.provider.acpRefusedUntilRestart":
-    "{provider} דחה הודעה, ולכן OpenBot סיים את התהליך שלו. יש לשלוח את ההודעה שוב.",
+    "{provider} דחה הודעה, ולכן Openbot Infinite סיים את התהליך שלו. יש לשלוח את ההודעה שוב.",
   "error.provider.acpServerLost": "{provider} איבד את החיבור שלו. יש לשלוח את ההודעה שוב.",
   "error.provider.accountCheckFailed": "לא ניתן לאמת את {provider}. החיבור הקיים נשמר.",
-  "error.provider.acpServerLostEnded": "{provider} איבד את החיבור שלו, ולכן OpenBot סיים את התהליך שלו.",
+  "error.provider.acpServerLostEnded": "{provider} איבד את החיבור שלו, ולכן Openbot Infinite סיים את התהליך שלו.",
   "error.provider.acpModelLimited":
     "{provider} לא יכול להפעיל את המודל הזה כרגע. יש לנסות שוב בעוד רגע, או לבחור מודל אחר.",
   "error.provider.acpProviderFailed":
     "אירעה שגיאה בצד של {provider}, ולכן התשובה נעצרה. יש לשלוח את ההודעה שוב או לבחור מודל אחר.",
-  "error.provider.acpStopUnfinished": "{provider} לא סיים תור שנעצר, ולכן OpenBot סיים את התהליך שלו.",
+  "error.provider.acpStopUnfinished": "{provider} לא סיים תור שנעצר, ולכן Openbot Infinite סיים את התהליך שלו.",
   "error.provider.acpSettingsTimedOut": "{provider} לא הגיב בזמן. יש לנסות שוב בעוד רגע.",
   "error.provider.acpPlanUsedUp":
     "{provider} מדווח שהתוכנית שלך נוצלה במלואה. יש לבחור מודל אחר או לשדרג את התוכנית של {provider}.",
   "error.provider.acpPaymentNeeded":
     "{provider} מבקש אמצעי תשלום כדי להמשיך. יש לבדוק את השימוש ואת הגדרות התשלום בחשבון {provider}, או לבחור מודל אחר.",
   "error.provider.acpMcpNotLoaded":
-    "{provider} לא טען את הכלים של OpenBot, ולכן הסוכן הזה לא יכול להשתמש בהם או להגיע לחברי הצוות שלו. מדיניות צוות של {provider} יכולה לחסום שרתי MCP מקומיים. יש לבקש ממנהל הצוות לאפשר אותם, ואז לנסות שוב.",
+    "{provider} לא טען את הכלים של Openbot Infinite, ולכן הסוכן הזה לא יכול להשתמש בהם או להגיע לחברי הצוות שלו. מדיניות צוות של {provider} יכולה לחסום שרתי MCP מקומיים. יש לבקש ממנהל הצוות לאפשר אותם, ואז לנסות שוב.",
   "error.provider.acpToolsNotLoaded":
-    "{provider} הריץ את ההודעה הזו בלי הכלים של OpenBot, ולכן הסוכן לא יכול היה להגיע לחברי הצוות שלו, להשתמש בדפדפן או לצרף קבצים. יש לנסות שוב.",
+    "{provider} הריץ את ההודעה הזו בלי הכלים של Openbot Infinite, ולכן הסוכן לא יכול היה להגיע לחברי הצוות שלו, להשתמש בדפדפן או לצרף קבצים. יש לנסות שוב.",
+  "error.provider.acpToolsNotLoadedBeforeStart":
+    "{provider} לא הצליח לטעון את הכלים של Openbot Infinite, ולכן ההודעה הזו לא התחילה ולא בוצעה שום עבודה. יש להמתין רגע ואז לנסות שוב.",
   "error.provider.acpToolsMissingInChat":
-    "{provider} לא טען את הכלים של OpenBot בצ׳אט הזה, ולכן הסוכן לא יכול כאן להגיע לחברי הצוות שלו, להשתמש בדפדפן או לצרף קבצים. יש להתחיל צ׳אט חדש כדי לטעון אותם שוב.",
+    "{provider} לא טען את הכלים של Openbot Infinite בצ׳אט הזה, ולכן הסוכן לא יכול כאן להגיע לחברי הצוות שלו, להשתמש בדפדפן או לצרף קבצים. יש להתחיל צ׳אט חדש כדי לטעון אותם שוב.",
   "error.provider.acpRefusesOpenBotTools":
-    "{provider} לא מקבל את הכלים של OpenBot, ולכן הסוכן הזה עובד בלעדיהם. הוא לא יכול להגיע לחברי הצוות שלו, להשתמש בדפדפן, לצרף קבצים או להשתמש בשרתי ה-MCP שלך.",
+    "{provider} לא מקבל את הכלים של Openbot Infinite, ולכן הסוכן הזה עובד בלעדיהם. הוא לא יכול להגיע לחברי הצוות שלו, להשתמש בדפדפן, לצרף קבצים או להשתמש בשרתי ה-MCP שלך.",
+  "error.provider.acpToolsUnreached":
+    "{provider} לא התחבר לכלים של Openbot Infinite, ולכן הסוכן הזה לא יכול להגיע לחברי הצוות שלו, להשתמש בדפדפן או לצרף קבצים. יש לוודא שהסוכן יכול להשתמש בשרתי MCP דרך HTTP, ואז להתחיל צ׳אט חדש.",
+  "error.provider.acpToolsUnreachedWsl":
+    "{provider} פועל ב-WSL ולא יכול להגיע לכלים של Openbot Infinite, ולכן הסוכן הזה לא יכול להגיע לחברי הצוות שלו, להשתמש בדפדפן או לצרף קבצים. יש לפתוח את WSL Settings, להגדיר את Networking mode כ-Mirrored, להפעיל מחדש את המחשב, ואז להתחיל צ׳אט חדש.",
   "error.provider.acpOwnMcpServerFailed":
-    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, ולכן התשובה נעצרה. השרת הזה נמצא בהגדרות {provider} שלך, ולא ב-OpenBot. הסר את השרת משם או תקן אותו, ואז התחל צ׳אט חדש.",
+    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, ולכן התשובה נעצרה. השרת הזה נמצא בהגדרות {provider} שלך, ולא ב-Openbot Infinite. הסר את השרת משם או תקן אותו, ואז התחל צ׳אט חדש.",
   "error.provider.endpointsReadOnly":
-    "נקודות הקצה השמורות נכתבו בגרסה חדשה יותר של OpenBot, או שלא ניתן לקרוא את הקובץ. יש לעדכן את OpenBot כדי לשנות אותן.",
+    "נקודות הקצה השמורות נכתבו בגרסה חדשה יותר של Openbot Infinite, או שלא ניתן לקרוא את הקובץ. יש לעדכן את Openbot Infinite כדי לשנות אותן.",
   "error.provider.endpointsNewer":
-    "גרסה חדשה יותר של OpenBot כתבה את נקודות הקצה השמורות. יש לעדכן את OpenBot כדי לשנות אותן.",
+    "גרסה חדשה יותר של Openbot Infinite כתבה את נקודות הקצה השמורות. יש לעדכן את Openbot Infinite כדי לשנות אותן.",
   "error.provider.endpointsUnreadable":
-    "OpenBot לא יכול לקרוא את נקודות הקצה השמורות, ולכן השינוי לא נשמר. בהגדרות שרת ← ספקים ← ספק מותאם אישית, יש להתחיל רשימה חדשה ואז לנסות שוב.",
+    "Openbot Infinite לא יכול לקרוא את נקודות הקצה השמורות, ולכן השינוי לא נשמר. בהגדרות שרת ← ספקים ← ספק מותאם אישית, יש להתחיל רשימה חדשה ואז לנסות שוב.",
   "error.provider.endpointNoSecureStorage":
     "במחשב הזה אין אחסון מאובטח, ולכן לא ניתן לשמור מפתח API או כותרת. יש להסיר אותם, או להשתמש בנקודת קצה שלא דורשת פרטי הזדהות.",
   "error.provider.endpointDuplicate": "כבר נשמרה נקודת קצה עם מזהה הספק הזה. יש להסיר אותה קודם, או להשתמש במזהה אחר.",
@@ -54,21 +60,21 @@ export const messages = {
   "error.provider.endpointSecretUnreadable":
     "המחשב הזה לא יכול לקרוא את מפתח ה-API והכותרות השמורים. יש להזין שוב את מפתח ה-API ואת הכותרות, כדי שאף אחד מהם לא יאבד.",
   "error.provider.discoveryTimeout": "{host} לא הגיב בזמן.",
-  "error.provider.discoveryUnreachable": "OpenBot לא הצליח להתחבר אל {host}.",
+  "error.provider.discoveryUnreachable": "Openbot Infinite לא הצליח להתחבר אל {host}.",
   "error.provider.discoveryRedirect": "{host} שלח הפניה. יש להזין את הכתובת הסופית של השרת.",
   "error.provider.discoveryRefused": "{host} דחה את הבקשה. יש לבדוק את מפתח ה-API ואת הכותרות.",
   "error.provider.discoveryHttp": "{host} השיב עם HTTP {status}.",
   "error.provider.discoveryTooLarge": "רשימת המודלים מ-{host} גדולה מדי.",
   "error.provider.discoveryInvalid": "{host} לא שלח רשימת מודלים תואמת OpenAI.",
   "error.provider.detectionSettingsReadOnly":
-    "הגדרות הזיהוי נכתבו בגרסה חדשה יותר של OpenBot, או שלא ניתן לקרוא את הקובץ. יש לעדכן את OpenBot כדי לשנות אותן.",
+    "הגדרות הזיהוי נכתבו בגרסה חדשה יותר של Openbot Infinite, או שלא ניתן לקרוא את הקובץ. יש לעדכן את Openbot Infinite כדי לשנות אותן.",
   "error.provider.detectionEntryInvalid":
     "כתובת חייבת להיות URL מסוג http:// או https:// בלי סיסמה, ותיקייה חייבת להיות נתיב מוחלט.",
   "error.provider.detectionEntriesTooMany": "יש יותר מדי כתובות או תיקיות.",
   "error.provider.credentialFileUnreadable": "לא ניתן לקרוא את קובץ פרטי ההזדהות של הספק.",
   "error.provider.credentialFileTooLarge": "קובץ פרטי ההזדהות של הספק גדול מדי.",
   "error.provider.environmentNameInvalid": "{name} אינו שם משתנה תקין. השתמשו באותיות, ספרות ו-_, ואל תתחילו בספרה.",
-  "error.provider.environmentNameReserved": "OpenBot מגדיר את {name} לספק הזה. הסירו את המשתנה הזה.",
+  "error.provider.environmentNameReserved": "Openbot Infinite מגדיר את {name} לספק הזה. הסירו את המשתנה הזה.",
   "error.provider.environmentNameDuplicate": "{name} מופיע ברשימה יותר מפעם אחת.",
   "error.provider.environmentValueTooLong": "הערך של {name} ארוך מדי.",
   "error.provider.environmentTooMany": "לספק יכולים להיות עד {limit} משתנים.",
@@ -95,41 +101,41 @@ export const messages = {
   "error.provider.bunLicenseChecksum": "סכום הביקורת של הרישיון של Bun אינו תואם.",
   "error.provider.bunxDamaged": "מריץ מנהל החבילות של Bun חסר או פגום.",
   "error.provider.releaseSourcesUnreachable":
-    "OpenBot לא הצליח להגיע למקורות הגרסאות של הספק. יש לבדוק את החיבור ולנסות שוב.",
+    "Openbot Infinite לא הצליח להגיע למקורות הגרסאות של הספק. יש לבדוק את החיבור ולנסות שוב.",
   "error.provider.runtimesUnsupported": "סביבות הרצה של ספקים אינן זמינות בפלטפורמה הזו.",
-  "error.provider.closing": "OpenBot נסגר.",
+  "error.provider.closing": "Openbot Infinite נסגר.",
   "error.provider.removeWhileOn": "יש לכבות את הספק לפני הסרת ההורדה שלו.",
   "error.provider.removeWhileDownloading": "יש להמתין לסיום ההורדה ואז להסיר אותה.",
   "error.provider.removeIncomplete": "תוכנה משתמשת בחלק מהקבצים של ה-CLI הזה. יש לסגור אותה ואז לנסות שוב.",
   "error.provider.removeDownloadsFailed": "לא ניתן להסיר את הורדות ה-CLI של {providers}.",
-  "error.provider.cliOverride": "יש להסיר את עקיפת הנתיב המפורשת של ה-CLI לפני עדכון ב-OpenBot.",
+  "error.provider.cliOverride": "יש להסיר את עקיפת הנתיב המפורשת של ה-CLI לפני עדכון ב-Openbot Infinite.",
   "error.provider.runtimeUpdateIncomplete": "עדכון סביבת ההרצה לא הושלם.",
   "error.provider.downloadHttp": "הורדת סביבת ההרצה נכשלה עם HTTP {status}.",
   "error.provider.downloadNoData": "הורדת סביבת ההרצה לא החזירה נתונים.",
   "error.provider.downloadStalled":
     "ההורדה נעצרה כי לא הגיעו נתונים במשך דקה. יש לבדוק את החיבור לאינטרנט ואז לנסות שוב.",
   "error.provider.downloadUnreachable":
-    "OpenBot לא הצליח להוריד קובץ של סביבת ההרצה. יש לבדוק את החיבור לאינטרנט ואז לנסות שוב.",
+    "Openbot Infinite לא הצליח להוריד קובץ של סביבת ההרצה. יש לבדוק את החיבור לאינטרנט ואז לנסות שוב.",
   "error.provider.downloadSize": "לקובץ שהורד של סביבת ההרצה יש גודל לא צפוי.",
   "error.provider.downloadIntegrity": "הורדת סביבת ההרצה נכשלה בבדיקת השלמות.",
   "error.provider.runtimeReplacing": "לא ניתן להתקין את סביבת ההרצה כי מופע אחר מחליף אותה.",
   "error.provider.runtimeFilesInUse":
     "לא ניתן להתקין את סביבת ההרצה כי תוכנה אחרת מחזיקה את הקבצים שלה פתוחים. יש לסגור אותה ולנסות שוב.",
   "error.provider.runtimeInstallFailed":
-    "ההורדה הסתיימה, אבל OpenBot לא הצליח להתקין את הקבצים. תוכנת אנטי-וירוס או תוכנה אחרת יכולה לחסום אותם. אפשר לנסות שוב.",
+    "ההורדה הסתיימה, אבל Openbot Infinite לא הצליח להתקין את הקבצים. תוכנת אנטי-וירוס או תוכנה אחרת יכולה לחסום אותם. אפשר לנסות שוב.",
   "error.provider.runtimeStartTimedOut":
-    "ההורדה הסתיימה, אבל התוכנה לא התחילה לפעול בזמן. ייתכן שהמחשב עמוס. אפשר לנסות שוב. אם זה קורה שוב, יש להפעיל מחדש את המחשב שבו פועל OpenBot.",
+    "ההורדה הסתיימה, אבל התוכנה לא התחילה לפעול בזמן. ייתכן שהמחשב עמוס. אפשר לנסות שוב. אם זה קורה שוב, יש להפעיל מחדש את המחשב שבו פועל Openbot Infinite.",
   "error.provider.runtimeFilesNotInstalled":
-    "ההורדה הסתיימה, אבל OpenBot לא הצליח להתקין את הקבצים במחשב הזה. אפשר לנסות שוב. אם השגיאה נמשכת, יש לדווח על הבעיה ל-OpenBot.",
-  "error.provider.runtimeSetupFailed": "OpenBot לא הצליח לסיים את ההגדרה. אפשר לנסות שוב.",
+    "ההורדה הסתיימה, אבל Openbot Infinite לא הצליח להתקין את הקבצים במחשב הזה. אפשר לנסות שוב. אם השגיאה נמשכת, יש לדווח על הבעיה ל-Openbot Infinite.",
+  "error.provider.runtimeSetupFailed": "Openbot Infinite לא הצליח לסיים את ההגדרה. אפשר לנסות שוב.",
   "error.provider.metadataHttp": "הורדת המטא-נתונים של סביבת ההרצה נכשלה עם HTTP {status}.",
   "error.provider.metadataIntegrity": "המטא-נתונים של סביבת ההרצה נכשלו בבדיקת השלמות.",
   "error.provider.diskSpace": "אין מספיק שטח דיסק פנוי בשביל הספק הזה.",
-  "error.provider.storageLimit": "OpenBot הגיע למגבלת האחסון שלו במחשב הזה. יש לפנות מקום ואז לנסות שוב.",
+  "error.provider.storageLimit": "Openbot Infinite הגיע למגבלת האחסון שלו במחשב הזה. יש לפנות מקום ואז לנסות שוב.",
   "error.provider.unexpectedVersion": "סביבת ההרצה של הספק החזירה גרסה לא צפויה.",
   "error.provider.metadataNoData": "הורדת המטא-נתונים של סביבת ההרצה לא החזירה נתונים.",
   "error.provider.metadataTooLarge": "המטא-נתונים של סביבת ההרצה גדולים מדי.",
-  "error.provider.requestFailed": "OpenBot לא הצליח להוריד את {url}. {reason}",
+  "error.provider.requestFailed": "Openbot Infinite לא הצליח להוריד את {url}. {reason}",
   "error.provider.installRecordMismatch": "רשומת ההתקנה של סביבת ההרצה אינה תואמת.",
   "error.provider.runtimeChecksum": "סכום הביקורת של סביבת ההרצה של הספק אינו תואם.",
   "error.provider.codexReleaseShape": "לגרסה של Codex יש מבנה לא צפוי.",
@@ -170,28 +176,32 @@ export const messages = {
   "error.provider.noModel": "לספק שנבחר אין מודל זמין.",
   "error.provider.noModelNamed": "ל-{provider} אין מודל זמין.",
   "error.provider.acpModelsNotLoaded": "{provider} לא הצליח לטעון את המודלים שלו. יש לשלוח שוב את ההודעה.",
-  "error.provider.acpNoModels": "ה-CLI של ACP לא פרסם אף מודל ACP. OpenBot לא ינחש מודל חלופי.",
+  "error.provider.acpNoModels": "ה-CLI של ACP לא פרסם אף מודל ACP. Openbot Infinite לא ינחש מודל חלופי.",
   "error.provider.endpointRemoveBusy": "יש להמתין לסיום הפעולה הפעילה והתור לפני הסרת נקודת הקצה הזו.",
-  "error.provider.codexOutdated": "Codex CLI {version} ישן מדי. OpenBot דורש גרסה 0.156.0 ומעלה.",
+  "error.provider.codexOutdated": "Codex CLI {version} ישן מדי. Openbot Infinite דורש גרסה 0.156.0 ומעלה.",
   "error.provider.codexNotStarted": "Codex CLI נמצא אך לא ניתן להפעיל אותו.",
   "error.provider.codexNotStartedHint":
     "Codex CLI נמצא אך לא ניתן להפעיל אותו. יש להריץ `codex --version` בטרמינל חדש.",
-  "error.provider.codexManagedNotStarted": "ChatGPT הורד אך לא ניתן להפעיל אותו. יש להוריד אותו שוב ב-OpenBot.",
-  "error.provider.codexMissing": "ChatGPT לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
-  "error.provider.claudeOutdated": "Claude Code {version} ישן מדי. OpenBot דורש גרסה 2.1.232 ומעלה.",
+  "error.provider.codexManagedNotStarted":
+    "ChatGPT הורד אך לא ניתן להפעיל אותו. יש להוריד אותו שוב ב-Openbot Infinite.",
+  "error.provider.codexMissing": "ChatGPT לא הורד. יש להוריד אותו ב-Openbot Infinite כדי להמשיך.",
+  "error.provider.codexToolHostMissing":
+    "ל-Codex חסר רכיב שנדרש להרצת פקודות. בהגדרות השרת > ספקים > ChatGPT, יש להשתמש בגרסה של Openbot Infinite, או להתקין שוב את Codex. לאחר מכן יש לשלוח שוב את ההודעה. בשרת, בעלים או מנהל עושים זאת.",
+  "error.provider.claudeOutdated": "Claude Code {version} ישן מדי. Openbot Infinite דורש גרסה 2.1.232 ומעלה.",
   "error.provider.claudeNotStarted": "Claude CLI נמצא אך לא ניתן להפעיל אותו.",
   "error.provider.claudeNotStartedHint":
     "Claude CLI נמצא אך לא ניתן להפעיל אותו. יש להריץ `claude --version` בטרמינל חדש.",
-  "error.provider.claudeManagedNotStarted": "Claude הורד אך לא ניתן להפעיל אותו. יש להוריד אותו שוב ב-OpenBot.",
-  "error.provider.claudeMissing": "Claude לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
+  "error.provider.claudeManagedNotStarted":
+    "Claude הורד אך לא ניתן להפעיל אותו. יש להוריד אותו שוב ב-Openbot Infinite.",
+  "error.provider.claudeMissing": "Claude לא הורד. יש להוריד אותו ב-Openbot Infinite כדי להמשיך.",
   "error.provider.claudeCannotReadOpenBotFiles":
-    "Claude Code זה לא יכול לפתוח את הקבצים ש-OpenBot נותן לו. זה יכול לקרות כשהוא פועל ב-WSL. אם ב„ספקים” מופיע „השתמש בגרסה של OpenBot” עבור Claude, יש לבחור בו. אם לא, יש להסיר את Claude Code זה מ-PATH במחשב שמריץ את OpenBot ולהפעיל מחדש את OpenBot.",
-  "error.provider.grokOutdated": "Grok CLI {version} ישן מדי. OpenBot דורש גרסה 1.0.5 ומעלה.",
+    "Claude Code זה לא יכול לפתוח את הקבצים ש-Openbot Infinite נותן לו. זה יכול לקרות כשהוא פועל ב-WSL. אם ב„ספקים” מופיע „השתמש בגרסה של Openbot Infinite” עבור Claude, יש לבחור בו. אם לא, יש להסיר את Claude Code זה מ-PATH במחשב שמריץ את Openbot Infinite ולהפעיל מחדש את Openbot Infinite.",
+  "error.provider.grokOutdated": "Grok CLI {version} ישן מדי. Openbot Infinite דורש גרסה 1.0.5 ומעלה.",
   "error.provider.grokNotStarted": "Grok CLI נמצא אך לא ניתן להפעיל אותו.",
   "error.provider.grokNotStartedHint": "Grok CLI נמצא אך לא ניתן להפעיל אותו. יש להריץ `grok --version` בטרמינל חדש.",
-  "error.provider.grokMissing": "Grok לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
+  "error.provider.grokMissing": "Grok לא הורד. יש להוריד אותו ב-Openbot Infinite כדי להמשיך.",
   "error.provider.opencodeNotStarted": "OpenCode לא הצליח לפעול. יש להריץ `opencode --version` בטרמינל.",
-  "error.provider.opencodeMissing": "OpenCode לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
+  "error.provider.opencodeMissing": "OpenCode לא הורד. יש להוריד אותו ב-Openbot Infinite כדי להמשיך.",
   "error.provider.codexVersionUnreadable": "לא ניתן לקרוא את הגרסה של Codex CLI.",
   "error.provider.claudeVersionUnreadable": "לא ניתן לקרוא את הגרסה של Claude CLI.",
   "error.provider.grokVersionUnreadable": "לא ניתן לקרוא את הגרסה של Grok CLI.",
@@ -199,7 +209,7 @@ export const messages = {
   "error.provider.bunVersionUnreadable": "לא ניתן לקרוא את הגרסה של סביבת ההרצה Bun.",
   "error.provider.connectBeforeProfile": "יש לחבר את הספק שנבחר לפני יצירת פרופיל.",
   "error.provider.cliNotReady": "ה-CLI של {provider} אינו מוכן או שאינו מחובר.",
-  "error.provider.cliTimedOut": "{provider} לא הגיב בזמן. ייתכן שהמחשב עמוס. OpenBot ינסה שוב.",
+  "error.provider.cliTimedOut": "{provider} לא הגיב בזמן. ייתכן שהמחשב עמוס. Openbot Infinite ינסה שוב.",
   "error.provider.cliTimedOutRefresh": "{provider} לא הגיב בזמן. ייתכן שהמחשב עמוס. יש לרענן את הספקים כדי לנסות שוב.",
   "error.provider.stoppedBeforeStart": "{provider} נעצר לפני שההודעה הזו התחילה. יש לשלוח את ההודעה שוב.",
   "error.provider.acpNotReadyBeforeStart":
@@ -208,23 +218,27 @@ export const messages = {
     "{provider} לא הצליח להתחיל את המשימה הזו. יש לנסות שוב, או להפעיל מחדש את {provider} בספקים.",
   "error.provider.taskTurnEnded": "{provider} נעצר לפני שסיים את המשימה הזו. יש לנסות שוב.",
   "error.provider.sessionStartTimedOut":
-    "{provider} לא פתח צ׳אט חדש בזמן, ולכן ההודעה הזו לא התחילה. במחשב שמריץ את OpenBot, יש לפתוח את ספקים, לבחור את {provider} וללחוץ על הפעלה מחדש. אחר כך יש לנסות שוב.",
+    "{provider} לא פתח צ׳אט חדש בזמן, ולכן ההודעה הזו לא התחילה. במחשב שמריץ את Openbot Infinite, יש לפתוח את ספקים, לבחור את {provider} וללחוץ על הפעלה מחדש. אחר כך יש לנסות שוב.",
   "error.provider.sessionResumeTimedOut":
-    "{provider} לא פתח את הצ׳אט הזה בזמן, ולכן ההודעה הזו לא התחילה. במחשב שמריץ את OpenBot, יש לפתוח את ספקים, לבחור את {provider} וללחוץ על הפעלה מחדש. אחר כך יש לנסות שוב.",
+    "{provider} לא פתח את הצ׳אט הזה בזמן, ולכן ההודעה הזו לא התחילה. במחשב שמריץ את Openbot Infinite, יש לפתוח את ספקים, לבחור את {provider} וללחוץ על הפעלה מחדש. אחר כך יש לנסות שוב.",
   "error.provider.acpSessionOpenTimedOut":
     "{provider} לא פתח את הצ׳אט הזה בזמן, ולכן ההודעה הזו לא התחילה. יש לשלוח את ההודעה שוב.",
   "error.provider.serviceUnreachable":
-    "{provider} לא מצליח להתחבר לשירות שלו. יש לבדוק את החיבור לאינטרנט. OpenBot ינסה שוב.",
+    "{provider} לא מצליח להתחבר לשירות שלו. יש לבדוק את החיבור לאינטרנט. Openbot Infinite ינסה שוב.",
   "error.provider.serviceUnreachableRefresh":
     "{provider} לא מצליח להתחבר לשירות שלו. יש לבדוק את החיבור לאינטרנט ואז לרענן את הספקים.",
   "error.provider.serviceUnreachableTryAgain":
     "{provider} לא מצליח להתחבר לשירות שלו. יש לבדוק את החיבור לאינטרנט ואז לנסות שוב.",
+  "error.provider.serviceUnreachableCheckComputer":
+    "{provider} לא מצליח להתחבר לשירות שלו. בדקו את החיבור לאינטרנט של המחשב שמריץ את הסוכן הזה, ואת ה-VPN, שרת ה-Proxy או חומת האש שבו, אם יש. ואז נסו שוב.\n{detail}",
   "error.provider.acpStartTimedOut": "{provider} לא סיים להתחיל תוך {seconds} שניות. ייתכן שהמחשב עמוס.",
   "error.provider.acpModelsTimedOut": "{provider} לא הציג את המודלים שלו תוך {seconds} שניות. ייתכן שהמחשב עמוס.",
+  "error.provider.acpChatUnsupported":
+    "{provider} לא יכול להתחיל צ׳אט. הגרסה הזו של {provider} לא תומכת בצ׳אטים ב-Openbot Infinite. יש לפתוח את ספקים, לבחור את {provider} ולהסיר אותו. אפשר להתקין אותו שוב כשהיוצר שלו יפרסם גרסה חדשה.",
   "error.provider.startStopped":
-    "{provider} לא התחיל כמה פעמים ברצף, ולכן OpenBot הפסיק לנסות. יש לרענן את הספקים כדי לנסות שוב.",
+    "{provider} לא התחיל כמה פעמים ברצף, ולכן Openbot Infinite הפסיק לנסות. יש לרענן את הספקים כדי לנסות שוב.",
   "error.provider.startPaused":
-    "{provider} לא הופעל כמה פעמים ברציפות. OpenBot ינסה שוב בהודעה או בשגרה הבאה. כדי לנסות עכשיו, רענן את הספקים.",
+    "{provider} לא הופעל כמה פעמים ברציפות. Openbot Infinite ינסה שוב בהודעה או בשגרה הבאה. כדי לנסות עכשיו, רענן את הספקים.",
   "error.provider.tempDiskSpace":
     "{provider} צריך לפחות 1 GB של שטח דיסק פנוי כדי להתחיל. יש לפנות מקום ואז לרענן את הספקים.",
   "error.provider.noCodeSignIn": "לא ניתן להתחבר אל {provider} באמצעות קוד.",
@@ -236,10 +250,10 @@ export const messages = {
   "error.provider.codeLoginNotFinished": "ההתחברות לא הושלמה. יש להתחיל את ההתחברות מחדש.",
   "error.provider.codeLoginUnsupported": "השרת הזה לא יכול להתחבר עם קוד מודבק. יש להתחבר במחשב השרת, בדפדפן שלו.",
   "error.provider.claudeLoginNotSaved":
-    "Claude לא הצליח לשמור את ההתחברות ב-Mac. יש להפעיל מחדש את ה-Mac שמריץ את OpenBot, ואז לחבר שוב את Claude.",
+    "Claude לא הצליח לשמור את ההתחברות ב-Mac. יש להפעיל מחדש את ה-Mac שמריץ את Openbot Infinite, ואז לחבר שוב את Claude.",
   "error.provider.cliBusyRetry": "ה-CLI של {provider} עובד על פעולה. יש להמתין לסיומה ואז לנסות שוב.",
   "error.provider.cliSigningIn": "ה-CLI של {provider} מתחבר. יש לסיים או לבטל את ההתחברות ואז לעדכן.",
-  "error.provider.cliSelectFailed": "OpenBot לא הצליח לבחור את ה-CLI המנוהל שהותקן.",
+  "error.provider.cliSelectFailed": "Openbot Infinite לא הצליח לבחור את ה-CLI המנוהל שהותקן.",
   "error.provider.noAuthenticatedAccount": "{provider} לא החזיר חשבון מאומת.",
   "error.provider.codexModelProvider":
     "Codex במחשב הזה משתמש בספק מודלים אחר, והספק הזה לא משתמש בהתחברות ל-ChatGPT או במפתח API של OpenAI. סוכני ChatGPT יכולים להשתמש בספק הזה כבר עכשיו. כדי להשתמש בחשבון ChatGPT שלך, יש להחזיר את ספק המודלים של Codex ל-OpenAI.",
@@ -248,14 +262,16 @@ export const messages = {
     "Claude לא יכול לחדש את הכניסה שלו כי התיקייה שלו {path} לא זמינה. חבר את הכונן שמכיל את התיקייה, או שנה את שם הקישור כדי ש-Claude יוכל ליצור תיקייה חדשה. לאחר מכן נסה שוב.",
   "error.provider.claudeFolderReadOnly":
     "Claude לא יכול לחדש את הכניסה שלו כי הוא לא יכול לכתוב לתיקייה שלו {path}. תן לחשבון המשתמש שלך הרשאת כתיבה לתיקייה הזו, ולאחר מכן שלח את ההודעה שוב.",
-  "error.provider.cliActivateFailed": "OpenBot לא הצליח להפעיל את ה-CLI המנוהל.",
+  "error.provider.cliActivateFailed": "Openbot Infinite לא הצליח להפעיל את ה-CLI המנוהל.",
   "error.provider.noMainlandChinaSignIn": "ל-{provider} אין התחברות עבור סין היבשתית.",
   "error.provider.cliNewVersionNotStarted": "הגרסה החדשה לא התחילה.",
-  "error.provider.cliVersionNotStarted": "גרסה {version} לא מתחילה במחשב הזה. OpenBot ממשיך להשתמש בגרסה שעובדת.",
+  "error.provider.cliVersionNotStarted":
+    "גרסה {version} לא מתחילה במחשב הזה. Openbot Infinite ממשיך להשתמש בגרסה שעובדת.",
   "error.provider.cliBusyReconnect": "ה-CLI של {provider} עובד על פעולה. יש להמתין לסיומה ואז להתחבר מחדש.",
   "error.provider.signOutBusyAgents":
     "הסוכנים האלה עדיין משתמשים ב-{provider}: {agents}. יש לעצור את העבודה שלהם או להמתין לסיומה ואז להתנתק. סוכן לא יכול לנתק את הספק שהוא משתמש בו.",
-  "error.provider.signOutBusyBackground": "OpenBot עדיין משתמש ב-{provider} לעבודה ברקע. יש להמתין רגע ואז להתנתק.",
+  "error.provider.signOutBusyBackground":
+    "Openbot Infinite עדיין משתמש ב-{provider} לעבודה ברקע. יש להמתין רגע ואז להתנתק.",
   "error.provider.opencodeCredentialsRejected":
     "ספק המודלים דחה את מפתח ה-API. יש לתקן את מפתח OpenCode בהגדרות, או את מפתח הספק באמצעות `opencode auth login`. לאחר מכן אפשר לנסות שוב או לבחור מודל אחר.\n{detail}",
   "error.provider.opencodeAuthRequired":
@@ -266,6 +282,8 @@ export const messages = {
     'ספק המודל "{provider}" דחה את הבקשה. ל-OpenCode יש מפתח לספק הזה, ולכן ייתכן שהרשת היא הסיבה: חלק מהספקים חוסמים VPN, שרתי proxy או מדינות מסוימות. יש לכבות את ה-VPN או להשתמש ברשת אחרת, ואז לנסות שוב. אם השגיאה נמשכת, ייתכן שהמפתח שגוי: יש להריץ `opencode auth login` בטרמינל ולהזין את המפתח שוב.',
   "error.provider.opencodeProviderKeyRefused":
     'ספק המודל "{provider}" דחה את מפתח ה-API ש-OpenCode שומר עבורו. יש להריץ `opencode auth login` בטרמינל ולהזין את המפתח הנכון לספק הזה. ואז לנסות שוב.',
+  "error.provider.opencodeProviderRefusedReason":
+    "ספק המודל ״{provider}״ דחה את הבקשה. יש לבדוק אצלו את התוכנית, היתרה ומפתח ה-API, או לבחור מודל אחר. הסיבה:\n{detail}",
   "error.provider.opencodeFreeModelRefused":
     "OpenCode דחה את המודל החינמי הזה. חלק מהמודלים החינמיים אינם זמינים בכל מדינה. יש לבחור מודל אחר עם התווית Free, או להדביק מפתח OpenCode Go בהגדרות OpenCode ולבחור מודל של OpenCode Go.",
   "error.provider.customEndpointKeyRefused":
@@ -278,35 +296,39 @@ export const messages = {
     "נקודת הקצה ״{provider}״ דורשת מפתח API. יש להוסיף את המפתח בהגדרות שרת ← ספקים, ואז לנסות שוב.",
   "error.provider.customEndpointEffortRefused":
     "נקודת הקצה ״{provider}״ דחתה את רמת המאמץ של המודל הזה. בהגדרות שרת ← ספקים, יש לערוך את ״{provider}״. תחת רמות מאמץ, יש להשאיר רק את הרמות שהמודל מקבל, או לבחור ללא הנמקה. ואז לנסות שוב.",
+  "error.provider.customEndpointThinkingLimit":
+    "המודל הזה צריך לחשיבה מגבלת פלט של יותר מ-{tokens} טוקנים. בהגדרות שרת ← ספקים, ערכו את ״{provider}״ והגדירו חלון הקשר ופלט מרבי גדול יותר למודל הזה. או בחרו מאמץ נמוך יותר או מודל אחר.",
   "error.provider.customEndpointEffortNeeded":
     "המודל הזה צריך אחת מרמות המאמץ האלה: {levels}. בהגדרות שרת ← ספקים, יש לערוך את ״{provider}״. תחת רמות מאמץ, יש לבחור רק את הרמות האלה. ואז לנסות שוב.",
   "error.provider.customEndpointNotFound":
-    "OpenBot לא מוצא את {host}, הכתובת של נקודת הקצה ״{provider}״. יש לבדוק את כתובת הבסיס שלה בהגדרות שרת ← ספקים. אם הכתובת נכונה, יש לבדוק את חיבור הרשת של המחשב שמריץ את OpenBot. ואז לנסות שוב.\n{detail}",
+    "Openbot Infinite לא מוצא את {host}, הכתובת של נקודת הקצה ״{provider}״. יש לבדוק את כתובת הבסיס שלה בהגדרות שרת ← ספקים. אם הכתובת נכונה, יש לבדוק את חיבור הרשת של המחשב שמריץ את Openbot Infinite. ואז לנסות שוב.\n{detail}",
   "error.provider.customEndpointRefused":
     "נקודת הקצה ״{provider}״ בכתובת {host} לא קיבלה את החיבור, או סגרה אותו. יש לוודא שהשרת שלה פועל ושחומת אש או פרוקסי לא חוסמים אותה. ואז לנסות שוב.\n{detail}",
   "error.provider.customEndpointCertificate":
-    "המחשב שמריץ את OpenBot לא סומך על אישור האבטחה של נקודת הקצה ״{provider}״ בכתובת {host}. בהגדרות שרת ← ספקים, יש להשתמש בכתובת עם אישור מהימן, או להוסיף את האישור למחשב הזה. ואז לנסות שוב.\n{detail}",
+    "המחשב שמריץ את Openbot Infinite לא סומך על אישור האבטחה של נקודת הקצה ״{provider}״ בכתובת {host}. בהגדרות שרת ← ספקים, יש להשתמש בכתובת עם אישור מהימן, או להוסיף את האישור למחשב הזה. ואז לנסות שוב.\n{detail}",
   "error.provider.customEndpointRequestNotFound":
     "נקודת הקצה ״{provider}״ בכתובת {host} לא מצאה את המודל הזה או את כתובת הבקשה. בהגדרות שרת ← ספקים, יש לבדוק את כתובת הבסיס ואת מזהה המודל של ״{provider}״. או לבחור מודל אחר. ואז לנסות שוב.\n{detail}",
   "error.provider.customEndpointUnreachable":
-    "OpenBot לא הצליח להתחבר לנקודת הקצה ״{provider}״ בכתובת {host}. יש לבדוק את כתובת הבסיס שלה בהגדרות שרת ← ספקים, ואת חיבור הרשת של המחשב שמריץ את OpenBot. ואז לנסות שוב.\n{detail}",
+    "Openbot Infinite לא הצליח להתחבר לנקודת הקצה ״{provider}״ בכתובת {host}. יש לבדוק את כתובת הבסיס שלה בהגדרות שרת ← ספקים, ואת חיבור הרשת של המחשב שמריץ את Openbot Infinite. ואז לנסות שוב.\n{detail}",
   "error.provider.opencodeKeyExpired":
     "תוקף מפתח ה-API של OpenCode פג. יש ליצור מפתח חדש ב-OpenCode Console, להדביק אותו בהגדרות OpenCode ואז לנסות שוב.",
   "error.provider.opencodeKeyRefused":
     "OpenCode Go דחה את מפתח ה-API השמור. ייתכן שתוקף המפתח פג. יש ליצור מפתח חדש ב-OpenCode Console, להדביק אותו בהגדרות OpenCode ואז לנסות שוב.",
   "error.provider.opencodeOwnGoKeyRefused":
-    "OpenCode לא השתמש במפתח ששמרת ב-OpenBot. הוא השתמש במפתח OpenCode Go אחר ש-OpenCode שומר בעצמו, ו-OpenCode Go דחה את המפתח הזה. כדי להסיר את המפתח הזה, הרץ את `opencode auth logout opencode-go` בטרמינל במחשב שמריץ את הסוכן, ובחר את המפתח. לאחר מכן נסה שוב.",
+    "OpenCode לא השתמש במפתח ששמרת ב-Openbot Infinite. הוא השתמש במפתח OpenCode Go אחר ש-OpenCode שומר בעצמו, ו-OpenCode Go דחה את המפתח הזה. כדי להסיר את המפתח הזה, הרץ את `opencode auth logout opencode-go` בטרמינל במחשב שמריץ את הסוכן, ובחר את המפתח. לאחר מכן נסה שוב.",
   "error.provider.opencodeGoRequestRefused":
     "OpenCode Go דחה את הבקשה. מפתח API חדש לא יפתור את זה. ייתכן שהתוכנית שלך ב-OpenCode Go לא פעילה, או ש-OpenCode Go חוסם את הרשת שלך: חלק מהשירותים חוסמים VPN, שרתי Proxy או מדינות מסוימות. ודא ב-OpenCode Console שהתוכנית פעילה, או כבה את ה-VPN, ואז נסה שוב. אפשר גם לבחור מודל אחר.",
   "error.provider.opencodeGoRefusalReason":
     "OpenCode Go דחה את הבקשה. יש לבדוק את התוכנית ואת מפתח ה-API ב-OpenCode Console, או לבחור מודל אחר.\n{detail}",
+  "error.provider.opencodeAccountRenewalFailed":
+    "OpenCode לא הצליח לחדש כעת את הכניסה לחשבון OpenCode שלך. יש לשלוח שוב את ההודעה בעוד רגע. אם השגיאה נמשכת, יש לבדוק את חיבור האינטרנט של המחשב שמריץ את הסוכן.",
   "error.provider.opencodeServiceFailure":
     "OpenCode לא הצליח להשלים את הפעולה הזו כי השירות המקומי שלו נכשל. יש לנסות שוב. אם השגיאה נמשכת, יש לחבר מחדש את OpenCode בהגדרות.",
   "error.provider.opencodeStorageFailure":
     "OpenCode לא הצליח לשמור את הפעולה הזו באחסון שלו, ולכן היא נעצרה. יש לשלוח את ההודעה שוב. אם זה קורה לעיתים קרובות, יש להפעיל פחות סוכני OpenCode בו־זמנית ולוודא שיש מקום פנוי בדיסק.",
   "error.provider.opencodeEventTooLarge":
     "OpenCode נעצר כי סוכן פתח קובץ גדול מדי עבורו. זה עצר את העבודה של כל סוכני OpenCode באותו זמן. יש לשלוח את ההודעה שוב. יש לבקש מהסוכנים לא לפתוח קבצים גדולים מכ-7 MB.",
-  "error.provider.opencodeStillStarting": "OpenCode לא סיים להיטען בזמן. OpenBot ינסה שוב.",
+  "error.provider.opencodeStillStarting": "OpenCode לא סיים להיטען בזמן. Openbot Infinite ינסה שוב.",
   "error.provider.opencodeLocalServiceBlocked":
     "OpenCode לא מצליח להגיע לשירות המקומי שלו במחשב שבו הוא פועל. חומת אש, אפליקציית אבטחה או אפליקציית פרוקסי או VPN עלולות לחסום אותו. יש לאשר את OpenCode באפליקציה הזו ולנסות שוב.",
   "error.provider.opencodeRateLimited":
@@ -320,17 +342,25 @@ export const messages = {
   "error.provider.opencodeInvalidUpload":
     "ספק המודלים של OpenCode דיווח על בקשת העלאה לא תקינה. יש לבחור מודל אחר ולהמשיך. כדאי לבדוק שגרות שמורות לפני שיוצרים אותן שוב.\n{detail}",
   "error.provider.opencodeUnreadableContent":
-    'המודל הזה לא יכול לקרוא קובץ או תמונה בצ\'אט הזה. OpenBot התחיל סשן OpenCode חדש עם היסטוריית הצ\'אט. יש לשלוח את ההודעה שוב בלי הקובץ, או לבחור מודל שיכול לקרוא קבצים. אם הוספת את המודל הזה לספק מותאם אישית, יש לבטל את הסימון של "תמונות" ב"מקבל" בהגדרות שלו.',
+    'המודל הזה לא יכול לקרוא קובץ או תמונה בצ\'אט הזה. Openbot Infinite התחיל סשן OpenCode חדש עם היסטוריית הצ\'אט. יש לשלוח את ההודעה שוב בלי הקובץ, או לבחור מודל שיכול לקרוא קבצים. אם הוספת את המודל הזה לספק מותאם אישית, יש לבטל את הסימון של "תמונות" ב"מקבל" בהגדרות שלו.',
   "error.provider.opencodeOutOfMemory":
-    "לשרת המודל נגמר הזיכרון עבור השיחה הזו. התחל שיחה חדשה, או טען את המודל עם אורך הקשר קטן יותר והזן את אותו חלון בהגדרות הספק שלו ב-OpenBot.",
+    "לשרת המודל נגמר הזיכרון עבור השיחה הזו. התחל שיחה חדשה, או טען את המודל עם אורך הקשר קטן יותר והזן את אותו חלון בהגדרות הספק שלו ב-Openbot Infinite.",
+  "error.provider.modelServerContextFull":
+    "לשרת המודל לא נשאר הקשר פנוי, כנראה כי שיחות אחרות השתמשו בו באותו זמן. המתן עד שיסתיימו ונסה שוב. אם זה קורה שוב ואתה מריץ את המודל בעצמך, טען אותו עם אורך הקשר גדול יותר.",
   "error.provider.opencodeContextTooSmall":
-    "השיחה הזו לא נכנסת בחלון ההקשר של המודל. ב-Ollama או ב-LM Studio, טען את המודל עם אורך הקשר גדול יותר, והזן את אותו חלון בהגדרות הספק שלו ב-OpenBot. או בחר מודל גדול יותר.",
+    "השיחה הזו לא נכנסת בחלון ההקשר של המודל. ב-Ollama או ב-LM Studio, טען את המודל עם אורך הקשר גדול יותר, והזן את אותו חלון בהגדרות הספק שלו ב-Openbot Infinite. או בחר מודל גדול יותר.",
   "error.provider.customEndpointContextTooSmall":
-    "השיחה הזו לא נכנסת בחלון ההקשר של המודל. הזן את חלון ההקשר האמיתי של המודל בהגדרות הספק שלו ב-OpenBot, או בחר מודל עם חלון גדול יותר.",
+    "השיחה הזו לא נכנסת בחלון ההקשר של המודל. הזן את חלון ההקשר האמיתי של המודל בהגדרות הספק שלו ב-Openbot Infinite, או בחר מודל עם חלון גדול יותר.",
+  "error.provider.customEndpointContextOverflow":
+    "ההוראות והכלים של הסוכן והשיחה הזו לא נכנסים בחלון ההקשר של ״{provider}״. טען שם את המודל עם אורך הקשר גדול יותר, והזן את אותו חלון ב-Openbot Infinite. או בחר מודל גדול יותר.",
+  "error.provider.contextOverflow":
+    "ההוראות והכלים של הסוכן והשיחה הזו לא נכנסים בחלון ההקשר של המודל. בחר מודל גדול יותר. אם אתה מריץ את המודל בעצמך, אפשר גם לטעון אותו עם אורך הקשר גדול יותר ולהזין את אותו חלון בהגדרות הספק שלו ב-Openbot Infinite.",
   "error.provider.opencodeTokensPerMinuteTooSmall":
     "התוכנית של ספק המודלים מקבלת רק {limit} טוקנים בדקה. ההודעה הזו צריכה {requested} טוקנים, כי היא כוללת גם את ההוראות והכלים של הסוכן. המתנה או הודעה קצרה יותר לא יפתרו זאת. יש לבחור מודל אחר, או תוכנית גדולה יותר בחשבון הספק.",
   "error.provider.opencodeFreeLimit":
     "מודלי OpenCode החינמיים הגיעו למגבלת השימוש. כל המודלים החינמיים חולקים את המגבלה הזו. כדי להמשיך, יש להדביק מפתח OpenCode Go בהגדרות OpenCode, או לבחור מודל מספק אחר.",
+  "error.provider.opencodeFreeLimitWithGo":
+    "מודלי OpenCode החינמיים הגיעו למגבלת השימוש. כל המודלים החינמיים חולקים את המגבלה הזו. לסביבת העבודה שלך יש OpenCode Go. כדי להמשיך, יש לבחור מודל של OpenCode Go או מודל מספק אחר.",
   "error.provider.opencodeFreeLimitResetMinutes": {
     one: "מודלי OpenCode החינמיים הגיעו למגבלת השימוש. כל המודלים החינמיים חולקים את המגבלה הזו, והיא אינה קשורה לחשבון. היא תתאפס בעוד כדקה. כדי להמשיך עכשיו, יש להדביק מפתח OpenCode Go בהגדרות OpenCode, או לבחור מודל מספק אחר.",
     two: "מודלי OpenCode החינמיים הגיעו למגבלת השימוש. כל המודלים החינמיים חולקים את המגבלה הזו, והיא אינה קשורה לחשבון. היא תתאפס בעוד כשתי דקות. כדי להמשיך עכשיו, יש להדביק מפתח OpenCode Go בהגדרות OpenCode, או לבחור מודל מספק אחר.",
@@ -352,6 +382,8 @@ export const messages = {
     "התשובה של המודל נקטעה או שלא הייתה תקינה. יש לשלוח את ההודעה שוב או לבחור מודל אחר.\n{detail}",
   "error.provider.opencodeOutputLimit":
     "התשובה של המודל ארוכה ממגבלת הפלט שלו שלוש פעמים, ולכן התור נעצר. בחרו מאמץ נמוך יותר או מודל אחר, ואז שלחו את ההודעה שוב.",
+  "error.provider.opencodeThinkingLimit":
+    "המודל הזה צריך לחשיבה מגבלת פלט של יותר מ-{tokens} טוקנים. בחרו מאמץ נמוך יותר או מודל אחר, או הגדירו למודל הזה מגבלת פלט גדולה יותר בתצורת OpenCode שלכם. ואז נסו שוב.",
   "error.provider.opencodeOutputLimitEndpoint":
     "התשובה של המודל ארוכה ממגבלת הפלט שלו שלוש פעמים, ולכן התור נעצר. בהגדרות, פתחו את ספק מותאם אישית, לחצו על עריכה בנקודת הקצה הזו והגדירו פלט מרבי גדול יותר למודל הזה. או בחרו מאמץ נמוך יותר או מודל אחר.",
   "error.provider.opencodeOutputLimitEndpointNoLowerEffort":
@@ -362,6 +394,8 @@ export const messages = {
     "הצ׳אט הזה מילא את חלון ההקשר של המודל, ולכן לא נשאר למודל מקום לענות. יש לכווץ את ההקשר או להתחיל צ׳אט חדש, ואז לשלוח את ההודעה שוב.",
   "error.provider.opencodeReasoningOverlap":
     "OpenCode לא הצליח לקרוא את החשיבה של המודל הזה ברמת המאמץ הזו. יש לבחור רמת מאמץ נמוכה יותר או מודל אחר, ואז לשלוח את ההודעה שוב.",
+  "error.provider.opencodeModelNeedsOtherApi":
+    "המודל הזה לא עובד דרך הספק הזה. יש לבחור מודל אחר ואז לשלוח את ההודעה שוב.\n{detail}",
   "error.provider.opencodeModelNotServed":
     "ספק המודל לא מציע כרגע את המודל הזה לחשבון שלך. יש לבחור מודל אחר ולשלוח את ההודעה שוב.",
   "error.provider.opencodeToolFormatRefused":
@@ -369,7 +403,7 @@ export const messages = {
   "error.provider.opencodeSafetyBlocked":
     "ספק המודל חסם את ההודעה הזאת בגלל כללי הבטיחות שלו. יש לשלוח את הבקשה שוב במילים אחרות. אם הוא חוסם גם את ההודעות הבאות, יש להתחיל צ'אט חדש או לבחור מודל אחר.",
   "error.provider.opencodeNetwork":
-    "OpenCode לא הצליח להתחבר לספק המודלים. יש לבדוק את חיבור הרשת של המחשב שמריץ את OpenBot ואז לנסות שוב.\n{detail}",
+    "OpenCode לא הצליח להתחבר לספק המודלים. יש לבדוק את חיבור הרשת של המחשב שמריץ את Openbot Infinite ואז לנסות שוב.\n{detail}",
   "error.provider.opencodeConnectionClosed":
     "ספק המודל סגר את החיבור לפני שענה. זה קורה יותר בצ'אטים ארוכים מאוד. יש להמתין כמה דקות ואז לשלוח את ההודעה שוב. אם זה נכשל שוב, יש להתחיל צ'אט חדש או להוסיף מודל גיבוי בהגדרות הסוכן.\n{detail}",
   "error.provider.codexStateBusy":
@@ -383,13 +417,13 @@ export const messages = {
   "error.provider.codexManagedPolicyRefused":
     "מדיניות Codex של הארגון לא מתירה את הגישה שהסוכן הזה משתמש בה. יש לבקש ממנהל המערכת לשנות את המדיניות, או לבחור ספק אחר לסוכן הזה.",
   "error.provider.realtimeLimitZero":
-    "Linux עצר את הספק כי ל-OpenBot יש מגבלת מעבד בזמן אמת של 0. המגבלה מגיעה מהמערכת שלך. יש להתקין ולהפעיל את rtkit (`rtkit-daemon`), להריץ `systemctl --user restart xdg-desktop-portal`, ואז להפעיל מחדש את OpenBot. הפעלה מחדש של xdg-desktop-portal בלבד לא תעזור כל עוד rtkit חסר.",
+    "Linux עצר את הספק כי ל-Openbot Infinite יש מגבלת מעבד בזמן אמת של 0. המגבלה מגיעה מהמערכת שלך. יש להתקין ולהפעיל את rtkit (`rtkit-daemon`), להריץ `systemctl --user restart xdg-desktop-portal`, ואז להפעיל מחדש את Openbot Infinite. הפעלה מחדש של xdg-desktop-portal בלבד לא תעזור כל עוד rtkit חסר.",
   "error.provider.cpuUnsupported": "המעבד של המחשב הזה לא יכול להריץ את הספק הזה. השתמש בספק אחר.",
   "error.provider.programNotAllowed":
-    "המחשב הזה לא מאפשר ל-OpenBot להפעיל תוכנות מתיקיית הנתונים שלו. יש לבקש ממי שמנהל את המחשב הזה לאפשר זאת.",
+    "המחשב הזה לא מאפשר ל-Openbot Infinite להפעיל תוכנות מתיקיית הנתונים שלו. יש לבקש ממי שמנהל את המחשב הזה לאפשר זאת.",
   "error.provider.programRefused": "מערכת ההפעלה של המחשב הזה לא יכולה להפעיל את הספק הזה. השתמש בספק אחר.",
   "error.provider.programRefusedUpdate":
-    "מערכת ההפעלה של המחשב הזה לא יכולה להפעיל את הגרסה החדשה של {provider}. OpenBot ממשיך להשתמש בגרסה הנוכחית.",
+    "מערכת ההפעלה של המחשב הזה לא יכולה להפעיל את הגרסה החדשה של {provider}. Openbot Infinite ממשיך להשתמש בגרסה הנוכחית.",
   "error.provider.largeMemoryPages":
     "הספק הזה לא יכול לרוץ על ליבת Linux הזו, כי הליבה משתמשת בדפי זיכרון גדולים מ-4 KiB, כמו ב-Raspberry Pi 5 או ב-Asahi Linux. השתמש בליבה עם דפים של 4 KiB או בספק אחר.",
   "error.provider.ipv6Missing":
@@ -397,9 +431,11 @@ export const messages = {
   "error.provider.windowsBlocked":
     "הגדרות האבטחה של Windows, כמו Smart App Control, מנעו מהספק הזה להתחיל. השתמש בספק אחר.",
   "error.provider.windowsBlockedStart":
-    "ייתכן ש-Windows או תוכנת אבטחה במחשב שמריץ את OpenBot מנעו מ-{provider} להתחיל, למשל Smart App Control או אנטי-וירוס. יש לנסות שוב. אם זה נכשל שוב, יש להשתמש בספק אחר.",
+    "ייתכן ש-Windows או תוכנת אבטחה במחשב שמריץ את Openbot Infinite מנעו מ-{provider} להתחיל, למשל Smart App Control או אנטי-וירוס. יש לנסות שוב. אם זה נכשל שוב, יש להשתמש בספק אחר.",
+  "error.provider.processLimitStart":
+    "לא ניתן היה להפעיל את {provider}, כי המחשב או השרת שמריץ את Openbot Infinite לא יכול להפעיל עוד תהליכים כרגע. יש להמתין עד שסוכנים אחרים יסיימו ולנסות שוב. אם זה נמשך, יש להפעיל מחדש את Openbot Infinite או להגדיל את מגבלת התהליכים של אותו מחשב או שרת.",
   "error.provider.windowsBlockedUpdate":
-    "Windows או תוכנת אבטחה במחשב הזה, כמו Smart App Control או אנטי-וירוס, חסמו קובץ של הגרסה החדשה של {provider}. OpenBot ממשיך להשתמש בגרסה הנוכחית.",
+    "Windows או תוכנת אבטחה במחשב הזה, כמו Smart App Control או אנטי-וירוס, חסמו קובץ של הגרסה החדשה של {provider}. Openbot Infinite ממשיך להשתמש בגרסה הנוכחית.",
   "error.provider.opencodeDatabaseNewer":
     "OpenCode לא הצליח לפתוח את מסד הנתונים שלו כי גרסה חדשה יותר של OpenCode שינתה אותו. יש לעדכן את OpenCode לגרסה 2 ומעלה ואז לנסות שוב.",
   "error.provider.grokDefaultModelNotAllowed":
@@ -421,6 +457,8 @@ export const messages = {
     "{provider} ביצע כמה צעדים אבל לא ענה. יש לשאול את הסוכן מה הוא עשה לפני שמנסים שוב.",
   "error.provider.routineNoReport":
     "{provider} ביצע כמה צעדים אבל לא שלח דוח. פתחו את ההרצה כדי לראות מה הסוכן עשה לפני שמריצים שוב את השגרה.",
+  "error.provider.workflowStepNoAnswer":
+    "{provider} ביצע חלק מהעבודה אבל לא כתב תשובה לשלב הזה. פתחו את הצ'אט של הסוכן כדי לראות מה הוא עשה לפני שמריצים שוב את השלב.",
   "error.provider.acpRefusedNoReason": "{provider} עצר בלי תשובה. יש לשלוח את ההודעה שוב.",
   "error.provider.channelNoAnswer":
     "{provider} סיים את התור בלי תשובה. בערוץ, יש ללחוץ על המשך כדי להריץ את המשימה שוב, או על הקצאה מחדש כדי לתת אותה לחבר אחר.",
@@ -434,19 +472,19 @@ export const messages = {
     "{provider} נעצר כשבשרת הזה היה חסר זיכרון. יש להפעיל פחות סוכנים בו־זמנית, ואז לשלוח את ההודעה שוב. תוכנית גדולה יותר נותנת לשרת יותר זיכרון.",
   "error.provider.lowMemoryStoppedComputer":
     "{provider} נעצר כשבמחשב הזה היה חסר זיכרון. יש להפעיל פחות סוכנים בו־זמנית, ואז לשלוח את ההודעה שוב.",
-  "error.provider.chatgptPageFailed": "OpenBot לא הצליח לפתוח את דף החיבור של ChatGPT.",
+  "error.provider.chatgptPageFailed": "Openbot Infinite לא הצליח לפתוח את דף החיבור של ChatGPT.",
   "error.provider.noneReady": "אין ספק סוכנים מוכן.",
   "error.provider.claudeTurnActive": "יש להמתין לפעולה הפעילה של Claude לפני רענון ההקשר שלו.",
   "error.provider.codexLoginRequired": "Codex דורש התחברות עם מנוי ChatGPT. יש להריץ `codex login`.",
-  "error.provider.cliUpdateFailed": "OpenBot לא הצליח לעדכן את ה-CLI של {provider}. {reason}",
+  "error.provider.cliUpdateFailed": "Openbot Infinite לא הצליח לעדכן את ה-CLI של {provider}. {reason}",
   "error.provider.tryAgain": "יש לנסות שוב.",
   "error.provider.noAgentProcess": "ל-{provider} אין תהליך שרץ עבור הסוכן הזה.",
   "error.provider.stoppedBeforeAgentProcess": "{provider} נעצר לפני שהתהליך של הסוכן התחיל.",
   "error.provider.archiveUnreadable": "לא ניתן לקרוא את ארכיון סביבת ההרצה או שהוא בפורמט שאינו נתמך.",
-  "error.provider.antigravityMissing": "Gemini לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
+  "error.provider.antigravityMissing": "Gemini לא הורד. יש להוריד אותו ב-Openbot Infinite כדי להמשיך.",
   "error.provider.antigravityNotStarted": "שרת Gemini נמצא, אך לא ניתן לקרוא את הגרסה שלו.",
   "error.provider.antigravityOverrideInvalid":
-    "שרת Gemini ב-OPENBOT_ANTIGRAVITY_PATH חסר או שאינו ניתן להרצה. יש לתקן את הנתיב או להסיר את המשתנה, ואז להפעיל מחדש את OpenBot.",
+    "שרת Gemini ב-OPENBOT_ANTIGRAVITY_PATH חסר או שאינו ניתן להרצה. יש לתקן את הנתיב או להסיר את המשתנה, ואז להפעיל מחדש את Openbot Infinite.",
   "error.provider.antigravityVersionUnreadable": "לא ניתן לקרוא את הגרסה של שרת Gemini.",
   "error.provider.antigravitySignIn": "יש להתחבר עם Google כדי להשתמש ב-Gemini.",
   "error.provider.antigravityModelAtCapacity":
@@ -469,11 +507,13 @@ export const messages = {
     "Gemini דחה את הבקשה הזו. יש לבחור מודל אחר ולשלוח את ההודעה שוב. אם זה נכשל שוב, יש להתחיל צ'אט חדש.\n{detail}",
   "error.provider.antigravityNetwork": "Gemini איבד את החיבור שלו. יש לשלוח שוב את ההודעה. ({cause})",
   "error.provider.antigravitySessionRejected":
-    "Gemini דחה את הבקשה הזו ולא מסר את הסיבה. OpenBot התחיל סשן חדש של Gemini עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל אחר.",
+    "Gemini דחה את הבקשה הזו ולא מסר את הסיבה. Openbot Infinite התחיל סשן חדש של Gemini עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל אחר.",
   "error.provider.antigravityHistoryUnreadable":
-    "Gemini לא הצליח לקרוא את ההיסטוריה השמורה של הצ'אט הזה. OpenBot התחיל סשן חדש של Gemini עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב.",
+    "Gemini לא הצליח לקרוא את ההיסטוריה השמורה של הצ'אט הזה. Openbot Infinite התחיל סשן חדש של Gemini עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב.",
+  "error.provider.antigravityStoppedInNewSession":
+    "Gemini נעצר לפני שענה, גם בסשן חדש של Gemini. תוכנה ש-Gemini מפעיל במחשב שמריץ את הסוכן הזה יכולה לגרום לזה. יש לבחור מודל או ספק אחר, ואז לשלוח את ההודעה שוב.",
   "error.provider.acpTurnStuck":
-    "{provider} לא סיים את התור הקודם שלו, ולכן לא קיבל את ההודעה הזו. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב.",
+    "{provider} לא סיים את התור הקודם שלו, ולכן לא קיבל את ההודעה הזו. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב.",
   "error.provider.antigravityLicenseRefused":
     "Google מציינת שלחשבון שלך אין רישיון להשתמש במודל הזה. יש לבחור מודל אחר ולשלוח את ההודעה שוב.\n{detail}",
   "error.provider.antigravityLocationUnsupported":
@@ -481,18 +521,20 @@ export const messages = {
   "error.provider.antigravityTurnStopped":
     "Gemini נעצר בגלל שגיאה. יש לשלוח את ההודעה שוב. אם הוא נעצר שוב, יש לבחור מודל או ספק אחר.",
   "error.provider.antigravityConnectionLost": "Gemini איבד את החיבור לסוכן שלו ונעצר. יש לשלוח הודעה כדי להמשיך.",
-  "error.provider.grokServiceFailure":
-    "השירות של Grok עמוס או שיש בו שגיאה. יש לנסות שוב בעוד כמה דקות, או לבחור מודל אחר.",
   "error.provider.grokConnectionFailed":
     "Grok לא מצליח להתחבר לשירות שלו. יש לבדוק את החיבור לאינטרנט ואז לשלוח את ההודעה שוב.",
   "error.provider.grokRefused":
     "מודל Grok סירב לבקשה הזאת. יש לשנות את הבקשה או לבחור מודל אחר לסוכן הזה, ואז לנסות שוב.\n{detail}",
+  "error.provider.grokRequestRefused":
+    "ספק המודל דחה את הצ'אט הזה. Openbot Infinite התחיל סשן חדש של Grok עם היסטוריית הצ'אט. אם השגיאה מופיעה שוב, יש לשלוח את ההודעה בשרשור חדש או לבחור מודל אחר.\n{detail}",
+  "error.provider.kiroNeedsV3Engine":
+    '{provider} לא יכול להשתמש בכלים של הסוכן הזה עם המנוע הישן שלו. יש לערוך את סוכן ה-ACP המותאם אישית הזה, להוסיף "--agent-engine=v3" בסוף הארגומנטים ולשלוח את ההודעה שוב. נדרש Kiro CLI 2.36 ומעלה.',
   "error.provider.antigravityRemoteWindowsSignIn":
     "במארח Windows, ‏Gemini פותח את דף Google במארח עצמו. יש לחבר את Gemini במחשב המארח.",
   "error.provider.cursorArchivePath": "בארכיון של Cursor יש קובץ לא צפוי.",
   "error.provider.cursorChecksum": "סכום הביקורת של סביבת ההרצה של Cursor אינו תואם.",
   "error.provider.cursorReleaseShape": "לגרסה של Cursor יש מבנה לא צפוי.",
-  "error.provider.cursorMissing": "Cursor לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
+  "error.provider.cursorMissing": "Cursor לא הורד. יש להוריד אותו ב-Openbot Infinite כדי להמשיך.",
   "error.provider.cursorNotStarted": "סוכן Cursor נמצא, אך לא ניתן לקרוא את הגרסה שלו.",
   "error.provider.cursorVersionUnreadable": "לא ניתן לקרוא את הגרסה של סוכן Cursor.",
   "error.provider.cursorSignIn": "יש להתחבר עם Cursor או להגדיר CURSOR_API_KEY כדי להשתמש ב-Cursor.",
@@ -500,6 +542,7 @@ export const messages = {
     "Cursor לא הצליח להתחבר לשרת שלו עם פרטי ההתחברות שלך. יש לבדוק את החיבור לאינטרנט ואז להתחבר שוב ל-Cursor.",
   "error.provider.copilotAccountRefused":
     "GitHub לא מאפשר לחשבון הזה להשתמש ב-Copilot CLI. התחברות מחדש לא תעזור. יש לבקש ממנהל הארגון שלך ב-GitHub להפעיל את המדיניות של Copilot CLI, או לבדוק את תוכנית Copilot שלך.",
+  "error.provider.cursorCommandNoResult": "Cursor לא החזיר תוצאה לפקודה הזו. ייתכן שהיא לא הופעלה.",
   "error.provider.cursorNoModels":
     'Cursor לא שלח את רשימת המודלים שלו. בחרו "חיבור" כדי להתחבר שוב ל-Cursor. אם ההודעה הזו נשארת, בדקו שהתוכנית שלכם ב-Cursor כוללת מודלים.',
   "error.provider.geminiNoModels":
@@ -512,19 +555,19 @@ export const messages = {
   "error.provider.clinePackageMismatch": "החבילה של Cline אינה תואמת לקטלוג סביבות ההרצה.",
   "error.provider.clineChecksum": "סכום הביקורת של סביבת ההרצה של Cline אינו תואם.",
   "error.provider.clineLicenseChecksum": "סכום הביקורת של הרישיון של Cline אינו תואם.",
-  "error.provider.clineMissing": "Cline לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
-  "error.provider.clineOutdated": "Cline CLI {version} ישן מדי. OpenBot דורש גרסה 3.0.68 ומעלה.",
+  "error.provider.clineMissing": "Cline לא הורד. יש להוריד אותו ב-Openbot Infinite כדי להמשיך.",
+  "error.provider.clineOutdated": "Cline CLI {version} ישן מדי. Openbot Infinite דורש גרסה 3.0.68 ומעלה.",
   "error.provider.clineNotStarted": "Cline לא הצליח לפעול. יש להריץ `cline --version` בטרמינל.",
   "error.provider.clineVersionUnreadable": "לא ניתן לקרוא את הגרסה של Cline CLI.",
   "error.provider.clineSignIn": "יש להתחבר עם Cline או להגדיר CLINE_API_KEY כדי להשתמש ב-Cline.",
   "error.provider.kimiArchivePath": "בארכיון של Kimi יש נתיב לא צפוי.",
   "error.provider.kimiChecksum": "סכום הביקורת של סביבת ההרצה של Kimi אינו תואם.",
   "error.provider.kimiLicenseChecksum": "סכום הביקורת של הרישיון של Kimi אינו תואם.",
-  "error.provider.kimiMissing": "Kimi לא הורד. יש להוריד אותו ב-OpenBot כדי להמשיך.",
-  "error.provider.kimiOutdated": "Kimi CLI {version} ישן מדי. OpenBot דורש גרסה 1.52.0 ומעלה.",
+  "error.provider.kimiMissing": "Kimi לא הורד. יש להוריד אותו ב-Openbot Infinite כדי להמשיך.",
+  "error.provider.kimiOutdated": "Kimi CLI {version} ישן מדי. Openbot Infinite דורש גרסה 1.52.0 ומעלה.",
   "error.provider.kimiNotStarted": "Kimi לא הצליח לפעול. יש להריץ `kimi --version` בטרמינל.",
   "error.provider.kimiNeedsGit":
-    "Kimi לא התחיל כי הוא צריך את Git for Windows. התקן את Git for Windows מ-gitforwindows.org במחשב שמריץ את OpenBot ונסה שוב.",
+    "Kimi לא התחיל כי הוא צריך את Git for Windows. התקן את Git for Windows מ-gitforwindows.org במחשב שמריץ את Openbot Infinite ונסה שוב.",
   "error.provider.kimiVersionUnreadable": "לא ניתן לקרוא את הגרסה של Kimi CLI.",
   "error.provider.kimiSignIn": "יש להתחבר עם Kimi Code כדי להשתמש ב-Kimi.",
   "error.provider.kimiAccessDenied":
@@ -537,7 +580,7 @@ export const messages = {
   "error.provider.hermesMissing": "Hermes Agent אינו מותקן. יש להתקין אותו ואז לנסות שוב.",
   "error.provider.hermesNotStarted": "Hermes Agent לא הצליח לפעול. יש להריץ `hermes --version` בטרמינל.",
   "error.provider.hermesOutdated":
-    "Hermes Agent {version} לא יכול להתחבר ל-OpenBot ב-Windows. יש להריץ `hermes update` בטרמינל כדי לעדכן לגרסה 0.23.6 ומעלה, ואז להפעיל מחדש את OpenBot.",
+    "Hermes Agent {version} לא יכול להתחבר ל-Openbot Infinite ב-Windows. יש להריץ `hermes update` בטרמינל כדי לעדכן לגרסה 0.23.6 ומעלה, ואז להפעיל מחדש את Openbot Infinite.",
   "error.provider.hermesVersionUnreadable": "לא ניתן לקרוא את הגרסה של Hermes Agent.",
   "error.provider.hermesSignIn": "יש להתחבר עם Nous Portal, או להריץ `hermes setup` בטרמינל, כדי להשתמש ב-Hermes.",
   "error.provider.hermesImageRejected":
@@ -548,28 +591,32 @@ export const messages = {
   "error.provider.hermesProviderFailed":
     "Hermes לא הצליח לסיים את התור הזה כי ספק המודל שלו החזיר שגיאה. פעל לפי הודעת הספק שלמטה, או בחר מודל אחר לסוכן הזה, ואז שלח את ההודעה שוב.\n{detail}",
   "error.provider.hermesRefused":
-    "Hermes דחה את ההודעה הזו לפני שהתחילה. שלח אותה שוב. אם Hermes דוחה כל הודעה, הפעל מחדש את OpenBot במחשב שמריץ את הסוכן הזה.",
+    "Hermes דחה את ההודעה הזו לפני שהתחילה. שלח אותה שוב. אם Hermes דוחה כל הודעה, הפעל מחדש את Openbot Infinite במחשב שמריץ את הסוכן הזה.",
   "error.provider.hermesConnectionLost":
     "Hermes איבד את החיבור שלו במהלך ההודעה הזו, ולכן הוא לא יודע אם העבודה הסתיימה. יש לבדוק מה הסוכן עשה לפני שליחת ההודעה שוב.",
   "error.provider.hermesModelSwitchFailed":
     "Hermes לא הצליח לעבור למודל הזה. יש לבדוק את שם המודל ואת שם הספק בהודעה, או לבחור מודל לסוכן הזה בבורר המודלים.",
+  "error.provider.hermesBackgroundTaskOff":
+    "Hermes לא יכול להתחיל כי משימת הרקע שלו כבויה ב-Windows. יש לפתוח את Task Scheduler (מתזמן המשימות), ללחוץ לחיצה ימנית על משימת Hermes ולבחור Enable (הפעל). לאחר מכן יש להפעיל מחדש את Openbot Infinite.",
+  "error.provider.hermesBackgroundServiceUnavailable":
+    "Hermes לא יכול להפעיל את שירות הרקע שלו, ולכן סוכני Hermes לא יכולים לעבוד כרגע. הסוכנים האחרים שלך ממשיכים לעבוד. יש לבדוק את התקנת Hermes במחשב שמריץ אותו, ולאחר מכן להפעיל מחדש את Openbot Infinite.",
   "error.provider.copilotThinkingRejected":
     "GitHub Copilot לא הצליח להשתמש במודל הזה: המודל לא קיבל את הגדרת החשיבה שלו. בחרו מודל אחר לסוכן הזה ושלחו שוב את ההודעה.",
   "error.provider.copilotAnswerIncomplete":
     "המודל עצר לפני שהתשובה שלו הושלמה. שלחו שוב את ההודעה, או בחרו מודל אחר לסוכן הזה.",
   "error.provider.usageLimitReached": "החשבון הגיע למגבלת השימוש שלו.",
   "error.provider.claudeContextFull":
-    "הצ'אט הזה נעשה ארוך מדי עבור Claude. OpenBot התחיל סשן חדש של Claude Code עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "הצ'אט הזה נעשה ארוך מדי עבור Claude. Openbot Infinite התחיל סשן חדש של Claude Code עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.claudeCompactionStopped":
     "Claude דחס את הצ'אט הזה שוב ושוב, אך הוא נשאר מלא מדי. ההודעה הבאה שלך תתחיל כאן סשן Claude חדש. הסוכן עלול לשכוח פרטים, לכן כדאי לחזור על מה שחשוב. אם זה קורה שוב והמודל מאפשר, יש לבחור גודל גדול יותר עבור ”כיווץ צ׳אטים ב־“ בהגדרות השרת ← ספקים.",
   "error.provider.codexContextFull":
-    "הצ'אט הזה נעשה ארוך מדי עבור {provider}. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה. שלח את ההודעה שלך שוב. אם ההודעה הזו מופיעה שוב, פתח את הגדרות הסוכן והתחל צ'אט חדש.",
+    "הצ'אט הזה נעשה ארוך מדי עבור {provider}. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה. שלח את ההודעה שלך שוב. אם ההודעה הזו מופיעה שוב, פתח את הגדרות הסוכן והתחל צ'אט חדש.",
   "error.provider.codexContextRestarted":
-    "הצ'אט הזה נעשה ארוך מדי עבור {provider}. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה ושלח את ההודעה שלך שוב.",
+    "הצ'אט הזה נעשה ארוך מדי עבור {provider}. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה ושלח את ההודעה שלך שוב.",
   "error.provider.codexCompactionRefused":
-    "{provider} סירב לדחוס את הצ'אט הזה. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה. הסוכן עלול לשכוח פרטים ישנים יותר. שלח את ההודעה שלך שוב. אם ההודעה הזו מופיעה שוב, התחל צ'אט חדש.",
+    "{provider} סירב לדחוס את הצ'אט הזה. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה. הסוכן עלול לשכוח פרטים ישנים יותר. שלח את ההודעה שלך שוב. אם ההודעה הזו מופיעה שוב, התחל צ'אט חדש.",
   "error.provider.codexCompactionRestarted":
-    "{provider} סירב לדחוס את הצ'אט הזה. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה ושלח את ההודעה שלך שוב. הסוכן עלול לשכוח פרטים ישנים יותר.",
+    "{provider} סירב לדחוס את הצ'אט הזה. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט האחרונה ושלח את ההודעה שלך שוב. הסוכן עלול לשכוח פרטים ישנים יותר.",
   "error.provider.claudeApiKeyNoCredit":
     "אין קרדיט API במפתח Anthropic API. מינוי Claude לא משלם על בקשות עם מפתח API. אפשר להוסיף קרדיט ב-Anthropic Console, או להתחבר ל-Claude בהגדרות ולבחור את חשבון Claude בתפריט המודל של הסוכן.",
   "error.provider.claudeAccountNoCredit":
@@ -577,15 +624,15 @@ export const messages = {
   "error.provider.claudeSpendLimitReached":
     "הארגון שלך ב-Claude הגדיר מגבלת הוצאות לחשבון Claude שלך, והגעת אליה. אפשר לבקש ממנהל הארגון שלך ב-Claude להעלות את המגבלה. כדי להמשיך עכשיו, אפשר לבחור בתפריט המודל של הסוכן מודל של ספק אחר או של חשבון Claude אחר.",
   "error.provider.claudeEnvTokenRefused":
-    "Claude דחה את אסימון ההתחברות ב-CLAUDE_CODE_OAUTH_TOKEN. התחברות מחדש לא מחליפה אותו. הסר או החלף את המשתנה בסביבה או בהגדרות Claude Code של המחשב שמריץ את OpenBot, ואז הפעל מחדש את OpenBot.",
+    "Claude דחה את אסימון ההתחברות ב-CLAUDE_CODE_OAUTH_TOKEN. התחברות מחדש לא מחליפה אותו. הסר או החלף את המשתנה בסביבה או בהגדרות Claude Code של המחשב שמריץ את Openbot Infinite, ואז הפעל מחדש את Openbot Infinite.",
   "error.provider.claudeEnvTokenRefusedSetting":
     "Claude דחה את אסימון ההתחברות ב-CLAUDE_CODE_OAUTH_TOKEN, בקטע הסביבה של הגדרות Claude. התחברות מחדש לא מחליפה אותו. הסר או החלף שם את המשתנה, ואז שלח את ההודעה שוב.",
   "error.provider.codexWorkspaceNoCredit":
-    "נגמרו הקרדיטים בסביבת העבודה שלך ב-ChatGPT. אלה קרדיטים של ChatGPT, לא קרדיטים של OpenBot. הוסף קרדיטים לסביבת העבודה בחשבון ChatGPT שלך, או בחר מודל אחר בתפריט המודלים של הסוכן.",
+    "נגמרו הקרדיטים בסביבת העבודה שלך ב-ChatGPT. אלה קרדיטים של ChatGPT, לא קרדיטים של Openbot Infinite. הוסף קרדיטים לסביבת העבודה בחשבון ChatGPT שלך, או בחר מודל אחר בתפריט המודלים של הסוכן.",
   "error.provider.codexWorkspaceMemberNoCredit":
-    "נגמרו הקרדיטים בסביבת העבודה שלך ב-ChatGPT. אלה קרדיטים של ChatGPT, לא קרדיטים של OpenBot. בקש מהבעלים של סביבת העבודה ב-ChatGPT להוסיף קרדיטים, או בחר מודל אחר בתפריט המודלים של הסוכן.",
+    "נגמרו הקרדיטים בסביבת העבודה שלך ב-ChatGPT. אלה קרדיטים של ChatGPT, לא קרדיטים של Openbot Infinite. בקש מהבעלים של סביבת העבודה ב-ChatGPT להוסיף קרדיטים, או בחר מודל אחר בתפריט המודלים של הסוכן.",
   "error.provider.claudeExternalApiKeyRefused":
-    "Claude Code משתמש במפתח API של Anthropic שאינו תקף במקום בתוכנית Claude שלך. הסר את המפתח מההגדרות של Claude Code או ממשתני הסביבה, ואז הפעל מחדש את OpenBot.",
+    "Claude Code משתמש במפתח API של Anthropic שאינו תקף במקום בתוכנית Claude שלך. הסר את המפתח מההגדרות של Claude Code או ממשתני הסביבה, ואז הפעל מחדש את Openbot Infinite.",
   "error.provider.claudeCustomEndpointBilling":
     "Claude Code שולח בקשות אל {host}, לא אל Anthropic: ההגדרות של Claude Code או משתני הסביבה קובעים את כתובת ה-API הזו. {host} דחה את הבקשה בגלל יתרת החשבון, לא בגלל מינוי Claude שלך. אפשר להוסיף כסף לחשבון {host} שלך, או לבחור מודל אחר בתפריט המודל של הסוכן.\n{detail}",
   "error.provider.claudeCustomEndpointAccountBilling":
@@ -593,19 +640,29 @@ export const messages = {
   "error.provider.claudeServiceBlocked":
     "השירות של Claude חסם את הבקשה הזו. בדרך כלל זו תקלה קצרה אצל Claude, ולא בעיה בחשבון שלך. אפשר לשלוח את ההודעה שוב בעוד כמה דקות.",
   "error.provider.foreignReasoning":
-    "{provider} לא קיבל את החשיבה הקודמת בצ'אט הזה, כי חשבון או מפתח API אחר קיבל אותה. OpenBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "{provider} לא קיבל את החשיבה הקודמת בצ'אט הזה, כי חשבון או מפתח API אחר קיבל אותה. Openbot Infinite התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.pinnedReasoning":
     "{provider} לא הצליח לשלוח את הצ'אט הזה לספק מודלים שההגדרות של {provider} מתירות, כי רק הספק שיצר את החשיבה הקודמת בצ'אט הזה יכול לקרוא אותה. יש לשלוח את ההודעה שוב כדי להתחיל סשן חדש של {provider} עם היסטוריית הצ'אט.",
   "error.provider.blankHistoryText":
-    "המודל לא קיבל את הצ'אט הזה, כי בהיסטוריה השמורה שלו יש הודעה ריקה. OpenBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "המודל לא קיבל את הצ'אט הזה, כי בהיסטוריה השמורה שלו יש הודעה ריקה. Openbot Infinite התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.duplicateToolResult":
-    "המודל לא קיבל את הצ'אט הזה, כי בהיסטוריה השמורה שלו יש שתי תוצאות לקריאה אחת לכלי. OpenBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "המודל לא קיבל את הצ'אט הזה, כי בהיסטוריה השמורה שלו יש שתי תוצאות לקריאה אחת לכלי. Openbot Infinite התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
+  "error.provider.incompleteToolCall":
+    "המודל לא קיבל את הצ'אט הזה, כי בהיסטוריה השמורה שלו יש קריאה לא שלמה לכלי. Openbot Infinite התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.codexHistoryItemMissing":
-    "Codex לא הצליח להמשיך את הצ'אט הזה, כי פריט בהיסטוריה השמורה שלו חסר. OpenBot התחיל סשן חדש של Codex עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "Codex לא הצליח להמשיך את הצ'אט הזה, כי פריט בהיסטוריה השמורה שלו חסר. Openbot Infinite התחיל סשן חדש של Codex עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.codexHistoryStepIncomplete":
     "Codex לא הצליח להמשיך את הצ'אט הזה, כי שלב בהיסטוריה השמורה שלו לא הושלם. ההודעה הבאה שלך תעבור לסשן חדש של Codex עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.codexRequestRefused":
-    "{provider} דחה את הבקשה של הצ'אט הזה ולא מסר את הסיבה. זה יכול לקרות בצ'אט ארוך עם הרבה תמונות. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
+    "{provider} דחה את הבקשה של הצ'אט הזה ולא מסר את הסיבה. זה יכול לקרות בצ'אט ארוך עם הרבה תמונות. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
+  "error.provider.codexSafetyBlockedAdvice":
+    "{provider} חסם את ההודעה הזאת בגלל כללי הבטיחות שלו: {reason} שלח את הבקשה שוב במילים אחרות. אם {provider} חוסם גם את ההודעות הבאות שלך, התחל צ'אט חדש.",
+  "error.provider.codexSafetyBlockedThreadAdvice":
+    "{provider} חסם את ההודעה הזאת בגלל כללי הבטיחות שלו: {reason} שלח את הבקשה שוב במילים אחרות. אם {provider} חוסם גם את ההודעות הבאות שלך, השתמש בצ'אט הראשי או בשרשור צדדי חדש.",
+  "error.provider.codexSafetyBlockedChannelAdvice":
+    "{provider} חסם את ההודעה הזאת בגלל כללי הבטיחות שלו: {reason} שלח את הבקשה שוב במילים אחרות. אם {provider} חוסם גם את ההודעות הבאות שלך, התחל שיחה חדשה בהגדרות הערוץ.",
+  "error.provider.codexSafetyBlockedLinkedChatAdvice":
+    "{provider} חסם את ההודעה הזאת בגלל כללי הבטיחות שלו: {reason} שלח את הבקשה שוב במילים אחרות. אם {provider} חוסם גם את ההודעות הבאות שלך, בחר ספק אחר לסוכן.",
   "error.provider.codexSafetyBlocked":
     "{provider} חסם את ההודעה הזאת בגלל כללי הבטיחות שלו: {reason} הסוכן כבר לא רואה את ההודעה הזאת, ולכן היא לא עוצרת את ההודעות הבאות שלך. שלח את הבקשה שוב במילים אחרות.",
   "error.provider.codexSafetyBlockedKept":
@@ -629,47 +686,48 @@ export const messages = {
   "error.provider.claudeSafetyBlockedLinkedChatAdvice":
     "{provider} חסם את ההודעה הזאת בגלל כללי הבטיחות שלו. שלח את הבקשה שוב במילים אחרות. אם {provider} חוסם גם את ההודעות הבאות שלך, בחר ספק אחר לסוכן.",
   "error.provider.codexAudioRefused":
-    "המודל הזה לא יכול להאזין לאודיו, ולכן הוא לא קיבל את הצליל בצ'אט הזה. OpenBot התחיל סשן Codex חדש עם היסטוריית הצ'אט. כדי להמשיך, שלח שוב את הבקשה ובקש מהסוכן לעבוד בלי הצליל. כדי לבדוק צליל, בחר בתפריט המודל של הסוכן מודל שיכול להאזין לאודיו.",
+    "המודל הזה לא יכול להאזין לאודיו, ולכן הוא לא קיבל את הצליל בצ'אט הזה. Openbot Infinite התחיל סשן Codex חדש עם היסטוריית הצ'אט. כדי להמשיך, שלח שוב את הבקשה ובקש מהסוכן לעבוד בלי הצליל. כדי לבדוק צליל, בחר בתפריט המודל של הסוכן מודל שיכול להאזין לאודיו.",
   "error.provider.codexAudioUnreadable":
-    "המודל לא הצליח לקרוא את הצליל בצ'אט הזה. OpenBot התחיל סשן Codex חדש עם היסטוריית הצ'אט. נסה שוב. אם שלחת קובץ שמע, שלח קובץ אחר.",
+    "המודל לא הצליח לקרוא את הצליל בצ'אט הזה. Openbot Infinite התחיל סשן Codex חדש עם היסטוריית הצ'אט. נסה שוב. אם שלחת קובץ שמע, שלח קובץ אחר.",
   "error.provider.codexAccountSettingsUnreadable":
     "Codex לא הצליח לטעון את ההגדרות של חשבון ChatGPT, ולכן הסוכן נעצר. יש לנסות שוב. אם הוא נעצר שוב, יש לבחור חיבור מחדש עבור ChatGPT בהגדרות שרת ← ספקים.",
   "error.provider.imageTooSmall":
-    "המודל לא קיבל תמונה בצ'אט הזה כי התמונה קטנה מדי. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
+    "המודל לא קיבל תמונה בצ'אט הזה כי התמונה קטנה מדי. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
   "error.provider.imageTooLarge":
-    "המודל לא קיבל תמונה בצ'אט הזה כי התמונה גדולה מדי. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
+    "המודל לא קיבל תמונה בצ'אט הזה כי התמונה גדולה מדי. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
   "error.provider.imageCountLimit":
-    "המודל לא קיבל את הצ'אט הזה כי יש בו יותר מדי תמונות. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
+    "המודל לא קיבל את הצ'אט הזה כי יש בו יותר מדי תמונות. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
   "error.provider.imageCountLimitRepeated":
     "המודל שוב לא קיבל את הצ'אט הזה: יש בו יותר מדי תמונות. משימה אחת פותחת יותר תמונות ממה שהמודל הזה מקבל, ולכן סשן חדש לא עוזר. בחר צ'אט חדש ובקש מהסוכן לפתוח פחות תמונות בכל שלב, או בחר מודל שמקבל יותר תמונות.",
   "error.provider.imageUnreadable":
-    "המודל לא הצליח לקרוא תמונה בצ'אט הזה. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב. אם שלחת תמונה, שלח תמונה אחרת.",
+    "המודל לא הצליח לקרוא תמונה בצ'אט הזה. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב. אם שלחת תמונה, שלח תמונה אחרת.",
   "error.provider.mediaUnreadable":
-    "המודל לא הצליח לקרוא קובץ בצ'אט הזה. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. יש לנסות שוב. אם נשלחה תמונה או קובץ, יש לשלוח קובץ אחר. אם השגיאה נמשכת, יש לבחור מודל אחר.",
+    "המודל לא הצליח לקרוא קובץ בצ'אט הזה. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט. יש לנסות שוב. אם נשלחה תמונה או קובץ, יש לשלוח קובץ אחר. אם השגיאה נמשכת, יש לבחור מודל אחר.",
   "error.provider.requestTooLarge":
-    "הצ'אט הזה נעשה גדול מדי לשליחה למודל. תמונות בצ'אט גורמות לכך לעיתים קרובות. OpenBot התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
+    "הצ'אט הזה נעשה גדול מדי לשליחה למודל. תמונות בצ'אט גורמות לכך לעיתים קרובות. Openbot Infinite התחיל סשן {provider} חדש עם היסטוריית הצ'אט. נסה שוב.",
   "error.provider.opencodeSessionRejected":
-    "OpenCode דחה את הבקשה ולא מסר את הסיבה. זה יכול לקרות בצ'אט ארוך או אחרי החלפת מודל. OpenBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל אחר או רמת מאמץ נמוכה יותר.",
+    "OpenCode דחה את הבקשה ולא מסר את הסיבה. זה יכול לקרות בצ'אט ארוך או אחרי החלפת מודל. Openbot Infinite התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל אחר או רמת מאמץ נמוכה יותר.",
   "error.provider.opencodeRequestRefused":
-    "ספק המודל דחה את הצ'אט הזה. OpenBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. אם השגיאה מופיעה שוב, יש לשלוח את ההודעה בשרשור חדש או לבחור מודל אחר.\n{detail}",
+    "ספק המודל דחה את הצ'אט הזה. Openbot Infinite התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. אם השגיאה מופיעה שוב, יש לשלוח את ההודעה בשרשור חדש או לבחור מודל אחר.\n{detail}",
   "error.provider.opencodeInputRefused":
-    "המודל דחה את התוכן של הצ'אט הזה ולא מסר את הסיבה. קובץ בצ'אט, כמו PDF או תמונה, יכול לגרום לזה. OpenBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב בלי הקובץ, או לבחור מודל אחר.",
+    "המודל דחה את התוכן של הצ'אט הזה ולא מסר את הסיבה. קובץ בצ'אט, כמו PDF או תמונה, יכול לגרום לזה. Openbot Infinite התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לשלוח את ההודעה שוב בלי הקובץ, או לבחור מודל אחר.",
   "error.provider.opencodeImageRequestCancelled":
-    "ספק המודל עצר את הבקשה עם התמונה שלך ולא מסר את הסיבה. OpenBot ממשיך את הצ'אט הזה בלי התמונה. יש לשלוח את ההודעה שוב בלי התמונה, או לבחור מודל שיכול לקרוא תמונות.",
+    "ספק המודל עצר את הבקשה עם התמונה שלך ולא מסר את הסיבה. Openbot Infinite ממשיך את הצ'אט הזה בלי התמונה. יש לשלוח את ההודעה שוב בלי התמונה, או לבחור מודל שיכול לקרוא תמונות.",
   "error.provider.opencodeCompactionFailed":
-    "המודל לא הצליח לסכם את הצ'אט הארוך הזה כדי לפנות מקום בחלון ההקשר. OpenBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל חזק יותר.",
+    "המודל לא הצליח לסכם את הצ'אט הארוך הזה כדי לפנות מקום בחלון ההקשר. Openbot Infinite התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לבחור מודל חזק יותר.",
   "error.provider.museMcpStartupFault":
-    "Muse Code לא הצליח להפעיל שרת MCP וחסם MCP בסשן הזה. OpenBot התחיל סשן חדש של Muse Code עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לכבות את שליטה במחשב או את שרת ה-MCP שנכשל עבור הסוכן הזה.",
+    "Muse Code לא הצליח להפעיל שרת MCP וחסם MCP בסשן הזה. Openbot Infinite התחיל סשן חדש של Muse Code עם היסטוריית הצ'אט. יש לנסות שוב. אם השגיאה נמשכת, יש לכבות את שליטה במחשב או את שרת ה-MCP שנכשל עבור הסוכן הזה.",
   "error.provider.claudeSessionMissing":
-    "Claude Code לא מצא את הסשן השמור של הצ'אט הזה. OpenBot התחיל סשן חדש של Claude Code עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "Claude Code לא מצא את הסשן השמור של הצ'אט הזה. Openbot Infinite התחיל סשן חדש של Claude Code עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.claudeMcpHistoryRefused":
-    "המודל לא הצליח לקרוא קריאה קודמת לכלי בצ'אט הזה. OpenBot התחיל סשן Claude Code חדש עם היסטוריית הצ'אט. נסה שוב. אם השגיאה ממשיכה, בחר מודל אחר.",
+    "המודל לא הצליח לקרוא קריאה קודמת לכלי בצ'אט הזה. Openbot Infinite התחיל סשן Claude Code חדש עם היסטוריית הצ'אט. נסה שוב. אם השגיאה ממשיכה, בחר מודל אחר.",
   "error.provider.opencodeSessionMissing":
-    "OpenCode לא מצא את הסשן השמור של הצ'אט הזה. OpenBot התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "OpenCode לא מצא את הסשן השמור של הצ'אט הזה. Openbot Infinite התחיל סשן חדש של OpenCode עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.sessionTurnLimit":
-    "שירות המודל מאפשר רק מספר קבוע של תורות בסשן אחד, והצ'אט הזה הגיע אליו. OpenBot התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
+    "שירות המודל מאפשר רק מספר קבוע של תורות בסשן אחד, והצ'אט הזה הגיע אליו. Openbot Infinite התחיל סשן חדש של {provider} עם היסטוריית הצ'אט. יש לנסות שוב.",
   "error.provider.grokSignIn": "יש להריץ `grok login` או להגדיר XAI_API_KEY כדי להשתמש ב-Grok.",
-  "error.provider.acpSignInNoStart": "הספק לא הופעל, ולכן ההתחברות לא יכלה להתחיל. נסה שוב או הפעל מחדש את OpenBot.",
+  "error.provider.acpSignInNoStart":
+    "הספק לא הופעל, ולכן ההתחברות לא יכלה להתחיל. נסה שוב או הפעל מחדש את Openbot Infinite.",
   "error.provider.acpSignInTimedOut": "זמן ההתחברות אזל.",
   "error.provider.acpSignInStopped": "ההתחברות נעצרה לפני שהושלמה.",
   "error.provider.geminiNoBrowserUseCode":
@@ -685,9 +743,9 @@ export const messages = {
   "error.provider.acpSignInFailed": "ההתחברות לא הושלמה.",
   "error.provider.acpSignInFailedReason": "ההתחברות לא הושלמה: {reason}",
   "error.provider.acpSignInNetwork":
-    "ההתחברות לא הצליחה להגיע לשרת של הספק. בדקו את חיבור הרשת ואת הגדרות ה-DNS של המחשב שמריץ את OpenBot, ואז נסו שוב.",
+    "ההתחברות לא הצליחה להגיע לשרת של הספק. בדקו את חיבור הרשת ואת הגדרות ה-DNS של המחשב שמריץ את Openbot Infinite, ואז נסו שוב.",
   "error.provider.cursorBrowserOpenFailed":
-    "Cursor לא הצליח לפתוח את דף ההתחברות בדפדפן שלך. בחרו „התחברות עם קוד” כדי לפתוח את הדף מ-OpenBot, או התחברו עם מפתח API של Cursor.",
+    "Cursor לא הצליח לפתוח את דף ההתחברות בדפדפן שלך. בחרו „התחברות עם קוד” כדי לפתוח את הדף מ-Openbot Infinite, או התחברו עם מפתח API של Cursor.",
   "error.provider.cursorSignInUnfinished":
     "ההתחברות ל-Cursor לא הסתיימה. נסו שוב. אם היא נכשלת שוב, ודאו ש-VPN או תוכנת אנטי-וירוס לא חוסמים את Cursor במחשב הזה.",
   "error.provider.acpSignOutFailed": "ההתנתקות לא הושלמה.",
@@ -699,12 +757,14 @@ export const messages = {
     "Gemini דחה את מפתח ה-API השמור. יש להחליף או להסיר את המפתח בהגדרות, ואז להתחבר שוב.",
   "error.provider.geminiKeyRateLimited":
     "Gemini דחה את הבקשה כי מפתח ה-API השמור של Gemini הגיע למגבלת קצב או למכסה שלו. המפתח משמש במקום תוכנית Google שלך. יש להמתין כמה דקות או לבחור מודל אחר, ואז לנסות שוב. כדי להשתמש בתוכנית Google, יש להסיר את המפתח בהגדרות.\n{detail}",
+  "error.provider.geminiKeyCreditsDepleted":
+    "למפתח ה-API השמור של Gemini לא נשארו קרדיטים. המפתח משמש במקום תוכנית Google שלך. יש להוסיף קרדיטים למפתח ב-AI Studio, או להסיר את המפתח בהגדרות כדי להשתמש בתוכנית Google שלך.\n{detail}",
   "error.provider.geminiKeyQuotaZero":
     "למפתח ה-API השמור של Gemini אין מכסה למודל הזה. המפתח משמש במקום תוכנית Google שלך. יש לבחור מודל אחר, או להסיר את המפתח בהגדרות כדי להשתמש בתוכנית Google.\n{detail}",
   "error.provider.geminiAccountSettingsUnreadable":
     "Gemini לא יכול לפתוח את קובץ ההגדרות של החשבון הזה, ולכן אינו יכול להתחבר. יש להסיר את החשבון ולהוסיף אותו שוב.",
   "error.provider.geminiSettingsUnreadable":
-    "Gemini לא יכול לפתוח את קובץ ההגדרות שלו במחשב הזה, ולכן אינו יכול להתחבר. יש לסגור את האפליקציות האחרות שמשתמשות ב-Gemini, ואז לסגור ולפתוח שוב את OpenBot.",
+    "Gemini לא יכול לפתוח את קובץ ההגדרות שלו במחשב הזה, ולכן אינו יכול להתחבר. יש לסגור את האפליקציות האחרות שמשתמשות ב-Gemini, ואז לסגור ולפתוח שוב את Openbot Infinite.",
   "error.provider.geminiAccountDisabled":
     "Google השביתה את חשבון Google הזה עבור Gemini. החסימה היא על החשבון, לא על ההודעה שלך. יש לבחור מודל של ספק אחר, או לבקש מ-Google להפעיל שוב את החשבון: {link}",
   "error.provider.geminiVerificationRequired":
@@ -714,9 +774,9 @@ export const messages = {
   "error.provider.geminiSignInAccountRefused":
     "חברת Google לא מאפשרת לחשבון Google הזה להשתמש ב-Gemini. הכרטיסייה הראשונה של Antigravity בדפדפן מציגה את הסיבה. יש לתקן את הבעיה בדף הזה, או להשתמש בחשבון Google אחר, ואז לנסות שוב.",
   "error.provider.geminiSignInCheckUnreachable":
-    "Gemini לא הצליח להגיע אל Google כדי לבדוק את ההתחברות. בדקו את חיבור הרשת של המחשב שמריץ את OpenBot, ואת ה-VPN או שרת ה-Proxy אם הוא משתמש בהם, ואז נסו שוב.",
+    "Gemini לא הצליח להגיע אל Google כדי לבדוק את ההתחברות. בדקו את חיבור הרשת של המחשב שמריץ את Openbot Infinite, ואת ה-VPN או שרת ה-Proxy אם הוא משתמש בהם, ואז נסו שוב.",
   "error.provider.geminiSignInGoogleUnreachable":
-    "חברת Google אישרה את ההתחברות, אבל לאחר מכן Gemini לא הצליח להגיע אל Google. בדקו את חיבור הרשת של המחשב שמריץ את OpenBot, ואת שרת ה-Proxy אם הוא משתמש בו, ואז נסו שוב.",
+    "חברת Google אישרה את ההתחברות, אבל לאחר מכן Gemini לא הצליח להגיע אל Google. בדקו את חיבור הרשת של המחשב שמריץ את Openbot Infinite, ואת שרת ה-Proxy אם הוא משתמש בו, ואז נסו שוב.",
   "error.provider.geminiSignInSetupFailed":
     "חברת Google אישרה את ההתחברות, אבל לא הצליחה להגדיר את Gemini לחשבון הזה. נסו שוב מאוחר יותר.",
   "error.provider.keyProviderRefused":
@@ -725,6 +785,8 @@ export const messages = {
     "בחשבון {provider} של מפתח ה-API השמור אין יתרה. יש להוסיף קרדיט לחשבון ואז לנסות שוב.",
   "error.provider.keyProviderLowCredit":
     "בחשבון {provider} של מפתח ה-API השמור אין מספיק קרדיט לתשובה מהמודל הזה. יש להוסיף קרדיט לחשבון או לבחור מודל אחר, ואז לנסות שוב.",
+  "error.provider.modelServiceFailure":
+    "השירות של {provider} עמוס או שיש בו שגיאה. יש לנסות שוב בעוד כמה דקות, או לבחור מודל אחר.",
   "error.provider.modelServiceRefused":
     "שירות המודל דחה את הבקשה. יש לבחור מודל אחר, או לבדוק את הגישה שלך למודל הזה בשירות.",
   "error.provider.modelServiceRefusedReason":
@@ -733,7 +795,7 @@ export const messages = {
     "ההגנה של OpenRouter מפני הזרקת הנחיות חסמה את הבקשה. המפתח שלך תקין. ב-openrouter.ai, הגדר את Prompt injection detection ל-Flag או Off. הצ'אט או השרשור הזה שומר את הטקסט החסום. אם אי אפשר לשנות את ההגדרה הזו, המשך בצ'אט או בשרשור חדש.",
   "error.provider.openrouterGuardrailBlockedPatterns":
     "ההגנה של OpenRouter מפני הזרקת הנחיות חסמה את הבקשה. המפתח שלך תקין. ב-openrouter.ai, הגדר את Prompt injection detection ל-Flag או Off. הצ'אט או השרשור הזה שומר את הטקסט החסום. אם אי אפשר לשנות את ההגדרה הזו, המשך בצ'אט או בשרשור חדש.\nדפוסים: {patterns}",
-  "error.provider.messageTooLarge": "OpenBot עצר את {provider} כי הוא שלח הודעה גדולה מ-{limit} MB.",
+  "error.provider.messageTooLarge": "Openbot Infinite עצר את {provider} כי הוא שלח הודעה גדולה מ-{limit} MB.",
   "error.provider.customAgentIdInvalid":
     "מזהה סוכן חייב להכיל אותיות קטנות באנגלית, ספרות או `-`, ולא יכול להיות המזהה של ספק מובנה.",
   "error.provider.customAgentEnvInvalid":
@@ -743,22 +805,23 @@ export const messages = {
   "error.provider.customAgentArgsInvalid": "ארגומנט לא יכול להכיל מעבר שורה. אפשר להשתמש בעד 32 ארגומנטים.",
   "error.provider.customAgentWindowsScript":
     "פקודת .cmd או .bat יכולה לקבל בארגומנטים שלה רק אותיות, מספרים והתווים - _ . , : = @ + / \\",
-  "error.provider.customAgentNotFound": "OpenBot לא מוצא את {command}. יש להזין את הנתיב המלא של הפקודה.",
+  "error.provider.customAgentNotFound": "Openbot Infinite לא מוצא את {command}. יש להזין את הנתיב המלא של הפקודה.",
   "error.provider.customAgentProgramMissing":
-    "OpenBot לא מוצא את התוכנה של {agent}. בהגדרות שרת ← ספקים, יש להתקין אותה שוב מרישום ACP, או לשנות את הפקודה שלה בסוכנים מותאמים אישית.",
+    "Openbot Infinite לא מוצא את התוכנה של {agent}. בהגדרות שרת ← ספקים, יש להתקין אותה שוב מרישום ACP, או לשנות את הפקודה שלה בסוכנים מותאמים אישית.",
   "error.provider.customAgentCheckTimedOut": "הסוכן לא השיב תוך 20 שניות.",
   "error.provider.customAgentCheckStopped": "הסוכן נעצר לפני שהשיב.",
-  "error.provider.customAgentProtocolVersion": "הסוכן משתמש ב-ACP גרסה {version}. OpenBot משתמש בגרסה 1.",
+  "error.provider.customAgentProtocolVersion": "הסוכן משתמש ב-ACP גרסה {version}. Openbot Infinite משתמש בגרסה 1.",
   "error.provider.customAgentCheckFailed": "הסוכן לא השיב כסוכן ACP.",
   "error.provider.customAgentRequestRefused":
-    "{agent} לא קיבל את בקשת השיחה מ-OpenBot. יש לעדכן את {agent} או לשנות את הפקודה שלו בסוכנים מותאמים אישית.",
+    "{agent} לא קיבל את בקשת השיחה מ-Openbot Infinite. יש לעדכן את {agent} או לשנות את הפקודה שלו בסוכנים מותאמים אישית.",
   "error.provider.customAgentRemoveBusy": "יש להמתין לסיום הפעולה הפעילה והתור לפני הסרת הסוכן המותאם הזה.",
   "error.provider.customAgentNone": "לא נשמר סוכן מותאם.",
-  "error.provider.customAgentsUnavailable": "השרת הזה לא יכול לשנות את הסוכנים המותאמים שלו. יש לעדכן בו את OpenBot.",
+  "error.provider.customAgentsUnavailable":
+    "השרת הזה לא יכול לשנות את הסוכנים המותאמים שלו. יש לעדכן בו את Openbot Infinite.",
   "error.provider.customAgentMissing": "הסוכן המותאם הזה אינו שמור כעת. יש לבחור מודל אחר.",
   "error.provider.customAgentSignIn": "יש להתחבר באמצעות הפקודה של הסוכן עצמו, ואז לנסות שוב.",
   "error.provider.customAgentsReadOnly":
-    "הסוכנים המותאמים השמורים נכתבו בגרסה חדשה יותר של OpenBot, או שלא ניתן לקרוא את הקובץ. יש לעדכן את OpenBot כדי לשנות אותם.",
+    "הסוכנים המותאמים השמורים נכתבו בגרסה חדשה יותר של Openbot Infinite, או שלא ניתן לקרוא את הקובץ. יש לעדכן את Openbot Infinite כדי לשנות אותם.",
   "error.provider.customAgentNoSecureStorage":
     "במחשב הזה אין אחסון מאובטח, ולכן לא ניתן לשמור ערכי סביבה. יש להסיר אותם ולנסות שוב.",
   "error.provider.customAgentNotSaved": "הסוכן המותאם הזה לא נשמר. יש לרענן את הרשימה ולנסות שוב.",
@@ -770,16 +833,17 @@ export const messages = {
   "error.provider.customAgentModelsNotListed": "{agent} לא הציג את המודלים שלו. {reason}",
   "error.provider.customAgentTooMany": "אפשר לשמור עד {count} סוכנים מותאמים.",
   "error.provider.customAgentEnvValueMissing": "יש להזין ערך עבור {name}.",
-  "error.provider.off": "{provider} כבוי ב-OpenBot. יש להפעיל אותו קודם בהגדרות הספקים.",
+  "error.provider.off": "{provider} כבוי ב-Openbot Infinite. יש להפעיל אותו קודם בהגדרות הספקים.",
   "error.provider.inUse": "סוכן משתמש ב-{provider}. יש לשנות את המודל שלו לפני כיבוי הספק הזה.",
   "error.provider.useBusy": "יש להמתין לסיום בדיקת הספק או ההתחברות, ואז לנסות שוב.",
-  "error.provider.useSettingsReadOnly": "לא ניתן לקרוא את הגדרות הספקים השמורות. יש לעדכן את OpenBot לפני שינוי שלהן.",
-  "error.provider.useChangeFailed": "OpenBot לא הצליח לשנות את הגדרת הספק.",
+  "error.provider.useSettingsReadOnly":
+    "לא ניתן לקרוא את הגדרות הספקים השמורות. יש לעדכן את Openbot Infinite לפני שינוי שלהן.",
+  "error.provider.useChangeFailed": "Openbot Infinite לא הצליח לשנות את הגדרת הספק.",
   "error.provider.accountsUnsupported": "{provider} יכול להחזיק חשבון אחד בלבד.",
   "error.provider.accountPoolUnsupported": "{provider} לא יכול לחלק סוכנים בין חשבונות. בחר את החשבון של כל סוכן.",
   "error.provider.accountNeedsConnection": "יש לחבר את {provider} לפני הוספת חשבון נוסף.",
   "error.provider.usageResetUnsupported": "{provider} לא יכול לאפס מגבלות שימוש.",
-  "error.provider.signOutUnsupported": "OpenBot לא יכול לנתק את ההתחברות אל {provider}.",
+  "error.provider.signOutUnsupported": "Openbot Infinite לא יכול לנתק את ההתחברות אל {provider}.",
   "error.provider.usageResetNotConnected": "יש להתחבר שוב אל חשבון {provider} הזה לפני איפוס השימוש שלו.",
   "error.provider.accountLimit": "{provider} יכול להחזיק עד {limit} חשבונות.",
   "error.provider.accountNotFound": "חשבון {provider} הזה אינו במחשב הזה. יש לרענן ולנסות שוב.",
@@ -800,13 +864,14 @@ export const messages = {
   "error.provider.accountUsesKey":
     "חשבון {provider} הזה משתמש במפתח ה-API השמור ואין לו התחברות. יש לשנות את המפתח בהגדרות שרת ← ספקים.",
   "error.provider.accountNeedsKey":
-    "חשבון {provider} חדש צריך מפתח API. יש לעדכן את OpenBot במכשיר הזה ואז להוסיף את החשבון שוב.",
+    "חשבון {provider} חדש צריך מפתח API. יש לעדכן את Openbot Infinite במכשיר הזה ואז להוסיף את החשבון שוב.",
   "error.provider.accountKeyRefused": "{provider} לא קיבל את מפתח ה-API הזה. יש לבדוק את המפתח ולנסות שוב.",
   "error.provider.accountKeyUnreachable":
-    "OpenBot לא הצליח להגיע אל {provider} כדי לבדוק את מפתח ה-API. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
+    "Openbot Infinite לא הצליח להגיע אל {provider} כדי לבדוק את מפתח ה-API. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
   "error.provider.accountKeySignedOut": "{provider} כבר לא מקבל את מפתח ה-API של החשבון הזה. יש לתת לחשבון מפתח חדש.",
   "error.provider.accountInUse": "סוכן בחשבון הזה עובד. יש לנסות שוב כשהסוכן יעצור.",
-  "error.provider.accountsReadOnly": "לא ניתן לקרוא את חשבונות הספקים השמורים. יש לעדכן את OpenBot לפני שינוי שלהם.",
+  "error.provider.accountsReadOnly":
+    "לא ניתן לקרוא את חשבונות הספקים השמורים. יש לעדכן את Openbot Infinite לפני שינוי שלהם.",
   "error.provider.accountSignedOut": "חשבון {provider} הזה מנותק. יש להתחבר שוב.",
   "error.provider.poolSignedOut": "חשבון 1 של {provider} מנותק. {reason}",
   "error.provider.poolSignedOutNamed": 'חשבון {provider} "{account}" מנותק. {reason}',
@@ -828,14 +893,14 @@ export const messages = {
   "error.provider.piOutdated": "Pi {version} ישן מדי. יש להתקין Pi 1.1.0 ומעלה לתמיכה מקורית ב-RPC וב-MCP.",
   "error.provider.nativeMissing": "ה-CLI של {provider} אינו מותקן. יש להוריד אותו בהגדרות.",
   "error.provider.nativeNotStarted":
-    "OpenBot מצא את {provider} שהתקנת, אבל הוא לא הופעל. יש לעדכן או להתקין מחדש את {provider}, ואז לנסות שוב.",
+    "Openbot Infinite מצא את {provider} שהתקנת, אבל הוא לא הופעל. יש לעדכן או להתקין מחדש את {provider}, ואז לנסות שוב.",
   "error.provider.nativeManagedNotStarted":
-    "{provider} לא הופעל במחשב שמריץ את השרת הזה. יש להפעיל מחדש את OpenBot באותו מחשב. אם הוא עדיין לא מופעל, יש לבחור עזרה > דיווח על בעיה.",
+    "{provider} לא הופעל במחשב שמריץ את השרת הזה. יש להפעיל מחדש את Openbot Infinite באותו מחשב. אם הוא עדיין לא מופעל, יש לבחור עזרה > דיווח על בעיה.",
   "error.provider.nativeVersionUnreadable": "לא ניתן לקרוא את הגרסה של ה-CLI של {provider}.",
   "error.provider.piSessionBusy": "יש להמתין לסיום הפעולה הנוכחית של Pi.",
   "error.provider.acpSessionBusy": "{provider} עדיין מסיים פעולה שנעצרה. יש לנסות שוב בעוד רגע.",
   "error.provider.acpSettingsConflict":
-    "{provider} שינה את הצ'אט הזה בזמן ש-OpenBot החיל את ההגדרות שלו. יש לנסות שוב.",
+    "{provider} שינה את הצ'אט הזה בזמן ש-Openbot Infinite החיל את ההגדרות שלו. יש לנסות שוב.",
   "error.provider.acpSessionStale": "{provider} לא הצליח לטעון את הגרסה האחרונה של הצ'אט הזה. יש לשלוח את ההודעה שוב.",
   "error.provider.acpModelNotOffered": "{provider} לא מציע כעת את {model}. בחרו מודל אחר לסוכן הזה ונסו שוב.",
   "error.provider.acpModelNotFound":
@@ -856,7 +921,7 @@ export const messages = {
     "המודל לא הצליח לסכם את הצ'אט הזה, ולכן הצ'אט לא השתנה. בחרו מודל אחר בהגדרות הסוכן, או התחילו צ'אט חדש.",
   "error.provider.piModelInvalid": "יש לבחור מודל Pi שכולל את הספק שלו.",
   "error.provider.piNetwork":
-    "OpenBot לא הצליח להתחבר לספק המודלים. יש לבדוק את חיבור הרשת של המחשב שמריץ את OpenBot ואז לנסות שוב.\n{detail}",
+    "Openbot Infinite לא הצליח להתחבר לספק המודלים. יש לבדוק את חיבור הרשת של המחשב שמריץ את Openbot Infinite ואז לנסות שוב.\n{detail}",
   "error.provider.piToolInvalid": "הכלי החזיר תוצאה לא תקינה.",
   "error.provider.piSignIn": "יש להשתמש ב-/login ב-Pi במחשב המארח. יש לסגור את Pi כשההתחברות הושלמה.",
   "error.provider.piSetup":
@@ -876,9 +941,9 @@ export const messages = {
     "החיבור אל Muse Code נכשל. יש לחדש את השיחה כדי לשחזר את ההיסטוריה השמורה שלה.",
   "error.provider.museChatStopped": "Muse Code נעצר במהלך התשובה הזו. יש לשלוח את ההודעה שוב.",
   "error.provider.museSessionInUse":
-    "Muse Code עדיין משאיר את הצ׳אט הזה פתוח מהפעלה קודמת, ולכן אינו יכול להמשיך אותו כעת. יש להמתין דקה אחת ולשלוח את ההודעה שוב. אם זה לא עוזר, יש להפעיל מחדש את OpenBot במחשב שמריץ את הסוכן הזה.",
+    "Muse Code עדיין משאיר את הצ׳אט הזה פתוח מהפעלה קודמת, ולכן אינו יכול להמשיך אותו כעת. יש להמתין דקה אחת ולשלוח את ההודעה שוב. אם זה לא עוזר, יש להפעיל מחדש את Openbot Infinite במחשב שמריץ את הסוכן הזה.",
   "error.provider.museUnknownSession": "סשן Muse Code לא מוכר.",
-  "error.provider.museInvalidToolResult": "תוצאת כלי OpenBot לא תקינה.",
+  "error.provider.museInvalidToolResult": "תוצאת כלי Openbot Infinite לא תקינה.",
   "error.provider.museMcpRequired": "Muse Code חייב לתמוך בשרתי MCP של סשן.",
   "error.provider.museSessionMismatch": "Muse Code החזיר סשן אחר.",
   "error.provider.museCompactRejected": "Muse Code לא קיבל את הכיווץ.",

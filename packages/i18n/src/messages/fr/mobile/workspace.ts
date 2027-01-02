@@ -25,10 +25,11 @@ export const messages = {
   "mobile.workspace.error.removeOwnedServerOnly": "Seul le propriétaire peut supprimer ce serveur.",
   "mobile.workspace.error.agentNotOnHost": "L’agent n’est pas sur cet hôte.",
   "mobile.workspace.error.filesUnsupported":
-    "Cet hôte ne prend pas en charge la gestion des fichiers. Mettez à jour OpenBot sur l’hôte.",
+    "Cet hôte ne prend pas en charge la gestion des fichiers. Mettez à jour Openbot Infinite sur l’hôte.",
   "mobile.workspace.error.agentUnavailableOnHost": "L’agent est indisponible sur cet hôte.",
   "mobile.workspace.error.agentUnavailable": "L’agent est indisponible.",
-  "mobile.workspace.error.formUnavailable": "Ce formulaire n’est plus disponible.",
+  "mobile.workspace.error.formUnavailable":
+    "Ce formulaire est fermé. Si l’agent a encore besoin de votre réponse, envoyez-la dans un message.",
   "mobile.workspace.error.approvalInactive":
     "Cette demande n’est plus en attente. Un autre appareil y a répondu, ou la tâche s’est arrêtée.",
   "mobile.workspace.error.approvalOffline": "Connectez-vous au serveur pour répondre à cette demande.",

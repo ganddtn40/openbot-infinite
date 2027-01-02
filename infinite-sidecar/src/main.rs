@@ -194,10 +194,6 @@ fn read_service_endpoint() -> Option<(String, Option<String>)> {
 /// Host endpoint the watch loop talks to: env overrides for lab runs, otherwise `service.json`
 /// re-read on every call so a restarted host with a new port/password is picked up.
 fn host_endpoint() -> Option<(String, Option<String>)> {
-    // OpenBot runs OpenCode over ACP stdio: there is no loopback HTTP host to watch or resume.
-    if std::env::var("OPENBOT_ACP").ok().as_deref() == Some("1") {
-        return None;
-    }
     let url = std::env::var("INFINITE_HOST_URL")
         .ok()
         .map(|s| s.trim().trim_end_matches('/').to_string())
@@ -779,23 +775,4 @@ async fn respond(sock: &mut TcpStream, status: u16, body: &Value) -> std::io::Re
     write_with_deadline(sock, text.as_bytes()).await?;
     finish_response(sock).await;
     Ok(())
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn acp_mode_ignores_service_json_host() {
-        // SAFETY: this is the only test in the binary and it restores both variables.
-        unsafe {
-            std::env::set_var("OPENBOT_ACP", "1");
-            std::env::set_var("INFINITE_HOST_URL", "http://127.0.0.1:9");
-        }
-        assert!(host_endpoint().is_none());
-        unsafe {
-            std::env::remove_var("OPENBOT_ACP");
-            std::env::remove_var("INFINITE_HOST_URL");
-        }
-    }
 }

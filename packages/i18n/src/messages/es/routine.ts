@@ -188,9 +188,6 @@ export const messages = {
   "routine.card.updated": "Rutina actualizada",
   "routine.card.open": "Abrir la rutina {name}",
   "routine.card.webhookCreated": "Rutina de webhook creada",
-  "routine.card.webhookSecretNote":
-    "Para obtener el secreto de firma, vuelve a generarlo. El agente no recibe el secreto.",
-  "routine.card.webhookSecretAgentNote": "Para obtener el secreto de firma, vuelve a generarlo o dáselo a {name}.",
   "routine.card.webhookUpdated": "Rutina de webhook actualizada",
   "routine.card.webhookChanged": "Cambios sin guardar",
   "routine.card.webhookSaveFailed": "No se pudieron guardar los eventos.",
@@ -242,6 +239,10 @@ export const messages = {
   "routine.calendar.upcoming": "Próximas ejecuciones",
   "routine.calendar.upcomingEmpty": "No hay ejecuciones próximas.",
   "routine.calendar.dayEmpty": "No hay ejecuciones este día.",
+  "routine.calendar.dayOnlyRepeating": "Este día solo se ejecutan rutinas repetidas.",
+  "routine.calendar.repeating": "Repetidas",
+  "routine.calendar.failedToday": { one: "{count} con error hoy", other: "{count} con error hoy" },
+  "routine.calendar.less": "Ver menos",
   "routine.calendar.emptyLead": "Configúralo una vez.",
   "routine.calendar.emptyTitle": "Despierta con todo {done}.",
   "routine.calendar.emptyDone": "hecho",
@@ -286,6 +287,8 @@ export const messages = {
   "routine.settings.create": "Crear rutina",
   "routine.settings.loading": "Cargando rutinas…",
   "routine.settings.empty": "Todavía no hay rutinas.",
+  "routine.settings.webhooksForAdmins":
+    "Solo el propietario del servidor o un administrador ve las rutinas de webhook.",
   "routine.settings.paused": "En pausa",
   "routine.settings.pausedByRun": "Pausada por su ejecución de las {time}",
   "routine.settings.completed": "Finalizada · {schedule}",
@@ -325,6 +328,8 @@ export const messages = {
     "El host está desconectado. Las solicitudes a este endpoint fallan hasta que se conecte.",
   "routine.webhook.hostRemoved":
     "Este Openbot Infinite se quitó de tu cuenta, así que este endpoint dejó de funcionar. Vuelve a conectarlo para obtener un endpoint nuevo y dáselo al remitente.",
+  "routine.webhook.secretUnreadable":
+    "Openbot Infinite no puede leer el secreto de firma de esta rutina, así que rechaza cada solicitud. Regenera el secreto y dale el nuevo secreto al remitente.",
   "routine.webhook.connectAgain": "Volver a conectar",
   "routine.webhook.connectAgainFailed": "No se pudo volver a conectar este Openbot Infinite. Inténtalo de nuevo.",
   "routine.webhook.events": "Eventos",
@@ -346,14 +351,17 @@ export const messages = {
   "routine.webhook.addFilter": "Añadir filtro",
   "routine.webhook.removeFilter": "Eliminar filtro",
   "routine.webhook.secretTitle": "Secreto de firma",
-  "routine.webhook.secretWarning": "Copia este secreto ahora. No se volverá a mostrar.",
-  "routine.webhook.secretHidden": "Oculto",
+  "routine.webhook.newSecret": "Nuevo secreto",
+  "routine.webhook.moreSecretActions": "Más formas de definir el secreto",
+  "routine.webhook.secretOnce": "Se muestra una vez",
+  "routine.webhook.secretKeyRule":
+    "Usa el texto completo, con whsec_, como clave HMAC. Las bibliotecas de Standard Webhooks lo decodifican por ti.",
+  "routine.webhook.senderCannotSign": "¿El remitente no puede firmar?",
   "routine.webhook.copySecret": "Copiar secreto",
   "routine.webhook.secretUrl": "URL con secreto",
   "routine.webhook.copySecretUrl": "Copiar URL con secreto",
   "routine.webhook.secretUrlHint":
     "Da esta URL a un remitente que no puede crear la firma de Openbot Infinite, como Tally o Gumroad. Acepta cualquier cuerpo JSON o un cuerpo de formulario.",
-  "routine.webhook.regenerateSecret": "Regenerar secreto de firma",
   "routine.webhook.regenerateTitle": "¿Regenerar el secreto de firma?",
   "routine.webhook.regenerateDescription":
     "El secreto actual deja de funcionar de inmediato. Las solicitudes firmadas con él se rechazan hasta que el remitente use el nuevo secreto.",
@@ -366,6 +374,17 @@ export const messages = {
   "routine.webhook.senderSecretLabel": "Secreto del remitente",
   "routine.webhook.senderSecretConfirm": "Usar secreto",
   "routine.webhook.senderSecretFailed": "No se pudo guardar el secreto del remitente.",
+  "routine.webhook.verifyNotion": "Verificar webhook de Notion",
+  "routine.webhook.notionTitle": "Verificar un webhook de Notion",
+  "routine.webhook.notionWaiting":
+    "Crea la suscripción de webhook en Notion con el punto de enlace de esta rutina. Openbot Infinite espera aquí el token de verificación de Notion.",
+  "routine.webhook.notionReady":
+    "Pega este token en Notion para completar la verificación. Openbot Infinite lo guardó como secreto de firma.",
+  "routine.webhook.notionToken": "Token de verificación",
+  "routine.webhook.notionCopyToken": "Copiar token de verificación",
+  "routine.webhook.notionFailed": "No se pudo iniciar la verificación del webhook de Notion.",
+  "routine.webhook.notionExpired": "Se agotó el tiempo de verificación. Empieza de nuevo para esperar a Notion.",
+  "routine.webhook.notionRetry": "Reintentar",
   "routine.webhook.giveSecret": "Dar el secreto de firma a {name}",
   "routine.webhook.giveSecretTitle": "¿Dar un nuevo secreto de firma a {name}?",
   "routine.webhook.giveSecretDescription":
@@ -385,6 +404,7 @@ export const messages = {
   "routine.settings.limitPolicy.wait": "Esperar y ejecutar cuando se restablezca el límite",
   "routine.settings.limitPolicy.skip": "Omitir ejecución",
   "routine.settings.missedPolicy": "Si Openbot Infinite estaba cerrado a la hora programada",
+  "routine.settings.missedPolicyBusy": "Si Openbot Infinite estaba cerrado u ocupado a la hora programada",
   "routine.settings.missedPolicy.skip": "Omitir ejecución",
   "routine.settings.missedPolicy.runOnce": "Ejecutar una vez al abrir Openbot Infinite",
   "routine.settings.runInThread": "Ejecutar en un hilo aparte",
@@ -412,7 +432,7 @@ export const messages = {
   "routine.webhook.domainLabel": "Dominio del webhook",
   "routine.webhook.domainPlaceholder": "hooks.example.com",
   "routine.webhook.domainHint":
-    "Un proxy en este dominio debe enviar cada solicitud sin cambios a hooks.Openbot Infinite.run. Todos los endpoints de webhook de este servidor lo usan. Déjalo vacío para usar el predeterminado.",
+    "Un proxy en este dominio debe enviar cada solicitud sin cambios a hooks.openbot.run. Todos los endpoints de webhook de este servidor lo usan. Déjalo vacío para usar el predeterminado.",
   "routine.webhook.domainChecking": "Comprobando el dominio…",
   "routine.end.cutoffNotice": "La rutina «{name}» llegó a su hora de fin y se detuvo. No se harán más comprobaciones.",
   "routine.settings.endTime.label": "Hora de fin",

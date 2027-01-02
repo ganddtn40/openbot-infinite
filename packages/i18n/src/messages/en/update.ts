@@ -35,6 +35,12 @@ export const messages = defineMessages("update", {
   "update.scheduled.title": "{name} scheduled an Openbot Infinite update",
   "update.scheduled.automaticTitle": "Openbot Infinite installs an update",
   "update.scheduled.whenIdle": "Openbot Infinite restarts when the agents are idle.",
+  "update.scheduled.whenAway": "Openbot Infinite restarts when you are away and the agents are idle.",
+  "update.automatic.onTitle": "Openbot Infinite now installs updates when you are away",
+  "update.automatic.onDescription":
+    "It waits until the agents are idle and nothing is open or unsaved. You can turn this off.",
+  "update.automatic.offerTitle": "Openbot Infinite can install updates when you are away",
+  "update.automatic.offerDescription": "Turn on automatic updates to always have the latest fixes.",
   "update.scheduled.now": "Openbot Infinite restarts when the update is downloaded.",
   "update.scheduled.cancel": "Cancel update",
   "update.scheduled.cancelFailed": "The update could not be cancelled.",

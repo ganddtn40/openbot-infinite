@@ -12,6 +12,9 @@ export const messages = {
   "webClient.slowLoad.title": "Openbot Infinite met plus de temps que d’habitude",
   "webClient.slowLoad.body": "Vérifiez votre connexion internet, puis rechargez la page.",
   "webClient.slowLoad.reload": "Recharger",
+  "webClient.oldBrowser.title": "Ce navigateur est trop ancien pour Openbot Infinite",
+  "webClient.oldBrowser.body":
+    "Mettez à jour votre navigateur ou votre appareil, puis ouvrez à nouveau cette page. S’il n’y a pas de mise à jour, utilisez Openbot Infinite sur un appareil plus récent.",
   "webClient.login.failed": "La connexion a échoué.",
   "webClient.login.requestFailed": "La requête du compte a échoué.",
   "webClient.login.sessionFailed": "Impossible de vérifier cette session.",
@@ -60,7 +63,9 @@ export const messages = {
   "webClient.voice.notUnderstood":
     "Openbot Infinite n’a pas compris cet enregistrement. Parlez à nouveau. Si cela se reproduit, le propriétaire ou un administrateur de ce serveur peut choisir un autre modèle dans Réglages du serveur → Agents → Reconnaissance vocale.",
   "webClient.voice.liveTimedOut":
-    "La voix en direct Codex n’a pas démarré à temps. Vérifiez la connexion internet et réessayez.",
+    "La voix en direct GPT n’a pas démarré à temps. Vérifiez la connexion internet et réessayez.",
+  "webClient.voice.liveUnavailable":
+    "OpenAI n'a pas pu démarrer la voix en direct. La cause peut être le compte ChatGPT de ce serveur ou un problème chez OpenAI. Réessayez plus tard, ou utilisez un autre compte ChatGPT sur ce serveur.",
   "webClient.settings.preferences.title": "Préférences",
   "webClient.settings.preferences.description":
     "Choisissez la langue et les sons d’Openbot Infinite dans ce navigateur.",

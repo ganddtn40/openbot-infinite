@@ -2,7 +2,7 @@ import { defineMessages } from "../../../message";
 
 export const messages = defineMessages("error.infinite", {
   "error.infinite.unavailable": "The Infinite engine is not available right now.",
-  "error.infinite.badResponse": "The Infinite engine sent an answer OpenBot could not read.",
+  "error.infinite.badResponse": "The Infinite engine sent an answer Openbot Infinite could not read.",
   "error.infinite.requestFailed": "The Infinite engine refused the request (HTTP {status}).",
   "error.infinite.controlToken":
     "The Infinite engine control token is missing or invalid. Delete control.token and restart the engine.",

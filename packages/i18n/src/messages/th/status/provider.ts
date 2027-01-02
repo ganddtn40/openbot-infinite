@@ -19,12 +19,14 @@ export const messages = {
   "status.provider.modelRetryOutOfMemory":
     "เซิร์ฟเวอร์โมเดลมีหน่วยความจำไม่พอสำหรับแชทนี้ {provider} กำลังลองอีกครั้ง: ครั้งที่ {attempt} แชทใหม่ใช้หน่วยความจำน้อยกว่า",
   "status.provider.modelRetryRateLimited": "ผู้ให้บริการโมเดลจำกัดจำนวนคำขอ {provider} กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
-  "status.provider.endpointRetryNotFound": "OpenBot ไม่พบ {host} ซึ่งเป็นที่อยู่ของ “{provider}” กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
-  "status.provider.endpointRetryRefused": "“{provider}” ที่ {host} ไม่ยอมรับการเชื่อมต่อ OpenBot กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
+  "status.provider.endpointRetryNotFound":
+    "Openbot Infinite ไม่พบ {host} ซึ่งเป็นที่อยู่ของ “{provider}” กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
+  "status.provider.endpointRetryRefused":
+    "“{provider}” ที่ {host} ไม่ยอมรับการเชื่อมต่อ Openbot Infinite กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
   "status.provider.endpointRetryCertificate":
-    "ใบรับรองความปลอดภัยของ “{provider}” ที่ {host} ไม่น่าเชื่อถือ OpenBot กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
+    "ใบรับรองความปลอดภัยของ “{provider}” ที่ {host} ไม่น่าเชื่อถือ Openbot Infinite กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
   "status.provider.endpointRetryUnreachable":
-    "OpenBot เชื่อมต่อกับ “{provider}” ที่ {host} ไม่ได้ กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
+    "Openbot Infinite เชื่อมต่อกับ “{provider}” ที่ {host} ไม่ได้ กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
   "status.provider.modelRetryRecovered": "ผู้ให้บริการโมเดลตอบกลับอีกครั้งแล้ว",
   "status.provider.modelAttemptRetried": "โมเดลหยุดก่อนทำงานเสร็จ {provider} ลองอีกครั้งแล้ว",
   "status.provider.retryRecovered": "{provider} ได้รับคำตอบจากเซิร์ฟเวอร์ของตนอีกครั้งแล้ว",
@@ -38,14 +40,15 @@ export const messages = {
     "Claude ตอบด้วยความเร็วมาตรฐาน โหมดเร็วถูกปิดในการตั้งค่า Claude Code หรือโดยองค์กรของคุณ",
   "status.provider.claudeFastModeUnavailable": "Claude ตอบด้วยความเร็วมาตรฐาน Claude Code ไม่สามารถใช้โหมดเร็วในรอบนี้",
   "status.provider.claudeOwnApiKey":
-    "Claude Code ถูกตั้งค่าให้ใช้ Anthropic API key Anthropic จะเรียกเก็บเงินแต่ละคำขอจากเครดิต API ของคีย์ ไม่ใช่จากแพ็กเกจ Claude ของคุณ หากต้องการใช้แพ็กเกจ ให้นำคีย์ออกจากการตั้งค่า Claude Code หรือตัวแปรสภาพแวดล้อม แล้วรีสตาร์ต OpenBot",
+    "Claude Code ถูกตั้งค่าให้ใช้ Anthropic API key Anthropic จะเรียกเก็บเงินแต่ละคำขอจากเครดิต API ของคีย์ ไม่ใช่จากแพ็กเกจ Claude ของคุณ หากต้องการใช้แพ็กเกจ ให้นำคีย์ออกจากการตั้งค่า Claude Code หรือตัวแปรสภาพแวดล้อม แล้วรีสตาร์ต Openbot Infinite",
   "status.provider.claudeCustomApiHost":
     "Claude Code ส่งคำขอของบัญชีนี้ไปยัง {host} ไม่ใช่ Anthropic การตั้งค่า Claude Code หรือตัวแปรสภาพแวดล้อมกำหนดที่อยู่นี้",
   "status.provider.codexAccountShared":
     "บัญชี {provider} นี้เชื่อมต่ออยู่ในอีกแถวหนึ่งด้วย ({account}) ทั้งสองแถวจึงใช้ขีดจำกัดของแพ็กเกจเดียวกัน หากต้องการใช้บัญชีอื่นที่นี่ ให้เลือกยกเลิกการเชื่อมต่อ ออกจากระบบ chatgpt.com ในเบราว์เซอร์ แล้วเลือกลงชื่อเข้าใช้อีกครั้ง",
-  "status.provider.accountRemovesAfterTurn": "OpenBot จะนำบัญชีนี้ออกเมื่อรอบที่กำลังทำงานสิ้นสุด จากนั้นเอเจนต์ของบัญชีนี้จะใช้บัญชีอื่น",
+  "status.provider.accountRemovesAfterTurn":
+    "Openbot Infinite จะนำบัญชีนี้ออกเมื่อรอบที่กำลังทำงานสิ้นสุด จากนั้นเอเจนต์ของบัญชีนี้จะใช้บัญชีอื่น",
   "status.provider.usageNoConnection":
-    "ไม่มีการเชื่อมต่อกับ {provider} ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและ VPN ของคอมพิวเตอร์ที่เรียกใช้ OpenBot",
-  "status.provider.usageRateLimited": "{provider} จำกัดความถี่ในการอ่านการใช้งาน OpenBot จะลองอีกครั้งในภายหลัง",
-  "status.provider.usageRefused": "{provider} ปฏิเสธที่จะส่งข้อมูลการใช้งานของคุณ OpenBot จะลองอีกครั้งในภายหลัง",
+    "ไม่มีการเชื่อมต่อกับ {provider} ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและ VPN ของคอมพิวเตอร์ที่เรียกใช้ Openbot Infinite",
+  "status.provider.usageRateLimited": "{provider} จำกัดความถี่ในการอ่านการใช้งาน Openbot Infinite จะลองอีกครั้งในภายหลัง",
+  "status.provider.usageRefused": "{provider} ปฏิเสธที่จะส่งข้อมูลการใช้งานของคุณ Openbot Infinite จะลองอีกครั้งในภายหลัง",
 } as const satisfies PartialTranslation<typeof source>;

@@ -26,13 +26,13 @@ export const messages = {
   "status.provider.modelRetryRateLimited":
     "Dostawca modelu ogranicza liczbę żądań. {provider} ponawia próbę: próba {attempt}.",
   "status.provider.endpointRetryNotFound":
-    "OpenBot nie może znaleźć {host}, adresu „{provider}”. Ponawia próbę: próba {attempt}.",
+    "Openbot Infinite nie może znaleźć {host}, adresu „{provider}”. Ponawia próbę: próba {attempt}.",
   "status.provider.endpointRetryRefused":
-    "„{provider}” pod adresem {host} nie przyjmuje połączenia. OpenBot ponawia próbę: próba {attempt}.",
+    "„{provider}” pod adresem {host} nie przyjmuje połączenia. Openbot Infinite ponawia próbę: próba {attempt}.",
   "status.provider.endpointRetryCertificate":
-    "Certyfikat bezpieczeństwa „{provider}” pod adresem {host} nie jest zaufany. OpenBot ponawia próbę: próba {attempt}.",
+    "Certyfikat bezpieczeństwa „{provider}” pod adresem {host} nie jest zaufany. Openbot Infinite ponawia próbę: próba {attempt}.",
   "status.provider.endpointRetryUnreachable":
-    "OpenBot nie może połączyć się z „{provider}” pod adresem {host}. Ponawia próbę: próba {attempt}.",
+    "Openbot Infinite nie może połączyć się z „{provider}” pod adresem {host}. Ponawia próbę: próba {attempt}.",
   "status.provider.modelRetryRecovered": "Dostawca modelu znowu odpowiada.",
   "status.provider.modelAttemptRetried": "Model zatrzymał się przed końcem. {provider} spróbował ponownie.",
   "status.provider.retryRecovered": "{provider} znów otrzymuje odpowiedzi ze swojego serwera.",
@@ -49,16 +49,17 @@ export const messages = {
   "status.provider.claudeFastModeUnavailable":
     "Claude odpowiedział ze standardową szybkością. Claude Code nie mógł użyć trybu szybkiego w tej turze.",
   "status.provider.claudeOwnApiKey":
-    "Claude Code jest ustawiony tak, aby używać klucza API Anthropic. Anthropic nalicza każde żądanie z kredytu API klucza, a nie z Twojego planu Claude. Aby używać planu, usuń klucz z ustawień Claude Code lub ze zmiennych środowiskowych, a następnie uruchom ponownie OpenBot.",
+    "Claude Code jest ustawiony tak, aby używać klucza API Anthropic. Anthropic nalicza każde żądanie z kredytu API klucza, a nie z Twojego planu Claude. Aby używać planu, usuń klucz z ustawień Claude Code lub ze zmiennych środowiskowych, a następnie uruchom ponownie Openbot Infinite.",
   "status.provider.claudeCustomApiHost":
     "Claude Code wysyła zapytania tego konta do {host}, nie do Anthropic. Ten adres ustawiają ustawienia Claude Code lub zmienne środowiskowe.",
   "status.provider.codexAccountShared":
     "To konto {provider} jest też połączone w innym wierszu ({account}), więc oba wiersze korzystają z tych samych limitów planu. Aby użyć tu innego konta, odłącz to konto, wyloguj się z chatgpt.com w przeglądarce, a potem wybierz Zaloguj się ponownie.",
   "status.provider.accountRemovesAfterTurn":
-    "OpenBot usunie to konto, gdy skończą się trwające tury. Jego agenci użyją wtedy innych kont.",
+    "Openbot Infinite usunie to konto, gdy skończą się trwające tury. Jego agenci użyją wtedy innych kont.",
   "status.provider.usageNoConnection":
-    "Brak połączenia z {provider}. Sprawdź połączenie z internetem i VPN na komputerze, na którym działa OpenBot.",
+    "Brak połączenia z {provider}. Sprawdź połączenie z internetem i VPN na komputerze, na którym działa Openbot Infinite.",
   "status.provider.usageRateLimited":
-    "{provider} ogranicza częstotliwość odczytu użycia. OpenBot spróbuje ponownie później.",
-  "status.provider.usageRefused": "{provider} odmawia przesłania danych o użyciu. OpenBot spróbuje ponownie później.",
+    "{provider} ogranicza częstotliwość odczytu użycia. Openbot Infinite spróbuje ponownie później.",
+  "status.provider.usageRefused":
+    "{provider} odmawia przesłania danych o użyciu. Openbot Infinite spróbuje ponownie później.",
 } as const satisfies PartialTranslation<typeof source>;

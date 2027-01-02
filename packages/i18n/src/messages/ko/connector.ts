@@ -84,7 +84,7 @@ export const messages = {
 
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "사람들이 Slack에서 @Openbot Infinite을 멘션하거나 다이렉트 메시지를 보내면 Slack 오케스트레이터가 알맞은 에이전트에게 물어보고 답해요.",
+    "사람들이 Slack에서 @OpenBot을 멘션하거나 다이렉트 메시지를 보내면 Slack 오케스트레이터가 알맞은 에이전트에게 물어보고 답해요.",
   "connector.slack.statusConnected": "연결됨",
   "connector.slack.statusAttention": "확인 필요",
   "connector.slack.summaryConnected": "{workspace} · Slack 오케스트레이터가 답변",
@@ -98,11 +98,11 @@ export const messages = {
   "connector.slack.addAgent": "에이전트 추가",
   "connector.slack.actionFailed": "Slack이 변경 사항을 받아들이지 않았어요",
   "connector.slack.workspaceTitle": "워크스페이스",
-  "connector.slack.workspaceDescription": "사람들이 @Openbot Infinite을 멘션하거나 다이렉트 메시지를 보내요.",
+  "connector.slack.workspaceDescription": "사람들이 @OpenBot을 멘션하거나 다이렉트 메시지를 보내요.",
   "connector.slack.disconnectWorkspace": "연결 해제",
   "connector.slack.disconnectAllTitle": "Slack 연결 해제",
   "connector.slack.disconnectAllSummary":
-    "모든 워크스페이스의 연결이 해제돼요. 더 이상 @Openbot Infinite으로 에이전트에게 연락할 수 없어요.",
+    "모든 워크스페이스의 연결이 해제돼요. 더 이상 @OpenBot으로 에이전트에게 연락할 수 없어요.",
   "connector.slack.disconnectAllSummaryOrchestrator":
     "모든 워크스페이스의 연결이 해제돼요. Slack 오케스트레이터와 그 대화가 Openbot Infinite에서 삭제돼요.",
   "connector.slack.missingScopes":
@@ -118,7 +118,7 @@ export const messages = {
   "connector.slack.orchestratorNone": "아직 답변하는 에이전트 없음",
   "connector.slack.orchestratorNoneDescription": "Slack 오케스트레이터를 추가하지 않으면 Slack에는 답변이 가지 않아요.",
   "connector.slack.inviteNote":
-    "Openbot Infinite은 모든 공개 채널과 새로 생기는 채널에 스스로 참여해요. 비공개 채널에는 /invite @Openbot Infinite으로 초대하세요.",
+    "Openbot Infinite은 모든 공개 채널과 새로 생기는 채널에 스스로 참여해요. 비공개 채널에는 /invite @OpenBot으로 초대하세요.",
   "connector.slack.stepWorkspace": "워크스페이스",
   "connector.slack.stepAgent": "에이전트",
   "connector.slack.connectTitle": "Slack 워크스페이스 연결",
@@ -131,8 +131,7 @@ export const messages = {
   "connector.slack.connectWaiting": "Slack 대기 중이에요. 브라우저에서 설치를 마쳐 주세요.",
   "connector.slack.connectFailed": "Slack 연결을 마치지 못했어요. 아래 버튼을 선택해 다시 시도하세요.",
   "connector.slack.agentStepTitle": "Slack 오케스트레이터 추가",
-  "connector.slack.agentStepDescription":
-    "이 새 에이전트가 {workspace}에서 @Openbot Infinite에 보내는 모든 요청에 답해요.",
+  "connector.slack.agentStepDescription": "이 새 에이전트가 {workspace}에서 @OpenBot에 보내는 모든 요청에 답해요.",
   "connector.slack.orchestratorName": "Slack 오케스트레이터",
   "connector.slack.orchestratorRole": "Slack에서 답하고 팀에 물어봐요",
   "connector.slack.orchestratorDoesReceive": "모든 Slack 요청을 가장 먼저 받아요",
@@ -140,15 +139,14 @@ export const messages = {
   "connector.slack.orchestratorDoesAnswer": "Slack 스레드에 답변을 올려요",
   "connector.slack.orchestratorModel": "모델",
   "connector.slack.doneTitle": "Openbot Infinite이 {workspace}에 들어왔어요",
-  "connector.slack.doneDescription": "공개 채널에서 @Openbot Infinite을 멘션하거나 다이렉트 메시지를 보내 보세요.",
+  "connector.slack.doneDescription": "공개 채널에서 @OpenBot을 멘션하거나 다이렉트 메시지를 보내 보세요.",
   "connector.slack.done": "완료",
   "connector.slack.disconnectTitle": "{workspace} 연결을 해제할까요?",
   "connector.slack.disconnectDescription":
     "Openbot Infinite이 {workspace}에서 더 이상 답하지 않고, 이 컴퓨터에서 Slack 토큰을 삭제해요.",
   "connector.slack.disconnectDescriptionHost":
     "Openbot Infinite이 {workspace}에서 더 이상 답하지 않고, {host}에서 Slack 토큰을 삭제해요.",
-  "connector.slack.disconnectEffect":
-    "{workspace}의 사람들이 더 이상 @Openbot Infinite으로 내 에이전트에게 연락할 수 없어요.",
+  "connector.slack.disconnectEffect": "{workspace}의 사람들이 더 이상 @OpenBot으로 내 에이전트에게 연락할 수 없어요.",
   "connector.slack.removeEffectKept": "대화와 Slack 오케스트레이터는 Openbot Infinite에 그대로 남아요.",
   "connector.slack.removeEffectDeleted": "Slack 오케스트레이터와 대화가 Openbot Infinite에서 삭제돼요.",
   "connector.slack.keep": "연결 유지",
@@ -159,7 +157,7 @@ export const messages = {
 
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "사람들이 Discord 서버의 채널에서 @Openbot Infinite을 멘션하면 Discord 오케스트레이터가 알맞은 에이전트에게 물어보고 답해요.",
+    "사람들이 Discord 서버의 채널에서 @OpenBot을 멘션하면 Discord 오케스트레이터가 알맞은 에이전트에게 물어보고 답해요.",
   "connector.discord.statusConnected": "연결됨",
   "connector.discord.statusAttention": "확인 필요",
   "connector.discord.summaryConnected": "{workspace} · Discord 오케스트레이터가 답변",
@@ -174,11 +172,11 @@ export const messages = {
   "connector.discord.actionFailed": "Discord가 변경 사항을 받아들이지 않았어요",
   "connector.discord.workspaceTitle": "Discord 서버",
   "connector.discord.workspaceDescription":
-    "채널에서 @Openbot Infinite을 멘션하세요. 대화를 이어가려면 Openbot Infinite의 메시지에 답장하세요.",
+    "채널에서 @OpenBot을 멘션하세요. 대화를 이어가려면 Openbot Infinite의 메시지에 답장하세요.",
   "connector.discord.disconnectWorkspace": "연결 해제",
   "connector.discord.disconnectAllTitle": "Discord 연결 해제",
   "connector.discord.disconnectAllSummary":
-    "모든 서버의 연결이 해제돼요. 더 이상 @Openbot Infinite으로 에이전트에게 연락할 수 없어요.",
+    "모든 서버의 연결이 해제돼요. 더 이상 @OpenBot으로 에이전트에게 연락할 수 없어요.",
   "connector.discord.disconnectAllSummaryOrchestrator":
     "모든 서버의 연결이 해제돼요. Discord 오케스트레이터와 그 대화가 Openbot Infinite에서 삭제돼요.",
   "connector.discord.missingScopes":
@@ -213,8 +211,7 @@ export const messages = {
   "connector.messaging.pasteLinkFailed":
     "이 링크가 작동하지 않았습니다. 브라우저 페이지에서 링크를 다시 복사하거나, 이 창을 닫고 다시 연결하세요.",
   "connector.discord.agentStepTitle": "Discord 오케스트레이터 추가",
-  "connector.discord.agentStepDescription":
-    "이 새 에이전트가 {workspace}에서 @Openbot Infinite에 보내는 모든 요청에 답해요.",
+  "connector.discord.agentStepDescription": "이 새 에이전트가 {workspace}에서 @OpenBot에 보내는 모든 요청에 답해요.",
   "connector.discord.orchestratorName": "Discord 오케스트레이터",
   "connector.discord.orchestratorRole": "Discord에서 답하고 팀에 물어봐요",
   "connector.discord.orchestratorDoesReceive": "모든 Discord 요청을 가장 먼저 받아요",
@@ -223,15 +220,14 @@ export const messages = {
   "connector.discord.orchestratorModel": "모델",
   "connector.discord.doneTitle": "Openbot Infinite이 {workspace}에 들어왔어요",
   "connector.discord.doneDescription":
-    "채널에서 @Openbot Infinite을 멘션하세요. 대화를 이어가려면 Openbot Infinite의 메시지에 답장하세요.",
+    "채널에서 @OpenBot을 멘션하세요. 대화를 이어가려면 Openbot Infinite의 메시지에 답장하세요.",
   "connector.discord.done": "완료",
   "connector.discord.disconnectTitle": "{workspace} 연결을 해제할까요?",
   "connector.discord.disconnectDescription":
     "Openbot Infinite이 {workspace}에서 더 이상 답하지 않고, 이 컴퓨터에서 Discord 연결을 삭제해요.",
   "connector.discord.disconnectDescriptionHost":
     "Openbot Infinite이 {workspace}에서 더 이상 답하지 않고, {host}에서 Discord 연결을 삭제해요.",
-  "connector.discord.disconnectEffect":
-    "{workspace}의 사람들이 더 이상 @Openbot Infinite으로 내 에이전트에게 연락할 수 없어요.",
+  "connector.discord.disconnectEffect": "{workspace}의 사람들이 더 이상 @OpenBot으로 내 에이전트에게 연락할 수 없어요.",
   "connector.discord.removeEffectKept": "대화와 Discord 오케스트레이터는 Openbot Infinite에 그대로 남아요.",
   "connector.discord.removeEffectDeleted": "Discord 오케스트레이터와 대화가 Openbot Infinite에서 삭제돼요.",
   "connector.discord.keep": "연결 유지",
@@ -471,6 +467,8 @@ export const messages = {
   "connector.whatsapp.sendersDescription": "이 연락처와 그룹은 내 에이전트에게 작업을 맡길 수 있어요.",
   "connector.whatsapp.sendersEmpty": "나만 메시지를 보낼 수 있어요. 연락처나 그룹을 추가하세요.",
   "connector.whatsapp.sendersLimit": "번호 하나에 연락처와 그룹을 최대 {count}개까지 허용할 수 있어요.",
+  "connector.whatsapp.sendersPaused":
+    "이 번호는 일시 중지되어 있어요. 그룹을 추가하려면 먼저 ‘{action}’을(를) 클릭하세요.",
   "connector.whatsapp.senderGroup": "그룹",
   "connector.whatsapp.removeSender": "제거",
   "connector.whatsapp.senderAccess": "{name} 접근 권한",
@@ -478,6 +476,8 @@ export const messages = {
   "connector.whatsapp.senderReadOnly": "읽기 전용",
   "connector.whatsapp.senderMentions": "멘션만",
   "connector.whatsapp.senderEveryMessage": "모든 메시지",
+  "connector.whatsapp.everyMessageDetail":
+    "에이전트가 모든 메시지를 읽고 요청에 답해요. 인사, 감사, 사람들 사이의 대화에는 답하지 않아요. 항상 답을 받으려면 이 번호를 멘션하세요.",
   "connector.whatsapp.addContact": "연락처 추가",
   "connector.whatsapp.addGroup": "그룹 추가",
   "connector.whatsapp.contactTitle": "연락처 추가",

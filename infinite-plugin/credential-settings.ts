@@ -2,30 +2,32 @@
 // Derives provider settings from the integration's active credential and re-derives
 // them whenever that integration's active credential switches.
 
-import type { Plugin } from "@opencode/plugin"
-import type { ConnectionInfo } from "@opencode/client"
-import { Credential } from "@opencode/plugin"
+import type { ConnectionInfo } from "@opencode/client";
+import type { Credential, Plugin } from "@opencode/plugin";
 
-type Ctx = Pick<Plugin.Context, "integration" | "event" | "provider">
+type Ctx = Pick<Plugin.Context, "integration" | "event" | "provider">;
 
 export type Accounts = {
-  readonly connection: ConnectionInfo | undefined
-  readonly credential: Credential.Value | undefined
-}
+  readonly connection: ConnectionInfo | undefined;
+  readonly credential: Credential.Value | undefined;
+};
 
 /** Resolves the integration's active connection to its credential, or undefined when it cannot be resolved. */
-export async function activeCredential(ctx: Pick<Plugin.Context, "integration">, integrationID: string): Promise<Accounts> {
-  const connection = await ctx.integration.connection.active(integrationID)
+export async function activeCredential(
+  ctx: Pick<Plugin.Context, "integration">,
+  integrationID: string,
+): Promise<Accounts> {
+  const connection = await ctx.integration.connection.active(integrationID);
   const credential = connection
     ? await ctx.integration.connection.resolve(connection).catch(() => undefined)
-    : undefined
-  return { connection, credential }
+    : undefined;
+  return { connection, credential };
 }
 
 export type CredentialSettings<T extends Record<string, unknown>> = {
-  settings: T
-  stop: () => void
-}
+  settings: T;
+  stop: () => void;
+};
 
 /**
  * Tracks provider settings a plugin derives from the active connection's stored credential,
@@ -40,78 +42,78 @@ export async function credentialSettings<T extends Record<string, unknown>>(
   select: (value: Credential.Value) => T,
   signal?: AbortSignal,
 ): Promise<CredentialSettings<T>> {
-  const controller = new AbortController()
-  const onAbort = () => controller.abort()
+  const controller = new AbortController();
+  const onAbort = () => controller.abort();
   if (signal) {
-    if (signal.aborted) controller.abort()
-    else signal.addEventListener("abort", onAbort, { once: true })
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener("abort", onAbort, { once: true });
   }
 
   const load = async (): Promise<T> => {
-    const { credential } = await activeCredential(ctx, integrationID)
-    return credential ? select(credential) : ({} as T)
-  }
+    const { credential } = await activeCredential(ctx, integrationID);
+    return credential ? select(credential) : ({} as T);
+  };
 
   const handle: CredentialSettings<T> = {
     settings: {} as T,
     stop: () => {
-      signal?.removeEventListener("abort", onAbort)
-      controller.abort()
+      signal?.removeEventListener("abort", onAbort);
+      controller.abort();
     },
-  }
+  };
 
-  let loaded = false
-  let dirty = false
-  let reloading: Promise<void> | null = null
+  let loaded = false;
+  let dirty = false;
+  let reloading: Promise<void> | null = null;
 
   const reload = (): Promise<void> => {
-    if (reloading) return reloading
+    if (reloading) return reloading;
     reloading = (async () => {
       try {
-        const next = await load()
-        if (controller.signal.aborted) return
-        if (JSON.stringify(next) === JSON.stringify(handle.settings)) return
-        handle.settings = next
-        await ctx.provider.reload().catch(() => {})
+        const next = await load();
+        if (controller.signal.aborted) return;
+        if (JSON.stringify(next) === JSON.stringify(handle.settings)) return;
+        handle.settings = next;
+        await ctx.provider.reload().catch(() => {});
       } finally {
-        reloading = null
+        reloading = null;
       }
-    })()
-    return reloading
-  }
+    })();
+    return reloading;
+  };
 
   // Start consuming switch events before the initial load resolves so a switch emitted during
   // startup is queued (dirty) and re-read once instead of being lost between load and subscribe.
-  const subscription = ctx.event.subscribe({ types: ["credential.switched"], signal: controller.signal })
+  const subscription = ctx.event.subscribe({ types: ["credential.switched"], signal: controller.signal });
   void (async () => {
     try {
       for await (const raw of subscription) {
-        if (controller.signal.aborted) break
-        const event = raw as { data?: { integrationID?: string } }
-        if (event.data?.integrationID !== integrationID) continue
+        if (controller.signal.aborted) break;
+        const event = raw as { data?: { integrationID?: string } };
+        if (event.data?.integrationID !== integrationID) continue;
         if (!loaded) {
-          dirty = true
-          continue
+          dirty = true;
+          continue;
         }
-        await reload()
+        await reload();
       }
     } catch {
       // aborted on unload
     }
-  })()
+  })();
 
   if (controller.signal.aborted) {
-    loaded = true
-    return handle
+    loaded = true;
+    return handle;
   }
-  handle.settings = await load()
-  loaded = true
+  handle.settings = await load();
+  loaded = true;
   if (dirty && !controller.signal.aborted) {
-    dirty = false
-    await reload()
+    dirty = false;
+    await reload();
   }
 
-  return handle
+  return handle;
 }
 
 /** Picks the string metadata entries a provider package accepts as settings. */
@@ -123,5 +125,5 @@ export function metadataSettings(
     keys.flatMap((key) =>
       typeof metadata?.[key] === "string" && metadata[key] !== "" ? [[key, metadata[key] as string]] : [],
     ),
-  )
+  );
 }

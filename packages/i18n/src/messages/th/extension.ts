@@ -3,8 +3,8 @@ import type { messages as source } from "../en/extension";
 
 export const messages = {
   "extension.signIn.title": "ลงชื่อเข้าใช้ Openbot Infinite",
-  "extension.signIn.withWeb": "ลงชื่อเข้าใช้ด้วย Openbot Infinite.run",
-  "extension.signIn.waiting": "ทำให้เสร็จในหน้าต่าง Openbot Infinite.run…",
+  "extension.signIn.withWeb": "ลงชื่อเข้าใช้ด้วย openbot.run",
+  "extension.signIn.waiting": "ทำให้เสร็จในหน้าต่าง openbot.run…",
   "extension.signIn.withCode": "ใช้รหัสทางอีเมลแทน",
   "extension.signIn.cancelled": "ยกเลิกการลงชื่อเข้าใช้แล้ว",
   "extension.signIn.failed": "ลงชื่อเข้าใช้ไม่สำเร็จ",
@@ -19,7 +19,7 @@ export const messages = {
   "extension.signIn.tipIt": "ขอให้ฝ่ายไอทีอนุญาต {host}",
   "extension.signIn.tipFirewall": "อนุญาต Chrome ในไฟร์วอลล์",
   "extension.signIn.connected": "เชื่อมต่อกับ Openbot Infinite แล้ว",
-  "extension.signIn.companyUnsupported": "อีเมลนี้ลงชื่อเข้าใช้ผ่านบริษัทของคุณ ย้อนกลับแล้วใช้ ลงชื่อเข้าใช้ด้วย Openbot Infinite.run",
+  "extension.signIn.companyUnsupported": "อีเมลนี้ลงชื่อเข้าใช้ผ่านบริษัทของคุณ ย้อนกลับแล้วใช้ ลงชื่อเข้าใช้ด้วย openbot.run",
   "extension.connection.connecting": "กำลังเชื่อมต่อกับ {server}…",
   "extension.connection.offline": "{server} ออฟไลน์",
   "extension.connection.changed": "เซิร์ฟเวอร์เปลี่ยนไปแล้ว ลองอีกครั้ง",
@@ -61,6 +61,10 @@ export const messages = {
   "extension.chat.loadFailed": "ไม่สามารถโหลดแชทนี้ได้",
   "extension.chat.sendFailed": "ส่งข้อความไม่สำเร็จ",
   "extension.chat.queued": "อยู่ในคิว",
+  "extension.browserStep.title": "{name} กำลังรอคุณ",
+  "extension.browserStep.body": "เปิดแชทนี้บน openbot.run แล้วทำขั้นตอนในเบราว์เซอร์ให้เสร็จที่นั่น",
+  "extension.browserStep.desktopBody":
+    "เว็บไซต์นี้ไม่รับการลงชื่อเข้าใช้จากเซิร์ฟเวอร์ เปิดแชทนี้ในแอปเดสก์ท็อป Openbot Infinite บนคอมพิวเตอร์ของคุณ แล้วลงชื่อเข้าใช้ที่นั่น",
   "extension.chat.sendNowFailed": "ส่งข้อความตอนนี้ไม่สำเร็จ เอเจนต์จะได้รับเมื่อทำงานเสร็จ",
   "extension.chat.dictation.start": "พูดเพื่อพิมพ์ข้อความ",
   "extension.chat.dictation.stop": "หยุดการพูดเพื่อพิมพ์",

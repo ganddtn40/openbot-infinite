@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/crm";
 
 export const messages = {
   "error.crm.serverTooOld":
-    "このサーバーは CRM に対応していません。サーバーを実行しているコンピューターの OpenBot を更新してください。",
+    "このサーバーは CRM に対応していません。サーバーを実行しているコンピューターの Openbot Infinite を更新してください。",
   "error.crm.tooLargeToSend": "この CRM ページは大きすぎるため、このクライアントに送信できません。",
   "error.crm.customerMissing": "この顧客はもう存在しません。",
   "error.crm.planMissing": "このプランはもう存在しません。",
@@ -24,7 +24,7 @@ export const messages = {
   "error.crm.badCursor": "このページはもう有効ではありません。リストを再読み込みしてください。",
   "error.crm.invalidChange": "この変更は無効です。",
   "error.crm.agentNotAllowed":
-    "このエージェントは CRM を使用できません。オーナーまたは管理者がアクセスを許可できます: CRM ページを開き、「提案」をクリックし、エージェント数のボタンをクリックして、このエージェントをオンにします。",
+    "このエージェントは CRM を使用できません。オーナーまたは管理者がアクセスを許可できます: CRM ページを開き、「提案」をクリックし、エージェント数のボタンをクリックして、このエージェントに「変更を提案」を選びます。",
   "error.crm.tooManyProposals": "判断待ちの提案が多すぎます。誰かが判断するまでお待ちください。",
   "error.crm.amountInvalid": "金額は 129.00 のように数値で入力してください。",
   "error.crm.amountDecimals": "{currency} では金額の小数点以下の桁数が多すぎます。",
@@ -39,10 +39,10 @@ export const messages = {
   "error.crm.sourcePermission":
     "このキーでは顧客、請求書、サブスクリプション、イベント、商品を読み取れません。これらへの読み取りアクセスを付与してください。",
   "error.crm.sourceRateLimited": "Stripe へのリクエストが多すぎます。1 分後にもう一度お試しください。",
-  "error.crm.sourceNetwork": "OpenBot は Stripe に接続できません。インターネット接続を確認してください。",
+  "error.crm.sourceNetwork": "Openbot Infinite は Stripe に接続できません。インターネット接続を確認してください。",
   "error.crm.sourceFailed":
-    "Stripe が OpenBot で読み取れない応答を返しました。しばらくしてからもう一度お試しください。",
-  "error.crm.sourceKeySaveFailed": "OpenBot はこのコンピューターに Stripe キーを保存できません。",
+    "Stripe が Openbot Infinite で読み取れない応答を返しました。しばらくしてからもう一度お試しください。",
+  "error.crm.sourceKeySaveFailed": "Openbot Infinite はこのコンピューターに Stripe キーを保存できません。",
   "error.crm.off": "CRM はオフです。オーナーまたは管理者が「サーバー設定 > 試験運用」でオンにできます。",
-  "error.crm.settingsSaveFailed": "OpenBot はこのサーバーで CRM の設定を保存できません。",
+  "error.crm.settingsSaveFailed": "Openbot Infinite はこのサーバーで CRM の設定を保存できません。",
 } as const satisfies PartialTranslation<typeof source>;

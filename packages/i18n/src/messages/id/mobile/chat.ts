@@ -17,7 +17,7 @@ export const messages = {
   "mobile.chat.meet.thread": "Buka utas kerja",
   "mobile.chat.meet.transcript": "Transkrip Google Meet",
   "mobile.chat.meet.unknownSpeaker": "Pembicara tidak dikenal",
-  "mobile.chat.meet.openbot": "OpenBot",
+  "mobile.chat.meet.openbot": "Openbot Infinite",
   "mobile.chat.meet.partial": "Sebagian",
   "mobile.chat.meet.joining": "Bergabung",
   "mobile.chat.meet.live": "Langsung",
@@ -33,11 +33,13 @@ export const messages = {
   "mobile.chat.meet.controlFailed": "Gagal mengubah panggilan. Periksa status panggilan dan coba lagi.",
   "mobile.chat.dictation.microphoneOffTitle": "Akses mikrofon nonaktif",
   "mobile.chat.dictation.microphoneOffMessage":
-    "Untuk mendiktekan pesan, izinkan OpenBot menggunakan mikrofon dan pengenalan ucapan di Pengaturan.",
+    "Untuk mendiktekan pesan, izinkan Openbot Infinite menggunakan mikrofon dan pengenalan ucapan di Pengaturan.",
   "mobile.chat.dictation.stopped": "Dikte berhenti",
   "mobile.chat.dictation.tryAgain": "Coba lagi.",
   "mobile.chat.dictation.microphoneUnavailable":
     "Mikrofon tidak dapat dimulai. Panggilan atau aplikasi lain mungkin sedang menggunakannya. Akhiri dulu, lalu coba lagi.",
+  "mobile.chat.dictation.microphoneDidNotStart":
+    "Mikrofon tidak mulai. Tutup aplikasi lain yang menggunakan mikrofon atau mengubah suara ponsel ini, lalu coba lagi. Jika tidak membantu, mulai ulang ponsel.",
   "mobile.chat.dictation.unavailable": "Dikte tidak tersedia",
   "mobile.chat.dictation.languageUnsupported": "Pengenalan ucapan tidak mendukung bahasa Anda.",
   "mobile.chat.dictation.serviceUnavailable": "Pengenalan ucapan nonaktif atau tidak tersedia di perangkat ini.",
@@ -45,6 +47,12 @@ export const messages = {
   "mobile.chat.dictation.busy": "Aplikasi lain menggunakan pengenalan ucapan. Coba lagi.",
   "mobile.chat.dictation.failed": "Pengenalan ucapan gagal. Coba lagi.",
   "mobile.chat.dictation.noWords": "Tidak ada kata yang dikenali. Coba lagi.",
+  "mobile.chat.dictation.cancel": "Batalkan dikte",
+  "mobile.chat.dictation.phase.sending": "Mengirim",
+  "mobile.chat.dictation.phase.waiting": "Menunggu dikirim",
+  "mobile.chat.dictation.phase.failed": "Tidak terkirim",
+  "mobile.chat.dictation.phase.kept": "Disimpan sebagai draf",
+  "mobile.chat.dictation.phase.empty": "Tidak ada kata yang dikenali",
   "mobile.chat.dictation.modelLoadFailed": "Model ucapan gagal dimuat. Hapus dan unduh kembali di Pengaturan > Suara.",
   "mobile.chat.dictation.elevenLabsPermission":
     "Kunci ini tidak memiliki izin Speech to Text: Access. Aktifkan izin tersebut untuk kunci ini di ElevenLabs.",
@@ -217,6 +225,7 @@ export const messages = {
   "mobile.chat.backdrop.undo": "Urungkan",
   "mobile.chat.backdrop.dismiss": "Tutup",
   "mobile.chat.attachment.sharingUnavailable": "Berbagi file tidak tersedia di perangkat ini.",
+  "mobile.chat.attachment.missing": "Tidak tersedia lagi. Lampirkan lagi.",
   "mobile.chat.attachment.unavailable": "Lampiran tidak tersedia. Coba lagi.",
   "mobile.chat.attachment.downloadStopped": "Unduhan berhenti. Unduhan dilanjutkan saat server terhubung.",
   "mobile.chat.attachment.openFailed": "Gagal membuka lampiran",
@@ -253,12 +262,14 @@ export const messages = {
   "mobile.chat.attachment.unsupported":
     "{name}: pilih gambar, audio MP3, video MOV atau MP4, arsip ZIP, PDF, dokumen Office, EML, teks, Markdown, data, atau file sumber.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: komputer host tidak menerima file {type}. Perbarui OpenBot di sana untuk melampirkannya.",
+    "{name}: komputer host tidak menerima file {type}. Perbarui Openbot Infinite di sana untuk melampirkannya.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: komputer host tidak menerima file ini. Perbarui OpenBot di sana untuk melampirkannya.",
+    "{name}: komputer host tidak menerima file ini. Perbarui Openbot Infinite di sana untuk melampirkannya.",
   "mobile.chat.attachment.nameTooLong": "Pilih file dengan nama yang lebih pendek.",
   "mobile.chat.attachment.damaged": "Lampiran rusak. Pilih lagi.",
   "mobile.chat.attachment.tooLarge": "{name} lebih besar dari {limit}.",
+  "mobile.chat.attachment.totalTooLarge":
+    "Di ponsel ini, total ukuran file dalam satu pesan maksimal {limit}. Kirim file lainnya dalam pesan baru.",
   "mobile.chat.attachment.cameraPermission": "Izinkan akses kamera di Pengaturan untuk mengambil foto.",
   "mobile.chat.attachment.cameraUnavailable": "Perangkat ini tidak memiliki kamera.",
   "mobile.chat.attachment.photoNotLoaded":
@@ -303,8 +314,14 @@ export const messages = {
   "mobile.chat.liveVoice.notSent": "Pesan tidak terkirim. Silakan bicara lagi.",
   "mobile.chat.liveVoice.offline": "Server tidak terhubung. Percakapan akan berlanjut saat server terhubung kembali.",
   "mobile.chat.liveVoice.speakFailed": "Gagal membacakan balasan.",
+  "mobile.chat.liveVoice.speakerDidNotStart":
+    "Speaker tidak mulai. Tutup aplikasi lain yang memutar atau mengubah suara ponsel ini, lalu coba lagi. Jika tidak membantu, mulai ulang ponsel.",
   "mobile.chat.liveVoice.voiceNotReady": "Pilih suara balasan di Pengaturan > Suara.",
   "mobile.chat.liveVoice.voiceMissingTitle": "Suara balasan belum siap",
+  "mobile.chat.liveVoice.languageTitle": "Bahasanya salah?",
+  "mobile.chat.liveVoice.languageBody":
+    "Jika suara langsung menulis ucapan Anda dalam bahasa yang salah, pilih bahasa yang Anda gunakan. Panggilan berikutnya akan memperkirakan bahasa itu.",
+  "mobile.chat.liveVoice.languageAction": "Pilih bahasa",
   "mobile.chat.liveVoice.voiceModelMissing": "Untuk memulai percakapan suara, unduh model suara di Pengaturan > Suara.",
   "mobile.chat.liveVoice.languageUnsupported":
     "Supertonic 3 tidak dapat membacakan bahasa ini. Pilih suara balasan lain di Pengaturan > Suara.",
@@ -312,10 +329,11 @@ export const messages = {
   "mobile.chat.liveVoice.elevenLabsPermission":
     "Kunci ElevenLabs belum memiliki izin yang diperlukan. Periksa di Pengaturan > Suara.",
   "mobile.chat.liveVoice.networkNeeded": "ElevenLabs memerlukan koneksi jaringan.",
+  "mobile.chat.liveVoice.elevenLabsTimeout": "ElevenLabs tidak merespons. Periksa koneksi Anda, lalu coba lagi.",
   "mobile.chat.liveVoice.voiceServerFailed":
     "Server suara Anda gagal membacakan balasan. Periksa di Pengaturan > Suara.",
   "mobile.chat.liveVoice.gptUnsupported":
-    "Server ini tidak mendukung suara langsung GPT. Perbarui OpenBot di komputer yang menjalankannya.",
+    "Server ini tidak mendukung suara langsung GPT. Perbarui Openbot Infinite di komputer yang menjalankannya.",
   "mobile.chat.liveVoice.gptFailed": "Suara langsung GPT gagal dimulai. Aktifkan mikrofon untuk mencoba lagi.",
   "mobile.chat.liveVoice.gptEnded": "Suara langsung GPT berhenti. Aktifkan mikrofon untuk memulainya lagi.",
   "mobile.chat.liveVoice.wordsKept":
@@ -323,7 +341,7 @@ export const messages = {
   "mobile.chat.liveVoice.gptFailedTitle": "Suara langsung GPT gagal dimulai",
   "mobile.chat.liveVoice.gptEndedTitle": "Suara langsung GPT berhenti",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "Izinkan OpenBot menggunakan mikrofon di Pengaturan. Lalu aktifkan mikrofon untuk mencoba lagi.",
+    "Izinkan Openbot Infinite menggunakan mikrofon di Pengaturan. Lalu aktifkan mikrofon untuk mencoba lagi.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "Suara langsung GPT tidak tersedia di server ini",
   "mobile.chat.liveVoice.gptCodexMissing":
     "ChatGPT belum diunduh di komputer yang menjalankan server ini sehingga suara langsung GPT tidak dapat dimulai. Obrolan ini menggunakan suara ponsel ini.",
@@ -379,7 +397,7 @@ export const messages = {
   "mobile.chat.sideQuestion.send": "Ajukan pertanyaan sampingan",
   "mobile.chat.sideQuestion.emptyTitle": "Tanyakan tentang obrolan ini",
   "mobile.chat.sideQuestion.emptyBody":
-    "{name} membaca obrolan ini untuk menjawab. Isi percakapan di sini tidak masuk ke obrolan tersebut. Pertanyaan dan jawaban ini bersifat sementara dan tidak disimpan oleh OpenBot.",
+    "{name} membaca obrolan ini untuk menjawab. Isi percakapan di sini tidak masuk ke obrolan tersebut. Pertanyaan dan jawaban ini bersifat sementara dan tidak disimpan oleh Openbot Infinite.",
   "mobile.chat.sideQuestion.error": "Agen tidak membalas. Pertanyaan Anda kembali ke kotak di bawah.",
   "mobile.chat.sideQuestion.delete": "Hapus pertanyaan sampingan",
   "mobile.chat.sideQuestion.deleteTitle": "Hapus pertanyaan sampingan ini?",
@@ -387,7 +405,7 @@ export const messages = {
     "Pertanyaan dan jawabannya hanya ada di ponsel ini. Anda tidak dapat memulihkannya.",
   "mobile.chat.sideQuestion.notFound": "Agen ini sudah tidak ada di server.",
   "mobile.chat.sideQuestion.unsupported":
-    "Host ini tidak dapat menjawab pertanyaan sampingan. Perbarui OpenBot di host.",
+    "Host ini tidak dapat menjawab pertanyaan sampingan. Perbarui Openbot Infinite di host.",
   "mobile.chat.pins.title": "Pesan tersemat",
   "mobile.chat.pins.emptyTitle": "Tidak ada pesan tersemat",
   "mobile.chat.pins.emptyBody": "Sentuh dan tahan pesan, lalu ketuk Sematkan untuk menyimpannya di sini.",
@@ -396,7 +414,7 @@ export const messages = {
   "mobile.chat.pins.unpin": "Lepas sematan",
   "mobile.chat.pins.failed": "Sematan tidak berubah.",
   "mobile.chat.pins.loadFailed": "Gagal memuat pesan yang disematkan.",
-  "mobile.chat.pins.unsupported": "Host ini tidak dapat menyematkan pesan. Perbarui OpenBot di host.",
+  "mobile.chat.pins.unsupported": "Host ini tidak dapat menyematkan pesan. Perbarui Openbot Infinite di host.",
   "mobile.chat.pins.mainChat": "Obrolan utama",
   "mobile.chat.pins.thread": "Utas samping",
   "mobile.chat.pins.pinnedBy": "Disematkan oleh {name}",
@@ -454,6 +472,7 @@ export const messages = {
   "mobile.chat.message.saveImagesToPhotos": { other: "Simpan {count} gambar ke Foto" },
   "mobile.chat.message.oneFile": "Satu file",
   "mobile.chat.message.text": "Teks pesan",
+  "mobile.chat.message.showFull": "Tampilkan pesan lengkap",
   "mobile.chat.message.addReaction": "Tambah reaksi",
   "mobile.chat.message.react": "Beri reaksi {emoji}",
   "mobile.chat.message.moreEmoji": "Emoji lainnya",
@@ -492,7 +511,6 @@ export const messages = {
   "mobile.chat.imageGallery.shareFailed": "Gagal membagikan gambar",
   "mobile.chat.imageGallery.shareNeedsUpdate": "Berbagi banyak gambar memerlukan aplikasi versi terbaru.",
   "mobile.chat.fileGallery.count": { other: "{count} file" },
-  "mobile.chat.fileGallery.seeAll": { other: "Lihat semua {count} file" },
   "mobile.chat.fileGallery.position": "{current} dari {total}",
   "mobile.chat.fileGallery.options": "Opsi file",
   "mobile.chat.fileGallery.downloadAll": "Unduh semua",
@@ -531,28 +549,29 @@ export const messages = {
   "mobile.chat.browserSecret.ended": "Permintaan masuk ini sudah berakhir. Minta agen mencoba lagi.",
   "mobile.chat.browserSecret.oneTimeCode": "Kode sekali pakai",
   "mobile.chat.browserSecret.takeoverTitle": "Pengambilalihan browser",
-  "mobile.chat.browserSecret.takeoverBody": "Selesaikan langkah ini di browser komputer yang menjalankan OpenBot.",
+  "mobile.chat.browserSecret.takeoverBody":
+    "Selesaikan langkah ini di browser komputer yang menjalankan Openbot Infinite.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Masuk di komputer Anda",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "Situs ini tidak menerima proses masuk dari server. Buka obrolan ini di aplikasi desktop OpenBot di komputer Anda dan masuk di sana.",
+    "Situs ini tidak menerima proses masuk dari server. Buka obrolan ini di aplikasi desktop Openbot Infinite di komputer Anda dan masuk di sana.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot gagal menyelesaikan pengisian kata sandi atau kode. Kolom mungkin kosong kembali. Ketik ulang semua nilai, selesaikan pemeriksaan yang diminta di halaman, lalu masuk. Muat ulang halaman sebelum memilih Saya sudah selesai.",
+    "Openbot Infinite gagal menyelesaikan pengisian kata sandi atau kode. Kolom mungkin kosong kembali. Ketik ulang semua nilai, selesaikan pemeriksaan yang diminta di halaman, lalu masuk. Muat ulang halaman sebelum memilih Saya sudah selesai.",
   "mobile.chat.browserSecret.takeoverFailed": "Permintaan gagal diselesaikan.",
   "mobile.chat.browserSecret.done": "Saya sudah selesai",
   "mobile.chat.browserSecret.submitOnce": "Kirim sekali ke {origin}. Nilai ini tidak dimasukkan ke obrolan.",
   "mobile.chat.browserSecret.submitFailed": "Permintaan tidak dapat diselesaikan. Periksa koneksi dan coba lagi.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "OpenBot tidak menggunakan data masuk tersimpan karena agen menjalankan skrip di halaman ini. Untuk menggunakannya, minta agen memuat ulang halaman dan mencoba lagi.",
+    "Openbot Infinite tidak menggunakan data masuk tersimpan karena agen menjalankan skrip di halaman ini. Untuk menggunakannya, minta agen memuat ulang halaman dan mencoba lagi.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "OpenBot tidak menggunakan data masuk tersimpan karena agen memilih kolom yang salah di halaman.",
+    "Openbot Infinite tidak menggunakan data masuk tersimpan karena agen memilih kolom yang salah di halaman.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "OpenBot tidak menggunakan data masuk tersimpan karena agen tidak memilih salah satu akun yang disimpan untuk situs ini. Beri tahu agen akun yang harus digunakan.",
+    "Openbot Infinite tidak menggunakan data masuk tersimpan karena agen tidak memilih salah satu akun yang disimpan untuk situs ini. Beri tahu agen akun yang harus digunakan.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "OpenBot tidak menggunakan data masuk tersimpan karena tidak ada kata sandi untuk situs ini.",
+    "Openbot Infinite tidak menggunakan data masuk tersimpan karena tidak ada kata sandi untuk situs ini.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "OpenBot tidak menggunakan data masuk tersimpan karena tidak ada kunci autentikator.",
+    "Openbot Infinite tidak menggunakan data masuk tersimpan karena tidak ada kunci autentikator.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "OpenBot tidak menggunakan data masuk tersimpan karena tidak dapat membaca pengelola kata sandi Anda.",
+    "Openbot Infinite tidak menggunakan data masuk tersimpan karena tidak dapat membaca pengelola kata sandi Anda.",
   "mobile.chat.browserSecret.submit": "Kirim",
   "mobile.chat.browserSecret.takeOver": "Ambil alih",
   "mobile.chat.starter.title": "Apa yang akan kita kerjakan dahulu?",
@@ -587,7 +606,14 @@ export const messages = {
   "mobile.chat.outbox.waitingForFailed": "Menunggu pesan yang tidak terkirim",
   "mobile.chat.outbox.retryHeld": "Coba kirim ulang pesan yang tidak terkirim",
   "mobile.chat.outbox.failed": "Tidak terkirim",
+  "mobile.chat.outbox.expired": "Pesan ini sudah menunggu lebih dari 24 jam. Kirim sekarang?",
+  "mobile.chat.outbox.sendNow": "Kirim sekarang",
   "mobile.chat.outbox.cancelSend": "Jangan kirim",
+  "mobile.chat.outbox.cancelTitle": "Jangan kirim pesan ini?",
+  "mobile.chat.outbox.cancelBody":
+    "Pesan ini dan filenya akan dihapus dari ponsel ini. Setelah itu, pesan yang menunggunya dapat dikirim.",
+  "mobile.chat.outbox.cancelUnconfirmedBody":
+    "Server mungkin sudah menerima pesan ini. Pesan ini hanya dihapus dari ponsel ini. Setelah itu, pesan yang menunggunya dapat dikirim.",
   "mobile.chat.outbox.menuHint": "Menampilkan opsi untuk pesan ini.",
   "mobile.chat.outbox.unconfirmed":
     "Belum dikonfirmasi. Periksa obrolan, lalu sentuh dan tahan pesan untuk mengedit atau membatalkannya.",
@@ -602,6 +628,7 @@ export const messages = {
   "mobile.chat.reply.to": "Balas: {text}",
   "mobile.chat.reply.attachment": "Lampiran",
   "mobile.chat.reply.unavailable": "Pesan tidak tersedia",
+  "mobile.chat.reply.showOriginal": "Tampilkan pesan asli",
   "mobile.chat.reply.stillWorking": "Masih mengerjakan ini",
   "mobile.chat.question.inputRequired": "Perlu masukan. {question}",
   "mobile.chat.activity.waitingForAnswer": "Menunggu jawaban Anda",
@@ -625,7 +652,7 @@ export const messages = {
   "mobile.chat.approval.effect.permissions":
     "Pilih Izinkan untuk memberikan izin ini kepada {name} di {server}. Pilih Tolak untuk mempertahankan izin saat ini.",
   "mobile.chat.approval.partial":
-    "{server} hanya mengirim bagian awal permintaan ini ke ponsel. Untuk mengizinkannya, perbarui OpenBot di {server} atau buka obrolan ini di aplikasi desktop OpenBot. Anda dapat menolaknya di sini.",
+    "{server} hanya mengirim bagian awal permintaan ini ke ponsel. Untuk mengizinkannya, perbarui Openbot Infinite di {server} atau buka obrolan ini di aplikasi desktop Openbot Infinite. Anda dapat menolaknya di sini.",
   "mobile.chat.approval.loading": "Memuat permintaan lengkap…",
   "mobile.chat.approval.loadFailed": "Gagal memuat permintaan lengkap. Anda dapat menolaknya di sini.",
   "mobile.chat.approval.skill.replaceTitle": "Ganti keahlian {skill} dengan v{version}?",
@@ -633,11 +660,28 @@ export const messages = {
   "mobile.chat.approval.skill.editsLost": "Editan Anda di {files} akan hilang.",
   "mobile.chat.approval.skill.keepEdits": "Simpan editan saya",
   "mobile.chat.approval.skill.remove": "Hapus",
+  "mobile.chat.approval.workflow.createTitle": "Buat {title}?",
+  "mobile.chat.approval.workflow.changeTitle": "Ubah {title}?",
+  "mobile.chat.approval.workflow.create": "Buat alur kerja",
+  "mobile.chat.approval.workflow.approve": { other: "Setujui {count} perubahan" },
+  "mobile.chat.approval.workflow.added": "Ditambahkan",
+  "mobile.chat.approval.workflow.changed": "Diubah",
+  "mobile.chat.approval.workflow.removed": "Dihapus",
+  "mobile.chat.approval.workflow.before": "Sebelum:",
+  "mobile.chat.approval.workflow.after": "Sesudah:",
+  "mobile.chat.approval.workflow.name": "Nama",
+  "mobile.chat.approval.workflow.connections": "Koneksi",
+  "mobile.chat.approval.workflow.layout": "Posisi langkah",
+  "mobile.chat.approval.workflow.showAll": "Tampilkan semua perubahan",
+  "mobile.chat.approval.workflow.showLess": "Tampilkan lebih sedikit",
+  "mobile.chat.approval.workflow.schedule.hourly": "Setiap jam pada menit ke-{minute}",
+  "mobile.chat.approval.workflow.schedule.monthly": "Tanggal {day} setiap bulan pukul {time}",
+  "mobile.chat.approval.workflow.schedule.cron": "Cron {expression}",
   "mobile.chat.approval.retry": "Coba lagi",
   "mobile.chat.approval.report.bugHeadline": "Menemukan bug? Mari kita perbaiki.",
   "mobile.chat.approval.report.ideaHeadline": "Punya ide? Mari kita wujudkan.",
   "mobile.chat.approval.report.dontSend": "Nanti saja",
-  "mobile.chat.approval.report.send": "Kirim ke tim OpenBot",
+  "mobile.chat.approval.report.send": "Kirim ke tim Openbot Infinite",
   "mobile.chat.approval.report.phoneAdds": "Ponsel ini menambahkan data berikut ke laporan:",
   "mobile.chat.approval.allow": "Izinkan",
   "mobile.chat.approval.allowForRequest": "Izinkan untuk permintaan ini",
@@ -651,7 +695,14 @@ export const messages = {
   "mobile.chat.activity.thinking": "Berpikir…",
   "mobile.chat.activity.starting": "Memulai {provider}…",
   "mobile.chat.activity.waitingForProvider": "Menunggu {provider}…",
+  "mobile.chat.activity.backgroundWork": "Menunggu pekerjaan latar belakang…",
   "mobile.chat.providerSilent": { other: "{provider} belum mengirim pembaruan selama {count} menit." },
+  "mobile.chat.noAnswerTitle": "Belum ada jawaban",
+  "mobile.chat.noAnswerRetry":
+    "{provider} tidak mengirim apa pun selama beberapa menit. Coba lagi akan menghentikan giliran ini dan mengirim ulang pesan Anda.",
+  "mobile.chat.noAnswerWorked":
+    "{provider} tidak mengirim apa pun selama beberapa menit. Tidak dapat mencoba lagi karena agen mungkin sudah mengerjakan sebagian tugas. Tunggu, atau hentikan.",
+  "mobile.chat.noAnswerStop": "Hentikan",
   "mobile.chat.thinking.titleLive": "Berpikir",
   "mobile.chat.thinking.titleDone": "Berpikir selama {duration}",
   "mobile.chat.thinking.summary": "Berpikir selama {duration} · {steps}",
@@ -698,6 +749,10 @@ export const messages = {
   "mobile.chat.queue.repliesEnded": "Permintaan berakhir",
   "mobile.chat.queue.providerRestart": "Menunggu {provider} dimulai ulang",
   "mobile.chat.queue.signIn": "Menunggu Anda masuk ke {provider}",
+  "mobile.chat.queue.serverBusy": "Menunggu memori kosong di host",
+  "mobile.chat.queue.turnLimit": "Menunggu utas kosong di host",
+  "mobile.chat.queue.agentBusy": "Menunggu pekerjaan lain agen ini",
+  "mobile.chat.queue.oneTurn": "Menunggu giliran lain agen ini",
   "mobile.chat.queue.usageLimit": "Batas penggunaan tercapai",
   "mobile.chat.queue.usageLimitResets": "Batas penggunaan tercapai · Direset {time}",
   "mobile.chat.providerSignIn.title": "Anda belum masuk ke {provider}",
@@ -706,6 +761,7 @@ export const messages = {
   "mobile.chat.queue.replyState.working": "Sedang bekerja",
   "mobile.chat.queue.replyState.replied": "Membalas",
   "mobile.chat.queue.replyState.failed": "Gagal",
+  "mobile.chat.queue.replyState.interrupted": "Terputus",
   "mobile.chat.queue.repliesReadNext": "Selanjutnya, {name} membaca balasan.",
   "mobile.chat.queue.repliesWaitForAll": "{name} membaca balasan setelah semua rekan tim selesai.",
   "mobile.chat.queue.repliesHide": "Sembunyikan daftar ini",
@@ -735,6 +791,8 @@ export const messages = {
   "mobile.chat.queue.keep": "Pertahankan",
   "mobile.chat.queue.editedElsewhere": "Perangkat lain sedang mengedit pesan ini.",
   "mobile.chat.queue.waitsForAgent": "Menunggu agen lain",
+  "mobile.chat.queue.waitsForReport": "Setelah laporan saat ini",
+  "mobile.chat.queue.waitsForReportReason": "Agen sedang membaca laporan. Pesan menunggu dalam antrean.",
   "mobile.chat.queue.waitsForRoutine": "Menunggu rutinitas",
   "mobile.chat.queue.waitsForRoutineReason": "Rutinitas sedang berjalan. Pesan menunggu dalam antrean.",
   "mobile.chat.queue.waitsForAgentReason": "Permintaan agen lain sedang dijalankan. Pesan menunggu dalam antrean.",
@@ -742,7 +800,7 @@ export const messages = {
   "mobile.chat.queue.sendNowNeedsTurn": "Kirim sekarang memerlukan giliran yang sedang berjalan.",
   "mobile.chat.queue.stillHoldingTitle": "Pesan masih ditahan",
   "mobile.chat.queue.stillHoldingMessage":
-    "OpenBot gagal melepas pesan ini sehingga agen masih menunggunya. Coba lagi setelah ponsel terhubung kembali.",
+    "Openbot Infinite gagal melepas pesan ini sehingga agen masih menunggunya. Coba lagi setelah ponsel terhubung kembali.",
   "mobile.chat.queue.keepEditing": "Lanjutkan mengedit",
   "mobile.chat.queue.leaveAnyway": "Tetap keluar",
   "mobile.chat.queue.discardTitle": "Buang perubahan?",
@@ -752,7 +810,7 @@ export const messages = {
   "mobile.chat.queue.alreadyReceivedKept":
     "Agen sudah menerima pesan ini sehingga pesan tidak dapat diubah. Saat Anda menutup layar ini, teks Anda masuk ke kotak pesan.",
   "mobile.chat.queue.holding": "Menahan pesan untuk Anda…",
-  "mobile.chat.queue.holdFailed": "OpenBot gagal menahan pesan ini untuk diedit.",
+  "mobile.chat.queue.holdFailed": "Openbot Infinite gagal menahan pesan ini untuk diedit.",
   "mobile.chat.queue.messageLabel": "Pesan",
   "mobile.chat.queue.messagePlaceholder": "Teks pesan",
   "mobile.chat.queue.save": "Simpan pesan dalam antrean",
@@ -784,14 +842,15 @@ export const messages = {
   "mobile.chat.threads.renameSave": "Simpan",
   "mobile.chat.threads.name": "Nama utas",
   "mobile.chat.threads.renameUnavailable":
-    "Anda tidak dapat mengubah nama utas ini sekarang. Hubungkan ke server atau perbarui OpenBot di host.",
+    "Anda tidak dapat mengubah nama utas ini sekarang. Hubungkan ke server atau perbarui Openbot Infinite di host.",
   "mobile.chat.threads.delete.action": "Hapus",
   "mobile.chat.threads.delete.title": "Hapus utas ini?",
   "mobile.chat.threads.delete.body":
-    "OpenBot menghapus utas beserta pesan dan filenya secara permanen. Obrolan utama tidak berubah.",
-  "mobile.chat.threads.filesUnsupported": "Host ini tidak dapat menerima file dalam utas. Perbarui OpenBot di host.",
+    "Openbot Infinite menghapus utas beserta pesan dan filenya secara permanen. Obrolan utama tidak berubah.",
+  "mobile.chat.threads.filesUnsupported":
+    "Host ini tidak dapat menerima file dalam utas. Perbarui Openbot Infinite di host.",
   "mobile.chat.threads.unsupported":
-    "Host ini tidak dapat mengubah nama atau menghapus utas. Perbarui OpenBot di host.",
+    "Host ini tidak dapat mengubah nama atau menghapus utas. Perbarui Openbot Infinite di host.",
   "mobile.chat.threads.error.rename": "Gagal mengganti nama utas.",
   "mobile.chat.threads.error.delete": "Gagal menghapus utas.",
   "mobile.chat.channelWork.working": "Bekerja di {channel}",
@@ -818,24 +877,30 @@ export const messages = {
   "mobile.chat.locationRequest.shared": "Lokasi dibagikan",
   "mobile.chat.locationRequest.declined": "Tidak dibagikan",
   "mobile.chat.locationRequest.unavailable": "Ponsel gagal menemukan lokasi Anda. Coba lagi.",
-  "mobile.chat.locationRequest.denied": "Untuk membagikan lokasi, izinkan OpenBot menggunakannya di Pengaturan.",
+  "mobile.chat.locationRequest.denied":
+    "Untuk membagikan lokasi, izinkan Openbot Infinite menggunakannya di Pengaturan.",
   "mobile.chat.healthRequest.appName": "Apple Health",
   "mobile.chat.healthRequest.share": "Bagikan sekali",
   "mobile.chat.healthRequest.save": "Simpan sekali",
   "mobile.chat.healthRequest.alwaysAllow": "Selalu izinkan",
+  "mobile.chat.healthRequest.alwaysAllowRoutine": "Selalu izinkan rutinitas ini",
   "mobile.chat.healthRequest.decline": "Jangan bagikan",
   "mobile.chat.healthRequest.declineSave": "Jangan simpan",
   "mobile.chat.healthRequest.alwaysAllowedRead":
     "Agen ini membaca data Apple Health Anda tanpa bertanya selama Anda menggunakan aplikasi.",
   "mobile.chat.healthRequest.alwaysAllowedWrite":
     "Agen ini menyimpan data ke Apple Health tanpa bertanya selama Anda menggunakan aplikasi.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineRead":
+    "Rutinitas ini membaca data Apple Health Anda tanpa bertanya selama obrolan ini terbuka.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineWrite":
+    "Rutinitas ini menyimpan data ke Apple Health tanpa bertanya selama obrolan ini terbuka.",
   "mobile.chat.healthRequest.askEveryTime": "Selalu tanya",
   "mobile.chat.healthRequest.reading": "Membaca Apple Health…",
   "mobile.chat.healthRequest.loading": "Memuat permintaan Apple Health…",
   "mobile.chat.healthRequest.notLoaded": "Gagal memuat permintaan Apple Health. Coba lagi.",
   "mobile.chat.healthRequest.saving": "Menyimpan ke Apple Health…",
   "mobile.chat.healthRequest.readPrivate": "Ponsel menjumlahkan data ini dan mengirim hasilnya ke agen ini satu kali.",
-  "mobile.chat.healthRequest.writePrivate": "OpenBot menyimpan entri ini di Apple Health di ponsel ini.",
+  "mobile.chat.healthRequest.writePrivate": "Openbot Infinite menyimpan entri ini di Apple Health di ponsel ini.",
   "mobile.chat.healthRequest.shared": "Data kesehatan dibagikan",
   "mobile.chat.healthRequest.saved": "Disimpan ke Apple Health",
   "mobile.chat.healthRequest.declined": "Tidak dibagikan",
@@ -844,7 +909,7 @@ export const messages = {
   "mobile.chat.healthRequest.failed": "Apple Health tidak merespons. Coba lagi.",
   "mobile.chat.healthRequest.deniedTitle": "Akses Apple Health nonaktif",
   "mobile.chat.healthRequest.denied":
-    "Beberapa entri tidak tersimpan. Untuk menyimpannya, izinkan OpenBot di pengaturan Kesehatan.",
+    "Beberapa entri tidak tersimpan. Untuk menyimpannya, izinkan Openbot Infinite di pengaturan Kesehatan.",
   "mobile.chat.healthRequest.openSettings": "Buka Pengaturan",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",
@@ -906,7 +971,7 @@ export const messages = {
   "mobile.chat.appSuggestion.undo": "Urungkan",
   "mobile.chat.appSuggestion.notAllowed": "Hanya pemilik server atau admin yang dapat menghubungkan {name}.",
   "mobile.chat.appSuggestion.unavailable": "Server ini tidak dapat menghubungkan {name}.",
-  "mobile.chat.appSuggestion.needsMac": "{name} hanya berfungsi di Mac yang menjalankan OpenBot.",
+  "mobile.chat.appSuggestion.needsMac": "{name} hanya berfungsi di Mac yang menjalankan Openbot Infinite.",
   "mobile.chat.mcpSignIn.signInNamed": "Masuk ke {name}",
   "mobile.chat.mcpSignIn.signedIn": "Sudah masuk",
   "mobile.chat.skillSuggestion.saveNamed": "Simpan {name} sebagai keahlian",

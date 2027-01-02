@@ -25,6 +25,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "Najnowszy Openbot Infinite się nie otworzył",
   "startup.newerDataLoopBody":
     "Nowsza wersja Openbot Infinite zapisała Twoje dane, a ta wersja ({version}) nie może ich otworzyć. Openbot Infinite {loopVersion} kilka razy z rzędu zatrzymał się przed otwarciem, więc nie zostanie zainstalowany ponownie.\n\nZainstaluj wersję nowszą niż {loopVersion}, gdy będzie dostępna. Aby uzyskać pomoc, otwórz przewodnik.\n\nTwoje lokalne dane nie zostały zresetowane ani nadpisane.",
+  "startup.missingDataTitle": "Openbot Infinite nie może znaleźć Twoich agentów i czatów",
+  "startup.missingDataBody":
+    "Na tym komputerze są foldery agentów z wcześniejszego używania Openbot Infinite, ale brakuje pliku danych Openbot Infinite. Jeśli będziesz kontynuować, Openbot Infinite uruchomi się bez agentów i bez czatów. Foldery agentów pozostaną.\n\nJeśli masz kopię zapasową, zakończ Openbot Infinite i najpierw przywróć folder danych Openbot Infinite.",
+  "startup.missingDataStart": "Uruchom pusty",
   "startup.newerDataReleases": "Pokaż wydania",
   "startup.windowBlockedTitle": "Openbot Infinite nie mógł otworzyć okna",
   "startup.windowBlockedBody":
@@ -34,11 +38,11 @@ export const messages = {
   "startup.recoveryWindowTitle": "Odzyskiwanie Openbot Infinite",
   "startup.recoveryTitle": "Openbot Infinite się nie otworzył",
   "startup.recoveryBody": {
-    one: "OpenBot {version} zatrzymał się przed otwarciem {count} raz z rzędu. Twoje lokalne dane nie zostały zresetowane ani nadpisane.",
-    few: "OpenBot {version} zatrzymał się przed otwarciem {count} razy z rzędu. Twoje lokalne dane nie zostały zresetowane ani nadpisane.",
-    many: "OpenBot {version} zatrzymał się przed otwarciem {count} razy z rzędu. Twoje lokalne dane nie zostały zresetowane ani nadpisane.",
+    one: "Openbot Infinite {version} zatrzymał się przed otwarciem {count} raz z rzędu. Twoje lokalne dane nie zostały zresetowane ani nadpisane.",
+    few: "Openbot Infinite {version} zatrzymał się przed otwarciem {count} razy z rzędu. Twoje lokalne dane nie zostały zresetowane ani nadpisane.",
+    many: "Openbot Infinite {version} zatrzymał się przed otwarciem {count} razy z rzędu. Twoje lokalne dane nie zostały zresetowane ani nadpisane.",
     other:
-      "OpenBot {version} zatrzymał się przed otwarciem {count} razy z rzędu. Twoje lokalne dane nie zostały zresetowane ani nadpisane.",
+      "Openbot Infinite {version} zatrzymał się przed otwarciem {count} razy z rzędu. Twoje lokalne dane nie zostały zresetowane ani nadpisane.",
   },
   "startup.recoveryHint":
     "Spróbuj ponownie albo zainstaluj ostatnią wersję, która się otwierała. Aby uzyskać pomoc, wyeksportuj diagnostykę i wyślij plik ze zgłoszeniem.",
@@ -54,7 +58,10 @@ export const messages = {
   "startup.recoveryQuit": "Zakończ",
   "startup.recoveryDiagnosticsSaved": "Plik diagnostyki został zapisany.",
   "startup.recoveryActionFailed": "Openbot Infinite nie mógł wykonać tej czynności.",
-  "startup.databaseCheckTitle": "Sprawdzanie bazy danych",
-  "startup.databaseCheckBody":
-    "Openbot Infinite sprawdza Twoje dane przed otwarciem. Przy dużej bazie danych może to potrwać kilka minut.",
+  "startup.databaseTitle": "Przygotowywanie Twoich danych",
+  "startup.databaseBody": "Openbot Infinite otworzy się sam, gdy to się skończy.",
+  "startup.databaseReading": "Odczytywanie danych",
+  "startup.databaseReadAmount": "{read} z {total}",
+  "startup.databaseUpdating": "Aktualizowanie danych do tej wersji",
+  "startup.databaseChecking": "Sprawdzanie, czy dane nie są uszkodzone",
 } as const satisfies PartialTranslation<typeof source>;

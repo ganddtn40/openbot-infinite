@@ -86,7 +86,7 @@ export const messages = {
 
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "Mensen noemen @Openbot Infinite in Slack of sturen het een direct bericht. De Slack Orchestrator vraagt de juiste agent en antwoordt.",
+    "Mensen noemen @OpenBot in Slack of sturen het een direct bericht. De Slack Orchestrator vraagt de juiste agent en antwoordt.",
   "connector.slack.statusConnected": "Verbonden",
   "connector.slack.statusAttention": "Aandacht nodig",
   "connector.slack.summaryConnected": "{workspace} · Slack Orchestrator antwoordt",
@@ -104,11 +104,11 @@ export const messages = {
   "connector.slack.addAgent": "Agent toevoegen",
   "connector.slack.actionFailed": "Slack heeft de wijziging niet geaccepteerd",
   "connector.slack.workspaceTitle": "Werkruimten",
-  "connector.slack.workspaceDescription": "Mensen noemen @Openbot Infinite of sturen het een direct bericht.",
+  "connector.slack.workspaceDescription": "Mensen noemen @OpenBot of sturen het een direct bericht.",
   "connector.slack.disconnectWorkspace": "Verbreken",
   "connector.slack.disconnectAllTitle": "Slack loskoppelen",
   "connector.slack.disconnectAllSummary":
-    "Elke werkruimte wordt losgekoppeld. Mensen kunnen je agents niet meer bereiken via @Openbot Infinite.",
+    "Elke werkruimte wordt losgekoppeld. Mensen kunnen je agents niet meer bereiken via @OpenBot.",
   "connector.slack.disconnectAllSummaryOrchestrator":
     "Elke werkruimte wordt losgekoppeld. De Slack Orchestrator en zijn gesprekken worden uit Openbot Infinite verwijderd.",
   "connector.slack.missingScopes":
@@ -124,7 +124,7 @@ export const messages = {
   "connector.slack.orchestratorNone": "Nog geen agent antwoordt",
   "connector.slack.orchestratorNoneDescription": "Voeg de Slack Orchestrator toe, anders krijgt Slack geen antwoord.",
   "connector.slack.inviteNote":
-    "Openbot Infinite wordt zelf lid van elk openbaar kanaal, ook van elk nieuw kanaal. Nodig het uit voor een privékanaal: /invite @Openbot Infinite.",
+    "Openbot Infinite wordt zelf lid van elk openbaar kanaal, ook van elk nieuw kanaal. Nodig het uit voor een privékanaal: /invite @OpenBot.",
   "connector.slack.stepWorkspace": "Werkruimte",
   "connector.slack.stepAgent": "Agent",
   "connector.slack.connectTitle": "Verbind een Slack-werkruimte",
@@ -139,7 +139,7 @@ export const messages = {
     "De verbinding met Slack is niet voltooid. Kies de knop hieronder om het opnieuw te proberen.",
   "connector.slack.agentStepTitle": "Voeg de Slack Orchestrator toe",
   "connector.slack.agentStepDescription":
-    "Deze nieuwe agent beantwoordt alles wat mensen naar @Openbot Infinite sturen in {workspace}.",
+    "Deze nieuwe agent beantwoordt alles wat mensen naar @OpenBot sturen in {workspace}.",
   "connector.slack.orchestratorName": "Slack Orchestrator",
   "connector.slack.orchestratorRole": "Antwoordt in Slack en vraagt het team",
   "connector.slack.orchestratorDoesReceive": "Ontvangt elk Slack-verzoek als eerste",
@@ -147,15 +147,14 @@ export const messages = {
   "connector.slack.orchestratorDoesAnswer": "Plaatst het antwoord in de Slack-thread",
   "connector.slack.orchestratorModel": "Model",
   "connector.slack.doneTitle": "Openbot Infinite zit in {workspace}",
-  "connector.slack.doneDescription": "Noem @Openbot Infinite in een openbaar kanaal, of stuur het een direct bericht.",
+  "connector.slack.doneDescription": "Noem @OpenBot in een openbaar kanaal, of stuur het een direct bericht.",
   "connector.slack.done": "Klaar",
   "connector.slack.disconnectTitle": "{workspace} loskoppelen?",
   "connector.slack.disconnectDescription":
     "Openbot Infinite antwoordt niet meer in {workspace} en verwijdert zijn Slack-token van deze computer.",
   "connector.slack.disconnectDescriptionHost":
     "Openbot Infinite antwoordt niet meer in {workspace} en verwijdert zijn Slack-token van {host}.",
-  "connector.slack.disconnectEffect":
-    "Mensen in {workspace} kunnen je agents niet meer bereiken via @Openbot Infinite.",
+  "connector.slack.disconnectEffect": "Mensen in {workspace} kunnen je agents niet meer bereiken via @OpenBot.",
   "connector.slack.removeEffectKept": "De gesprekken en de Slack Orchestrator blijven in Openbot Infinite.",
   "connector.slack.removeEffectDeleted":
     "De Slack Orchestrator en zijn gesprekken worden uit Openbot Infinite verwijderd.",
@@ -173,7 +172,7 @@ export const messages = {
 
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "Mensen noemen @Openbot Infinite in een kanaal van een Discord-server. De Discord Orchestrator vraagt de juiste agent en antwoordt.",
+    "Mensen noemen @OpenBot in een kanaal van een Discord-server. De Discord Orchestrator vraagt de juiste agent en antwoordt.",
   "connector.discord.statusConnected": "Verbonden",
   "connector.discord.statusAttention": "Aandacht nodig",
   "connector.discord.summaryConnected": "{workspace} · Discord Orchestrator antwoordt",
@@ -192,11 +191,11 @@ export const messages = {
   "connector.discord.actionFailed": "Discord heeft de wijziging niet geaccepteerd",
   "connector.discord.workspaceTitle": "Discord-servers",
   "connector.discord.workspaceDescription":
-    "Noem @Openbot Infinite in een kanaal. Antwoord op Openbot Infinite om verder te gaan.",
+    "Noem @OpenBot in een kanaal. Antwoord op Openbot Infinite om verder te gaan.",
   "connector.discord.disconnectWorkspace": "Verbreken",
   "connector.discord.disconnectAllTitle": "Discord loskoppelen",
   "connector.discord.disconnectAllSummary":
-    "Elke Discord-server wordt losgekoppeld. Mensen kunnen je agents niet meer bereiken via @Openbot Infinite.",
+    "Elke Discord-server wordt losgekoppeld. Mensen kunnen je agents niet meer bereiken via @OpenBot.",
   "connector.discord.disconnectAllSummaryOrchestrator":
     "Elke Discord-server wordt losgekoppeld. De Discord Orchestrator en zijn gesprekken worden uit Openbot Infinite verwijderd.",
   "connector.discord.missingScopes":
@@ -233,7 +232,7 @@ export const messages = {
     "Deze link werkte niet. Kopieer de link opnieuw van de browserpagina, of sluit dit venster en maak opnieuw verbinding.",
   "connector.discord.agentStepTitle": "Voeg de Discord Orchestrator toe",
   "connector.discord.agentStepDescription":
-    "Deze nieuwe agent beantwoordt alles wat mensen naar @Openbot Infinite sturen in {workspace}.",
+    "Deze nieuwe agent beantwoordt alles wat mensen naar @OpenBot sturen in {workspace}.",
   "connector.discord.orchestratorName": "Discord Orchestrator",
   "connector.discord.orchestratorRole": "Antwoordt in Discord en vraagt het team",
   "connector.discord.orchestratorDoesReceive": "Ontvangt elk Discord-verzoek als eerste",
@@ -241,16 +240,14 @@ export const messages = {
   "connector.discord.orchestratorDoesAnswer": "Antwoordt in het Discord-kanaal",
   "connector.discord.orchestratorModel": "Model",
   "connector.discord.doneTitle": "Openbot Infinite zit in {workspace}",
-  "connector.discord.doneDescription":
-    "Noem @Openbot Infinite in een kanaal. Antwoord op Openbot Infinite om verder te gaan.",
+  "connector.discord.doneDescription": "Noem @OpenBot in een kanaal. Antwoord op Openbot Infinite om verder te gaan.",
   "connector.discord.done": "Klaar",
   "connector.discord.disconnectTitle": "{workspace} loskoppelen?",
   "connector.discord.disconnectDescription":
     "Openbot Infinite antwoordt niet meer in {workspace} en verwijdert de Discord-verbinding van deze computer.",
   "connector.discord.disconnectDescriptionHost":
     "Openbot Infinite antwoordt niet meer in {workspace} en verwijdert de Discord-verbinding van {host}.",
-  "connector.discord.disconnectEffect":
-    "Mensen in {workspace} kunnen je agents niet meer bereiken via @Openbot Infinite.",
+  "connector.discord.disconnectEffect": "Mensen in {workspace} kunnen je agents niet meer bereiken via @OpenBot.",
   "connector.discord.removeEffectKept": "De gesprekken en de Discord Orchestrator blijven in Openbot Infinite.",
   "connector.discord.removeEffectDeleted":
     "De Discord Orchestrator en zijn gesprekken worden uit Openbot Infinite verwijderd.",
@@ -526,6 +523,7 @@ export const messages = {
   "connector.whatsapp.sendersDescription": "Deze contacten en groepen kunnen werk geven aan je agents.",
   "connector.whatsapp.sendersEmpty": "Alleen jij kunt schrijven. Voeg een contact of een groep toe.",
   "connector.whatsapp.sendersLimit": "Een nummer kan maximaal {count} contacten en groepen toestaan.",
+  "connector.whatsapp.sendersPaused": "Dit nummer is gepauzeerd. Klik eerst op ‘{action}’ om een groep toe te voegen.",
   "connector.whatsapp.senderGroup": "Groep",
   "connector.whatsapp.removeSender": "Verwijderen",
   "connector.whatsapp.senderAccess": "Toegang voor {name}",
@@ -533,6 +531,8 @@ export const messages = {
   "connector.whatsapp.senderReadOnly": "Alleen lezen",
   "connector.whatsapp.senderMentions": "Alleen vermeldingen",
   "connector.whatsapp.senderEveryMessage": "Elk bericht",
+  "connector.whatsapp.everyMessageDetail":
+    "De agent leest elk bericht en beantwoordt verzoeken. Begroetingen, bedankjes en gesprekken tussen mensen krijgen geen antwoord. Vermeld het nummer om altijd antwoord te krijgen.",
   "connector.whatsapp.addContact": "Contact toevoegen",
   "connector.whatsapp.addGroup": "Groep toevoegen",
   "connector.whatsapp.contactTitle": "Voeg een contact toe",

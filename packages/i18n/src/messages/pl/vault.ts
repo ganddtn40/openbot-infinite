@@ -111,7 +111,7 @@ export const messages = {
     "Openbot Infinite szyfruje Sejf za pomocą systemowego magazynu sekretów. Skonfiguruj pęk kluczy, a potem otwórz tę stronę ponownie.",
   "vault.unreadableTitle": "Openbot Infinite nie może odczytać Sejfu",
   "vault.unreadableDescription":
-    "Plik Sejfu jest na tym komputerze, ale Openbot Infinite nie może go odszyfrować. Może się tak zdarzyć po zmianie systemowego pęku kluczy. Zresetuj Sejf, aby zacząć od nowa bez żadnych elementów.",
+    "Plik Sejfu nadal istnieje, ale Openbot Infinite nie może go odszyfrować. Może się tak zdarzyć, gdy systemowy pęk kluczy jest zablokowany lub się zmienił. Na komputerze, który przechowuje ten Sejf, odblokuj pęk kluczy, a potem zakończ Openbot Infinite i otwórz go ponownie. Zresetuj Sejf tylko wtedy, gdy to nie pomoże.",
   "vault.link.group": "Konta płatności",
   "vault.link.name": "Link",
   "vault.link.connect": "Połącz",
@@ -126,7 +126,7 @@ export const messages = {
   "vault.reset": "Resetuj Sejf",
   "vault.resetTitle": "Zresetować Sejf?",
   "vault.resetDescription":
-    "Openbot Infinite usunie plik Sejfu i wszystkie zapisane w nim elementy. Nie możesz tego cofnąć.",
+    "Zanim zresetujesz Sejf, odblokuj systemowy pęk kluczy, a potem zakończ Openbot Infinite i otwórz go ponownie. Reset usuwa plik Sejfu i wszystkie zapisane w nim elementy. Nie możesz tego cofnąć.",
   "vault.request.private": "Trafi do twojego Sejfu. {agent} nigdy tego nie zobaczy.",
   "vault.request.privateUnnamed": "Trafi do twojego Sejfu. Agent nigdy tego nie zobaczy.",
   "vault.request.addLogin": "Dodaj login",
@@ -294,7 +294,7 @@ export const messages = {
   "vault.near.disconnectTitle": "Odłączyć portfel kryptowalut?",
   "vault.near.disconnectDescription":
     "Agenci nie będą już mogli płacić z tego portfela, a Openbot Infinite go zapomni. Środki zostaną w portfelu w NEAR Intents.",
-  "vault.near.payment": "{amount} {symbol}",
+  "vault.near.payment": "Zapłać {amount} {symbol}",
   "vault.near.overLimit": "Ponad dzienny limit",
   "vault.near.approve": "Zatwierdź",
   "vault.near.reject": "Odrzuć",

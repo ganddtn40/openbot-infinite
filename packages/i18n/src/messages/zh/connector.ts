@@ -80,8 +80,7 @@ export const messages = {
   "connector.summaryReconnecting": "Openbot Infinite 正在重新连接 {app}",
   "connector.helpReconnecting": "Openbot Infinite 正在自动重新连接 {app}。在此之前，它不会回复那里的消息。",
   "connector.slack.title": "Slack",
-  "connector.slack.description":
-    "人们在 Slack 中提及 @Openbot Infinite 或给它发私信。Slack 调度助手会询问合适的助手并回答。",
+  "connector.slack.description": "人们在 Slack 中提及 @OpenBot 或给它发私信。Slack 调度助手会询问合适的助手并回答。",
   "connector.slack.statusConnected": "已接入",
   "connector.slack.statusAttention": "需要处理",
   "connector.slack.summaryConnected": "{workspace} · Slack 调度助手负责回答",
@@ -98,11 +97,11 @@ export const messages = {
   "connector.slack.addAgent": "加入助手",
   "connector.slack.actionFailed": "Slack 未接受此更改",
   "connector.slack.workspaceTitle": "Slack 工作区",
-  "connector.slack.workspaceDescription": "用户提及 @Openbot Infinite 或给它发私信即可。",
+  "connector.slack.workspaceDescription": "用户提及 @OpenBot 或给它发私信即可。",
   "connector.slack.disconnectWorkspace": "解除连接",
 
   "connector.slack.disconnectAllTitle": "断开 Slack",
-  "connector.slack.disconnectAllSummary": "所有工作区都将断开，其他人无法再通过 @Openbot Infinite 联系你的助手。",
+  "connector.slack.disconnectAllSummary": "所有工作区都将断开，其他人无法再通过 @OpenBot 联系你的助手。",
   "connector.slack.disconnectAllSummaryOrchestrator":
     "所有工作区都将断开，Slack 调度助手及其对话将从 Openbot Infinite 中删除。",
   "connector.slack.missingScopes": "Openbot Infinite 在 Slack 中没有以下权限：{scopes}。请断开该工作区，然后重新连接。",
@@ -117,7 +116,7 @@ export const messages = {
   "connector.slack.orchestratorNone": "暂无助手应答",
   "connector.slack.orchestratorNoneDescription": "请添加 Slack 调度助手，否则 Slack 不会得到回复。",
   "connector.slack.inviteNote":
-    "Openbot Infinite 会自行加入所有公开频道，以及之后新建的每个公开频道。对于私有频道，请邀请它：/invite @Openbot Infinite。",
+    "Openbot Infinite 会自行加入所有公开频道，以及之后新建的每个公开频道。对于私有频道，请邀请它：/invite @OpenBot。",
   "connector.slack.stepWorkspace": "工作区",
   "connector.slack.stepAgent": "助手",
   "connector.slack.connectTitle": "接入 Slack 工作区",
@@ -130,7 +129,7 @@ export const messages = {
   "connector.slack.connectWaiting": "正在等待 Slack。请在浏览器中完成安装。",
   "connector.slack.connectFailed": "Slack 连接未完成。请选择下方的按钮重试。",
   "connector.slack.agentStepTitle": "加入 Slack 调度助手",
-  "connector.slack.agentStepDescription": "这个新助手会回复人们在 {workspace} 中发给 @Openbot Infinite 的所有内容。",
+  "connector.slack.agentStepDescription": "这个新助手会回复人们在 {workspace} 中发给 @OpenBot 的所有内容。",
   "connector.slack.orchestratorName": "Slack 调度助手",
   "connector.slack.orchestratorRole": "在 Slack 中回答，并向团队求助",
   "connector.slack.orchestratorDoesReceive": "首先接收每个 Slack 请求",
@@ -138,14 +137,14 @@ export const messages = {
   "connector.slack.orchestratorDoesAnswer": "在 Slack 讨论串中发布回答",
   "connector.slack.orchestratorModel": "使用的模型",
   "connector.slack.doneTitle": "Openbot Infinite 已进入 {workspace}",
-  "connector.slack.doneDescription": "在任意公开频道提及 @Openbot Infinite，或给它发私信。",
+  "connector.slack.doneDescription": "在任意公开频道提及 @OpenBot，或给它发私信。",
   "connector.slack.done": "好了",
   "connector.slack.disconnectTitle": "要解除与 {workspace} 的连接吗？",
   "connector.slack.disconnectDescription":
     "Openbot Infinite 将停止在 {workspace} 中回答，并从这台电脑上移除其 Slack 令牌。",
   "connector.slack.disconnectDescriptionHost":
     "Openbot Infinite 将停止在 {workspace} 中回答，并从 {host} 上移除其 Slack 令牌。",
-  "connector.slack.disconnectEffect": "{workspace} 里的人不能再通过 @Openbot Infinite 找到你的助手。",
+  "connector.slack.disconnectEffect": "{workspace} 里的人不能再通过 @OpenBot 找到你的助手。",
   "connector.slack.removeEffectKept": "对话和 Slack 调度助手仍保留在 Openbot Infinite 里。",
   "connector.slack.removeEffectDeleted": "Slack 调度助手及其对话会从 Openbot Infinite 中删除。",
   "connector.slack.keep": "继续保持连接",
@@ -160,7 +159,7 @@ export const messages = {
 
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "人们在 Discord 服务器的频道中提及 @Openbot Infinite。Discord 调度助手会询问合适的助手并回答。",
+    "人们在 Discord 服务器的频道中提及 @OpenBot。Discord 调度助手会询问合适的助手并回答。",
   "connector.discord.statusConnected": "已接入",
   "connector.discord.statusAttention": "需要处理",
   "connector.discord.summaryConnected": "{workspace} · Discord 调度助手负责回答",
@@ -177,10 +176,10 @@ export const messages = {
   "connector.discord.addAgent": "加入助手",
   "connector.discord.actionFailed": "Discord 未接受此更改",
   "connector.discord.workspaceTitle": "Discord 的服务器",
-  "connector.discord.workspaceDescription": "在频道中提及 @Openbot Infinite。回复 Openbot Infinite 即可继续。",
+  "connector.discord.workspaceDescription": "在频道中提及 @OpenBot。回复 Openbot Infinite 即可继续。",
   "connector.discord.disconnectWorkspace": "解除连接",
   "connector.discord.disconnectAllTitle": "断开 Discord",
-  "connector.discord.disconnectAllSummary": "所有服务器都将断开，其他人无法再通过 @Openbot Infinite 联系你的助手。",
+  "connector.discord.disconnectAllSummary": "所有服务器都将断开，其他人无法再通过 @OpenBot 联系你的助手。",
   "connector.discord.disconnectAllSummaryOrchestrator":
     "所有服务器都将断开，Discord 调度助手及其对话将从 Openbot Infinite 中删除。",
   "connector.discord.missingScopes":
@@ -213,7 +212,7 @@ export const messages = {
   "connector.messaging.pasteLinkFinish": "完成连接",
   "connector.messaging.pasteLinkFailed": "此链接无效。请从浏览器页面重新复制链接，或关闭此窗口后重新连接。",
   "connector.discord.agentStepTitle": "加入 Discord 调度助手",
-  "connector.discord.agentStepDescription": "这个新助手会回复人们在 {workspace} 中发给 @Openbot Infinite 的所有内容。",
+  "connector.discord.agentStepDescription": "这个新助手会回复人们在 {workspace} 中发给 @OpenBot 的所有内容。",
   "connector.discord.orchestratorName": "Discord 调度助手",
   "connector.discord.orchestratorRole": "在 Discord 中回答，并向团队求助",
   "connector.discord.orchestratorDoesReceive": "首先接收每个 Discord 请求",
@@ -221,14 +220,14 @@ export const messages = {
   "connector.discord.orchestratorDoesAnswer": "在 Discord 频道里回复答案",
   "connector.discord.orchestratorModel": "使用的模型",
   "connector.discord.doneTitle": "Openbot Infinite 已进入 {workspace}",
-  "connector.discord.doneDescription": "在频道中提及 @Openbot Infinite。回复 Openbot Infinite 即可继续。",
+  "connector.discord.doneDescription": "在频道中提及 @OpenBot。回复 Openbot Infinite 即可继续。",
   "connector.discord.done": "好了",
   "connector.discord.disconnectTitle": "要解除与 {workspace} 的连接吗？",
   "connector.discord.disconnectDescription":
     "Openbot Infinite 将停止在 {workspace} 中回答，并从这台电脑上移除 Discord 连接。",
   "connector.discord.disconnectDescriptionHost":
     "Openbot Infinite 将停止在 {workspace} 中回答，并从 {host} 上移除 Discord 连接。",
-  "connector.discord.disconnectEffect": "{workspace} 里的人不能再通过 @Openbot Infinite 找到你的助手。",
+  "connector.discord.disconnectEffect": "{workspace} 里的人不能再通过 @OpenBot 找到你的助手。",
   "connector.discord.removeEffectKept": "对话和 Discord 调度助手仍保留在 Openbot Infinite 里。",
   "connector.discord.removeEffectDeleted": "Discord 调度助手及其对话会从 Openbot Infinite 中删除。",
   "connector.discord.keep": "继续保持连接",
@@ -473,6 +472,7 @@ export const messages = {
   "connector.whatsapp.sendersDescription": "这些联系人和群组可以给你的助手分配工作。",
   "connector.whatsapp.sendersEmpty": "只有你可以发消息。请添加联系人或群组。",
   "connector.whatsapp.sendersLimit": "一个号码最多可允许 {count} 个联系人和群组。",
+  "connector.whatsapp.sendersPaused": "此号码已暂停。要添加群组，请先点击“{action}”。",
   "connector.whatsapp.senderGroup": "群组",
   "connector.whatsapp.removeSender": "移除",
   "connector.whatsapp.senderAccess": "{name} 的权限",
@@ -480,6 +480,8 @@ export const messages = {
   "connector.whatsapp.senderReadOnly": "只读",
   "connector.whatsapp.senderMentions": "仅提及",
   "connector.whatsapp.senderEveryMessage": "每条消息",
+  "connector.whatsapp.everyMessageDetail":
+    "助手会阅读每条消息，请求会得到回复。问候、感谢和人与人之间的聊天不会得到回复。提及这个号码，就一定会得到回复。",
   "connector.whatsapp.addContact": "添加联系人",
   "connector.whatsapp.addGroup": "添加群组",
   "connector.whatsapp.contactTitle": "添加联系人",

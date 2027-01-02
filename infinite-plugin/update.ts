@@ -11,27 +11,22 @@
 // the other, and keep test/update.test.ts green in both copies. The Desktop half cannot import
 // node:crypto (Psychoscript), which is why the logic is duplicated rather than shared.
 
-import { spawn } from "node:child_process"
-import {
-  constants as cryptoConstants,
-  createHash,
-  createPublicKey,
-  verify as cryptoVerify,
-} from "node:crypto"
+import { spawn } from "node:child_process";
+import { createHash, createPublicKey, constants as cryptoConstants, verify as cryptoVerify } from "node:crypto";
 
 // Installed plugin version. Mirrors plugin/package.json "version" and gui/update.js VERSION;
 // bump all three together when publishing a release.
-export const VERSION = "0.9.0"
+export const VERSION = "1.3.0";
 
-const PROJECT_ID = "88367491"
+const PROJECT_ID = "88367491";
 export const MANIFEST_URL =
-  "https://gitlab.com/api/v4/projects/" + PROJECT_ID + "/repository/files/plugin-update.json/raw?ref=main"
+  "https://gitlab.com/api/v4/projects/" + PROJECT_ID + "/repository/files/plugin-update.json/raw?ref=main";
 export const SIGNATURE_URL =
-  "https://gitlab.com/api/v4/projects/" + PROJECT_ID + "/repository/files/plugin-update.json.sig/raw?ref=main"
+  "https://gitlab.com/api/v4/projects/" + PROJECT_ID + "/repository/files/plugin-update.json.sig/raw?ref=main";
 export const ARCHIVE_BASE =
-  "https://gitlab.com/api/v4/projects/" + PROJECT_ID + "/packages/generic/opencode-infinite-plugin"
-export const RELEASES_URL = "https://gitlab.com/api/v4/projects/" + PROJECT_ID + "/releases/plugin-v"
-export const RELEASE_WEB_BASE = "https://gitlab.com/jekooo/opencode-infinite/-/releases/plugin-v"
+  "https://gitlab.com/api/v4/projects/" + PROJECT_ID + "/packages/generic/opencode-infinite-plugin";
+export const RELEASES_URL = "https://gitlab.com/api/v4/projects/" + PROJECT_ID + "/releases/plugin-v";
+export const RELEASE_WEB_BASE = "https://gitlab.com/jekooo/opencode-infinite/-/releases/plugin-v";
 
 // Same trust anchor as gui/update.js — keep in sync (see header).
 export const PUBLIC_MODULUS_HEX =
@@ -46,94 +41,90 @@ export const PUBLIC_MODULUS_HEX =
   "460ac936b4aee910235407853c6a7c22c34101af2709cbf0ca4674aaccb3c2ab1" +
   "d8a0296f0d7f214aee8d7a1f31a81ff61b7ab5e4c11c0b473f9c2938479895fff" +
   "4146543b92f321d733d6a5894afadb3d4ef243e5666615f6da9d3e989bd6f7365" +
-  "796bb22dba58e7edca92a43c367786316defec560d1fbe16d1"
-export const PUBLIC_EXPONENT = 65537
+  "796bb22dba58e7edca92a43c367786316defec560d1fbe16d1";
+export const PUBLIC_EXPONENT = 65537;
 
-export const MAX_MANIFEST_BYTES = 4096
-export const MAX_SIGNATURE_BYTES = 2048
-const MAX_ARCHIVE_BYTES = 128 * 1024 * 1024
-const MAX_RELEASE_NOTES_BYTES = 64 * 1024
+export const MAX_MANIFEST_BYTES = 4096;
+export const MAX_SIGNATURE_BYTES = 2048;
+const MAX_ARCHIVE_BYTES = 128 * 1024 * 1024;
+const MAX_RELEASE_NOTES_BYTES = 64 * 1024;
 
 export type Manifest = {
-  version: string
-  archive: string
-  sha256: string
-  size: number
-}
+  version: string;
+  archive: string;
+  sha256: string;
+  size: number;
+};
 
-export type ManifestResult =
-  | { ok: true; manifest: Manifest }
-  | { ok: false; error: string }
+export type ManifestResult = { ok: true; manifest: Manifest } | { ok: false; error: string };
 
 export type UpdateCheck =
   | { ok: true; available: false; currentVersion: string; latestVersion: string }
   | {
-      ok: true
-      available: true
-      currentVersion: string
-      version: string
-      latestVersion: string
-      archiveName: string
-      sha256: string
-      size: number
+      ok: true;
+      available: true;
+      currentVersion: string;
+      version: string;
+      latestVersion: string;
+      archiveName: string;
+      sha256: string;
+      size: number;
     }
-  | { ok: false; error: string }
+  | { ok: false; error: string };
 
 export type ReleaseNotes = {
-  version: string
-  tag: string
-  name: string
-  releasedAt: string
-  description: string
-  url: string
-}
+  version: string;
+  tag: string;
+  name: string;
+  releasedAt: string;
+  description: string;
+  url: string;
+};
 
-export type ReleaseNotesResult =
-  | { ok: true; notes: ReleaseNotes }
-  | { ok: false; error: string }
+export type ReleaseNotesResult = { ok: true; notes: ReleaseNotes } | { ok: false; error: string };
 
-export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>
+export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>;
 
 export function sha256Hex(data: Uint8Array | string): string {
-  const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data
-  return createHash("sha256").update(bytes).digest("hex")
+  const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
+  return createHash("sha256").update(bytes).digest("hex");
 }
 
 export function parseVersion(raw: unknown): [number, number, number] | null {
-  const m = /^(\d{1,6})\.(\d{1,6})\.(\d{1,6})$/.exec(String(raw ?? "").trim())
-  if (!m) return null
-  return [Number(m[1]), Number(m[2]), Number(m[3])]
+  const m = /^(\d{1,6})\.(\d{1,6})\.(\d{1,6})$/.exec(String(raw ?? "").trim());
+  if (!m) return null;
+  return [Number(m[1]), Number(m[2]), Number(m[3])];
 }
 
 export function compareVersions(a: unknown, b: unknown): number | null {
-  const pa = parseVersion(a)
-  const pb = parseVersion(b)
-  if (!pa || !pb) return null
+  const pa = parseVersion(a);
+  const pb = parseVersion(b);
+  if (!pa || !pb) return null;
   for (let i = 0; i < 3; i++) {
-    if (pa[i] !== pb[i]) return pa[i]! > pb[i]! ? 1 : -1
+    if (pa[i] !== pb[i]) return pa[i]! > pb[i]! ? 1 : -1;
   }
-  return 0
+  return 0;
 }
 
 function base64ToBytes(text: string): Uint8Array | null {
-  const clean = String(text || "").replace(/\s+/g, "")
-  if (!clean || clean.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) return null
+  const clean = String(text || "").replace(/\s+/g, "");
+  if (!clean || clean.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) return null;
   try {
-    return new Uint8Array(Buffer.from(clean, "base64"))
+    return new Uint8Array(Buffer.from(clean, "base64"));
   } catch {
-    return null
+    return null;
   }
 }
 
 // Rebuild the RSA public key from the embedded modulus/exponent as a JWK and hand it to
 // node:crypto. Equivalent trust to gui/update.js verifySignatureWithKey (PKCS#1 v1.5 + SHA-256).
-let cachedPublicKey: ReturnType<typeof createPublicKey> | null = null
+let cachedPublicKey: ReturnType<typeof createPublicKey> | null = null;
 function publicKey() {
-  if (cachedPublicKey) return cachedPublicKey
-  const n = Buffer.from(PUBLIC_MODULUS_HEX, "hex").toString("base64url")
-  const e = Buffer.from(BigInt(PUBLIC_EXPONENT).toString(16).padStart(6, "0"), "hex").toString("base64url")
-  cachedPublicKey = createPublicKey({ key: { kty: "RSA", n, e }, format: "jwk" })
-  return cachedPublicKey
+  if (cachedPublicKey) return cachedPublicKey;
+  const n = Buffer.from(PUBLIC_MODULUS_HEX, "hex").toString("base64url");
+  const e = Buffer.from(BigInt(PUBLIC_EXPONENT).toString(16).padStart(6, "0"), "hex").toString("base64url");
+  cachedPublicKey = createPublicKey({ key: { kty: "RSA", n, e }, format: "jwk" });
+  return cachedPublicKey;
 }
 
 export function verifySignatureWithKey(
@@ -143,19 +134,19 @@ export function verifySignatureWithKey(
   exponent: number,
 ): boolean {
   try {
-    const k = modulusHex.length / 2
-    if (!signatureBytes || signatureBytes.length !== k) return false
-    const n = Buffer.from(modulusHex, "hex").toString("base64url")
-    const eBytes = Buffer.from(BigInt(exponent).toString(16).padStart(6, "0"), "hex")
-    const key = createPublicKey({ key: { kty: "RSA", n, e: eBytes.toString("base64url") }, format: "jwk" })
+    const k = modulusHex.length / 2;
+    if (!signatureBytes || signatureBytes.length !== k) return false;
+    const n = Buffer.from(modulusHex, "hex").toString("base64url");
+    const eBytes = Buffer.from(BigInt(exponent).toString(16).padStart(6, "0"), "hex");
+    const key = createPublicKey({ key: { kty: "RSA", n, e: eBytes.toString("base64url") }, format: "jwk" });
     return cryptoVerify(
       "sha256",
       Buffer.from(messageBytes),
       { key, padding: cryptoConstants.RSA_PKCS1_PADDING },
       Buffer.from(signatureBytes),
-    )
+    );
   } catch {
-    return false
+    return false;
   }
 }
 
@@ -166,82 +157,77 @@ export function verifySignature(messageBytes: Uint8Array, signatureBytes: Uint8A
       Buffer.from(messageBytes),
       { key: publicKey(), padding: cryptoConstants.RSA_PKCS1_PADDING },
       Buffer.from(signatureBytes),
-    )
+    );
   } catch {
-    return false
+    return false;
   }
 }
 
 export function parseManifest(text: string): ManifestResult {
-  let data: unknown
+  let data: unknown;
   try {
-    data = JSON.parse(text)
+    data = JSON.parse(text);
   } catch {
-    return { ok: false, error: "manifest is not valid JSON" }
+    return { ok: false, error: "manifest is not valid JSON" };
   }
   if (!data || typeof data !== "object" || Array.isArray(data)) {
-    return { ok: false, error: "manifest is not an object" }
+    return { ok: false, error: "manifest is not an object" };
   }
-  const d = data as Record<string, unknown>
-  if (d.schema !== 1) return { ok: false, error: "unsupported manifest schema" }
+  const d = data as Record<string, unknown>;
+  if (d.schema !== 1) return { ok: false, error: "unsupported manifest schema" };
   if (typeof d.version !== "string" || !parseVersion(d.version)) {
-    return { ok: false, error: "manifest version is invalid" }
+    return { ok: false, error: "manifest version is invalid" };
   }
-  const archive = "opencode-infinite-plugin-" + d.version + ".zip"
-  if (d.archive !== archive) return { ok: false, error: "manifest archive name is invalid" }
+  const archive = "opencode-infinite-plugin-" + d.version + ".zip";
+  if (d.archive !== archive) return { ok: false, error: "manifest archive name is invalid" };
   if (typeof d.sha256 !== "string" || !/^[0-9a-f]{64}$/.test(d.sha256)) {
-    return { ok: false, error: "manifest sha256 is invalid" }
+    return { ok: false, error: "manifest sha256 is invalid" };
   }
-  if (
-    typeof d.size !== "number" ||
-    !Number.isInteger(d.size) ||
-    d.size <= 0 ||
-    d.size > MAX_ARCHIVE_BYTES
-  ) {
-    return { ok: false, error: "manifest size is invalid" }
+  if (typeof d.size !== "number" || !Number.isInteger(d.size) || d.size <= 0 || d.size > MAX_ARCHIVE_BYTES) {
+    return { ok: false, error: "manifest size is invalid" };
   }
   return {
     ok: true,
     manifest: { version: d.version, archive, sha256: d.sha256, size: d.size },
-  }
+  };
 }
 
 export function verifySignedManifest(manifestBytes: Uint8Array, signatureBytes: Uint8Array): ManifestResult {
   if (!manifestBytes || manifestBytes.length > MAX_MANIFEST_BYTES) {
-    return { ok: false, error: "manifest is missing or too large" }
+    return { ok: false, error: "manifest is missing or too large" };
   }
   if (!signatureBytes || signatureBytes.length > MAX_SIGNATURE_BYTES) {
-    return { ok: false, error: "manifest signature is missing or too large" }
+    return { ok: false, error: "manifest signature is missing or too large" };
   }
-  let signatureText: string
+  let signatureText: string;
   try {
-    signatureText = new TextDecoder("utf-8").decode(signatureBytes)
+    signatureText = new TextDecoder("utf-8").decode(signatureBytes);
   } catch {
-    return { ok: false, error: "manifest signature is not text" }
+    return { ok: false, error: "manifest signature is not text" };
   }
-  const signature = base64ToBytes(signatureText)
+  const signature = base64ToBytes(signatureText);
   if (!signature || !verifySignature(manifestBytes, signature)) {
-    return { ok: false, error: "manifest signature is invalid" }
+    return { ok: false, error: "manifest signature is invalid" };
   }
-  let text: string
+  let text: string;
   try {
-    text = new TextDecoder("utf-8", { fatal: true }).decode(manifestBytes)
+    text = new TextDecoder("utf-8", { fatal: true }).decode(manifestBytes);
   } catch {
-    return { ok: false, error: "manifest is not UTF-8" }
+    return { ok: false, error: "manifest is not UTF-8" };
   }
-  return parseManifest(text)
+  return parseManifest(text);
 }
 
 async function fetchBytes(fetchFn: FetchLike, url: string, maxBytes: number): Promise<Uint8Array> {
   const res = await fetchFn(url, {
     method: "GET",
     signal: AbortSignal.timeout(20_000),
-  })
-  if (!res) throw new Error("no response from GitLab")
-  if (!res.ok || res.status < 200 || res.status >= 300) throw new Error("GitLab answered HTTP " + res.status)
-  const buf = new Uint8Array(await res.arrayBuffer())
-  if (buf.length > maxBytes) throw new Error("response is too large")
-  return buf
+  });
+  if (!res) throw new Error("no response from GitLab");
+  if (!res.ok || res.status < 200 || res.status >= 300) throw new Error("GitLab answered HTTP " + res.status);
+  const buf = new Uint8Array(await res.arrayBuffer());
+  if (buf.length > maxBytes) throw new Error("response is too large");
+  return buf;
 }
 
 // Fetch the signed manifest from the pinned GitLab project and compare its version with the
@@ -250,20 +236,20 @@ export async function checkForUpdate(
   fetchFn: FetchLike = fetch,
   currentVersion: string = VERSION,
 ): Promise<UpdateCheck> {
-  const current = String(currentVersion || VERSION)
-  if (!parseVersion(current)) return { ok: false, error: "current plugin version is invalid" }
+  const current = String(currentVersion || VERSION);
+  if (!parseVersion(current)) return { ok: false, error: "current plugin version is invalid" };
   try {
     const [manifestBytes, signatureBytes] = await Promise.all([
       fetchBytes(fetchFn, MANIFEST_URL, MAX_MANIFEST_BYTES),
       fetchBytes(fetchFn, SIGNATURE_URL, MAX_SIGNATURE_BYTES),
-    ])
-    const verified = verifySignedManifest(manifestBytes, signatureBytes)
-    if (!verified.ok) return { ok: false, error: verified.error }
-    const manifest = verified.manifest
-    const cmp = compareVersions(manifest.version, current)
-    if (cmp === null) return { ok: false, error: "version comparison failed" }
+    ]);
+    const verified = verifySignedManifest(manifestBytes, signatureBytes);
+    if (!verified.ok) return { ok: false, error: verified.error };
+    const manifest = verified.manifest;
+    const cmp = compareVersions(manifest.version, current);
+    if (cmp === null) return { ok: false, error: "version comparison failed" };
     if (cmp <= 0) {
-      return { ok: true, available: false, currentVersion: current, latestVersion: manifest.version }
+      return { ok: true, available: false, currentVersion: current, latestVersion: manifest.version };
     }
     return {
       ok: true,
@@ -274,72 +260,66 @@ export async function checkForUpdate(
       archiveName: manifest.archive,
       sha256: manifest.sha256,
       size: manifest.size,
-    }
+    };
   } catch (error) {
-    return { ok: false, error: String(error instanceof Error ? error.message : error) }
+    return { ok: false, error: String(error instanceof Error ? error.message : error) };
   }
 }
 
 export function releaseTag(version: string): string {
-  if (!parseVersion(version)) throw new Error("invalid release version")
-  return "plugin-v" + version
+  if (!parseVersion(version)) throw new Error("invalid release version");
+  return "plugin-v" + version;
 }
 
 export function releaseUrl(version: string): string {
-  if (!parseVersion(version)) throw new Error("invalid release version")
-  return RELEASE_WEB_BASE + version
+  if (!parseVersion(version)) throw new Error("invalid release version");
+  return RELEASE_WEB_BASE + version;
 }
 
 export function parseReleaseNotes(text: string, version: string): ReleaseNotesResult {
-  if (!parseVersion(version)) return { ok: false, error: "invalid release version" }
-  let data: unknown
+  if (!parseVersion(version)) return { ok: false, error: "invalid release version" };
+  let data: unknown;
   try {
-    data = JSON.parse(text)
+    data = JSON.parse(text);
   } catch {
-    return { ok: false, error: "release notes are not valid JSON" }
+    return { ok: false, error: "release notes are not valid JSON" };
   }
   if (!data || typeof data !== "object" || Array.isArray(data)) {
-    return { ok: false, error: "release notes are not an object" }
+    return { ok: false, error: "release notes are not an object" };
   }
-  const d = data as Record<string, unknown>
-  const tag = releaseTag(version)
-  if (d.tag_name !== tag) return { ok: false, error: "release notes tag does not match " + tag }
-  const description = typeof d.description === "string" ? d.description.trim() : ""
-  if (!description) return { ok: false, error: "release notes are empty" }
+  const d = data as Record<string, unknown>;
+  const tag = releaseTag(version);
+  if (d.tag_name !== tag) return { ok: false, error: "release notes tag does not match " + tag };
+  const description = typeof d.description === "string" ? d.description.trim() : "";
+  if (!description) return { ok: false, error: "release notes are empty" };
   return {
     ok: true,
     notes: {
       version,
       tag,
-      name:
-        typeof d.name === "string" && d.name.trim()
-          ? d.name.trim()
-          : "OpenCode Infinite plugin v" + version,
+      name: typeof d.name === "string" && d.name.trim() ? d.name.trim() : "OpenCode Infinite plugin v" + version,
       releasedAt: typeof d.released_at === "string" ? d.released_at : "",
       description,
       url: releaseUrl(version),
     },
-  }
+  };
 }
 
 // Fetch the GitLab release description shown on plugin-v<version>'s release page. The text is
 // display-only markdown with no install authority; installation still requires the signed manifest.
-export async function fetchReleaseNotes(
-  fetchFn: FetchLike = fetch,
-  version: string,
-): Promise<ReleaseNotesResult> {
-  if (!parseVersion(version)) return { ok: false, error: "invalid release version" }
+export async function fetchReleaseNotes(fetchFn: FetchLike = fetch, version: string): Promise<ReleaseNotesResult> {
+  if (!parseVersion(version)) return { ok: false, error: "invalid release version" };
   try {
-    const bytes = await fetchBytes(fetchFn, RELEASES_URL + version, MAX_RELEASE_NOTES_BYTES)
-    let text: string
+    const bytes = await fetchBytes(fetchFn, RELEASES_URL + version, MAX_RELEASE_NOTES_BYTES);
+    let text: string;
     try {
-      text = new TextDecoder("utf-8", { fatal: true }).decode(bytes)
+      text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     } catch {
-      return { ok: false, error: "release notes are not UTF-8" }
+      return { ok: false, error: "release notes are not UTF-8" };
     }
-    return parseReleaseNotes(text, version)
+    return parseReleaseNotes(text, version);
   } catch (error) {
-    return { ok: false, error: String(error instanceof Error ? error.message : error) }
+    return { ok: false, error: String(error instanceof Error ? error.message : error) };
   }
 }
 
@@ -352,9 +332,9 @@ export async function fetchReleaseNotes(
 // CROSS-REFERENCE: keep byte-identical to buildUpdateScript in gui/update.js (modulo the
 // version/sha256/url interpolation). The rendered lines are asserted by tests in both copies.
 export function buildUpdateScript(version: string, sha256: string): string {
-  if (!parseVersion(version)) throw new Error("invalid update version")
-  if (!/^[0-9a-f]{64}$/.test(String(sha256 || ""))) throw new Error("invalid update checksum")
-  const url = ARCHIVE_BASE + "/" + version + "/opencode-infinite-plugin-" + version + ".zip"
+  if (!parseVersion(version)) throw new Error("invalid update version");
+  if (!/^[0-9a-f]{64}$/.test(String(sha256 || ""))) throw new Error("invalid update checksum");
+  const url = ARCHIVE_BASE + "/" + version + "/opencode-infinite-plugin-" + version + ".zip";
   const lines = [
     "$ErrorActionPreference='Stop'",
     "$ProgressPreference='SilentlyContinue'",
@@ -377,8 +357,9 @@ export function buildUpdateScript(version: string, sha256: string): string {
     "      if($cfg.PSObject.Properties.Name -contains 'plugins' -and $null -ne $cfg.plugins){",
     "        foreach($e in @($cfg.plugins)){",
     "          if($e -is [string] -and $e.Trim()){",
-    "            $p=[IO.Path]::GetFullPath(($e -replace '/','\\')).TrimEnd('\\')",
-    "            if($p.StartsWith($root.TrimEnd('\\')+'\\',[StringComparison]::OrdinalIgnoreCase)){$out+=$p}",
+    "            $p=$null",
+    "            try{$p=[IO.Path]::GetFullPath(($e -replace '/','\\')).TrimEnd('\\')}catch{}",
+    "            if($p -and $p.StartsWith($root.TrimEnd('\\')+'\\',[StringComparison]::OrdinalIgnoreCase)){$out+=$p}",
     "          }",
     "        }",
     "      }",
@@ -390,7 +371,7 @@ export function buildUpdateScript(version: string, sha256: string): string {
     "  if(-not $Path){return $false}",
     "  $norm=($Path -replace '\\\\','/').TrimEnd('/')",
     "  if($norm -imatch '/opencode-infinite-plugin/(plugin|versions/[^/]+/plugin)$'){return $true}",
-    "  $toml=Join-Path ($Path -replace '/','\\') 'gui\\plugin.toml'",
+    "  $toml=[IO.Path]::Combine($Path,'gui','plugin.toml')",
     "  if(-not (Test-Path -LiteralPath $toml -PathType Leaf)){return $false}",
     "  try{return [bool]([regex]::IsMatch([IO.File]::ReadAllText($toml),'(?m)^\\s*id\\s*=\\s*\"opencode-infinite\"\\s*$'))}catch{return $false}",
     "}",
@@ -466,18 +447,18 @@ export function buildUpdateScript(version: string, sha256: string): string {
     "  Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue",
     "  if($pending){Remove-Item -LiteralPath $pending -Recurse -Force -ErrorAction SilentlyContinue}",
     "}",
-  ]
-  return lines.join("\r\n")
+  ];
+  return lines.join("\r\n");
 }
 
 function utf16leBase64(text: string): string {
-  return Buffer.from(text, "utf16le").toString("base64")
+  return Buffer.from(text, "utf16le").toString("base64");
 }
 
 // Single-quote a value for POSIX sh. Only validated values (version, lowercase hex SHA-256,
 // and the URL rebuilt from them) pass through here, but quoting costs nothing.
 function shSingleQuoted(value: string): string {
-  return "'" + value.replace(/'/g, "'\\''") + "'"
+  return "'" + value.replace(/'/g, "'\\''") + "'";
 }
 
 // The POSIX sh twin of buildUpdateScript, for Linux/macOS. Same trust boundary: only the
@@ -489,9 +470,9 @@ function shSingleQuoted(value: string): string {
 // OS/arch, and install.sh (which builds with cargo) otherwise; both refuse to run on a
 // mismatch. Mirrors buildShellUpdateScript in gui/update.js; keep the two in sync.
 export function buildShellUpdateScript(version: string, sha256: string): string {
-  if (!parseVersion(version)) throw new Error("invalid update version")
-  if (!/^[0-9a-f]{64}$/.test(String(sha256 || ""))) throw new Error("invalid update checksum")
-  const url = ARCHIVE_BASE + "/" + version + "/opencode-infinite-plugin-" + version + ".zip"
+  if (!parseVersion(version)) throw new Error("invalid update version");
+  if (!/^[0-9a-f]{64}$/.test(String(sha256 || ""))) throw new Error("invalid update checksum");
+  const url = ARCHIVE_BASE + "/" + version + "/opencode-infinite-plugin-" + version + ".zip";
   const lines = [
     "#!/bin/sh",
     "set -eu",
@@ -503,9 +484,9 @@ export function buildShellUpdateScript(version: string, sha256: string): string 
     'zip=$(mktemp "${TMPDIR:-/tmp}/oc-infinite-${version}-XXXXXX.zip")',
     'log="${TMPDIR:-/tmp}/opencode-infinite-update.log"',
     "pending=''",
-    "note() { printf '%s\\n' \"$1\"; printf '%s\\n' \"$1\" >> \"$log\"; }",
+    'note() { printf \'%s\\n\' "$1"; printf \'%s\\n\' "$1" >> "$log"; }',
     'trap \'rm -f "$zip"; if [ -n "$pending" ]; then rm -rf "$pending"; fi\' EXIT INT TERM',
-    "printf '%s\\n' \"OpenCode Infinite update $version\" > \"$log\"",
+    'printf \'%s\\n\' "OpenCode Infinite update $version" > "$log"',
     "note 'Downloading the signed release archive...'",
     'curl -fsSL --retry 3 -o "$zip" "$url"',
     "have=$(sha256sum \"$zip\" 2>/dev/null | cut -d' ' -f1)",
@@ -518,29 +499,29 @@ export function buildShellUpdateScript(version: string, sha256: string): string 
     'pending=$(mktemp -d "${TMPDIR:-/tmp}/oc-infinite-${version}-XXXXXX")',
     "note 'Extracting...'",
     'unzip -qo "$zip" -d "$pending"',
-    'if [ ! -f "$pending/plugin/install.sh" ]; then note \'Update failed: installer missing after extract\'; exit 1; fi',
+    "if [ ! -f \"$pending/plugin/install.sh\" ]; then note 'Update failed: installer missing after extract'; exit 1; fi",
     'if [ -e "$stage" ]; then',
-    "  rm -rf \"$stage\" 2>/dev/null || {",
+    '  rm -rf "$stage" 2>/dev/null || {',
     "    n=2",
     '    while [ -e "$versions/$version-$n" ]; do n=$((n+1)); done',
     '    stage="$versions/$version-$n"',
-    "    note \"Previous $version folder is in use; installing to $stage\"",
+    '    note "Previous $version folder is in use; installing to $stage"',
     "  }",
     "fi",
     'mv "$pending" "$stage"',
     "pending=''",
     "note 'Installing...'",
-    "if [ ! -x \"$stage/plugin/sidecar/bin/infinite-sidecar\" ]; then",
-    '  if [ -f "$stage/plugin/sidecar/bin/infinite-sidecar.exe" ]; then note \'Update failed: release archive carries no sidecar for this OS; cannot build offline\'; exit 1; fi',
-    "  sh \"$stage/plugin/install.sh\"",
+    'if [ ! -x "$stage/plugin/sidecar/bin/infinite-sidecar" ]; then',
+    "  if [ -f \"$stage/plugin/sidecar/bin/infinite-sidecar.exe\" ]; then note 'Update failed: release archive carries no sidecar for this OS; cannot build offline'; exit 1; fi",
+    '  sh "$stage/plugin/install.sh"',
     "else",
     '  sh "$stage/plugin/install.sh" --skip-build',
     "fi",
     'chmod +x "$stage/plugin/sidecar/bin/infinite-sidecar" 2>/dev/null || true',
     "note 'Updated. Restart OpenCode to load the new version.'",
     "exit 0",
-  ]
-  return lines.join("\n") + "\n"
+  ];
+  return lines.join("\n") + "\n";
 }
 
 // Launch the fixed updater job detached and hidden, exactly like Desktop's startUpdate:
@@ -548,16 +529,16 @@ export function buildShellUpdateScript(version: string, sha256: string): string 
 // picks Install.
 export function startUpdate(version: string, sha256: string): void {
   if (process.platform !== "win32") {
-    const script = buildShellUpdateScript(version, sha256)
-    const child = spawn("/bin/sh", ["-s"], { detached: true, stdio: ["pipe", "ignore", "ignore"] })
-    child.on("error", () => {})
-    child.stdin?.on("error", () => {})
-    child.stdin?.end(script)
-    child.unref()
-    return
+    const script = buildShellUpdateScript(version, sha256);
+    const child = spawn("/bin/sh", ["-s"], { detached: true, stdio: ["pipe", "ignore", "ignore"] });
+    child.on("error", () => {});
+    child.stdin?.on("error", () => {});
+    child.stdin?.end(script);
+    child.unref();
+    return;
   }
-  const script = buildUpdateScript(version, sha256)
-  const encoded = utf16leBase64(script)
+  const script = buildUpdateScript(version, sha256);
+  const encoded = utf16leBase64(script);
   const child = spawn(
     "powershell.exe",
     [
@@ -572,7 +553,7 @@ export function startUpdate(version: string, sha256: string): void {
       encoded,
     ],
     { detached: true, stdio: "ignore", windowsHide: true },
-  )
-  child.on("error", () => {})
-  child.unref()
+  );
+  child.on("error", () => {});
+  child.unref();
 }

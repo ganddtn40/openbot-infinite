@@ -83,7 +83,7 @@ export const messages = {
     "Openbot Infinite menghubungkan kembali ke {app} secara otomatis. Sampai tersambung, Openbot Infinite tidak membalas pesan di sana.",
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "Pengguna menyebut @Openbot Infinite di Slack atau mengiriminya pesan langsung. Slack Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
+    "Pengguna menyebut @OpenBot di Slack atau mengiriminya pesan langsung. Slack Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
   "connector.slack.statusConnected": "Terhubung",
   "connector.slack.statusAttention": "Perlu perhatian",
   "connector.slack.summaryConnected": "{workspace} · Slack Orchestrator membalas",
@@ -95,11 +95,11 @@ export const messages = {
   "connector.slack.addAgent": "Tambah agen",
   "connector.slack.actionFailed": "Slack menolak perubahan",
   "connector.slack.workspaceTitle": "Ruang kerja",
-  "connector.slack.workspaceDescription": "Pengguna menyebut @Openbot Infinite atau mengiriminya pesan langsung.",
+  "connector.slack.workspaceDescription": "Pengguna menyebut @OpenBot atau mengiriminya pesan langsung.",
   "connector.slack.disconnectWorkspace": "Putuskan koneksi",
   "connector.slack.disconnectAllTitle": "Putuskan koneksi Slack",
   "connector.slack.disconnectAllSummary":
-    "Koneksi ke semua ruang kerja diputus. Pengguna tidak dapat lagi menghubungi agen Anda melalui @Openbot Infinite.",
+    "Koneksi ke semua ruang kerja diputus. Pengguna tidak dapat lagi menghubungi agen Anda melalui @OpenBot.",
   "connector.slack.disconnectAllSummaryOrchestrator":
     "Koneksi ke semua ruang kerja diputus. Slack Orchestrator dan percakapannya dihapus dari Openbot Infinite.",
   "connector.slack.missingScopes":
@@ -115,7 +115,7 @@ export const messages = {
   "connector.slack.orchestratorNone": "Belum ada agen yang membalas",
   "connector.slack.orchestratorNoneDescription": "Tambahkan Slack Orchestrator agar Slack mendapat balasan.",
   "connector.slack.inviteNote":
-    "Openbot Infinite otomatis bergabung ke semua saluran publik, termasuk yang baru. Untuk saluran pribadi, undang dengan /invite @Openbot Infinite.",
+    "Openbot Infinite otomatis bergabung ke semua saluran publik, termasuk yang baru. Untuk saluran pribadi, undang dengan /invite @OpenBot.",
   "connector.slack.stepWorkspace": "Ruang kerja",
   "connector.slack.stepAgent": "Agen",
   "connector.slack.connectTitle": "Hubungkan ruang kerja Slack",
@@ -129,7 +129,7 @@ export const messages = {
   "connector.slack.connectFailed": "Koneksi ke Slack tidak selesai. Pilih tombol di bawah untuk mencoba lagi.",
   "connector.slack.agentStepTitle": "Tambah Slack Orchestrator",
   "connector.slack.agentStepDescription":
-    "Agen baru ini menjawab semua pesan yang dikirim pengguna ke @Openbot Infinite di {workspace}.",
+    "Agen baru ini menjawab semua pesan yang dikirim pengguna ke @OpenBot di {workspace}.",
   "connector.slack.orchestratorName": "Slack Orchestrator",
   "connector.slack.orchestratorRole": "Membalas di Slack dan bertanya kepada tim",
   "connector.slack.orchestratorDoesReceive": "Menerima setiap permintaan Slack terlebih dahulu",
@@ -137,8 +137,7 @@ export const messages = {
   "connector.slack.orchestratorDoesAnswer": "Memposting jawaban di utas Slack",
   "connector.slack.orchestratorModel": "Model",
   "connector.slack.doneTitle": "Openbot Infinite ada di {workspace}",
-  "connector.slack.doneDescription":
-    "Sebut @Openbot Infinite di saluran publik mana pun atau kirim pesan langsung kepadanya.",
+  "connector.slack.doneDescription": "Sebut @OpenBot di saluran publik mana pun atau kirim pesan langsung kepadanya.",
   "connector.slack.done": "Selesai",
   "connector.slack.disconnectTitle": "Putuskan koneksi {workspace}?",
   "connector.slack.disconnectDescription":
@@ -146,7 +145,7 @@ export const messages = {
   "connector.slack.disconnectDescriptionHost":
     "Openbot Infinite berhenti membalas di {workspace} dan menghapus token Slack dari {host}.",
   "connector.slack.disconnectEffect":
-    "Pengguna di {workspace} tidak dapat lagi menghubungi agen Anda melalui @Openbot Infinite.",
+    "Pengguna di {workspace} tidak dapat lagi menghubungi agen Anda melalui @OpenBot.",
   "connector.slack.removeEffectKept": "Percakapan dan Slack Orchestrator tetap ada di Openbot Infinite.",
   "connector.slack.removeEffectDeleted": "Slack Orchestrator dan percakapannya dihapus dari Openbot Infinite.",
   "connector.slack.keep": "Tetap terhubung",
@@ -156,7 +155,7 @@ export const messages = {
   "connector.slack.summaryMany": { other: "{count} ruang kerja · Slack Orchestrator membalas" },
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "Pengguna menyebut @Openbot Infinite di saluran server Discord. Discord Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
+    "Pengguna menyebut @OpenBot di saluran server Discord. Discord Orchestrator bertanya kepada agen yang sesuai lalu membalas.",
   "connector.discord.statusConnected": "Terhubung",
   "connector.discord.statusAttention": "Perlu perhatian",
   "connector.discord.summaryConnected": "{workspace} · Discord Orchestrator membalas",
@@ -169,11 +168,11 @@ export const messages = {
   "connector.discord.actionFailed": "Discord menolak perubahan",
   "connector.discord.workspaceTitle": "Server Discord",
   "connector.discord.workspaceDescription":
-    "Sebut @Openbot Infinite di saluran. Balas pesan Openbot Infinite untuk melanjutkan.",
+    "Sebut @OpenBot di saluran. Balas pesan Openbot Infinite untuk melanjutkan.",
   "connector.discord.disconnectWorkspace": "Putuskan koneksi",
   "connector.discord.disconnectAllTitle": "Putuskan koneksi Discord",
   "connector.discord.disconnectAllSummary":
-    "Koneksi ke semua server diputus. Pengguna tidak dapat lagi menghubungi agen Anda melalui @Openbot Infinite.",
+    "Koneksi ke semua server diputus. Pengguna tidak dapat lagi menghubungi agen Anda melalui @OpenBot.",
   "connector.discord.disconnectAllSummaryOrchestrator":
     "Koneksi ke semua server diputus. Discord Orchestrator dan percakapannya dihapus dari Openbot Infinite.",
   "connector.discord.missingScopes":
@@ -208,7 +207,7 @@ export const messages = {
     "Tautan ini tidak berfungsi. Salin lagi tautan dari halaman browser, atau tutup jendela ini dan hubungkan lagi.",
   "connector.discord.agentStepTitle": "Tambah Discord Orchestrator",
   "connector.discord.agentStepDescription":
-    "Agen baru ini menjawab semua pesan yang dikirim pengguna ke @Openbot Infinite di {workspace}.",
+    "Agen baru ini menjawab semua pesan yang dikirim pengguna ke @OpenBot di {workspace}.",
   "connector.discord.orchestratorName": "Discord Orchestrator",
   "connector.discord.orchestratorRole": "Membalas di Discord dan bertanya kepada tim",
   "connector.discord.orchestratorDoesReceive": "Menerima setiap permintaan Discord terlebih dahulu",
@@ -216,8 +215,7 @@ export const messages = {
   "connector.discord.orchestratorDoesAnswer": "Mengirim balasan di saluran Discord",
   "connector.discord.orchestratorModel": "Model",
   "connector.discord.doneTitle": "Openbot Infinite ada di {workspace}",
-  "connector.discord.doneDescription":
-    "Sebut @Openbot Infinite di saluran. Balas pesan Openbot Infinite untuk melanjutkan.",
+  "connector.discord.doneDescription": "Sebut @OpenBot di saluran. Balas pesan Openbot Infinite untuk melanjutkan.",
   "connector.discord.done": "Selesai",
   "connector.discord.disconnectTitle": "Putuskan koneksi {workspace}?",
   "connector.discord.disconnectDescription":
@@ -225,7 +223,7 @@ export const messages = {
   "connector.discord.disconnectDescriptionHost":
     "Openbot Infinite berhenti membalas di {workspace} dan menghapus koneksi Discord dari {host}.",
   "connector.discord.disconnectEffect":
-    "Pengguna di {workspace} tidak dapat lagi menghubungi agen Anda melalui @Openbot Infinite.",
+    "Pengguna di {workspace} tidak dapat lagi menghubungi agen Anda melalui @OpenBot.",
   "connector.discord.removeEffectKept": "Percakapan dan Discord Orchestrator tetap ada di Openbot Infinite.",
   "connector.discord.removeEffectDeleted": "Discord Orchestrator dan percakapannya dihapus dari Openbot Infinite.",
   "connector.discord.keep": "Tetap terhubung",
@@ -463,9 +461,9 @@ export const messages = {
   "connector.whatsapp.keep": "Tetap tertaut",
   "connector.whatsapp.close": "Tutup",
   "connector.whatsappAgent.description":
-    "Bicara dengan agen Openbot Infinite di obrolan WhatsApp Anda sendiri. Agen tidak dapat mengirim pesan di grup. WhatsApp memberikan kunci untuk tiap agen di Setelan > Agen.",
+    "Bicara dengan agen Openbot Infinite di obrolan WhatsApp Anda sendiri. Agen tidak dapat mengirim pesan di grup. Aplikasi WhatsApp di ponsel Anda memberikan kunci untuk tiap agen di Setelan > Agen.",
   "connector.whatsappAgent.descriptionHost":
-    "Bicara dengan agen di server ini melalui obrolan WhatsApp Anda sendiri. Agen tidak dapat mengirim pesan di grup. WhatsApp memberikan kunci untuk tiap agen di Setelan > Agen.",
+    "Bicara dengan agen di server ini melalui obrolan WhatsApp Anda sendiri. Agen tidak dapat mengirim pesan di grup. Aplikasi WhatsApp di ponsel Anda memberikan kunci untuk tiap agen di Setelan > Agen.",
   "connector.whatsappAgent.summary": { other: "{count} agen di WhatsApp" },
   "connector.whatsappAgent.attentionTitle": { other: "{count} agen WhatsApp perlu perhatian" },
   "connector.whatsappAgent.connect": "Hubungkan WhatsApp",
@@ -483,6 +481,7 @@ export const messages = {
   "connector.whatsappAgent.dialogDescription":
     "Hanya Anda yang dapat mengirim pesan ke agen ini di WhatsApp. Agen tidak dapat mengirim pesan di grup. Pesan melewati server WhatsApp dan tidak dienkripsi secara end-to-end.",
   "connector.whatsappAgent.stepSettings": "Di WhatsApp pada ponsel Anda, buka Setelan, lalu Agen",
+  "connector.whatsappAgent.stepNoAgents": "Tidak ada Agen di WhatsApp?",
   "connector.whatsappAgent.stepAdd": "Ketuk Tambahkan agen, ketik nama, lalu salin kunci API",
   "connector.whatsappAgent.stepPaste": "Tempel kunci di sini dan pilih agen yang akan membalas",
   "connector.whatsappAgent.keyLabel": "Kunci API",
@@ -491,7 +490,7 @@ export const messages = {
   "connector.whatsappAgent.connectButton": "Hubungkan",
   "connector.whatsappAgent.disconnectTitle": "Putuskan koneksi {name}?",
   "connector.whatsappAgent.disconnectDescription":
-    "Openbot Infinite menghapus kunci dan berhenti membaca obrolan WhatsApp ini. Untuk menghapus agen dari WhatsApp juga, hapus di Setelan > Agen.",
+    "Openbot Infinite menghapus kunci dan berhenti membaca obrolan WhatsApp ini. Untuk menghapus agen dari WhatsApp juga, hapus di Setelan > Agen di aplikasi WhatsApp pada ponsel Anda.",
   "connector.whatsappAgent.disconnectEffect": "Anda tidak dapat lagi mengirim pesan ke {name} di WhatsApp.",
   "connector.whatsappAgent.disconnectKept": "Agen dan percakapannya tetap ada di Openbot Infinite.",
   "connector.whatsappAgent.legacyLabel": "Tautkan nomor sebagai perangkat",
@@ -502,6 +501,7 @@ export const messages = {
   "connector.whatsapp.sendersDescription": "Kontak dan grup ini dapat memberikan tugas kepada agen Anda.",
   "connector.whatsapp.sendersEmpty": "Hanya Anda yang dapat mengirim pesan. Tambahkan kontak atau grup.",
   "connector.whatsapp.sendersLimit": "Satu nomor dapat mengizinkan hingga {count} kontak dan grup.",
+  "connector.whatsapp.sendersPaused": "Nomor ini dijeda. Untuk menambah grup, klik “{action}” dulu.",
   "connector.whatsapp.senderGroup": "Grup",
   "connector.whatsapp.removeSender": "Hapus",
   "connector.whatsapp.senderAccess": "Akses untuk {name}",
@@ -509,6 +509,8 @@ export const messages = {
   "connector.whatsapp.senderReadOnly": "Hanya baca",
   "connector.whatsapp.senderMentions": "Hanya sebutan",
   "connector.whatsapp.senderEveryMessage": "Semua pesan",
+  "connector.whatsapp.everyMessageDetail":
+    "Agen membaca setiap pesan dan menjawab permintaan. Salam, ucapan terima kasih, dan obrolan antarorang tidak dijawab. Sebut nomor ini agar selalu mendapat jawaban.",
   "connector.whatsapp.addContact": "Tambah kontak",
   "connector.whatsapp.addGroup": "Tambah grup",
   "connector.whatsapp.contactTitle": "Tambahkan kontak",

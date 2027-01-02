@@ -323,7 +323,7 @@ class GithubReleaseUpdater extends EventEmitter implements UpdateAdapter {
   }
 
   #noUpdateInfo(): UpdateInfo {
-    return { version: this.#currentVersion, files: [], path: "", sha512: "" };
+    return { version: this.#currentVersion, files: [], path: "", sha512: "", releaseDate: "" };
   }
 
   async #fetchLatestRelease(): Promise<ReleaseFields | null> {

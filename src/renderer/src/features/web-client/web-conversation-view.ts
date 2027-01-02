@@ -7,8 +7,10 @@ import {
 } from "@openbot/contracts/ipc";
 import { APPROVAL_REQUEST_SCOPE_CAPABILITY } from "@openbot/contracts/team-protocol/approval-request-scope-v1";
 import { withWholePromptText } from "@openbot/team-client/runtime-attention";
-import type { AgentMessage } from "@openbot/ui/data";
-import { createEffect, createMemo, createProjection, createSignal } from "solid-js";
+import { classifyFailure } from "@openbot/telemetry";
+import { currentText } from "@openbot/ui/text";
+import { createEffect, createMemo, createSignal } from "solid-js";
+import { actionToast } from "../../action-toast";
 import { findPromptMessage, toAgentMessage } from "../../app-message-projection";
 import type { createRemoteAgentAdmin } from "../agents/remote-agent-admin";
 import type { PromptAnswer } from "../conversation/conversation-types";
@@ -17,6 +19,15 @@ import { withoutMessagePreviewUrls } from "./web-agent-threads";
 import type { WebWorkspace } from "./web-client-context";
 
 type PromptEvent = Extract<AgentEvent, { type: "prompt" }>;
+
+function showAnswerFailure(cause: unknown): void {
+  const { t, errorMessage } = currentText();
+  const tryAgain = t("uiBlock.error.answerFailed");
+  const reason = errorMessage(cause, tryAgain);
+  const report = { operation: "turn", source: "action", cause_code: classifyFailure(cause) } as const;
+  if (reason === tryAgain) actionToast.error(tryAgain, { report });
+  else actionToast.error(t("app.errorStatus.answer"), { description: reason, report });
+}
 
 export function createWebConversationView(options: {
   workspace: Pick<WebWorkspace, "state" | "selected" | "conversation" | "answer" | "approve">;
@@ -104,12 +115,11 @@ export function createWebConversationView(options: {
     };
   });
   const storedMessages = () => workspace.conversation()?.page?.messages ?? [];
-  const convertedMessages = createProjectedAgentMessages(
+  const projectedMessages = createProjectedAgentMessages(
     storedMessages,
     () => workspace.state.selectedId ?? undefined,
     () => withoutMessagePreviewUrls,
   );
-  const messages = createProjection<AgentMessage[]>(() => convertedMessages(), [], { key: "id" });
   const promptUiBlock = createMemo(() => {
     const current = prompt();
     return current && findPromptMessage(promptPage()?.messages, current)?.uiBlock;
@@ -135,8 +145,7 @@ export function createWebConversationView(options: {
       return true;
     } catch (cause) {
       setAnsweredPrompt((active) => (active?.prompt === current ? undefined : active));
-      const report = callbacks?.onError;
-      if (!report) throw cause;
+      const report = callbacks?.onError ?? showAnswerFailure;
       report(cause);
       return false;
     }
@@ -162,7 +171,9 @@ export function createWebConversationView(options: {
     allowForRequestApproval,
     prompt,
     promptUiBlock,
-    messages,
+    get messages() {
+      return projectedMessages();
+    },
     messageReferences,
     missingMessageReferences,
     answerPrompt,

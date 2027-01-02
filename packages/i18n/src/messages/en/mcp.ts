@@ -24,8 +24,10 @@ export const messages = defineMessages("mcp", {
   "mcp.local.docs": "Setup guide",
   "mcp.signIn.description":
     "Sign in to your {name} account. Openbot Infinite gets the tools that account can reach, and no password.",
+  "mcp.signIn.preparing": "Preparing the sign-in…",
   "mcp.signIn.waiting": "Waiting for the browser…",
   "mcp.signIn.continue": "Continue to {name}",
+  "mcp.signIn.connectAgain": "Connect again",
   "mcp.signIn.pageDescription": "This page is open in the browser on {host}. Sign in here.",
   "mcp.signIn.copyHint": "If the page does not load, copy the link and open it in another browser.",
   "mcp.signIn.copyLink": "Copy link",
@@ -114,13 +116,13 @@ export const messages = defineMessages("mcp", {
   "mcp.panel.signInAppNeeded":
     "The sign-in server cannot register Openbot Infinite as an app. To sign in, add a sign-in app in the Sign-in app section.",
   "mcp.panel.signInAppNeededTools": {
-    one: "The server answers and has {count} tool. Its sign-in server cannot register OpenBot as an app. To sign in, add a sign-in app in the Sign-in app section.",
+    one: "The server answers and has {count} tool. Its sign-in server cannot register Openbot Infinite as an app. To sign in, add a sign-in app in the Sign-in app section.",
     other:
-      "The server answers and has {count} tools. Its sign-in server cannot register OpenBot as an app. To sign in, add a sign-in app in the Sign-in app section.",
+      "The server answers and has {count} tools. Its sign-in server cannot register Openbot Infinite as an app. To sign in, add a sign-in app in the Sign-in app section.",
   },
   "mcp.panel.signInWaiting": {
-    one: "Finish the sign-in in your browser. OpenBot stops waiting after {count} minute.",
-    other: "Finish the sign-in in your browser. OpenBot stops waiting after {count} minutes.",
+    one: "Finish the sign-in in your browser. Openbot Infinite stops waiting after {count} minute.",
+    other: "Finish the sign-in in your browser. Openbot Infinite stops waiting after {count} minutes.",
   },
   "mcp.panel.addSignInApp": "Add a sign-in app",
   "mcp.panel.appTitle": "Sign-in app",
@@ -159,6 +161,10 @@ export const messages = defineMessages("mcp", {
     "If the browser does not come back to Openbot Infinite, copy the address that it shows and paste it here.",
   "mcp.signIn.relayPasteRequired":
     "Openbot Infinite cannot get the sign-in from the browser by itself. When you finish, copy the address that the browser shows and paste it here.",
+  "mcp.signIn.relayStepAllow": "Sign in and allow access.",
+  "mcp.signIn.relayStepNotLoaded": "The last page does not load. This is correct.",
+  "mcp.signIn.relayStepCopy": "Click the address bar and copy the full address.",
+  "mcp.signIn.relayStepPaste": "Come back to Openbot Infinite and paste the address below.",
   "mcp.signIn.relayAddress": "Browser address",
   "mcp.signIn.relaySend": "Send",
   "mcp.panel.callbackUrlRelayed":

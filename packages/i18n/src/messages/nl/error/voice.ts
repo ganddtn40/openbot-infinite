@@ -4,7 +4,7 @@ import type { messages as source } from "../../en/error/voice";
 export const messages = {
   "error.voice.downloadFailed": "Kan het spraakmodel niet downloaden. Probeer het opnieuw.",
   "error.voice.downloadUnreachable":
-    "OpenBot kan geen verbinding maken met huggingface.co om het spraakmodel te downloaden. Controleer de internetverbinding en de proxyinstellingen en probeer het opnieuw.",
+    "Openbot Infinite kan geen verbinding maken met huggingface.co om het spraakmodel te downloaden. Controleer de internetverbinding en de proxyinstellingen en probeer het opnieuw.",
   "error.voice.downloadDiskSpace":
     "Er is niet genoeg vrije schijfruimte voor het spraakmodel. Maak ruimte vrij en probeer het opnieuw.",
   "error.voice.downloadDamaged": "De download van het spraakmodel is beschadigd. Probeer het opnieuw.",
@@ -16,12 +16,12 @@ export const messages = {
   "error.voice.modelUnavailable": "Het spraakmodel is niet beschikbaar.",
   "error.voice.transcriptionTimedOut": "De spraaktranscriptie duurde te lang.",
   "error.voice.prepareRequired":
-    "Lokale spraaktranscriptie is niet beschikbaar. Voer `bun run voice:prepare` uit en start OpenBot opnieuw.",
+    "Lokale spraaktranscriptie is niet beschikbaar. Voer `bun run voice:prepare` uit en start Openbot Infinite opnieuw.",
   "error.voice.runtimeLoadFailed":
-    "Lokale spraaktranscriptie kon niet starten. Werk OpenBot bij, of kies een clouddicteermodel of een spraakserver in Instellingen → Spraak.",
-  "error.voice.transcriptionFailed": "OpenBot kon deze opname niet transcriberen.",
+    "Lokale spraaktranscriptie kon niet starten. Werk Openbot Infinite bij, of kies een clouddicteermodel of een spraakserver in Instellingen → Spraak.",
+  "error.voice.transcriptionFailed": "Openbot Infinite kon deze opname niet transcriberen.",
   "error.voice.notUnderstood":
-    "OpenBot kon deze opname niet verstaan. Spreek opnieuw of controleer in Instellingen → Spraak de taal en het spraakherkenningsmodel.",
+    "Openbot Infinite kon deze opname niet verstaan. Spreek opnieuw of controleer in Instellingen → Spraak de taal en het spraakherkenningsmodel.",
   "error.voice.videoModelMissing": "Er is geen spraakherkenningsmodel voor opnamen ingesteld in Instellingen → Spraak.",
   "error.voice.videoModelMissingServer":
     "Er is geen spraakherkenningsmodel ingesteld op deze server. Een eigenaar of beheerder kan een model instellen in de serverinstellingen, bij Spraakherkenning.",
@@ -38,9 +38,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "Lokale spraakuitvoer is niet beschikbaar op dit platform.",
   "error.voice.speech.modelRequired": "Download het spraakuitvoermodel in Instellingen → Spraak.",
   "error.voice.speech.timedOut": "Het voorlezen van het antwoord duurde te lang.",
-  "error.voice.speech.failed": "OpenBot kon het antwoord niet voorlezen.",
+  "error.voice.speech.failed": "Openbot Infinite kon het antwoord niet voorlezen.",
   "error.voice.speech.providerRefused": "{provider} weigerde de audio te maken: {reason}",
-  "error.voice.recordingNotKept": "OpenBot kon de spraakopname niet bewaren.",
+  "error.voice.recordingNotKept": "Openbot Infinite kon de spraakopname niet bewaren.",
   "error.voice.live.timedOut":
     "Codex live spraak is niet op tijd gestart. Controleer de internetverbinding en probeer het opnieuw, of zet live spraak uit in Instellingen om met je stem te praten.",
   "error.voice.live.failed": "Live spraak is gestopt: {reason}",
@@ -49,13 +49,14 @@ export const messages = {
     "Live spraak heeft de verbinding verloren. Zet de microfoon weer aan om opnieuw te starten.",
   "error.voice.live.startFailed":
     "Live spraak kon niet starten. Probeer het later opnieuw, of zet live spraak uit in Instellingen om met je stem te praten. Reden: {reason}",
+  "error.voice.live.startFailedNoReason":
+    "Live spraak kon niet starten. Probeer het later opnieuw, of zet live spraak uit in Instellingen om met je stem te praten.",
   "error.voice.live.hostFailed":
-    "De server kon live spraak niet starten. Als de server een oudere versie van OpenBot gebruikt, vraag de eigenaar dan om OpenBot op die computer bij te werken en probeer het opnieuw. Of zet live spraak uit in Instellingen om met je stem te praten.",
+    "De server kon live spraak niet starten. Als de server een oudere versie van Openbot Infinite gebruikt, vraag de eigenaar dan om Openbot Infinite op die computer bij te werken en probeer het opnieuw. Of zet live spraak uit in Instellingen om met je stem te praten.",
   "error.voice.live.signIn": "Meld je met je ChatGPT-account aan bij Codex om live spraak te gebruiken.",
-  "error.voice.live.chooseAccount":
-    "Dit ChatGPT-account kan geen live spraak gebruiken. Kies in Instellingen → Spraak een account waarvan het abonnement spraak bevat.",
+  "error.voice.live.chooseAccount": "OpenAI heeft dit ChatGPT-account geweigerd. Kies een ander of log opnieuw in.",
   "error.voice.live.unavailable":
-    "OpenAI kon live spraak niet starten. Het probleem ligt bij OpenAI. Probeer het later opnieuw.",
+    "OpenAI kon live spraak niet starten. De oorzaak kan het ChatGPT-account of een probleem bij OpenAI zijn. Probeer het later opnieuw, of zet live spraak uit in Instellingen om met je stem te praten.",
   "error.voice.live.refused":
     "OpenAI weigerde live spraak te starten. Probeer het later opnieuw, of zet live spraak uit in Instellingen om met je stem te praten.",
   "error.voice.live.signInRefused":
@@ -63,6 +64,9 @@ export const messages = {
   "error.voice.live.limited":
     "Live spraak heeft een limiet bereikt. Probeer het later opnieuw, of zet live spraak uit in Instellingen om met je stem te praten.",
   "error.voice.live.off": "Codex live spraak staat uit. Zet het aan in Instellingen → Spraak.",
+  "error.voice.layered.off": "Snelle spraak staat uit. Zet het aan in Instellingen → Spraak.",
+  "error.voice.layered.noModel":
+    "Snelle spraak werkt alleen met Claude-, GPT- en Gemini-agents. Controleer of de aanbieder van deze agent verbonden is.",
   "error.voice.geminiLive.off": "Gemini live spraak staat uit. Zet het aan in Instellingen → Spraak.",
   "error.voice.geminiLive.serverKeyRequired":
     "Deze server heeft geen Gemini API-sleutel. De eigenaar of een beheerder voegt die toe in Serverinstellingen → Standaarden voor agents.",
@@ -70,9 +74,16 @@ export const messages = {
     "Google heeft de Gemini API-sleutel van deze server niet geaccepteerd. De eigenaar of een beheerder wijzigt die in Serverinstellingen → Standaarden voor agents.",
   "error.voice.geminiLive.unavailable": "Deze Gemini API-sleutel kan Gemini 4 Live niet gebruiken.",
   "error.voice.geminiLive.failed": "Gemini live spraak kon niet starten: {reason}",
-  "error.voice.geminiLive.badAnswer": "Google stuurde een antwoord dat OpenBot niet kan lezen. Probeer het opnieuw.",
+  "error.voice.geminiLive.badAnswer":
+    "Google stuurde een antwoord dat Openbot Infinite niet kan lezen. Probeer het opnieuw.",
   "error.voice.geminiLive.connectionLost":
     "Gemini live spraak heeft de verbinding verloren. Zet de microfoon weer aan om opnieuw te starten.",
+  "error.voice.server.routeOff": "De spraakserver is hier niet voor ingesteld. Controleer Instellingen.",
+  "error.voice.server.keyRefused": "{host} heeft de API-sleutel geweigerd.",
+  "error.voice.server.invalidAnswer": "{host} stuurde geen OpenAI-compatibel antwoord.",
+  "error.voice.server.invalidAudio":
+    "{host} stuurde audio die Openbot Infinite niet kan afspelen. Gebruik een server die WAV stuurt.",
+  "error.voice.server.tooLarge": "Het antwoord van {host} is te groot.",
   "error.voice.server.modelUnsupported":
     "{host} kan niet transcriberen met {model}. Kies in Instellingen een ander dicteermodel voor de spraakserver.",
   "error.voice.server.speechModelUnsupported":

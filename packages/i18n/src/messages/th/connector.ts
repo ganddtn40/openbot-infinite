@@ -77,7 +77,7 @@ export const messages = {
   "connector.helpReconnecting": "Openbot Infinite กำลังเชื่อมต่อ {app} อีกครั้งเอง ระหว่างนี้จะยังไม่ตอบข้อความที่นั่น",
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "ผู้คนเมนชัน @Openbot Infinite ใน Slack หรือส่งข้อความส่วนตัวถึง ผู้ประสานงาน Slack จะถามเอเจนต์ที่เหมาะสมแล้วตอบกลับ",
+    "ผู้คนเมนชัน @OpenBot ใน Slack หรือส่งข้อความส่วนตัวถึง ผู้ประสานงาน Slack จะถามเอเจนต์ที่เหมาะสมแล้วตอบกลับ",
   "connector.slack.statusConnected": "เชื่อมต่อแล้ว",
   "connector.slack.statusAttention": "ต้องตรวจสอบ",
   "connector.slack.summaryConnected": "{workspace} · ผู้ประสานงาน Slack ตอบกลับ",
@@ -91,11 +91,10 @@ export const messages = {
   "connector.slack.addAgent": "เพิ่มเอเจนต์",
   "connector.slack.actionFailed": "Slack ไม่ยอมรับการเปลี่ยนแปลง",
   "connector.slack.workspaceTitle": "เวิร์กสเปซ",
-  "connector.slack.workspaceDescription": "ผู้คนเมนชัน @Openbot Infinite หรือส่งข้อความส่วนตัวถึง",
+  "connector.slack.workspaceDescription": "ผู้คนเมนชัน @OpenBot หรือส่งข้อความส่วนตัวถึง",
   "connector.slack.disconnectWorkspace": "ยกเลิกการเชื่อมต่อ",
   "connector.slack.disconnectAllTitle": "ยกเลิกการเชื่อมต่อ Slack",
-  "connector.slack.disconnectAllSummary":
-    "ทุกเวิร์กสเปซจะถูกยกเลิกการเชื่อมต่อ ผู้คนจะติดต่อเอเจนต์ของคุณผ่าน @Openbot Infinite ไม่ได้อีก",
+  "connector.slack.disconnectAllSummary": "ทุกเวิร์กสเปซจะถูกยกเลิกการเชื่อมต่อ ผู้คนจะติดต่อเอเจนต์ของคุณผ่าน @OpenBot ไม่ได้อีก",
   "connector.slack.disconnectAllSummaryOrchestrator":
     "ทุกเวิร์กสเปซจะถูกยกเลิกการเชื่อมต่อ ผู้ประสานงาน Slack และบทสนทนาจะถูกลบออกจาก Openbot Infinite",
   "connector.slack.missingScopes":
@@ -111,7 +110,7 @@ export const messages = {
   "connector.slack.orchestratorNone": "ยังไม่มีเอเจนต์ตอบกลับ",
   "connector.slack.orchestratorNoneDescription": "เพิ่มผู้ประสานงาน Slack มิฉะนั้น Slack จะไม่ได้รับคำตอบ",
   "connector.slack.inviteNote":
-    "Openbot Infinite จะเข้าร่วมช่องสาธารณะทุกช่องเอง รวมถึงช่องใหม่ สำหรับช่องส่วนตัว ให้เชิญด้วย /invite @Openbot Infinite",
+    "Openbot Infinite จะเข้าร่วมช่องสาธารณะทุกช่องเอง รวมถึงช่องใหม่ สำหรับช่องส่วนตัว ให้เชิญด้วย /invite @OpenBot",
   "connector.slack.stepWorkspace": "เวิร์กสเปซ",
   "connector.slack.stepAgent": "เอเจนต์",
   "connector.slack.connectTitle": "เชื่อมต่อเวิร์กสเปซ Slack",
@@ -124,7 +123,7 @@ export const messages = {
   "connector.slack.connectWaiting": "กำลังรอ Slack ติดตั้งให้เสร็จในเบราว์เซอร์ของคุณ",
   "connector.slack.connectFailed": "การเชื่อมต่อ Slack ไม่เสร็จสมบูรณ์ เลือกปุ่มด้านล่างเพื่อลองอีกครั้ง",
   "connector.slack.agentStepTitle": "เพิ่มผู้ประสานงาน Slack",
-  "connector.slack.agentStepDescription": "เอเจนต์ใหม่นี้จะตอบทุกอย่างที่ผู้คนส่งถึง @Openbot Infinite ใน {workspace}",
+  "connector.slack.agentStepDescription": "เอเจนต์ใหม่นี้จะตอบทุกอย่างที่ผู้คนส่งถึง @OpenBot ใน {workspace}",
   "connector.slack.orchestratorName": "ผู้ประสานงาน Slack",
   "connector.slack.orchestratorRole": "ตอบใน Slack และถามทีม",
   "connector.slack.orchestratorDoesReceive": "รับทุกคำขอจาก Slack เป็นคนแรก",
@@ -132,13 +131,13 @@ export const messages = {
   "connector.slack.orchestratorDoesAnswer": "โพสต์คำตอบในเธรด Slack",
   "connector.slack.orchestratorModel": "โมเดล",
   "connector.slack.doneTitle": "Openbot Infinite อยู่ใน {workspace} แล้ว",
-  "connector.slack.doneDescription": "เมนชัน @Openbot Infinite ในช่องสาธารณะใดก็ได้ หรือส่งข้อความส่วนตัวถึง",
+  "connector.slack.doneDescription": "เมนชัน @OpenBot ในช่องสาธารณะใดก็ได้ หรือส่งข้อความส่วนตัวถึง",
   "connector.slack.done": "เสร็จสิ้น",
   "connector.slack.disconnectTitle": "ยกเลิกการเชื่อมต่อ {workspace} ไหม",
   "connector.slack.disconnectDescription":
     "Openbot Infinite จะหยุดตอบใน {workspace} และลบโทเค็น Slack ออกจากคอมพิวเตอร์เครื่องนี้",
   "connector.slack.disconnectDescriptionHost": "Openbot Infinite จะหยุดตอบใน {workspace} และลบโทเค็น Slack ออกจาก {host}",
-  "connector.slack.disconnectEffect": "ผู้คนใน {workspace} จะติดต่อเอเจนต์ของคุณผ่าน @Openbot Infinite ไม่ได้อีก",
+  "connector.slack.disconnectEffect": "ผู้คนใน {workspace} จะติดต่อเอเจนต์ของคุณผ่าน @OpenBot ไม่ได้อีก",
   "connector.slack.removeEffectKept": "บทสนทนาและผู้ประสานงาน Slack ยังอยู่ใน Openbot Infinite",
   "connector.slack.removeEffectDeleted": "ผู้ประสานงาน Slack และบทสนทนาจะถูกลบออกจาก Openbot Infinite",
   "connector.slack.keep": "เชื่อมต่อต่อไป",
@@ -148,7 +147,7 @@ export const messages = {
   "connector.slack.summaryMany": { other: "{count} เวิร์กสเปซ · ผู้ประสานงาน Slack ตอบกลับ" },
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "ผู้คนเมนชัน @Openbot Infinite ในช่องของเซิร์ฟเวอร์ Discord ผู้ประสานงาน Discord จะถามเอเจนต์ที่เหมาะสมแล้วตอบกลับ",
+    "ผู้คนเมนชัน @OpenBot ในช่องของเซิร์ฟเวอร์ Discord ผู้ประสานงาน Discord จะถามเอเจนต์ที่เหมาะสมแล้วตอบกลับ",
   "connector.discord.statusConnected": "เชื่อมต่อแล้ว",
   "connector.discord.statusAttention": "ต้องตรวจสอบ",
   "connector.discord.summaryConnected": "{workspace} · ผู้ประสานงาน Discord ตอบกลับ",
@@ -162,11 +161,10 @@ export const messages = {
   "connector.discord.addAgent": "เพิ่มเอเจนต์",
   "connector.discord.actionFailed": "Discord ไม่ยอมรับการเปลี่ยนแปลง",
   "connector.discord.workspaceTitle": "เซิร์ฟเวอร์ Discord",
-  "connector.discord.workspaceDescription": "เมนชัน @Openbot Infinite ในช่อง ตอบกลับ Openbot Infinite เพื่อคุยต่อ",
+  "connector.discord.workspaceDescription": "เมนชัน @OpenBot ในช่อง ตอบกลับ Openbot Infinite เพื่อคุยต่อ",
   "connector.discord.disconnectWorkspace": "ยกเลิกการเชื่อมต่อ",
   "connector.discord.disconnectAllTitle": "ยกเลิกการเชื่อมต่อ Discord",
-  "connector.discord.disconnectAllSummary":
-    "ทุกเซิร์ฟเวอร์จะถูกยกเลิกการเชื่อมต่อ ผู้คนจะติดต่อเอเจนต์ของคุณผ่าน @Openbot Infinite ไม่ได้อีก",
+  "connector.discord.disconnectAllSummary": "ทุกเซิร์ฟเวอร์จะถูกยกเลิกการเชื่อมต่อ ผู้คนจะติดต่อเอเจนต์ของคุณผ่าน @OpenBot ไม่ได้อีก",
   "connector.discord.disconnectAllSummaryOrchestrator":
     "ทุกเซิร์ฟเวอร์จะถูกยกเลิกการเชื่อมต่อ ผู้ประสานงาน Discord และบทสนทนาจะถูกลบออกจาก Openbot Infinite",
   "connector.discord.missingScopes":
@@ -198,7 +196,7 @@ export const messages = {
   "connector.messaging.pasteLinkFinish": "เชื่อมต่อให้เสร็จ",
   "connector.messaging.pasteLinkFailed": "ลิงก์นี้ใช้ไม่ได้ คัดลอกลิงก์อีกครั้งจากหน้าเบราว์เซอร์ หรือปิดหน้าต่างนี้แล้วเชื่อมต่อใหม่",
   "connector.discord.agentStepTitle": "เพิ่มผู้ประสานงาน Discord",
-  "connector.discord.agentStepDescription": "เอเจนต์ใหม่นี้จะตอบทุกอย่างที่ผู้คนส่งถึง @Openbot Infinite ใน {workspace}",
+  "connector.discord.agentStepDescription": "เอเจนต์ใหม่นี้จะตอบทุกอย่างที่ผู้คนส่งถึง @OpenBot ใน {workspace}",
   "connector.discord.orchestratorName": "ผู้ประสานงาน Discord",
   "connector.discord.orchestratorRole": "ตอบใน Discord และถามทีม",
   "connector.discord.orchestratorDoesReceive": "รับทุกคำขอจาก Discord เป็นคนแรก",
@@ -206,14 +204,14 @@ export const messages = {
   "connector.discord.orchestratorDoesAnswer": "ตอบกลับในช่อง Discord",
   "connector.discord.orchestratorModel": "โมเดล",
   "connector.discord.doneTitle": "Openbot Infinite อยู่ใน {workspace} แล้ว",
-  "connector.discord.doneDescription": "เมนชัน @Openbot Infinite ในช่อง ตอบกลับ Openbot Infinite เพื่อคุยต่อ",
+  "connector.discord.doneDescription": "เมนชัน @OpenBot ในช่อง ตอบกลับ Openbot Infinite เพื่อคุยต่อ",
   "connector.discord.done": "เสร็จสิ้น",
   "connector.discord.disconnectTitle": "ยกเลิกการเชื่อมต่อ {workspace} ไหม",
   "connector.discord.disconnectDescription":
     "Openbot Infinite จะหยุดตอบใน {workspace} และลบการเชื่อมต่อ Discord ออกจากคอมพิวเตอร์เครื่องนี้",
   "connector.discord.disconnectDescriptionHost":
     "Openbot Infinite จะหยุดตอบใน {workspace} และลบการเชื่อมต่อ Discord ออกจาก {host}",
-  "connector.discord.disconnectEffect": "ผู้คนใน {workspace} จะติดต่อเอเจนต์ของคุณผ่าน @Openbot Infinite ไม่ได้อีก",
+  "connector.discord.disconnectEffect": "ผู้คนใน {workspace} จะติดต่อเอเจนต์ของคุณผ่าน @OpenBot ไม่ได้อีก",
   "connector.discord.removeEffectKept": "บทสนทนาและผู้ประสานงาน Discord ยังอยู่ใน Openbot Infinite",
   "connector.discord.removeEffectDeleted": "ผู้ประสานงาน Discord และบทสนทนาจะถูกลบออกจาก Openbot Infinite",
   "connector.discord.keep": "เชื่อมต่อต่อไป",
@@ -438,6 +436,7 @@ export const messages = {
   "connector.whatsapp.sendersDescription": "ผู้ติดต่อและกลุ่มเหล่านี้มอบงานให้เอเจนต์ของคุณได้",
   "connector.whatsapp.sendersEmpty": "มีเพียงคุณที่เขียนได้ เพิ่มผู้ติดต่อหรือกลุ่ม",
   "connector.whatsapp.sendersLimit": "หมายเลขหนึ่งอนุญาตผู้ติดต่อและกลุ่มได้สูงสุด {count} รายการ",
+  "connector.whatsapp.sendersPaused": "หมายเลขนี้หยุดชั่วคราวอยู่ หากต้องการเพิ่มกลุ่ม ให้คลิก “{action}” ก่อน",
   "connector.whatsapp.senderGroup": "กลุ่ม",
   "connector.whatsapp.removeSender": "นำออก",
   "connector.whatsapp.senderAccess": "การเข้าถึงของ {name}",
@@ -445,6 +444,8 @@ export const messages = {
   "connector.whatsapp.senderReadOnly": "อ่านอย่างเดียว",
   "connector.whatsapp.senderMentions": "เฉพาะเมื่อถูกกล่าวถึง",
   "connector.whatsapp.senderEveryMessage": "ทุกข้อความ",
+  "connector.whatsapp.everyMessageDetail":
+    "เอเจนต์อ่านทุกข้อความและตอบคำขอ คำทักทาย คำขอบคุณ และการคุยกันระหว่างผู้คนจะไม่ได้รับคำตอบ เมนชันหมายเลขเพื่อให้ได้รับคำตอบเสมอ",
   "connector.whatsapp.addContact": "เพิ่มผู้ติดต่อ",
   "connector.whatsapp.addGroup": "เพิ่มกลุ่ม",
   "connector.whatsapp.contactTitle": "เพิ่มผู้ติดต่อ",

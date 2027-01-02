@@ -30,6 +30,10 @@ const HTTP_HEADER_LIMIT: usize = 64 * 1024;
 const CONN_BUF_CAP: usize = 256 * 1024;
 const TCP_SOCKET_BUF: usize = 64 * 1024;
 const DNS_SOCKET_PORT: u16 = 53053;
+const DNS_UDP_SLOTS: usize = 64;
+const DNS_UDP_BUF: usize = 64 * 1024;
+const DNS_CACHE_TTL: Duration = Duration::from_secs(60);
+const DNS_CACHE_MAX: usize = 256;
 const DHCP_LIKE_FIRST_PORT: u16 = 49152;
 
 type LogFile = Arc<Mutex<File>>;
@@ -757,6 +761,7 @@ struct Tunnel {
     dns_jobs: HashMap<u64, DnsJob>,
     dns_txids: HashMap<u16, u64>,
     dns_pending: VecDeque<DnsPending>,
+    dns_cache: HashMap<String, (Instant, Vec<IpAddr>)>,
     next_dns_id: u64,
     udp_tx: mpsc::UnboundedSender<Vec<u8>>,
     log: LogFile,
@@ -766,6 +771,9 @@ struct Tunnel {
     endpoint_ip: IpAddr,
     endpoint_label: String,
     sm_t0: Instant,
+    started_at: Instant,
+    fast_retransmit_sent: bool,
+    err_logs: u32,
     had_session: bool,
     handshake_tries: u32,
     next_handshake_log: Instant,
@@ -818,13 +826,14 @@ impl Tunnel {
         }
 
         let mut sockets: SocketSet<'static> = SocketSet::new(Vec::new());
+        // Larger UDP rings prevent silent drops during concurrent connection bursts.
         let dns_rx = udp::PacketBuffer::new(
-            vec![udp::PacketMetadata::EMPTY; 8],
-            vec![0u8; 8192],
+            vec![udp::PacketMetadata::EMPTY; DNS_UDP_SLOTS],
+            vec![0u8; DNS_UDP_BUF],
         );
         let dns_tx = udp::PacketBuffer::new(
-            vec![udp::PacketMetadata::EMPTY; 8],
-            vec![0u8; 8192],
+            vec![udp::PacketMetadata::EMPTY; DNS_UDP_SLOTS],
+            vec![0u8; DNS_UDP_BUF],
         );
         let mut dns_sock = udp::Socket::new(dns_rx, dns_tx);
         dns_sock
@@ -850,6 +859,7 @@ impl Tunnel {
             dns_jobs: HashMap::new(),
             dns_txids: HashMap::new(),
             dns_pending: VecDeque::new(),
+            dns_cache: HashMap::new(),
             next_dns_id: 1,
             udp_tx,
             log,
@@ -859,6 +869,9 @@ impl Tunnel {
             endpoint_ip: endpoint.ip(),
             endpoint_label,
             sm_t0: Instant::now(),
+            started_at: started,
+            fast_retransmit_sent: false,
+            err_logs: 0,
             had_session: false,
             handshake_tries: 1,
             next_handshake_log: started + Duration::from_secs(5),
@@ -925,8 +938,18 @@ impl Tunnel {
                     self.on_expired();
                     break;
                 }
-                WgChunk::Err(_) => break,
+                WgChunk::Err(e) => {
+                    self.log_wg_err(&e);
+                    break;
+                }
             }
+        }
+    }
+
+    fn log_wg_err(&mut self, err: &str) {
+        if self.err_logs < 5 {
+            self.err_logs += 1;
+            write_log(&self.log, &format!("{} - WireGuard error: {err}", self.endpoint_label));
         }
     }
 
@@ -936,7 +959,8 @@ impl Tunnel {
                 let _ = self.udp_tx.send(p);
             }
             WgChunk::Tun(p) => self.device.rx.push_back(p),
-            WgChunk::Done | WgChunk::Err(_) => {}
+            WgChunk::Done => {}
+            WgChunk::Err(e) => self.log_wg_err(&e),
             WgChunk::Expired => self.on_expired(),
         }
     }
@@ -945,6 +969,8 @@ impl Tunnel {
         if self.had_session {
             self.had_session = false;
             self.handshake_tries = 1;
+            self.started_at = Instant::now();
+            self.fast_retransmit_sent = false;
             self.next_handshake_log = Instant::now() + Duration::from_secs(5);
             write_log(
                 &self.log,
@@ -997,6 +1023,16 @@ impl Tunnel {
                 &self.log,
                 &format!("{} - Session expired, rehandshaking", self.endpoint_label),
             );
+        }
+        if !self.had_session
+            && !self.fast_retransmit_sent
+            && now.duration_since(self.started_at) >= Duration::from_millis(700)
+        {
+            self.fast_retransmit_sent = true;
+            let mut buf = [0u8; 148];
+            if let WgChunk::Net(p) = take_result(self.tunn.format_handshake_initiation(&mut buf, true)) {
+                let _ = self.udp_tx.send(p);
+            }
         }
         if now >= self.next_handshake_log {
             self.handshake_tries += 1;
@@ -1231,6 +1267,15 @@ impl Tunnel {
             let _ = reply.send(Err("no such host".into()));
             return;
         }
+        let cache_key = host.to_ascii_lowercase();
+        let now = Instant::now();
+        if let Some((expires, addrs)) = self.dns_cache.get(&cache_key) {
+            if now < *expires && !addrs.is_empty() {
+                let _ = reply.send(Ok(addrs.clone()));
+                return;
+            }
+            self.dns_cache.remove(&cache_key);
+        }
         if self.dns_jobs.len() >= 64 {
             let _ = reply.send(Err("too many DNS queries".into()));
             return;
@@ -1241,7 +1286,6 @@ impl Tunnel {
         };
         let id = self.next_dns_id;
         self.next_dns_id += 1;
-        let now = Instant::now();
         self.dns_txids.insert(txid, id);
         self.dns_jobs.insert(
             id,
@@ -1266,6 +1310,19 @@ impl Tunnel {
     fn finish_dns(&mut self, job_id: u64, result: Result<Vec<IpAddr>, String>) {
         if let Some(job) = self.dns_jobs.remove(&job_id) {
             self.dns_txids.remove(&job.txid);
+            if let Ok(ref addrs) = result
+                && !addrs.is_empty()
+            {
+                let now = Instant::now();
+                if self.dns_cache.len() >= DNS_CACHE_MAX {
+                    self.dns_cache.retain(|_, (exp, _)| now < *exp);
+                    if self.dns_cache.len() >= DNS_CACHE_MAX {
+                        self.dns_cache.clear();
+                    }
+                }
+                self.dns_cache
+                    .insert(job.host.to_ascii_lowercase(), (now + DNS_CACHE_TTL, addrs.clone()));
+            }
             if let Some(reply) = job.reply {
                 let _ = reply.send(result);
             }
@@ -1847,6 +1904,11 @@ async fn handle_http_conn(mut stream: TcpStream, ctx: HttpCtx) {
         }
         if buf.len() > HTTP_HEADER_LIMIT {
             write_log(&ctx.log, "read request failed: request header too large");
+            let _ = stream
+                .write_all(
+                    b"HTTP/1.1 431 Request Header Fields Too Large\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                )
+                .await;
             return;
         }
         let mut tmp = [0u8; 4096];
@@ -1860,6 +1922,11 @@ async fn handle_http_conn(mut stream: TcpStream, ctx: HttpCtx) {
             Ok(n) => buf.extend_from_slice(&tmp[..n]),
             Err(e) => {
                 write_log(&ctx.log, &format!("read request failed: {e}"));
+                let _ = stream
+                    .write_all(
+                        b"HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                    )
+                    .await;
                 return;
             }
         }
@@ -1869,6 +1936,11 @@ async fn handle_http_conn(mut stream: TcpStream, ctx: HttpCtx) {
         Ok(r) => r,
         Err(e) => {
             write_log(&ctx.log, &format!("read request failed: {e}"));
+            let _ = stream
+                .write_all(
+                    b"HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                )
+                .await;
             return;
         }
     };
@@ -1884,6 +1956,11 @@ async fn handle_http_conn(mut stream: TcpStream, ctx: HttpCtx) {
                         &ctx.log,
                         &format!("dial proxy failed: tun tcp dial failed: {e}"),
                     );
+                    let _ = stream
+                        .write_all(
+                            b"HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                        )
+                        .await;
                     return;
                 }
             };
@@ -1894,6 +1971,11 @@ async fn handle_http_conn(mut stream: TcpStream, ctx: HttpCtx) {
                         &ctx.log,
                         &format!("dial proxy failed: tun tcp dial failed: {e}"),
                     );
+                    let _ = stream
+                        .write_all(
+                            b"HTTP/1.1 502 Bad Gateway\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                        )
+                        .await;
                     return;
                 }
             };
@@ -1911,11 +1993,16 @@ async fn handle_http_conn(mut stream: TcpStream, ctx: HttpCtx) {
             }
             relay_tunnel(stream, shared).await;
         }
-        "GET" => {
+        "GET" | "HEAD" | "POST" | "PUT" | "DELETE" | "PATCH" | "OPTIONS" => {
             let (host, port, origin_path, authority_for_host) = match parse_get_target(&req) {
                 Ok(v) => v,
                 Err(e) => {
                     write_log(&ctx.log, &format!("read request failed: {e}"));
+                    let _ = stream
+                        .write_all(
+                            b"HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                        )
+                        .await;
                     return;
                 }
             };
@@ -1926,6 +2013,11 @@ async fn handle_http_conn(mut stream: TcpStream, ctx: HttpCtx) {
                         &ctx.log,
                         &format!("dial proxy failed: tun tcp dial failed: {e}"),
                     );
+                    let _ = stream
+                        .write_all(
+                            b"HTTP/1.1 502 Bad Gateway\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                        )
+                        .await;
                     return;
                 }
             };
@@ -1969,9 +2061,14 @@ async fn relay_tunnel(mut stream: TcpStream, shared: Arc<ConnShared>) {
         Client(io::Result<usize>),
         Tunnel(RxRead),
     }
+    let mut client_eof = false;
     let mut reset = false;
     loop {
-        let next = {
+        let next = if client_eof {
+            // Client half-closed its write side (e.g. HTTP/1.0 or SHUT_WR after request): keep
+            // draining upstream until the server closes instead of dropping the response.
+            Next::Tunnel(shared.read_rx(&mut tbuf).await)
+        } else {
             let mut read_client = Box::pin(stream.read(&mut cbuf)).fuse();
             let mut read_tun = Box::pin(shared.read_rx(&mut tbuf)).fuse();
             futures::select! {
@@ -1980,7 +2077,11 @@ async fn relay_tunnel(mut stream: TcpStream, shared: Arc<ConnShared>) {
             }
         };
         match next {
-            Next::Client(Ok(0)) | Next::Client(Err(_)) => break,
+            Next::Client(Ok(0)) => {
+                client_eof = true;
+                shared.finish();
+            }
+            Next::Client(Err(_)) => break,
             Next::Client(Ok(n)) => {
                 if !shared.write_tun(&cbuf[..n]).await {
                     reset = true;

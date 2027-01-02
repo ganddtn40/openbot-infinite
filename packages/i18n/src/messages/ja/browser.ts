@@ -29,6 +29,8 @@ export const messages = {
   "browser.panel.label": "ブラウザー",
   "browser.empty.title": "ページを開いてください",
   "browser.empty.description": "エージェントは作業中にここでブラウズできます。",
+  "browser.pageStopped.title": "ページが停止しました",
+  "browser.pageStopped.description": "続行するには、ページを再読み込みしてください。",
   "browser.address.label": "ブラウザーのアドレス",
   "browser.address.placeholder": "Google で検索するか URL を入力してください",
   "browser.tabs.label": "ブラウザーのタブ",
@@ -62,6 +64,9 @@ export const messages = {
   "browser.window.openFailed": "Openbot Infinite はブラウザーのウィンドウを開けませんでした。",
   "browser.popupBlocked.title": "ポップアップがブロックされました",
   "browser.popupBlocked.dismiss": "ポップアップのメッセージを閉じる",
+  "browser.appLink.title": "アプリは開かれませんでした",
+  "browser.appLink.description":
+    "このページはアプリを開こうとしましたが、Openbot Infinite のブラウザではアプリを開けません。ページにブラウザで続ける方法があれば、それを使ってください。ない場合は、そのアプリがあるデバイスで最初からやり直してください。",
   "browser.liveView.label": "サーバー上のページのライブビュー",
   "browser.liveView.connecting": "サーバー上のページに接続しています…",
   "browser.liveView.failed": "このページはライブで表示できませんでした。",
@@ -96,6 +101,7 @@ export const messages = {
   "browser.secret.submitOnce": "{origin} に一度だけ送信します",
   "browser.secret.notAddedToChat": "この値はチャットに追加されません。",
   "browser.secret.codeLength": "{digits} 桁のコード",
+  "browser.secret.codeCharacters": "{digits} 文字のコード",
   "browser.secret.password": "パスワード",
   "browser.secret.signInPage": "サインインページ",
   "browser.secret.openSignInPage": "サインインページをブラウザーで開く",
@@ -201,6 +207,8 @@ export const messages = {
   "browser.signIn.failed": "Openbot Infinite はサインインを送信できませんでした。",
   "browser.httpSignIn.title": "{site} にサインイン",
   "browser.httpSignIn.description": "このサイトは独自のユーザー名とパスワードを求めています。",
+  "browser.httpSignIn.notSecure":
+    "このサイトは安全でない接続で独自のユーザー名とパスワードを求めています。自分のネットワーク上の機器にだけサインインしてください。",
   "browser.httpSignIn.refused": "サイトはこのユーザー名またはパスワードを受け付けませんでした。",
   "browser.httpSignIn.username": "ユーザー名",
   "browser.httpSignIn.password": "パスワード",
@@ -258,6 +266,7 @@ export const messages = {
   "browser.proxies.unknownComputer": "メンバーのコンピュータ",
   "browser.proxies.useComputer": "あなたのコンピュータを使用…",
   "browser.proxies.computerSummary": "{state} · {profiles}",
+  "browser.proxies.allAgents": "すべてのエージェント",
   "browser.proxies.online": "オンライン",
   "browser.proxies.offline": "オフライン",
   "browser.proxies.offlineBadge": "{name} はオフラインです",
@@ -303,5 +312,5 @@ export const messages = {
   "browser.elementNotes.message.text": "テキスト",
   "browser.elementNotes.message.source": "ソース",
   "browser.elementNotes.message.hint":
-    "要素を操作するには、このタブで Openbot Infinite_browser を呼び出し、ターゲットに css: とメモのセレクターを指定してください。",
+    "要素を操作するには、このタブで openbot_browser を呼び出し、ターゲットに css: とメモのセレクターを指定してください。",
 } as const satisfies PartialTranslation<typeof source>;

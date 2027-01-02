@@ -2,6 +2,8 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/server";
 
 export const messages = {
+  "server.mcp.apps": "Verbundene Apps der Agenten nutzen",
+  "server.mcp.appsShort": "Apps",
   "server.mcp.place": "Wo die App läuft",
   "server.mcp.placeLocal": "Auf dem Computer dieses Servers",
   "server.mcp.placeLocalHint": "Verwendet eine lokale Adresse. Andere Computer können sich nicht verbinden.",
@@ -30,6 +32,17 @@ export const messages = {
   "server.connection.loadingHint": "Du kannst einen anderen Server auswählen, während dieser geladen wird.",
   "server.connection.cachedHint":
     "Geladene Inhalte und Entwürfe bleiben erhalten. Serveraktionen werden nach dem erneuten Verbinden fortgesetzt.",
+  "server.connection.waitingMessages": {
+    one: "{count} Nachricht wird gesendet, wenn {name} wieder da ist.",
+    other: "{count} Nachrichten werden gesendet, wenn {name} wieder da ist.",
+  },
+  "server.connection.editWaiting": "In Entwürfe verschieben",
+  "server.connection.offlineReason":
+    "Der Computer ist wahrscheinlich im Ruhezustand oder ausgeschaltet, oder Openbot Infinite ist dort geschlossen. Openbot Infinite verbindet sich automatisch wieder, sobald er zurück ist.",
+  "server.connection.offlineOwnerStep":
+    "Wenn es ein Mac oder Windows-Computer ist, aktiviere dort in den Openbot Infinite-Einstellungen „{setting}“. Prüfe auch, ob „{publish}“ aktiviert ist.",
+  "server.connection.offlineMemberStep": "Wenn er offline bleibt, bitte den Besitzer, ihn zu starten.",
+  "server.connection.lastOnline": "Zuletzt online: {time}",
   "server.connection.computerOffline":
     "{name} ist offline. Prüfe, ob sein Computer eingeschaltet und Openbot Infinite geöffnet ist und Server veröffentlichen unter Servereinstellungen > Mitglieder aktiviert ist.",
   "server.connection.conversationFailed": "Die Unterhaltung konnte nicht geladen werden. Versuche es erneut.",
@@ -107,8 +120,8 @@ export const messages = {
   "server.add.use.work": "Beruflich",
   "server.add.license.people": "Personen bei der Arbeit",
   "server.add.license.minimum": {
-    one: "{count} Person nutzt deine Server bereits, daher kannst du nicht weniger wählen.",
-    other: "{count} Personen nutzen deine Server bereits, daher kannst du nicht weniger wählen.",
+    one: "{count} Lizenz ist bereits zugewiesen, daher kannst du nicht weniger wählen.",
+    other: "{count} Lizenzen sind bereits zugewiesen, daher kannst du nicht weniger wählen.",
   },
   "server.add.license.bundle": "Paket −{percent}%",
   "server.add.license.included": "Inklusive {license}",
@@ -139,6 +152,8 @@ export const messages = {
     "Openbot Infinite stoppt den Server und verschiebt seine Agenten, Chats und Dateien in den Papierkorb.",
   "server.local.deleteDefaultDescription":
     "Openbot Infinite startet neu. Nach 30 Tagen verschiebt es die Datenbank, Chats und Agentenordner in den Papierkorb des Systems. Geteilte Dateien, Downloads und andere Server bleiben erhalten.",
+  "server.local.deleteSharedDescription":
+    "Openbot Infinite startet neu und entfernt diesen Server aus deinem Konto. Ein anderes Konto auf diesem Computer nutzt ihn weiter. Deshalb bleiben Agenten, Chats und Dateien auf diesem Computer.",
   "server.local.pairingHost": "Mobile Connect verwendet {name}.",
   "server.local.pairingUnavailable":
     "Wähle zum Koppeln einen eigenen Server aus oder melde dich auf deinem Telefon an.",
@@ -147,6 +162,10 @@ export const messages = {
   "server.local.restore": "Wiederherstellen",
   "server.local.restoreDescription":
     "Openbot Infinite stellt die lokalen Dateien wieder her und startet neu. Möglicherweise musst du Mitglieder erneut einladen.",
+  "server.local.leftDescription":
+    "Ein anderes Konto auf diesem Computer nutzt die Agenten, Chats und Dateien dieses Servers weiter. Du kannst den Server wieder zu deinem Konto hinzufügen.",
+  "server.local.rejoinDescription":
+    "Openbot Infinite zeigt diesen Server wieder in deinem Konto an und startet neu. Möglicherweise musst du Mitglieder erneut einladen.",
   "server.local.discard": "In den Papierkorb",
   "server.local.discardDescription":
     "Openbot Infinite verschiebt die Dateien jetzt in den Papierkorb des Systems. Du kannst diesen Server dann in Openbot Infinite nicht mehr wiederherstellen.",
@@ -214,14 +233,13 @@ export const messages = {
   "server.hosted.tryAgain": "Wiederholen",
   "server.role.admin": "Administrator",
   "server.role.member": "Mitglied",
-  "server.mute.for15Minutes": "Für 15 Minuten",
-  "server.mute.for1Hour": "Für 1 Stunde",
-  "server.mute.for3Hours": "Für 3 Stunden",
-  "server.mute.for8Hours": "Für 8 Stunden",
-  "server.mute.for24Hours": "Für 24 Stunden",
-  "server.mute.untilTurnedOn": "Bis ich sie wieder einschalte",
-  "server.mute.muted": "Stummgeschaltet",
-  "server.mute.mutedUntil": "Stummgeschaltet bis {time}",
+  "server.pause.pause": "Pausieren",
+  "server.pause.for1Hour": "1 Stunde pausieren",
+  "server.pause.untilTomorrow": "Bis morgen pausieren",
+  "server.pause.resume": "Fortsetzen",
+  "server.pause.resumeNow": "Jetzt fortsetzen",
+  "server.pause.paused": "Pausiert",
+  "server.pause.pausedUntil": "Pausiert bis {time}",
   "server.notificationLevel.all": "Alle Aktivitäten",
   "server.notificationLevel.needsMe": "Nur wenn ich gebraucht werde",
   "server.notificationLevel.nothing": "Nichts",
@@ -248,8 +266,6 @@ export const messages = {
   "server.rail.thisComputer": "auf diesem Computer",
   "server.rail.notificationsMuted": "Benachrichtigungen stummgeschaltet",
   "server.rail.actions": "Serveraktionen",
-  "server.rail.unmute": "Stummschaltung aufheben",
-  "server.rail.mute": "Server stummschalten",
   "server.rail.notificationSettings": "Benachrichtigungseinstellungen",
   "server.rail.settings": "Servereinstellungen",
   "server.rail.remove": "Server entfernen",
@@ -335,7 +351,7 @@ export const messages = {
     "Sieh nach, was Openbot Infinite auf der Festplatte dieses Servers speichert, und gib Speicherplatz frei.",
   "server.settings.hostedSitesTitle": "Websites",
   "server.settings.hostedSitesDescription":
-    "Die statischen Websites, die Agenten dieses Servers auf Openbot Infinite.site veröffentlicht haben.",
+    "Die statischen Websites, die Agenten dieses Servers auf openbot.site veröffentlicht haben.",
   "server.settings.importTitle": "Importieren",
   "server.settings.importDescription": "Verschiebe deine Agenten von Grok Bot oder Hermes Agent auf diesen Server.",
   "server.settings.transferTitle": "Übertragung",
@@ -481,7 +497,7 @@ export const messages = {
   "server.settings.turnLimitsLoadFailed": "Die Thread-Limits dieses Servers konnten nicht geladen werden.",
   "server.settings.agentTaskLimit": "Parallele Threads pro Agent",
   "server.settings.agentTaskLimitDescription":
-    "Wie viele Threads jeder Agent gleichzeitig ausführen kann, wenn er kein eigenes Limit hat.",
+    "Wie viele Threads jeder Agent gleichzeitig ausführen kann, wenn er kein eigenes Limit hat. Bei mehr als 8 kann ein Agent auch selbst mehr Threads starten.",
   "server.settings.agentTaskLimitDefault": "Standard ({count})",
   "server.settings.agentLimit": "Agenten auf diesem Server",
   "server.settings.agentLimitDescription": {
@@ -557,11 +573,11 @@ export const messages = {
     "Entferne diesen Server für alle Mitglieder aus dem Kontodienst. Nutze dies, wenn sein Computer nicht mehr verfügbar ist.",
   "server.settings.removeConfirmTitle": "{name} entfernen?",
   "server.settings.removeConfirmDescription":
-    "Dadurch wird der Server auf all deinen Geräten und für alle Mitglieder aus deinem Konto entfernt und der Fernzugriff beendet. Dateien und Chats auf seinem Computer bleiben erhalten. Um ihn wieder zu nutzen, aktiviere in der Openbot Infinite-App auf diesem Computer Server veröffentlichen unter Servereinstellungen > Mitglieder. Wenn dieser Computer kein Openbot Infinite-Fenster hat, führe dort Openbot Infinite mobile-connect aus. Andere Mitglieder brauchen eine neue Einladung.",
+    "Dadurch wird der Server auf all deinen Geräten und für alle Mitglieder aus deinem Konto entfernt und der Fernzugriff beendet. Dateien und Chats auf seinem Computer bleiben erhalten. Um ihn wieder zu nutzen, aktiviere in der Openbot Infinite-App auf diesem Computer Server veröffentlichen unter Servereinstellungen > Mitglieder. Wenn dieser Computer kein Openbot Infinite-Fenster hat, führe dort openbot mobile-connect aus. Andere Mitglieder brauchen eine neue Einladung.",
   "server.settings.removing": "Wird entfernt…",
   "server.settings.removedTitle": "{name} entfernt",
   "server.settings.removedDescription":
-    "Um ihn wieder zu nutzen, aktiviere in der Openbot Infinite-App auf seinem Computer Server veröffentlichen unter Servereinstellungen > Mitglieder. Wenn dieser Computer kein Openbot Infinite-Fenster hat, führe dort Openbot Infinite mobile-connect aus.",
+    "Um ihn wieder zu nutzen, aktiviere in der Openbot Infinite-App auf seinem Computer Server veröffentlichen unter Servereinstellungen > Mitglieder. Wenn dieser Computer kein Openbot Infinite-Fenster hat, führe dort openbot mobile-connect aus.",
   "server.settings.leaveTitle": "Server verlassen",
   "server.settings.leaveDescription":
     "Entferne diesen Server aus deiner Serverliste. Der Server und seine anderen Mitglieder bleiben erhalten.",
@@ -651,6 +667,21 @@ export const messages = {
   "server.invite.description":
     "Einmalige Einladungen laufen nach 24 Stunden ab. Ein dauerhafter Link läuft nie ab und funktioniert für jeden, der ihn hat.",
   "server.invite.method": "Einladungsmethode",
+  "server.organization.owner": "Dieser Server gehört zu {name}",
+  "server.organization.access": "Nur Personen mit einer Lizenz können beitreten.",
+  "server.organization.inviteDescription":
+    "Einmal-Einladungen laufen nach 24 Stunden ab. Ein dauerhafter Link läuft nie ab.",
+  "server.organization.emailHint":
+    "Nur der Eigentümer oder ein Administrator der Organisation kann eine Person ohne Lizenz einladen. Sie erhält eine freie Lizenz.",
+  "server.organization.linkHint":
+    "Über einen Link können nur Personen beitreten, die schon eine Lizenz haben. Um jemandem eine Lizenz zu geben, lade die Person per E-Mail ein.",
+  "server.organization.guest": "Gast",
+  "server.organization.guestLicense": "Lizenz von einer anderen Organisation",
+  "server.organization.noLicense": "Keine Lizenz",
+  "server.organization.unlicensed":
+    "Personen ohne Lizenz behalten ihren Zugriff. Gib ihnen eine Lizenz unter „Abrechnung“ in den Einstellungen.",
+  "server.organization.unlicensedAdmin":
+    "Personen ohne Lizenz behalten ihren Zugriff. Ein Administrator der Organisation kann ihnen eine Lizenz geben.",
   "server.invite.email": "E-Mail",
   "server.invite.link": "Einladungslink",
   "server.invite.permaLink": "Dauerlink",
@@ -679,13 +710,16 @@ export const messages = {
     other:
       "Der Tarif dieses Servers erlaubt {count} Mitglieder, den Eigentümer eingeschlossen. Um mehr Personen einzuladen, ändere den Tarif unter „Abrechnung“.",
   },
+  "server.invite.fullLicense": {
+    one: "Dieser Server hat die maximale Anzahl von {count} Mitglied. Um mehr Personen einzuladen, hole dir weitere Lizenzen unter Einstellungen > Abrechnung. Dein Server kann dann eine Person pro Lizenz haben.",
+    other:
+      "Dieser Server hat die maximale Anzahl von {count} Mitgliedern. Um mehr Personen einzuladen, hole dir weitere Lizenzen unter Einstellungen > Abrechnung. Dein Server kann dann eine Person pro Lizenz haben.",
+  },
   "server.invite.planFullAskOwner": {
     one: "Der Tarif dieses Servers erlaubt {count} Mitglied, den Eigentümer eingeschlossen. Um mehr Personen einzuladen, bitte den Eigentümer, den Tarif zu ändern.",
     other:
       "Der Tarif dieses Servers erlaubt {count} Mitglieder, den Eigentümer eingeschlossen. Um mehr Personen einzuladen, bitte den Eigentümer, den Tarif zu ändern.",
   },
-  "server.invite.planFullLicense":
-    "Deine Lizenz hat keinen freien Nutzer, daher fügt eine neue Person deiner Lizenz auch 1 Nutzer hinzu.",
   "server.invite.qrLabel": "Einladungs-QR-Code",
   "server.invite.qrDescription": "Scanne diesen Code in Openbot Infinite Mobile, um diesem Server beizutreten.",
   "server.invite.accepted": "Einladung angenommen",
@@ -777,11 +811,11 @@ export const messages = {
   "server.update.path.hosted":
     "Der gehostete Dienst lädt Updates im Hintergrund herunter. Ein heruntergeladenes Update startet beim nächsten Serverstart. Warte, bis aktive Aufgaben beendet sind, bevor du den Server stoppst und fortsetzt. Bleibt er bei einer alten Version, kontaktiere den Host-Administrator.",
   "server.update.path.system":
-    "Führe auf dem Host sudo Openbot Infinite update aus, um die neueste Version zu installieren. Dieser Befehl beendet Openbot Infinite. Warte zuerst, bis aktive Aufgaben beendet sind. Automatische Downloads werden beim nächsten Systemstart installiert.",
+    "Führe auf dem Host sudo openbot update aus, um die neueste Version zu installieren. Dieser Befehl beendet Openbot Infinite. Warte zuerst, bis aktive Aufgaben beendet sind. Automatische Downloads werden beim nächsten Systemstart installiert.",
   "server.update.path.container":
     "Lade auf dem Docker-Host das neue Openbot Infinite-Image herunter und erstelle den Container mit denselben Datenvolumes neu. Warte zuerst, bis aktive Aufgaben beendet sind. Behalte die vorhandenen Volumes, um deine Daten zu erhalten.",
   "server.update.path.manual":
-    "Diese Installation kann sich nicht selbst ersetzen. Bitte den Host-Administrator, die kompatible Version von github.com/Openbot Infinite-hub/Openbot Infinite/releases zu installieren. Behalte die vorhandenen Openbot Infinite-Daten.",
+    "Diese Installation kann sich nicht selbst ersetzen. Bitte den Host-Administrator, die kompatible Version von github.com/openbot-hub/openbot/releases zu installieren. Behalte die vorhandenen Openbot Infinite-Daten.",
   "server.update.path.unavailable":
     "Dies ist eine Entwicklungsversion. Verwende eine installierte Openbot Infinite-Version, um nach Updates zu suchen.",
   "server.update.check": "Nach Updates suchen",
@@ -872,6 +906,15 @@ export const messages = {
   "server.update.reason.temporarySpace": "freien Platz für temporäre Dateien auf dem Server",
   "server.update.reason.initialization": "den Start von Openbot Infinite",
   "server.update.reason.openQuestion": "eine Antwort auf die Frage eines Agenten",
+  "server.update.reason.computerInUse": "eine Pause von dir am Computer",
+  "server.update.reason.unsavedWork": "ungespeicherten Text oder Dateien",
+  "server.update.reason.openWindow": "ein offenes Openbot Infinite-Fenster",
+  "server.update.reason.openTerminal": "ein offenes Terminal",
+  "server.update.reason.voiceCall": "einen Sprachanruf oder eine Aufnahme",
+  "server.update.reason.battery": "das Netzteil",
+  "server.update.reason.routineDue": "eine Routine, die bald startet",
+  "server.update.reason.releaseCheck": "eine Prüfung der Version",
+  "server.update.reason.clientUse": "eine Person, die diesen Server nutzt",
   "server.update.reason.other": "andere Aufgaben",
   "server.restartNotice.waitingTitle": "{name} startet neu, um ein Update zu installieren",
   "server.restartNotice.waitingVersionTitle": "{name} startet neu, um Openbot Infinite {version} zu installieren",
@@ -942,8 +985,12 @@ export const messages = {
   "server.settings.computerAccess": "Diesen Computer mit Agenten teilen",
   "server.settings.computerAccessDescription":
     "Agenten auf diesem Server können dann auf diesem Computer Befehle ausführen, Dateien lesen und schreiben, Seiten öffnen und Screenshots erstellen, wenn du sie darum bittest. Nur deine eigenen Nachrichten können das nutzen, und nur solange Openbot Infinite hier geöffnet ist.",
+  "server.settings.computerAccessUnattendedDescription":
+    "Agenten auf diesem Server können dann auf diesem Computer Befehle ausführen, Dateien lesen und schreiben, Seiten öffnen und Screenshots erstellen, wenn du sie darum bittest. Agenten, denen du es unten erlaubst, können ihn auch ohne deine Nachricht nutzen. Das geht nur, solange Openbot Infinite hier geöffnet ist.",
   "server.settings.computerAccessComputerUseDescription":
     "Agenten auf diesem Server können dann auf diesem Computer Befehle ausführen, Dateien lesen und schreiben, Seiten öffnen, Screenshots erstellen und mit Computer Use deine Apps mit Maus und Tastatur bedienen, wenn du sie darum bittest. Nur deine eigenen Nachrichten können das nutzen, und nur solange Openbot Infinite hier geöffnet ist.",
+  "server.settings.computerAccessComputerUseUnattendedDescription":
+    "Agenten auf diesem Server können dann auf diesem Computer Befehle ausführen, Dateien lesen und schreiben, Seiten öffnen, Screenshots erstellen und mit Computer Use deine Apps mit Maus und Tastatur bedienen, wenn du sie darum bittest. Agenten, denen du es unten erlaubst, können ihn auch ohne deine Nachricht nutzen. Das geht nur, solange Openbot Infinite hier geöffnet ist.",
   "server.settings.computerAccessMode": "Bestätigung",
   "server.settings.computerAccessAsk": "Jedes Mal fragen",
   "server.settings.computerAccessFull": "Voller Zugriff",
@@ -951,9 +998,20 @@ export const messages = {
     "Openbot Infinite fragt dich vor jeder Aktion. Du kannst einem Agenten alles erlauben, bis du das Teilen ausschaltest oder Openbot Infinite beendest.",
   "server.settings.computerAccessFullDescription":
     "Agenten führen Aktionen ohne Rückfrage aus. Nutze das nur auf einem Server, dem du vertraust: Wer ihn steuert, kann dann auch diesen Computer steuern.",
+  "server.settings.computerUnattended": "Ohne meine Nachricht nutzen",
+  "server.settings.computerUnattendedNone": "Keine Agenten",
+  "server.settings.computerUnattendedChosen": "Ausgewählte Agenten",
+  "server.settings.computerUnattendedNoneDescription":
+    "Agenten nutzen diesen Computer nur, wenn du ihnen selbst schreibst.",
+  "server.settings.computerUnattendedOnDescription":
+    "Diese Agenten können diesen Computer auch in Routinen, in Kanälen und auf Anfrage eines anderen Agenten nutzen. Jede Person, die ihnen Arbeit geben kann, kann diesen Computer über sie nutzen, und Kanalmitglieder können die Ergebnisse lesen. Arbeit, die durch eine E-Mail, einen Webhook oder einen externen Chat beginnt, bleibt blockiert.",
+  "server.settings.computerUnattendedAskNote":
+    "Openbot Infinite fragt dich weiterhin vor jeder Aktion. Damit Agenten in deiner Abwesenheit arbeiten können, stelle Bestätigung auf „Voller Zugriff“.",
   "server.settings.computerAccessLoadFailed": "Die Einstellung zum Teilen des Computers konnte nicht geladen werden.",
   "server.computer.approve.title": "Agent möchte diesen Computer verwenden",
   "server.computer.approve.message": "{agent} auf {server} möchte auf deinem Computer Folgendes tun:",
+  "server.computer.approve.messageUnattended":
+    "{agent} auf {server} möchte auf deinem Computer Folgendes tun. Diese Arbeit wurde nicht durch eine Nachricht von dir gestartet:",
   "server.computer.approve.run": "Befehl in {folder} ausführen:\n\n{command}",
   "server.computer.approve.readFile": "Datei {path} lesen",
   "server.computer.approve.writeFile": "Datei {path} schreiben:\n\n{text}",
@@ -966,8 +1024,57 @@ export const messages = {
     "Maus, Tastatur und Bildschirm dieses Computers verwenden: {tool}\n\n{arguments}",
   "server.computer.approve.deny": "Ablehnen",
   "server.computer.approve.allow": "Erlauben",
-  "server.computer.approve.always": "Diesem Agenten immer erlauben",
+  "server.computer.approve.always": "Diesem Agenten erlauben, bis du das Teilen beendest",
   "server.settings.computerName": "Computername",
   "server.settings.computerNameDescription":
     "Agenten verwenden diesen Namen für diesen Computer. Alle Server, mit denen du ihn teilst, sehen denselben Namen. Lass das Feld leer, um den Systemnamen zu verwenden.",
+  "server.install.sshAddress": "SSH-Adresse",
+  "server.install.sshPlaceholder": "root@203.0.113.7",
+  "server.install.sshHint":
+    "Openbot Infinite installiert sich mit deinem SSH-Schlüssel auf einem Linux-Server. Oder führe dort diesen Befehl aus:",
+  "server.install.sshInstall": "Über SSH installieren",
+  "server.install.sshFailed": "Openbot Infinite konnte sich nicht über SSH installieren.",
+  "server.install.sshChecking": "Server wird geprüft …",
+  "server.install.sshInstalling": "Openbot Infinite wird installiert …",
+  "server.install.sshWaiting": "Warten, bis sich der Server verbindet …",
+  "server.install.sshConnecting": "Verbinden über SSH …",
+  "server.settings.runnerSshConnected": "Verbunden mit {address}",
+  "server.settings.runnerSshConnecting": "Verbinden mit {address} …",
+  "server.settings.runnerSshConnect": "Verbinden",
+  "server.settings.sharingTitle": "Freigabe",
+  "server.settings.sharingDescription": "Führe Agenten auf deinen anderen Computern aus.",
+  "server.settings.sharingExperimental":
+    "Agenten auf einem anderen Computer auszuführen ist eine experimentelle Funktion. Sie kann sich ändern, und Teile davon können fehlschlagen.",
+  "server.settings.sharingAddComputer": "Computer hinzufügen",
+  "server.settings.sharingHosts": "Aus deinen SSH-Einstellungen",
+  "server.settings.sharingComputers": "Deine Computer",
+  "server.settings.sharingHost": "IP-Adresse oder SSH-Name",
+  "server.settings.sharingPort": "Port",
+  "server.settings.sharingUser": "Benutzername",
+  "server.settings.sharingSshHint":
+    "Openbot Infinite meldet sich mit deinem SSH-Schlüssel an und sucht dort nach Openbot Infinite.",
+  "server.settings.sharingAdded": "{name} ist verbunden.",
+  "server.settings.sharingFailed": "Openbot Infinite konnte keine SSH-Verbindung herstellen.",
+  "server.settings.sharingNotInstalled": "Openbot Infinite ist auf {address} nicht installiert.",
+  "server.settings.sharingInstall": "Openbot Infinite installieren",
+  "server.settings.sharingSignedOut": "Openbot Infinite ist auf {address}, aber nicht bei deinem Konto angemeldet.",
+  "server.settings.sharingSignIn": "Anmelden",
+  "server.settings.sharingEditComputer": "{name} bearbeiten",
+  "server.settings.sharingIconOption": "Symbol {number}",
+  "server.settings.sharingLookFailed": "Der Computer konnte nicht gespeichert werden.",
+  "server.settings.sharingUnknownHost":
+    "Dies ist die erste Verbindung zu {address}. Der SSH-Schlüssel ist {fingerprint}. Fahre nur fort, wenn das dein Computer ist.",
+  "server.settings.sharingChangedHost":
+    "Der SSH-Schlüssel von {address} ist nicht der, den dieser Computer kennt. Nach einer Neuinstallation ist das normal. Wenn du ihn nicht neu installiert hast, fahre nicht fort. Der neue Schlüssel ist {fingerprint}.",
+  "server.settings.sharingTrust": "Vertrauen und verbinden",
+  "server.settings.sharingFromAccount": "Aus deinem Konto",
+  "server.settings.sharingRemoveTitle": "{name} entfernen?",
+  "server.settings.sharingRemoveDescription":
+    "Agenten, die dort laufen, nutzen wieder diesen Computer. Die von Openbot Infinite kopierten Dateien bleiben auf {name}. Du kannst ihn wieder hinzufügen.",
+  "server.settings.sharingOverSsh": "Über SSH verbunden",
+  "server.settings.sharingDirect": "Direkte Verbindung",
+  "server.settings.sharingRelayed": "Über das Openbot Infinite-Relay verbunden",
+  "server.settings.sharingMapSsh": "SSH",
+  "server.settings.sharingMapDirect": "Direkt",
+  "server.settings.sharingMapRelay": "Relay",
 } as const satisfies PartialTranslation<typeof source>;

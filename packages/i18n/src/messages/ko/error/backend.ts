@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "이 호스트에서는 이벤트를 사용할 수 없어요.",
-  "error.backend.databaseIntegrity": "OpenBot 데이터베이스가 무결성 검사에 실패했어요.",
+  "error.backend.databaseIntegrity": "Openbot Infinite 데이터베이스가 무결성 검사에 실패했어요.",
   "error.backend.creditsHoldAdminOnly": "이 서버의 소유자나 관리자만 에이전트가 크레딧을 사용하도록 허용할 수 있어요.",
   "error.backend.creditsHoldShort": "크레딧이 아직 충분하지 않아요.",
   "error.backend.creditsHoldAgentsOff":
@@ -22,8 +22,8 @@ export const messages = {
   "error.backend.browserViewLimit": "이 호스트에서 열린 브라우저 보기가 너무 많아요.",
   "error.backend.browserViewEnded": "이 페이지의 실시간 보기가 종료되었어요.",
   "error.backend.browserViewFailed": "이 페이지의 실시간 보기에 실패했어요.",
-  "error.backend.windowTemporarilyUnavailable": "OpenBot 창을 일시적으로 사용할 수 없어요.",
-  "error.backend.windowUnavailable": "OpenBot 창을 사용할 수 없어요.",
+  "error.backend.windowTemporarilyUnavailable": "Openbot Infinite 창을 일시적으로 사용할 수 없어요.",
+  "error.backend.windowUnavailable": "Openbot Infinite 창을 사용할 수 없어요.",
   "error.backend.sunshineApiHttp": "Sunshine API가 HTTP {status}(으)로 실패했어요.",
   "error.backend.sunshinePortsUnavailable": "원격 데스크톱용으로 사용 가능한 Sunshine 포트 그룹을 확보할 수 없었어요.",
   "error.backend.moonlightPortsUnavailable":
@@ -39,7 +39,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight이 Sunshine 페어링을 거부했어요.",
   "error.backend.moonlightNoPin": "Moonlight이 페어링 PIN을 반환하지 않았어요.",
   "error.backend.moonlightPairingIncomplete": "Moonlight 페어링이 완료되지 않았어요.",
-  "error.backend.moonlightWebNotEmbedded": "Moonlight Web이 OpenBot 내장 빌드가 아니에요.",
+  "error.backend.moonlightWebNotEmbedded": "Moonlight Web이 Openbot Infinite 내장 빌드가 아니에요.",
   "error.backend.moonlightEmptyResponse": "Moonlight이 빈 응답을 반환했어요.",
   "error.backend.remoteDesktopTimeout": "원격 데스크톱 요청 시간이 초과되었어요.",
   "error.backend.moonlightApiHttp": "Moonlight API가 HTTP {status}(으)로 실패했어요.",
@@ -57,12 +57,12 @@ export const messages = {
   "error.backend.browserTeachUnsupported": "이 원격 호스트는 작업 기록을 지원하지 않습니다.",
   "error.backend.browserUserControlUnsupported": "이 원격 호스트는 브라우저 탭 제어권 가져오기를 지원하지 않아요.",
   "error.backend.browserSignInUnsupported": "이 원격 호스트는 이 컴퓨터에서 로그인을 받을 수 없어요.",
-  "error.backend.browserSignInOpenFailed": "OpenBot이 로그인 창을 열 수 없었어요.",
+  "error.backend.browserSignInOpenFailed": "Openbot Infinite이 로그인 창을 열 수 없었어요.",
   "error.backend.browserSignInLoadFailed":
-    "OpenBot이 로그인 창에서 페이지를 불러올 수 없었어요. 인터넷 연결을 확인한 다음 로그인 창을 다시 열어 주세요.",
-  "error.backend.browserSignInReadFailed": "OpenBot이 창에서 로그인 정보를 읽을 수 없었어요.",
+    "Openbot Infinite이 로그인 창에서 페이지를 불러올 수 없었어요. 인터넷 연결을 확인한 다음 로그인 창을 다시 열어 주세요.",
+  "error.backend.browserSignInReadFailed": "Openbot Infinite이 창에서 로그인 정보를 읽을 수 없었어요.",
   "error.backend.browserSignInSitePrompt":
-    "이 사이트는 자체 사용자 이름과 비밀번호를 요청합니다. OpenBot은 이 컴퓨터에서 이런 종류의 로그인을 보낼 수 없습니다.",
+    "이 사이트는 자체 사용자 이름과 비밀번호를 요청합니다. Openbot Infinite은 이 컴퓨터에서 이런 종류의 로그인을 보낼 수 없습니다.",
   "error.backend.browserStopUnsupported": "이 원격 호스트는 페이지 로딩을 중지할 수 없어요.",
   "error.backend.browserSiteDataUnsupported": "이 원격 호스트는 사이트 데이터를 지울 수 없어요.",
   "error.backend.browserSiteDataUnavailable": "이 탭은 웹사이트를 표시하지 않아서 지울 사이트 데이터가 없어요.",
@@ -83,19 +83,23 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine이 준비되지 않았어요. {reason}",
   "error.backend.channelLeadModelUnavailable": "채널 리더 모델을 사용할 수 없어요.",
   "error.backend.contextCompactionIneffective":
-    "압축해도 이 채팅이 작아지지 않아요. 두 번 압축한 뒤에도 모델 컨텍스트 창의 {percent}%를 사용해서 OpenBot이 압축을 멈춰요. 창의 대부분은 도구와 지침이 사용해요. 이 에이전트에 필요 없는 MCP 서버나 컴퓨터 사용을 끄거나, 창이 더 큰 모델을 선택하세요. 그런 다음 새 채팅을 시작하세요.",
+    "압축해도 이 채팅이 작아지지 않아요. 두 번 압축한 뒤에도 모델 컨텍스트 창의 {percent}%를 사용해서 Openbot Infinite이 압축을 멈춰요. 창의 대부분은 도구와 지침이 사용해요. 이 에이전트에 필요 없는 MCP 서버나 컴퓨터 사용을 끄거나, 창이 더 큰 모델을 선택하세요. 그런 다음 새 채팅을 시작하세요.",
   "error.backend.contextCompactionStopped":
-    '이 채팅의 압축이 두 번 연속 실패하여 OpenBot이 자동 압축을 중지합니다. 시도할 때마다 채팅 전체가 모델로 전송되어 요금제 한도를 사용합니다. 다시 시도하려면 "지금 압축"을 선택하거나 새 채팅을 시작하세요.',
+    '이 채팅의 압축이 두 번 연속 실패하여 Openbot Infinite이 자동 압축을 중지합니다. 시도할 때마다 채팅 전체가 모델로 전송되어 요금제 한도를 사용합니다. 다시 시도하려면 "지금 압축"을 선택하거나 새 채팅을 시작하세요.',
+  "error.backend.contextCompactionStoppedLocal":
+    '이 채팅의 압축이 두 번 연속 실패하여 Openbot Infinite이 자동 압축을 중지합니다. 다시 시도하려면 "지금 압축"을 선택하거나 새 채팅을 시작하세요.',
   "error.backend.contextCompactionRetrying":
-    "공급자가 이 채팅을 압축하지 못해 다시 시도하고 있습니다. 압축이 끝날 때까지 이 채팅의 새 메시지는 대기합니다. 곧 끝나지 않으면 OpenBot이 압축을 중지하고 메시지를 보냅니다.",
+    "공급자가 이 채팅을 압축하지 못해 다시 시도하고 있습니다. 압축이 끝날 때까지 이 채팅의 새 메시지는 대기합니다. 곧 끝나지 않으면 Openbot Infinite이 압축을 중지하고 메시지를 보냅니다.",
   "error.backend.contextCompactionFailed":
     "이 채팅을 압축하지 못했습니다. 채팅은 변경되지 않았습니다. 대기 중인 메시지가 이제 에이전트로 전송됩니다.",
   "error.backend.contextCompactionRefused":
     '{provider}에서 이 채팅의 압축을 거부했습니다. 채팅은 변경되지 않았습니다. 대기 중인 메시지가 이제 에이전트로 전송됩니다. 다시 시도하려면 "지금 압축"을 선택하거나 새 채팅을 시작하세요.',
   "error.backend.contextCompactionRefusedStopped":
-    '{provider}에서 이 채팅의 압축을 거부했습니다. 이 채팅의 압축이 두 번 연속 실패하여 OpenBot이 자동 압축을 중지합니다. 다시 시도하려면 "지금 압축"을 선택하거나 새 채팅을 시작하세요.',
+    '{provider}에서 이 채팅의 압축을 거부했습니다. 이 채팅의 압축이 두 번 연속 실패하여 Openbot Infinite이 자동 압축을 중지합니다. 다시 시도하려면 "지금 압축"을 선택하거나 새 채팅을 시작하세요.',
+  "error.backend.contextCompactionCancelled":
+    "Pi 확장 프로그램이 이 압축을 취소하여 채팅이 변경되지 않았습니다. 이 확장 프로그램은 채팅을 직접 줄일 수 있습니다. Openbot Infinite이 압축하도록 하려면 확장 프로그램의 설정을 변경하거나 끄세요.",
   "error.backend.contextCompactionTimedOut":
-    "이 채팅의 압축 시간이 너무 오래 걸려 OpenBot이 중지했습니다. 채팅은 변경되지 않았습니다. 대기 중인 메시지가 이제 에이전트로 전송됩니다.",
+    "이 채팅의 압축 시간이 너무 오래 걸려 Openbot Infinite이 중지했습니다. 채팅은 변경되지 않았습니다. 대기 중인 메시지가 이제 에이전트로 전송됩니다.",
   "error.backend.providerModelAtCapacity":
     "모델 용량이 가득 찼습니다. 제공업체가 몇 분 후에 다시 시도합니다. 지금 계속하려면 턴을 중지하고 다른 모델을 선택하세요.",
   "error.backend.providerModelRerouted":
@@ -115,13 +119,15 @@ export const messages = {
   "error.backend.providerRetryingSignIn":
     "제공자가 이 요청에 {attempts}번 실패해서 다시 시도하고 있어요. 마지막에는 제공자가 로그인을 받아들이지 않았어요. 에이전트가 계속하지 않으면 턴을 중지하세요.",
   "error.backend.providerRetryingLargeContext":
-    "제공자가 이 요청에 {attempts}번 실패해서 다시 시도하고 있어요. 이 채팅은 모델 컨텍스트 창의 {percent}%를 사용해요. 에이전트가 계속하지 않으면 턴을 중지하세요. 그러면 OpenBot이 다음 메시지 전에 채팅을 압축해요.",
+    "제공자가 이 요청에 {attempts}번 실패해서 다시 시도하고 있어요. 이 채팅은 모델 컨텍스트 창의 {percent}%를 사용해요. 에이전트가 계속하지 않으면 턴을 중지하세요. 그러면 Openbot Infinite이 다음 메시지 전에 채팅을 압축해요.",
   "error.backend.sharedDataUnavailable": "공유 데이터를 사용할 수 없어요.",
   "error.backend.sharedTableMissing": "이 표는 더 이상 존재하지 않습니다.",
-  "error.backend.shuttingDown": "OpenBot이 종료되는 중이에요.",
+  "error.backend.shuttingDown": "Openbot Infinite이 종료되는 중이에요.",
   "error.backend.channelUnconfirmedStart":
     "채널에 시작을 확인하지 못한 배정이 있어요. 삭제하기 전에 결과를 확인하세요.",
   "error.backend.channelNotFound": "채널을 찾을 수 없어요.",
+  "error.backend.channelIdNear":
+    "ID가 {id}인 채널이 없어요. 채널 {name}의 ID {nearId}가 거의 같아요. 이 채널을 말한 거라면 해당 ID로 다시 시도해 주세요.",
   "error.backend.channelMemberUnavailable": "채널 멤버를 사용할 수 없어요.",
   "error.backend.channelInstructionsTooLong": "지침을 2,000자 이내로 줄이세요. 더 긴 지침은 저장되지 않아요.",
   "error.backend.channelWaitBeforeNewConversation": "이 채널의 작업이 끝날 때까지 기다린 다음 새 대화를 시작하세요.",
@@ -207,12 +213,16 @@ export const messages = {
   "error.backend.routineRunGone": "이 루틴 실행은 더 이상 없어요.",
   "error.backend.routineProviderFailures":
     "‘{name}’의 최근 세 번의 예약 실행에서 제공업체 요청이 실패했습니다. 일정은 계속 활성 상태입니다. 실행 기록과 에이전트의 모델을 확인하세요.",
+  "error.backend.routineProviderFailuresSlowed":
+    "‘{name}’의 최근 세 번의 예약 실행에서 제공업체 요청이 실패했습니다. 실행이 성공할 때까지 Openbot Infinite이 덜 자주 실행합니다. 실행 기록과 에이전트의 모델을 확인하세요.",
   "error.backend.routineRunFailedNoReason":
     "실행이 오류로 멈췄지만 이유가 전달되지 않았습니다. 실행을 열어 에이전트가 한 일을 확인하세요.",
-  "error.backend.routineRunNotStarted": "OpenBot이 에이전트 폴더를 열 수 없어 이 실행이 시작되지 않았습니다.",
+  "error.backend.routineRunNotStarted": "Openbot Infinite이 에이전트 폴더를 열 수 없어 이 실행이 시작되지 않았습니다.",
+  "error.backend.scheduledRunFolderUnavailable":
+    "Openbot Infinite이 에이전트 폴더를 열 수 없어 이 실행이 시작되지 않았습니다. 폴더를 다시 사용할 수 있게 되면 루틴을 열고 테스트 실행을 선택하세요.",
   "error.backend.turnNotStarted": "제공자가 이 턴을 시작하지 않았어요.",
   "error.backend.turnStartUnconfirmed":
-    "{provider}이(가) 이 메시지를 시작했는지 제때 확인하지 않았어요. 작업이 두 번 실행되지 않도록 OpenBot은 메시지를 다시 보내지 않아요. OpenBot은 에이전트가 시작할 때까지 최대 5분 기다려요.",
+    "{provider}이(가) 이 메시지를 시작했는지 제때 확인하지 않았어요. 작업이 두 번 실행되지 않도록 Openbot Infinite은 메시지를 다시 보내지 않아요. Openbot Infinite은 에이전트가 시작할 때까지 최대 5분 기다려요.",
   "error.backend.turnStartAbandoned": "에이전트가 5분 안에 이 메시지를 시작하지 않았어요. 메시지를 다시 보내 주세요.",
   "error.backend.routineResultConnectionOff": "이 메시징 연결이 꺼져 있거나 제거되었어요. 다른 위치를 선택하세요.",
   "error.backend.routineResultNoDelivery": "이 실행에는 다시 보낼 답변이 없어요.",
@@ -253,7 +263,8 @@ export const messages = {
   "error.backend.queueOrderStale": "대기열 순서가 오래되었어요. 대기열을 새로 고친 후 다시 시도해 주세요.",
   "error.backend.fileGone": "파일이 없거나 이미 삭제되었어요.",
   "error.backend.managedAttachmentChanged": "관리 중인 첨부 파일이 없거나 변경되었어요: {name}",
-  "error.backend.mailboxStateCorrupt": "메일함 상태가 손상되었거나 더 새로운 OpenBot 버전의 것이에요. 덮어쓰지 않아요.",
+  "error.backend.mailboxStateCorrupt":
+    "메일함 상태가 손상되었거나 더 새로운 Openbot Infinite 버전의 것이에요. 덮어쓰지 않아요.",
   "error.backend.recipientDeleting": "받는 사람을 삭제하는 중이에요. 삭제가 끝난 후 다시 시도해 주세요.",
   "error.backend.recipientHidden": "이 에이전트는 숨겨져 있어요. 메시지를 보내려면 복원하세요.",
   "error.backend.agentIdUnknown":
@@ -273,7 +284,7 @@ export const messages = {
   "error.backend.imageGenerationInterrupted": "이미지 생성이 중단됐어요.",
   "error.backend.grokVideoNoQuota": "이 Grok 계정으로는 동영상을 만들 수 없어요. 대신 크레딧으로 동영상을 생성하세요.",
   "error.backend.attachmentNotRegularFile": "일반 파일만 첨부할 수 있어요: {name}",
-  "error.backend.attachmentCopyFailed": "OpenBot이 {name}을(를) 복사할 수 없었어요.",
+  "error.backend.attachmentCopyFailed": "Openbot Infinite이 {name}을(를) 복사할 수 없었어요.",
   "error.backend.routineNameRequired": "루틴 이름이 필요해요.",
   "error.backend.routineNameTooLong": "루틴 이름이 너무 길어요.",
   "error.backend.routineInstructionRequired": "루틴 지침이 필요해요.",
@@ -295,7 +306,7 @@ export const messages = {
   "error.backend.routineWaitForAgent": "루틴을 실행하기 전에 에이전트 작업이 끝날 때까지 기다려 주세요.",
   "error.backend.routineRunStarting": "이 루틴 실행이 아직 시작되는 중이에요. 턴이 시작된 후 다시 시도해 주세요.",
   "error.backend.routineRunNoSession":
-    "제공자 세션을 사용할 수 없어서 OpenBot이 진행 중인 루틴 실행을 중단할 수 없어요.",
+    "제공자 세션을 사용할 수 없어서 Openbot Infinite이 진행 중인 루틴 실행을 중단할 수 없어요.",
   "error.backend.interruptSelf": "에이전트는 자기 자신을 중단할 수 없어요.",
   "error.backend.interruptOtherWork":
     "이 에이전트는 회원님의 메시지로 시작되지 않은 작업을 하고 있어요. 사용자 또는 해당 작업을 보낸 쪽만 중지할 수 있어요.",
@@ -304,7 +315,8 @@ export const messages = {
   "error.backend.interruptStarting": "이 에이전트가 아직 턴을 시작하는 중이에요. 턴이 시작된 후 다시 시도해 주세요.",
   "error.backend.interruptStartingCancelled":
     "대기 중인 요청을 취소했어요. 아직 턴을 시작하는 중이에요. 턴을 중지하려면 시작한 후에 다시 시도해 주세요.",
-  "error.backend.interruptNoSession": "제공자 세션을 사용할 수 없어서 OpenBot이 이 에이전트를 중단할 수 없어요.",
+  "error.backend.interruptNoSession":
+    "제공자 세션을 사용할 수 없어서 Openbot Infinite이 이 에이전트를 중단할 수 없어요.",
   "error.backend.memoryTextRequired": "메모리 내용이 필요해요.",
   "error.backend.memoryTextTooLong": "메모리 내용이 너무 길어요.",
   "error.backend.mcpServerGone": "이 MCP 서버는 더 이상 없어요.",
@@ -319,12 +331,16 @@ export const messages = {
   "error.backend.agentWaitLimit":
     "이 에이전트에는 이미 대기가 {count}개 열려 있어요. 다른 대기를 열기 전에 openbot.close_wait로 대기 하나를 닫으세요.",
   "error.backend.agentWaitGone": "이 대기는 열려 있지 않아요. 에이전트가 닫았거나 누군가 취소했어요.",
+  "error.backend.agentWaitOtherAgent":
+    "이 대기는 열려 있지만 다른 에이전트의 것이에요. 닫으려면 agentId {agentId}로 openbot.close_wait를 다시 호출하세요.",
+  "error.backend.agentWaitUnknown":
+    "이 ID의 열린 대기가 없어요. 이미 닫혔거나 ID가 잘못됐어요. 결과에 열린 대기 목록이 있어요.",
   "error.backend.agentWaitNoRequest": "대기를 이어가려면 메시지가 필요한데, 이 턴에는 메시지가 없어요.",
   "error.backend.agentWaitOwnChatOnly":
     "대기는 자신의 채팅이나 사이드 스레드에서 열 수 있어요. 채널이나 메시징 대화에서는 대기할 수 없어요.",
   "error.backend.agentWaitNoteRequired": "대기 목적을 알려 주는 짧은 메모를 입력하세요.",
   "error.backend.agentWaitUnknownFields":
-    "{fields}은(는) openbot.await_event의 필드가 아니에요. note와 필요하면 routineId만 입력하세요. waitId는 OpenBot이 만들어 결과로 돌려줘요.",
+    "{fields}은(는) openbot.await_event의 필드가 아니에요. note와 필요하면 routineId만 입력하세요. waitId는 Openbot Infinite이 만들어 결과로 돌려줘요.",
   "error.backend.agentWaitRoutineGone": "이 에이전트에는 이 ID의 루틴이 없어요.",
   "error.backend.agentWaitNoRoutine":
     "대기를 깨우는 것은 내 루틴의 실행뿐인데, 루틴이 없어요. openbot.create_routine으로 루틴을 만든 후 대기를 여세요.",
@@ -340,9 +356,9 @@ export const messages = {
   "error.backend.routineFlowHandoffFailed": "루틴이 이 에이전트에게 작업을 넘기지 못했어요.",
   "error.backend.routineFlowNoReport": "앞의 에이전트가 보고 없이 끝나서 이 에이전트는 시작하지 않았어요.",
   "error.backend.routineFlowEarlierAgentEnded": "앞의 에이전트가 작업을 끝내지 못해서 이 에이전트는 시작하지 않았어요.",
-  "error.backend.mcpServerLimit": "OpenBot은 MCP 서버를 최대 {limit}개까지 유지해요.",
+  "error.backend.mcpServerLimit": "Openbot Infinite은 MCP 서버를 최대 {limit}개까지 유지해요.",
   "error.backend.mcpServerNameTaken": "{name}(이)라는 MCP 서버가 이미 있어요.",
-  "error.backend.mcpServerInvalid": "OpenBot이 이 MCP 서버 설정을 저장할 수 없어요.",
+  "error.backend.mcpServerInvalid": "Openbot Infinite이 이 MCP 서버 설정을 저장할 수 없어요.",
   "error.backend.mcpHeaderNameInvalid":
     "헤더 이름에는 공백이나 : ( ) / 같은 기호를 쓸 수 없어요. Authorization 같은 이름을 쓰고 키나 토큰은 값에 넣어 주세요.",
   "error.backend.mcpServerNoAnswer": "서버가 {seconds}초 안에 응답하지 않았어요.",
@@ -355,12 +371,19 @@ export const messages = {
   "error.backend.mcpSignInUnsavedAccountRefused":
     "서버가 이 계정을 거부했습니다. 계정에 접근 권한이 있는지 확인하거나 브라우저에서 계정을 전환한 후 다시 시도하세요.",
   "error.backend.mcpSignInClientRefused":
-    "로그인을 완료할 때 로그인 서버가 OpenBot을 받아들이지 않았어요. 다시 로그인하세요. OpenBot이 서버에 다시 등록해요.",
+    "로그인을 완료할 때 로그인 서버가 Openbot Infinite을 받아들이지 않았어요. 다시 로그인하세요. Openbot Infinite이 서버에 다시 등록해요.",
   "error.backend.googleSignInNeedsAccount":
-    "먼저 OpenBot 계정에 로그인하세요. Google 로그인을 완료하려면 이 계정이 필요해요.",
-  "error.backend.googleSignInUnavailable": "OpenBot이 Google 로그인을 완료하지 못했어요. 나중에 다시 시도하세요.",
+    "먼저 Openbot Infinite 계정에 로그인하세요. Google 로그인을 완료하려면 이 계정이 필요해요.",
+  "error.backend.googleSignInUnavailable":
+    "Openbot Infinite이 Google 로그인을 완료하지 못했어요. 나중에 다시 시도하세요.",
+  "error.backend.googleSignInHostRemoved":
+    "이 Openbot Infinite이 계정에서 삭제되어 Google 로그인을 완료할 수 없어요. 계속하려면 다시 연결하세요.",
+  "error.backend.googleSignInOtherAccount":
+    "이 Openbot Infinite은 다른 Openbot Infinite 계정의 것이에요. Google 앱을 연결하려면 그 계정으로 로그인하세요.",
+  "error.backend.googleSignInServerDeleted":
+    "이 컴퓨터의 로컬 서버가 삭제되어 Google 로그인을 완료할 수 없어요. 계속하려면 서버를 복원하세요.",
   "error.backend.googleMcpDailyLimit":
-    "{service}이(가) 이 Google 계정의 오늘 OpenBot 한도에 도달했어요. 내일 다시 사용할 수 있어요.",
+    "{service}이(가) 이 Google 계정의 오늘 Openbot Infinite 한도에 도달했어요. 내일 다시 사용할 수 있어요.",
   "error.backend.googleMcpLimited": "Google이 {service} 사용을 잠시 제한했어요. 나중에 다시 시도하세요.",
   "error.backend.googleAppsLimitReached":
     "{service}이(가) 멈췄어요: 이 서버가 Google 앱의 월간 크레딧 한도를 다 썼어요. 소유자나 관리자가 서버 설정 > Google 앱에서 한도를 바꿀 수 있어요.",
@@ -369,71 +392,75 @@ export const messages = {
   "error.backend.googleAppsBuyOnComputer":
     "{service}이(가) 멈췄어요: 이 서버가 이번 달 Google 앱 무료 호출을 다 썼고, 더 호출할 크레딧이 부족해요. 새 무료 호출은 다음 달에 시작돼요. 컴퓨터에서 소유자나 관리자가 서버 설정 > Google 앱에서 크레딧을 구매할 수 있어요.",
   "error.backend.googleAppsCreditsUnavailable":
-    "지금은 OpenBot이 {service} 호출에 쓸 크레딧을 받을 수 없어요. 나중에 다시 시도해 주세요.",
+    "지금은 Openbot Infinite이 {service} 호출에 쓸 크레딧을 받을 수 없어요. 나중에 다시 시도해 주세요.",
   "error.backend.googleAppsMonthlyLimit":
     "이 서버는 이번 달에 남은 유료 Google 앱 호출이 없어요. 크레딧을 추가한 다음 다시 시도해 주세요.",
   "error.backend.googleCalendarWithheld":
-    "Google이 이 요청을 거부했어요. Google 데이터 보호 규칙이 요청에 포함된 캘린더나 일정 중 하나 이상을 보호하고 있어요. OpenBot은 이 규칙을 바꿀 수 없어요. 일정을 읽으려면 기본 캘린더만 사용하거나 더 짧은 기간으로 다시 시도하세요.",
+    "Google이 이 요청을 거부했어요. Google 데이터 보호 규칙이 요청에 포함된 캘린더나 일정 중 하나 이상을 보호하고 있어요. Openbot Infinite은 이 규칙을 바꿀 수 없어요. 일정을 읽으려면 기본 캘린더만 사용하거나 더 짧은 기간으로 다시 시도하세요.",
   "error.backend.mcpSignInAppRefused":
     "로그인 서버가 이 서버의 로그인 앱을 받아들이지 않았어요. 로그인 앱의 클라이언트 ID와 클라이언트 시크릿을 확인한 후 다시 로그인하세요.",
   "error.backend.mcpSignInAppSecretMissing":
     "로그인 서버에 클라이언트 시크릿이 필요해요. 이 서버의 로그인 앱에 클라이언트 시크릿을 입력한 후 다시 로그인하세요.",
   "error.backend.mcpCommandNotFound": "명령을 찾을 수 없어요: {command}",
   "error.backend.mcpPaperDesktopMissing":
-    "OpenBot이 Paper를 찾지 못했어요. OpenBot을 실행하는 컴퓨터에 Paper Desktop을 설치하세요. Paper Desktop을 실행하고 파일을 연 다음 다시 연결하세요. 또는 Paper Desktop 없이 작동하는 Paper Cloud 앱을 연결하세요.",
+    "Openbot Infinite이 Paper를 찾지 못했어요. Openbot Infinite을 실행하는 컴퓨터에 Paper Desktop을 설치하세요. Paper Desktop을 실행하고 파일을 연 다음 다시 연결하세요. 또는 Paper Desktop 없이 작동하는 Paper Cloud 앱을 연결하세요.",
   "error.backend.mcpProviderLimit":
     "이 에이전트는 정해진 수의 MCP 서버만 쓸 수 있어요. 이 서버를 쓰려면 에이전트에 필요 없는 MCP 서버를 꺼 주세요.",
   "error.backend.mcpWorkingDirectoryConfined":
     "워크스페이스 전용 에이전트는 작업 디렉터리에서 MCP 서버를 시작할 수 없어요. 서버의 작업 디렉터리를 비우거나 에이전트 설정에서 전체 접근 권한을 선택하세요.",
   "error.backend.mcpRegistrationRefused":
-    "로그인 서버가 아직 OpenBot을 앱으로 허용하지 않아요. 계정 문제가 아니에요. 로컬 MCP 서버처럼 다른 방법으로 연결하세요.",
+    "로그인 서버가 아직 Openbot Infinite을 앱으로 허용하지 않아요. 계정 문제가 아니에요. 로컬 MCP 서버처럼 다른 방법으로 연결하세요.",
   "error.backend.mcpRegistrationUnavailable":
-    "로그인 서버가 OpenBot을 앱으로 등록할 수 없어요. 계정 문제가 아니에요. 연결하려면 마켓플레이스, 앱에서 이 서버를 저장한 다음 로그인 앱을 추가하세요.",
+    "로그인 서버가 Openbot Infinite을 앱으로 등록할 수 없어요. 계정 문제가 아니에요. 연결하려면 마켓플레이스, 앱에서 이 서버를 저장한 다음 로그인 앱을 추가하세요.",
   "error.backend.mcpSignInAppNeeded":
-    "로그인 서버가 OpenBot을 앱으로 등록할 수 없어요. 계정 문제가 아니에요. 연결하려면 마켓플레이스, 앱에서 이 서버를 열고 연결 테스트를 클릭한 다음 로그인 앱을 추가하세요.",
+    "로그인 서버가 Openbot Infinite을 앱으로 등록할 수 없어요. 계정 문제가 아니에요. 연결하려면 마켓플레이스, 앱에서 이 서버를 열고 연결 테스트를 클릭한 다음 로그인 앱을 추가하세요.",
   "error.backend.mcpSignInAbandonedGeneric": "로그인이 중단되었어요.",
   "error.backend.mcpSignInForgotten": "MCP 로그인이 진행 중에 삭제되었어요.",
   "error.backend.mcpSignInAbandoned": "MCP 로그인이 중단되었어요.",
   "error.backend.mcpSignInNoBrowser": "이 MCP 로그인에서는 브라우저를 열 수 없어요.",
   "error.backend.mcpSignInNotWebPage": "로그인 주소가 웹 페이지가 아니에요.",
   "error.backend.mcpSignInRequired": "이 서버에 로그인해야 해요. 로그인을 선택해 브라우저에서 계속하세요.",
-  "error.backend.mcpSignInOnHost": "이 서버에 로그인해야 해요. 호스트 컴퓨터의 OpenBot에서 로그인하세요.",
+  "error.backend.mcpSignInOnHost": "이 서버에 로그인해야 해요. 호스트 컴퓨터의 Openbot Infinite에서 로그인하세요.",
   "error.backend.mcpSignInRenewalUnreached":
-    "이 서버의 로그인 서비스가 응답하지 않아 OpenBot이 지금 로그인을 갱신하지 못했어요. 로그인은 그대로 유지돼요. 몇 분 후에 다시 시도하세요.",
+    "이 서버의 로그인 서비스가 응답하지 않아 Openbot Infinite이 지금 로그인을 갱신하지 못했어요. 로그인은 그대로 유지돼요. 몇 분 후에 다시 시도하세요.",
   "error.backend.mcpSignInNeedsHttps":
-    "이 서버에 로그인해야 하는데, OpenBot은 https로만 로그인해요. URL을 {url}(으)로 변경하세요.",
+    "이 서버에 로그인해야 하는데, Openbot Infinite은 https로만 로그인해요. URL을 {url}(으)로 변경하세요.",
   "error.backend.mcpSignInOtherAddress":
     "이 서버는 {url}에서만 로그인할 수 있습니다. URL을 이 주소로 바꾼 다음 다시 로그인하세요.",
   "error.backend.mcpSignInCancelled": "로그인이 취소되었어요.",
   "error.backend.mcpSignInTimedOut": "브라우저에서 로그인을 마치지 않았어요.",
   "error.backend.mcpSignInReturnTaken":
-    "이 컴퓨터의 다른 프로그램이 로그인 페이지에서 돌아오는 것을 차단합니다. 다른 OpenBot을 닫고 OpenBot을 다시 시작한 다음 다시 로그인하세요. OpenBot 휴대폰 앱이나 openbot.run/app에서도 로그인할 수 있습니다.",
+    "이 컴퓨터의 다른 프로그램이 로그인 페이지에서 돌아오는 것을 차단합니다. 다른 Openbot Infinite을 닫고 Openbot Infinite을 다시 시작한 다음 다시 로그인하세요. Openbot Infinite 휴대폰 앱이나 openbot.run/app에서도 로그인할 수 있습니다.",
   "error.backend.mcpSignInRefused": "로그인 페이지에서 접근을 거부했어요. 다시 로그인하세요.",
   "error.backend.mcpSignInResponseTimedOut": "로그인 응답이 제시간에 도착하지 않았어요.",
   "error.backend.mcpSignInMetadataUnreadable":
-    "OpenBot이 이 서버의 로그인 정보를 읽을 수 없었어요. 서버 주소를 확인한 후 다시 시도해 주세요.",
+    "Openbot Infinite이 이 서버의 로그인 정보를 읽을 수 없었어요. 서버 주소를 확인한 후 다시 시도해 주세요.",
   "error.backend.mcpSignInAnswerUnreadable":
-    "로그인 서버가 OpenBot이 읽을 수 없는 응답을 보냈어요. 서비스에서 API 키나 토큰을 제공한다면 이 서버의 설정에 추가한 후 다시 연결을 테스트해 주세요.",
+    "로그인 서버가 Openbot Infinite이 읽을 수 없는 응답을 보냈어요. 서비스에서 API 키나 토큰을 제공한다면 이 서버의 설정에 추가한 후 다시 연결을 테스트해 주세요.",
   "error.backend.mcpSignInMetadataInvalid":
-    "이 서버가 OpenBot이 사용할 수 없는 로그인 정보를 보냈어요. 서버가 자신의 주소를 모를 수 있어요. 서버를 실행하는 앱에서 서버의 URL을 설정한 후 다시 로그인해 주세요. 또는 서비스에서 API 키나 토큰을 제공한다면 헤더에 추가한 후 다시 연결을 테스트해 주세요.",
+    "이 서버가 Openbot Infinite이 사용할 수 없는 로그인 정보를 보냈어요. 서버가 자신의 주소를 모를 수 있어요. 서버를 실행하는 앱에서 서버의 URL을 설정한 후 다시 로그인해 주세요. 또는 서비스에서 API 키나 토큰을 제공한다면 헤더에 추가한 후 다시 연결을 테스트해 주세요.",
   "error.backend.mcpServerExited": "서버가 응답하기 전에 중지되었어요. 터미널에서 명령을 실행해 오류를 확인하세요.",
   "error.backend.mcpServerExitedWithOutput": "서버가 응답하기 전에 중지되었어요. 출력: {detail}",
   "error.backend.mcpServerExitedWithCode": "서버가 종료 코드 {code}(으)로 응답하기 전에 중지되었어요. 출력: {detail}",
   "error.backend.mcpServerExitedSilentlyWithCode":
-    "서버가 종료 코드 {code}(으)로 응답하기 전에 중지되었고 오류 텍스트를 출력하지 않았어요. OpenBot은 터미널보다 적은 환경 변수로, 터미널의 폴더가 아닌 곳에서 서버를 시작해요. API 키 같은 변수가 필요하면 환경 변수 전달에 그 이름을 추가하세요. 그러면 서버는 OpenBot을 실행하는 컴퓨터에서 값을 받아요. 폴더의 파일을 읽는다면 작업 디렉터리를 그 폴더로 설정하세요. 그러면 Claude와 Codex 에이전트만 이 서버를 사용해요.",
+    "서버가 종료 코드 {code}(으)로 응답하기 전에 중지되었고 오류 텍스트를 출력하지 않았어요. Openbot Infinite은 터미널보다 적은 환경 변수로, 터미널의 폴더가 아닌 곳에서 서버를 시작해요. API 키 같은 변수가 필요하면 환경 변수 전달에 그 이름을 추가하세요. 그러면 서버는 Openbot Infinite을 실행하는 컴퓨터에서 값을 받아요. 폴더의 파일을 읽는다면 작업 디렉터리를 그 폴더로 설정하세요. 그러면 Claude와 Codex 에이전트만 이 서버를 사용해요.",
   "error.backend.mcpServerDownloadFailed":
     "다운로드에 실패해서 서버가 시작되지 않았어요. 인터넷 연결을 확인한 다음 다시 시도하세요.",
+  "error.backend.mcpServerDownloadUnfinished":
+    "다운로드가 {seconds}초 안에 끝나지 않아서 서버가 시작되지 않았어요. 아직 키는 확인하지 않았어요. 다시 시도하세요. 이미 다운로드한 부분은 그대로 유지돼요.",
   "error.backend.mcpServerCaFileUnusable":
-    "인증서 파일 {path}이 없거나 올바르지 않아서 서버가 시작되지 않았어요. OpenBot을 실행하는 컴퓨터의 홈 폴더에 있는 .npmrc 또는 .bunfig.toml 파일에서 cafile 줄을 고치거나 삭제한 다음 다시 시도하세요.",
+    "인증서 파일 {path}이 없거나 올바르지 않아서 서버가 시작되지 않았어요. Openbot Infinite을 실행하는 컴퓨터의 홈 폴더에 있는 .npmrc 또는 .bunfig.toml 파일에서 cafile 줄을 고치거나 삭제한 다음 다시 시도하세요.",
   "error.backend.mcpServerFailedToStart": "서버가 시작되지 않았어요: {reason}",
   "error.backend.mcpServerProgramMissing":
-    "OpenBot을 실행하는 컴퓨터에 MCP 서버 {name}의 프로그램이 설치되어 있지 않아서 OpenBot이 시작할 수 없었어요. 그 컴퓨터에 {name}을(를) 제공하는 앱을 설치하거나, 마켓플레이스, 앱에서 {name}을(를) 끄세요.",
+    "Openbot Infinite을 실행하는 컴퓨터에 MCP 서버 {name}의 프로그램이 설치되어 있지 않아서 Openbot Infinite이 시작할 수 없었어요. 그 컴퓨터에 {name}을(를) 제공하는 앱을 설치하거나, 마켓플레이스, 앱에서 {name}을(를) 끄세요.",
   "error.backend.mcpServerToolNameUnsupported":
     "{provider}에서 도구 이름 {tool}을(를) 허용하지 않아 MCP 서버 {name}을(를) 사용할 수 없습니다. 다른 제공자는 계속 {name}을(를) 사용할 수 있습니다.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider}은(는) MCP 서버 {name}을(를) 사용할 수 없어요. 도구 {tool}의 입력 형식을 {provider}이(가) 지원하지 않기 때문이에요. {provider} 에이전트는 {name} 없이 작동해요. 다른 제공자의 에이전트는 계속 사용할 수 있어요.",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider}에서 MCP 서버 {name}의 다음 도구를 지원하지 않아요: {tools}. {name}의 다른 도구는 작동해요. 다른 제공자의 에이전트는 모든 도구를 사용할 수 있어요.",
   "error.backend.mcpServerToolCheckPending":
-    "{name}이(가) 도구 목록을 제때 보내지 않아서 {provider} 에이전트는 이 채팅에서 MCP 서버 {name}을(를) 사용하지 않아요. OpenBot이 도구를 확인한 뒤의 채팅에서는 {name}을(를) 사용할 수 있어요.",
+    "{name}이(가) 도구 목록을 제때 보내지 않아서 {provider} 에이전트는 이 채팅에서 MCP 서버 {name}을(를) 사용하지 않아요. Openbot Infinite이 도구를 확인한 뒤의 채팅에서는 {name}을(를) 사용할 수 있어요.",
   "error.backend.mcpServerStartAbandoned":
     "서버가 시작되기 전에 {provider}가 기다리기를 멈췄어요. 그래서 {provider} 에이전트는 이 서버의 도구를 받지 못해요.",
   "error.backend.mcpServerStoppedDuringCall": "MCP 서버가 이 호출에 응답하기 전에 멈췄어요.",
@@ -448,7 +475,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider}이(가) MCP 서버 {name}을(를) 시작할 수 없었어요. 마켓플레이스, 앱에서 {name}을(를) 열고 연결 테스트를 선택하면 원인을 확인할 수 있어요.",
   "error.backend.mcpServerFailedInProvider":
-    "{provider}이(가) MCP 서버 {name}을(를) 시작할 수 없었어요. {provider}은(는) 이 서버의 도구를 사용할 수 없어요. {provider}은(는) 서버를 직접 시작하므로 OpenBot의 연결 테스트는 성공할 수 있어요. 새 채팅을 시작해 다시 시도하세요.",
+    "{provider}이(가) MCP 서버 {name}을(를) 시작할 수 없었어요. {provider}은(는) 이 서버의 도구를 사용할 수 없어요. {provider}은(는) 서버를 직접 시작하므로 Openbot Infinite의 연결 테스트는 성공할 수 있어요. 새 채팅을 시작해 다시 시도하세요.",
   "error.backend.mcpServerRateLimitedInProvider":
     "서버에 요청이 너무 많아 {provider}이(가) MCP 서버 {name}을(를) 시작할 수 없었어요. 몇 분 기다린 후 새 채팅을 시작해 다시 시도하세요.",
   "error.backend.mcpServerTimedOutInProvider":
@@ -457,8 +484,26 @@ export const messages = {
     "서버를 지금 사용할 수 없어 {provider}이(가) MCP 서버 {name}을(를) 시작할 수 없었어요. 몇 분 기다린 후 새 채팅을 시작해 다시 시도하세요.",
   "error.backend.mcpServerUnreachableInProvider":
     "{provider}이(가) MCP 서버 {name}에 연결할 수 없었어요. 마켓플레이스, 앱에서 {name}을(를) 열고 주소가 올바른지, 서버가 실행 중인지 확인하세요. 그런 다음 새 채팅을 시작해 다시 시도하세요.",
+  "error.backend.mcpServerNoToolListInProvider":
+    "{provider}이(가) MCP 서버 {name}에 연결했지만 사용할 수 있는 도구 목록을 받지 못했어요. 서버를 실행하는 앱이 열려 있고 준비된 최신 버전인지 확인하세요. 1분 기다린 다음 새 메시지를 보내세요.",
+  "error.backend.mcpServerAccessRefusedInProvider":
+    "서버가 접근을 거부해서 {provider}이(가) MCP 서버 {name}을(를) 시작할 수 없었어요. 마켓플레이스, 앱에서 서버를 열고 다시 로그인하거나 키를 확인하세요. 현재 계정으로는 이 서버를 사용할 수 없을 수도 있어요.",
+  "error.backend.mcpServerSignInNotRenewedInProvider":
+    "Openbot Infinite이 로그인을 갱신하지 못해서 {provider}이(가) MCP 서버 {name}을(를) 시작할 수 없었어요. 이 경고가 다시 나타나면 마켓플레이스, 앱에서 서버를 열고 로그아웃을 선택한 다음 다시 로그인하세요.",
+  "error.backend.mcpServerAddressUnusableInProvider":
+    "주소에서 사용할 수 있는 응답이 오지 않아 {provider}이(가) MCP 서버 {name}을(를) 시작할 수 없었어요. 마켓플레이스, 앱에서 서버를 열고 주소를 확인하세요.",
+  "error.backend.mcpServerNotStartedInProvider":
+    "{provider}이(가) MCP 서버 {name}을(를) 시작할 수 없어서 서버의 도구를 사용할 수 없어요. {provider}이(가) 이후 메시지에서 다시 시도해요. 이 경고가 다시 나타나면 다른 제공업체의 에이전트는 사용할 수도 있어요.",
+  "error.backend.mcpServerLastStartFailed":
+    "테스트는 성공했지만 {provider}의 마지막 시작은 실패했어요. 다시 시도하려면 새 메시지를 보내세요. 이유: {reason}",
+  "error.backend.mcpServerAnswerRefusedByProvider":
+    "{provider}이(가) 서버의 응답을 받아들이지 않아 MCP 서버 {name}을(를) 사용할 수 없습니다. 새 채팅을 시작해도 해결되지 않습니다. 다른 제공업체의 에이전트는 사용할 수도 있습니다.",
+  "error.backend.mcpServerAnswerRefusedAtLastStart":
+    "{provider}이(가) 마지막으로 MCP 서버 {name}을(를) 시작했을 때 서버의 응답을 받아들이지 않았습니다. 다른 제공업체의 에이전트는 사용할 수도 있습니다.",
+  "error.backend.mcpServerToolRefusedByProvider":
+    "{provider}이(가) 도구 {tool}의 형식을 받아들이지 않아 MCP 서버 {name}을(를) 사용할 수 없습니다. 새 채팅을 시작해도 해결되지 않습니다. 다른 제공업체의 에이전트는 사용할 수도 있습니다.",
   "error.backend.mcpServerProgramNotFoundForProvider":
-    "OpenBot이 프로그램을 찾지 못해서 {provider}이(가) MCP 서버 {name}을(를) 시작할 수 없었어요. 새 채팅을 시작해서 다시 시도해 주세요. 그래도 시작되지 않으면 마켓플레이스, 앱에서 {name}을(를) 열고 편집을 선택한 뒤 명령을 확인해 주세요.",
+    "Openbot Infinite이 프로그램을 찾지 못해서 {provider}이(가) MCP 서버 {name}을(를) 시작할 수 없었어요. 새 채팅을 시작해서 다시 시도해 주세요. 그래도 시작되지 않으면 마켓플레이스, 앱에서 {name}을(를) 열고 편집을 선택한 뒤 명령을 확인해 주세요.",
   "error.backend.mcpServerNameConflictForProvider":
     "다른 MCP 서버가 {provider}에서 같은 이름을 쓰고 있어서 {provider}은(는) MCP 서버 {name}을(를) 사용할 수 없어요. 마켓플레이스, 앱에서 {name}을(를) 열고 편집을 선택한 뒤 다른 이름을 지정해 주세요.",
   "error.backend.mcpServerWorkingDirectoryForProvider":
@@ -468,33 +513,43 @@ export const messages = {
   "error.backend.mcpServerOverLimitForProvider":
     "{provider} 에이전트는 정해진 수의 MCP 서버만 쓸 수 있어서 MCP 서버 {name}을(를) 받지 못해요. {name}을(를) 쓰려면 에이전트에 필요 없는 MCP 서버를 꺼 주세요.",
   "error.backend.mcpServerConnectionForProvider":
-    "OpenBot이 연결을 준비할 수 없어서 {provider}이(가) MCP 서버 {name}을(를) 사용할 수 없었어요. OpenBot을 다시 시작한 후 시도해 주세요.",
+    "Openbot Infinite이 연결을 준비할 수 없어서 {provider}이(가) MCP 서버 {name}을(를) 사용할 수 없었어요. Openbot Infinite을 다시 시작한 후 시도해 주세요.",
   "error.backend.githubToolsNotStarted":
     "GitHub가 응답하지 않아 {provider}이(가) GitHub 도구를 가져올 수 없었어요. 마켓플레이스, 앱에서 GitHub를 열고, 요청하면 다시 연결하세요. 그런 다음 새 채팅을 시작해 다시 시도하세요.",
   "error.backend.computerUseNotStarted":
-    "{provider}이(가) 컴퓨터 제어를 시작하지 못해서 지금은 에이전트가 다른 앱을 사용할 수 없어요. 새 채팅을 시작해서 다시 시도하세요. 다시 실패하면 OpenBot을 다시 시작하고 설정, 컴퓨터 제어에서 설정 상태를 확인하세요.",
+    "{provider}이(가) 컴퓨터 제어를 시작하지 못해서 지금은 에이전트가 다른 앱을 사용할 수 없어요. 새 채팅을 시작해서 다시 시도하세요. 다시 실패하면 Openbot Infinite을 다시 시작하고 설정, 컴퓨터 제어에서 설정 상태를 확인하세요.",
+  "error.backend.computerUseNotStartedInMainChat":
+    "메인 채팅에서 {agent}의 컴퓨터 제어가 시작되지 않아 이 에이전트가 그곳에서 다른 앱을 사용할 수 없어요. 이 에이전트와 새 채팅을 시작해서 다시 시도하세요. 다시 실패하면 Openbot Infinite을 다시 시작하고 설정, 컴퓨터 제어를 확인하세요.",
+  "error.backend.computerUseNotStartedInThread":
+    "“{thread}”에서 {agent}의 컴퓨터 제어가 시작되지 않아 이 에이전트가 그곳에서 다른 앱을 사용할 수 없어요. 새 채팅이나 스레드를 시작해서 다시 시도하세요. 다시 실패하면 Openbot Infinite을 다시 시작하고 설정, 컴퓨터 제어를 확인하세요.",
+  "error.backend.codexAutoReviewRequired":
+    "조직의 Codex 정책에 따라 자동 검토가 필수예요. 이 에이전트의 작업은 Codex가 승인하거나 거부하므로 Openbot Infinite이 먼저 묻지 않아요.",
   "error.backend.mcpOAuthProxyUnavailable":
-    "OpenBot이 이 서버용 로컬 로그인 연결을 시작할 수 없었어요. OpenBot을 다시 시작한 후 시도해 주세요.",
+    "Openbot Infinite이 이 서버용 로컬 로그인 연결을 시작할 수 없었어요. Openbot Infinite을 다시 시작한 후 시도해 주세요.",
   "error.backend.mcpOAuthSignInNeeded":
-    "이 MCP 서버의 로그인이 종료되었어요. 사용자가 OpenBot에서 다시 로그인해야 해요.",
+    "이 MCP 서버의 로그인이 종료되었어요. 사용자가 Openbot Infinite에서 다시 로그인해야 해요.",
   "error.backend.mcpOAuthRenewalFailed":
-    "OpenBot이 지금 이 MCP 서버의 로그인을 갱신하지 못했어요. 로그인은 유지되며 다음 요청에서 다시 시도해요. 이 오류가 계속되면 사용자는 OpenBot에서 이 서버에서 로그아웃한 다음 다시 로그인할 수 있어요.",
+    "Openbot Infinite이 지금 이 MCP 서버의 로그인을 갱신하지 못했어요. 로그인은 유지되며 다음 요청에서 다시 시도해요. 이 오류가 계속되면 사용자는 Openbot Infinite에서 이 서버에서 로그아웃한 다음 다시 로그인할 수 있어요.",
   "error.backend.mcpOAuthScopeUnavailable":
-    "이 요청에는 OpenBot Google 로그인이 줄 수 있는 것보다 더 많은 접근 권한이 MCP 서버에 필요해요. 로그인은 다른 도구를 위해 유지되며, 다시 로그인해도 이 권한을 받을 수 없어요. 사용자는 앱 자체(예: 해당 웹 페이지)에서 이 작업을 하거나, OpenBot에서 이 서버용 자체 로그인 앱을 저장할 수 있어요.",
-  "error.backend.mcpServerUnreachable": "OpenBot이 서버에 연결할 수 없었어요. URL과 네트워크를 확인하세요.",
+    "이 요청에는 Openbot Infinite 로그인이 줄 수 있는 것보다 더 많은 접근 권한이 MCP 서버에 필요해요. 로그인은 다른 도구를 위해 유지되며, 다시 로그인해도 이 권한을 받을 수 없어요. 사용자는 앱 자체(예: 해당 웹 페이지)에서 이 작업을 하거나, Openbot Infinite에서 이 서버용 자체 로그인 앱을 저장할 수 있어요.",
+  "error.backend.mcpServerUnreachable": "Openbot Infinite이 서버에 연결할 수 없었어요. URL과 네트워크를 확인하세요.",
+  "error.backend.mcpServerUnreachableAt":
+    "Openbot Infinite을 실행하는 컴퓨터가 {host}에 연결할 수 없었어요. 그 컴퓨터의 방화벽, VPN, 프록시, DNS 필터가 이 주소를 차단하지 않는지 확인하세요.",
   "error.backend.mcpServerCertificateUntrusted":
-    "OpenBot이 이 서버의 보안 인증서를 신뢰하지 않아요. OpenBot을 실행하는 컴퓨터가 이 인증서를 신뢰하는지 확인하세요. OpenBot을 시작한 후에 신뢰하도록 설정했다면, 그 컴퓨터에서 OpenBot을 종료하고 다시 여세요.",
+    "Openbot Infinite이 이 서버의 보안 인증서를 신뢰하지 않아요. Openbot Infinite을 실행하는 컴퓨터가 이 인증서를 신뢰하는지 확인하세요. Openbot Infinite을 시작한 후에 신뢰하도록 설정했다면, 그 컴퓨터에서 Openbot Infinite을 종료하고 다시 여세요.",
   "error.backend.mcpLocalServerOff":
     "이 컴퓨터의 {address}에서 응답하는 서버가 없어요. 서버를 시작하거나 서버를 실행하는 앱에서 켠 후 다시 시도해 주세요.",
   "error.backend.mcpServerBlocked":
     "이 컴퓨터가 서버 연결을 차단했어요. 방화벽이나 보안 소프트웨어를 확인한 후 다시 시도해 주세요.",
   "error.backend.mcpServerCookieCheck":
-    "이 서버는 쿠키를 설정하는 브라우저 확인을 요구해요. OpenBot은 이 쿠키를 유지할 수 없어서 연결할 수 없어요. 서버 소유자에게 이 주소의 확인을 해제해 달라고 요청하거나 다른 주소를 사용하세요.",
+    "이 서버는 쿠키를 설정하는 브라우저 확인을 요구해요. Openbot Infinite은 이 쿠키를 유지할 수 없어서 연결할 수 없어요. 서버 소유자에게 이 주소의 확인을 해제해 달라고 요청하거나 다른 주소를 사용하세요.",
   "error.backend.mcpServerIncompatible":
     "이 주소에서 응답은 있지만 Streamable HTTP 기반 MCP 서버가 아니에요. URL을 확인하고 서버를 실행하는 앱을 업데이트하세요.",
+  "error.backend.mcpServerNoToolList":
+    "서버가 응답했지만 Openbot Infinite이 사용할 수 있는 도구 목록을 주지 않았어요. 서버를 실행하는 앱이 열려 있고 준비된 최신 버전인지 확인한 다음 다시 테스트하세요.",
   "error.backend.mcpServerKeyNotAccepted": "서버가 API 키를 받아들이지 않았어요. 키를 확인한 다음 다시 시도하세요.",
   "error.backend.mcpRemoteBridge":
-    "{reason} 이 명령은 mcp-remote 브리지를 실행해요. 대신 Streamable HTTP를 선택하고 URL {url}을(를) 사용하면 OpenBot이 로그인해 줘요.",
+    "{reason} 이 명령은 mcp-remote 브리지를 실행해요. 대신 Streamable HTTP를 선택하고 URL {url}을(를) 사용하면 Openbot Infinite이 로그인해 줘요.",
   "error.backend.oauthNotHttps": "OAuth 엔드포인트 {origin}이(가) https가 아니어서 자격 증명을 보내지 않았어요.",
   "error.backend.oauthTooManyRedirects": "OAuth 엔드포인트가 너무 많이 리디렉션했어요.",
   "error.backend.oauthRedirectOrigin": "OAuth 엔드포인트가 {origin}(으)로 리디렉션해서 자격 증명을 전달하지 않았어요.",
@@ -524,13 +579,17 @@ export const messages = {
   "error.backend.dashboardChart": "카드의 차트가 올바르지 않아요.",
   "error.backend.dashboardContent": "카드 제목이나 내용이 비어 있거나 너무 길어요.",
   "error.backend.dashboardRefresh": "자동 업데이트에는 명령과 10초에서 1일 사이의 간격이 필요해요.",
+  "error.backend.dashboardTabLimit": "대시보드에는 탭을 {limit}개까지만 둘 수 있습니다.",
+  "error.backend.dashboardTabGone": "탭이 없거나 이미 삭제되었습니다.",
+  "error.backend.dashboardTabAccess":
+    "이 탭에는 사용할 수 없는 에이전트의 카드가 있습니다. 관리자에게 변경을 요청하세요.",
   "error.backend.dashboardPageLimit": "대시보드에는 페이지를 {limit}개까지만 둘 수 있어요.",
   "error.backend.dashboardPageGone": "페이지가 없거나 이미 삭제되었어요.",
-  "error.backend.dashboardPagePublishUnavailable": "페이지를 게시하려면 OpenBot에 로그인하세요.",
+  "error.backend.dashboardPagePublishUnavailable": "페이지를 게시하려면 Openbot Infinite에 로그인하세요.",
   "error.backend.dashboardPageContent":
     "페이지 제목이나 본문이 비어 있거나 너무 길어요. 또는 출처나 루틴이 올바르지 않아요.",
   "error.backend.dashboardPageMasked":
-    "OpenBot은 페이지를 보여 줄 때 비밀 값을 숨기므로 {field} 텍스트의 {line}번째 줄, {column}번째 문자부터 일부가 숨겨져요. 그곳에서 저장된 비밀번호, PIN 또는 키가 단어나 색상의 일부이거나, 필드 이름이 key 같은 비밀 이름일 수 있어요. 그 부분을 바꾼 다음 페이지를 다시 작성하세요.",
+    "Openbot Infinite은 페이지를 보여 줄 때 비밀 값을 숨기므로 {field} 텍스트의 {line}번째 줄, {column}번째 문자부터 일부가 숨겨져요. 그곳에서 저장된 비밀번호, PIN 또는 키가 단어나 색상의 일부이거나, 필드 이름이 key 같은 비밀 이름일 수 있어요. 그 부분을 바꾼 다음 페이지를 다시 작성하세요.",
   "error.backend.workflowFolderLimit": "서버 하나에는 워크플로 폴더를 최대 {limit}개까지 둘 수 있어요.",
   "error.backend.workflowFolderPlacementLimit": "폴더에 있는 워크플로가 너무 많아요.",
   "error.backend.sectionNameDuplicate": "섹션 이름은 고유해야 해요.",
@@ -544,7 +603,7 @@ export const messages = {
     "이 링크는 파일이 아니라 폴더를 가리킵니다. 폴더 안의 파일 링크를 에이전트에게 요청하세요.",
   "error.backend.spreadsheetTooLarge": "이 통합 문서는 너무 커서 여기에서 편집할 수 없습니다. 다른 앱에서 여세요.",
   "error.backend.spreadsheetSheetMissing": "이 시트가 더 이상 통합 문서에 없습니다. 파일을 다시 여세요.",
-  "error.backend.spreadsheetEditFailed": "OpenBot이 이 통합 문서를 변경할 수 없습니다.",
+  "error.backend.spreadsheetEditFailed": "Openbot Infinite이 이 통합 문서를 변경할 수 없습니다.",
   "error.backend.sharedPathNotFile": "공유 경로가 파일이 아니에요.",
   "error.backend.workspaceFileOutside": "워크스페이스 파일은 에이전트 워크스페이스 안에 있어야 해요.",
   "error.backend.workspacePathNotFile": "워크스페이스 경로가 파일이 아니에요.",
@@ -565,18 +624,21 @@ export const messages = {
   "error.backend.promptInactive": "이 프롬프트는 더 이상 활성 상태가 아니에요.",
   "error.backend.promptAnswerMismatch": "프롬프트 답변이 진행 중인 질문과 맞지 않아요.",
   "error.backend.promptChoiceOnly": "이 질문에는 목록에 있는 선택지로만 답할 수 있어요. 그중 하나로 답해 주세요.",
+  "error.backend.promptTooManyChoices": {
+    other: "이 질문에는 최대 {count}개까지 선택할 수 있어요. 일부를 해제한 다음 답변을 다시 보내 주세요.",
+  },
   "error.backend.uiBlockAnswerInvalid": "이 답변은 에이전트의 블록과 맞지 않아요.",
   "error.backend.uiBlockActionNotAllowed": "서버 소유자 또는 관리자만 이 작업을 선택할 수 있어요.",
   "error.backend.approvalInactive": "이 승인은 더 이상 활성 상태가 아니에요.",
   "error.backend.feedbackNeedsPhone":
-    "이 신고는 OpenBot 휴대폰 앱에서만 보낼 수 있어요. 휴대폰의 버전과 지원 로그를 추가하기 때문이에요. 휴대폰에서 이 채팅을 열어 주세요. 거기서도 이 메시지가 보이면 휴대폰 앱을 업데이트해 주세요.",
+    "이 신고는 Openbot Infinite 휴대폰 앱에서만 보낼 수 있어요. 휴대폰의 버전과 지원 로그를 추가하기 때문이에요. 휴대폰에서 이 채팅을 열어 주세요. 거기서도 이 메시지가 보이면 휴대폰 앱을 업데이트해 주세요.",
   "error.backend.takeoverInactive": "이 브라우저 제어권 가져오기는 더 이상 활성 상태가 아니에요.",
   "error.backend.authSubmitting": "인증을 이미 제출하는 중이에요.",
-  "error.backend.apiKeyListFailed": "OpenBot이 저장된 API 키를 읽을 수 없었어요.",
-  "error.backend.apiKeySaveFailed": "OpenBot이 API 키를 저장할 수 없었어요. 다시 시도해 주세요.",
+  "error.backend.apiKeyListFailed": "Openbot Infinite이 저장된 API 키를 읽을 수 없었어요.",
+  "error.backend.apiKeySaveFailed": "Openbot Infinite이 API 키를 저장할 수 없었어요. 다시 시도해 주세요.",
   "error.backend.apiKeySaving": "API 키를 이미 저장하는 중이에요.",
   "error.backend.apiKeyAnswerUnreadable":
-    "OpenBot이 API 키를 읽지 못했어요. 8,000자 이하의 키를 입력하고 키를 사용할 대상을 선택하세요.",
+    "Openbot Infinite이 API 키를 읽지 못했어요. 8,000자 이하의 키를 입력하고 키를 사용할 대상을 선택하세요.",
   "error.backend.authRequestInactive": "이 보안 인증 요청은 더 이상 활성 상태가 아니에요.",
   "error.backend.secureAuthUnavailable": "보안 인증을 사용할 수 없어요.",
   "error.backend.browserUrlRequired": "브라우저 URL이 필요해요.",
@@ -597,17 +659,17 @@ export const messages = {
   "error.backend.browserProxyUnreachable": "프록시 {name}이(가) 응답하지 않아 페이지를 열지 못했어요.",
   "error.backend.browserProxySignInRefused": "프록시 {name}이(가) 로그인을 거부해 페이지를 열지 못했어요.",
   "error.backend.browserSystemProxyFailed":
-    "OpenBot을 실행하는 컴퓨터 설정의 프록시가 응답하지 않거나 연결을 거부해 페이지를 열지 못했어요. 그 컴퓨터의 프록시 설정을 확인하세요.",
+    "Openbot Infinite을 실행하는 컴퓨터 설정의 프록시가 응답하지 않거나 연결을 거부해 페이지를 열지 못했어요. 그 컴퓨터의 프록시 설정을 확인하세요.",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "사이트 또는 OpenBot을 실행하는 컴퓨터 설정의 프록시가 응답 없이 연결을 닫아 페이지를 열지 못했어요. 어떤 사이트도 열리지 않으면 그 컴퓨터의 프록시 설정을 확인하세요.",
+    "사이트 또는 Openbot Infinite을 실행하는 컴퓨터 설정의 프록시가 응답 없이 연결을 닫아 페이지를 열지 못했어요. 어떤 사이트도 열리지 않으면 그 컴퓨터의 프록시 설정을 확인하세요.",
   "error.backend.browserProfileProxyOrSiteClosed":
     "사이트 또는 이 브라우저 프로필의 프록시가 응답 없이 연결을 닫아 페이지를 열지 못했어요. 어떤 사이트도 열리지 않으면 프로필의 프록시를 확인하세요.",
   "error.backend.browserProxyComputerUnreachable":
     "이 프로필이 사용하는 컴퓨터가 응답하지 않아 페이지를 열지 못했어요.",
   "error.backend.browserProxyMemberComputerOffline":
-    "{name}의 컴퓨터가 오프라인이라 페이지를 열지 못했어요. 그 컴퓨터에서 OpenBot을 여세요. 소유자나 관리자는 이 브라우저 프로필의 프록시를 '자동'으로 바꿀 수도 있어요.",
+    "{name}의 컴퓨터가 오프라인이라 페이지를 열지 못했어요. 그 컴퓨터에서 Openbot Infinite을 여세요. 소유자나 관리자는 이 브라우저 프로필의 프록시를 '자동'으로 바꿀 수도 있어요.",
   "error.backend.browserProxyComputerOffline":
-    "이 프로필이 사용하는 컴퓨터가 오프라인이라 페이지를 열지 못했어요. 그 컴퓨터에서 OpenBot을 여세요. 소유자나 관리자는 이 브라우저 프로필의 프록시를 '자동'으로 바꿀 수도 있어요.",
+    "이 프로필이 사용하는 컴퓨터가 오프라인이라 페이지를 열지 못했어요. 그 컴퓨터에서 Openbot Infinite을 여세요. 소유자나 관리자는 이 브라우저 프로필의 프록시를 '자동'으로 바꿀 수도 있어요.",
   "error.backend.browserProxyComputerSiteNotFound":
     "이 프로필이 사용하는 컴퓨터가 이 사이트를 찾지 못해 페이지를 열지 못했어요. 주소를 확인하세요. 어떤 사이트도 열리지 않으면 그 컴퓨터의 인터넷 연결을 확인하세요.",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -619,10 +681,14 @@ export const messages = {
     "저장하지 않은 변경사항이 있어 페이지가 그대로 열려 있어요. 저장하거나, 탭을 닫아 변경사항을 버리세요.",
   "error.backend.browserLowMemory":
     "이 서버의 메모리가 부족해서 브라우저에서 탭을 더 열 수 없어요. 탭을 닫거나 다른 에이전트가 끝날 때까지 기다리세요.",
+  "error.backend.browserLowMemoryComputer":
+    "이 컴퓨터의 메모리가 부족해서 브라우저에서 탭을 더 열 수 없어요. 탭을 닫거나 다른 에이전트가 끝날 때까지 기다리세요.",
   "error.backend.browserNoMemory":
     "이 서버의 메모리가 거의 없어서 지금은 브라우저에서 탭을 열 수 없어요. 다른 에이전트가 끝난 뒤 다시 시도하세요.",
+  "error.backend.browserNoMemoryComputer":
+    "이 컴퓨터의 메모리가 거의 없어서 지금은 브라우저에서 탭을 열 수 없어요. 다른 에이전트가 끝난 뒤 다시 시도하세요.",
   "error.backend.browserProcessLimit":
-    "브라우저가 이 페이지를 실행하지 못했어요. 이 서버가 프로세스 및 스레드 한도({limit}개)에 도달했기 때문일 수 있어요. 서버 소유자에게 컨테이너의 프로세스 한도 등 이 한도를 늘려 달라고 요청한 다음 OpenBot을 다시 시작하세요. {detail}",
+    "브라우저가 이 페이지를 실행하지 못했어요. 이 서버가 프로세스 및 스레드 한도({limit}개)에 도달했기 때문일 수 있어요. 서버 소유자에게 컨테이너의 프로세스 한도 등 이 한도를 늘려 달라고 요청한 다음 Openbot Infinite을 다시 시작하세요. {detail}",
   "error.backend.browserOpenFailed": "{url}을(를) 열 수 없어요: {reason}",
   "error.backend.popupSecureInput":
     "보안 입력 중에는 팝업이 차단돼요. 보안 입력을 마치거나 취소한 후 페이지에서 다시 시도하세요.",
@@ -638,11 +704,14 @@ export const messages = {
   "error.backend.authDigitsRange": "인증 코드는 4~12자리여야 해요.",
   "error.backend.authExpired": "인증 요청이 만료되었어요.",
   "error.backend.authDigitsRequired": "요청된 자릿수만큼 숫자를 입력하세요.",
+  "error.backend.authCodeRequired": "전체 코드를 입력하세요.",
   "error.backend.browserViewProtected": "인증 중에는 브라우저 보기가 보호돼요.",
   "error.backend.browserPreviewPageChanged": "미리보기 중에 브라우저 페이지가 바뀌었어요. 다시 시도해 주세요.",
   "error.backend.browserInputProtected": "인증 중에는 브라우저 입력이 보호돼요.",
   "error.backend.browserScreenshotViewportCut":
     "캡처 중에 브라우저 보기 크기가 바뀌어서 스크린샷에 에뮬레이션된 뷰포트 전체를 표시하지 못했어요. 스크린샷을 다시 찍어 주세요.",
+  "error.backend.browserAppNotDrawing":
+    "Openbot Infinite이 창을 더 이상 그리지 않아 브라우저에서 스크린샷을 찍을 수 없어요. 컴퓨터가 잠금 해제되어 사용 중일 때 Openbot Infinite이 복구를 시도해요. 1분 후에 다시 시도하세요. 그래도 Openbot Infinite 창이 멈춰 있으면 Openbot Infinite을 종료한 후 다시 여세요.",
   "error.backend.browserTypingValueRefused":
     "필드가 텍스트를 받아들이지 않아 값이 그대로입니다. {format} 형식을 사용하세요.",
   "error.backend.browserTypingReadOnly": "필드가 읽기 전용이라 값이 그대로입니다.",
@@ -653,13 +722,13 @@ export const messages = {
     "서버가 {status}(으)로 응답했어요. URL을 확인하세요. 링크가 잘못되었거나 만료되었거나 삭제되었을 수 있어요.",
   "error.backend.mcpServerTemporaryFailure": "{host}에 지금 문제가 있어요. 몇 분 후에 다시 시도하세요.",
   "error.backend.mcpServerBlocksNetwork":
-    "{host}에서 OpenBot을 실행하는 컴퓨터의 네트워크 연결을 차단하고 있어요. 다시 로그인해도 해결되지 않아요. 나중에 다시 시도하거나 다른 네트워크를 사용하세요.",
+    "{host}에서 Openbot Infinite을 실행하는 컴퓨터의 네트워크 연결을 차단하고 있어요. 다시 로그인해도 해결되지 않아요. 나중에 다시 시도하거나 다른 네트워크를 사용하세요.",
   "error.backend.mcpServerBearerKey":
     "이 서버는 로그인이 아니라 API 키를 사용해요. 헤더에서 키를 Authorization으로, 값을 Bearer, 공백, API 키 순서로 입력하세요.",
   "error.backend.mcpSignInAppUrl": "로그인 앱에는 올바른 서버 URL이 필요해요.",
   "error.backend.mcpSignInAppClientId": "로그인 앱의 클라이언트 ID를 입력하세요.",
   "error.backend.mcpSignInAppIssuerChanged":
-    "이 MCP 서버의 로그인 서버가 바뀌어서 OpenBot이 로그인 앱을 보내지 않았어요. 변경이 맞다면 로그인 앱을 제거한 후 다시 추가하세요.",
+    "이 MCP 서버의 로그인 서버가 바뀌어서 Openbot Infinite이 로그인 앱을 보내지 않았어요. 변경이 맞다면 로그인 앱을 제거한 후 다시 추가하세요.",
   "error.backend.mcpSignInAppNoServer": "로그인 앱을 추가하기 전에 이 MCP 서버를 URL 서버로 저장하세요.",
   "error.backend.mcpSignInAppUnavailable": "이 컴퓨터에서는 로그인 앱을 보관할 수 없어요.",
   "error.backend.taskMoveRefused": "이 에이전트에게만 보낸 메시지만 작업으로 실행할 수 있어요.",
@@ -689,11 +758,12 @@ export const messages = {
   "error.backend.taskOpenLimitReached":
     "이 에이전트에는 열린 작업이 {count}개 있어요. 작업 하나를 닫은 후 다른 작업을 시작하거나 여세요.",
   "error.backend.taskRemoteUnsupported": "작업은 이 컴퓨터의 에이전트에서만 사용할 수 있어요.",
-  "error.backend.taskMessageFailed": "OpenBot이 작업에 메시지를 보낼 수 없었어요. 나중에 다시 시도하세요.",
-  "error.backend.taskStartFailed": "OpenBot이 작업을 시작할 수 없었어요. 대신 이 턴에서 작업을 처리하세요.",
-  "error.backend.uiBlockActionRunning": "OpenBot이 아직 처리 중입니다. 끝날 때까지 기다리세요.",
+  "error.backend.taskFollowUpFailed": "“{title}”에서 {time} UTC에 보낸 후속 메시지를 처리하지 못했습니다. {reason}",
+  "error.backend.taskMessageFailed": "Openbot Infinite이 작업에 메시지를 보낼 수 없었어요. 나중에 다시 시도하세요.",
+  "error.backend.taskStartFailed": "Openbot Infinite이 작업을 시작할 수 없었어요. 대신 이 턴에서 작업을 처리하세요.",
+  "error.backend.uiBlockActionRunning": "Openbot Infinite이 아직 처리 중입니다. 끝날 때까지 기다리세요.",
   "error.backend.gmailDraftChanged":
-    "OpenBot이 표시한 후 초안이 바뀌어 보내지 않았습니다. 에이전트에게 다시 표시해 달라고 요청하세요.",
+    "Openbot Infinite이 표시한 후 초안이 바뀌어 보내지 않았습니다. 에이전트에게 다시 표시해 달라고 요청하세요.",
   "error.backend.gmailSendFailed": "Gmail이 초안을 보내지 않았습니다: {reason}",
   "error.backend.outlookSendFailed": "Outlook이 초안을 보내지 않았습니다: {reason}",
   "error.backend.memorySourceSignedOut":
@@ -702,7 +772,7 @@ export const messages = {
     "이 에이전트에서 {name}을(를) 사용할 수 없습니다. 사용자에게 설정에서 다시 연결해 달라고 요청하세요.",
   "error.backend.webhookDomainInvalid": "도메인 이름을 입력하세요. 예: hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
-    "OpenBot이 https://{domain}에 연결하지 못했습니다. DNS 레코드와 TLS 인증서를 확인한 후 다시 시도하세요.",
+    "Openbot Infinite이 https://{domain}에 연결하지 못했습니다. DNS 레코드와 TLS 인증서를 확인한 후 다시 시도하세요.",
   "error.backend.webhookDomainNotForwarded":
     "{domain}이(가) 웹훅 요청을 변경하지 않고 hooks.openbot.run으로 보내지 않습니다. 프록시를 확인한 후 다시 시도하세요.",
   "error.backend.dashboardPageChanged": "대시보드 페이지가 변경되었습니다. 확인하고 다시 시도하세요.",

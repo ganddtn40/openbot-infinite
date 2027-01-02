@@ -2,8 +2,8 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/team";
 
 export const messages = {
-  "error.team.ownerNotLinked": "המארח הזה אינו מקושר לחשבון בעלים של OpenBot.",
-  "error.team.ownerEmailRequired": "יש להתחבר עם האימייל של OpenBot שיצר את המארח הזה.",
+  "error.team.ownerNotLinked": "המארח הזה אינו מקושר לחשבון בעלים של Openbot Infinite.",
+  "error.team.ownerEmailRequired": "יש להתחבר עם האימייל של Openbot Infinite שיצר את המארח הזה.",
   "error.team.hostNotConfigured": "מארח הצוות אינו מוגדר.",
   "error.team.alreadyConfigured": "שרת הצוות כבר מוגדר.",
   "error.team.accountChangedDuringCreate": "החשבון המחובר השתנה בזמן יצירת השרת הזה.",
@@ -20,15 +20,15 @@ export const messages = {
   "error.team.inviteInvalid": "ההזמנה אינה תקינה או שפג תוקפה.",
   "error.team.inviteEmailMismatch": "ההזמנה הזו שייכת לכתובת אימייל אחרת.",
   "error.team.inviteEmailRateLimited": {
-    one: "OpenBot לא יכול לשלוח עוד אימיילים כרגע. יש להמתין דקה אחת ואז לשלוח את ההזמנה שוב.",
-    two: "OpenBot לא יכול לשלוח עוד אימיילים כרגע. יש להמתין שתי דקות ואז לשלוח את ההזמנה שוב.",
-    other: "OpenBot לא יכול לשלוח עוד אימיילים כרגע. יש להמתין {count} דקות ואז לשלוח את ההזמנה שוב.",
+    one: "Openbot Infinite לא יכול לשלוח עוד אימיילים כרגע. יש להמתין דקה אחת ואז לשלוח את ההזמנה שוב.",
+    two: "Openbot Infinite לא יכול לשלוח עוד אימיילים כרגע. יש להמתין שתי דקות ואז לשלוח את ההזמנה שוב.",
+    other: "Openbot Infinite לא יכול לשלוח עוד אימיילים כרגע. יש להמתין {count} דקות ואז לשלוח את ההזמנה שוב.",
   },
   "error.team.memberDisabled": "חבר הצוות הזה מושבת.",
   "error.team.memberLimit": "למארח יכולים להיות עד {limit} חברים.",
-  "error.team.accountNotMember": "חשבון OpenBot הזה אינו חבר בצוות.",
+  "error.team.accountNotMember": "חשבון Openbot Infinite הזה אינו חבר בצוות.",
   "error.team.usernameTaken": "שם המשתמש הזה כבר בשימוש.",
-  "error.team.inviteRequiresAccount": "ההזמנה הזו דורשת חשבון OpenBot מאומת.",
+  "error.team.inviteRequiresAccount": "ההזמנה הזו דורשת חשבון Openbot Infinite מאומת.",
   "error.team.loginIncorrect": "שם המשתמש או הסיסמה שגויים.",
   "error.team.currentPasswordIncorrect": "הסיסמה הנוכחית שגויה.",
   "error.team.memberNotFound": "חבר הצוות לא נמצא.",
@@ -50,7 +50,7 @@ export const messages = {
   "error.team.usernameInvalid": "שם המשתמש חייב להכיל 3 עד 32 אותיות, ספרות, נקודות, מקפים או קווים תחתונים.",
   "error.team.passwordLength": "הסיסמה חייבת להכיל 12 עד 256 תווים.",
   "error.team.bindFailed": "לא ניתן לקשור את ה-API של הצוות.",
-  "error.team.signInRequired": "נדרשת התחברות ל-OpenBot.",
+  "error.team.signInRequired": "נדרשת התחברות ל-Openbot Infinite.",
   "error.team.authenticationRequired": "נדרש אימות.",
   "error.team.agentNotFound": "הסוכן לא נמצא.",
   "error.team.routeNotFound": "הנתיב לא נמצא.",
@@ -60,17 +60,17 @@ export const messages = {
     "הדף לא נפתח כי הפרוקסי של פרופיל הדפדפן הזה לא עונה או דחה את ההתחברות. בעלים או מנהל יכולים לבדוק את הפרוקסי.",
   "error.team.tooManySignInAttempts": "יותר מדי ניסיונות התחברות. אפשר לנסות שוב מאוחר יותר.",
   "error.team.newAddressSignInLimit":
-    "לכתובת האימייל הזו עדיין אין חשבון OpenBot, ולכן היא מקבלת רק מעט קודי התחברות. אפשר לנסות שוב מאוחר יותר.",
-  "error.team.clientUpdateRequired": "יש לעדכן את לקוח OpenBot הזה לפני ההתחברות למארח הזה.",
-  "error.team.hostUpdateRequired": "יש לעדכן את OpenBot במארח לפני ההתחברות.",
-  "error.team.serverSafeMode": "השרת הזה במצב בטוח כי OpenBot לא מופעל בו.",
+    "לכתובת האימייל הזו עדיין אין חשבון Openbot Infinite, ולכן היא מקבלת רק מעט קודי התחברות. אפשר לנסות שוב מאוחר יותר.",
+  "error.team.clientUpdateRequired": "יש לעדכן את לקוח Openbot Infinite הזה לפני ההתחברות למארח הזה.",
+  "error.team.hostUpdateRequired": "יש לעדכן את Openbot Infinite במארח לפני ההתחברות.",
+  "error.team.serverSafeMode": "השרת הזה במצב בטוח כי Openbot Infinite לא מופעל בו.",
   "error.team.serverSafeModeNewerDatabase":
-    "OpenBot {version} בשרת הזה לא יכול לפתוח את הנתונים שלו, כי גרסה חדשה יותר של OpenBot שמרה אותם. גרסה חדשה יותר של OpenBot בשרת תפתור את זה.",
+    "Openbot Infinite {version} בשרת הזה לא יכול לפתוח את הנתונים שלו, כי גרסה חדשה יותר של Openbot Infinite שמרה אותם. גרסה חדשה יותר של Openbot Infinite בשרת תפתור את זה.",
   "error.team.serverSafeModeStartFailed":
-    "OpenBot {version} בשרת הזה נעצר אחרי שההפעלה נכשלה פעמים רבות. גרסה חדשה יותר של OpenBot בשרת תפתור את זה.",
+    "Openbot Infinite {version} בשרת הזה נעצר אחרי שההפעלה נכשלה פעמים רבות. גרסה חדשה יותר של Openbot Infinite בשרת תפתור את זה.",
   "error.team.sidebarLayoutUnavailable": "פריסת סרגל הצד אינה זמינה.",
   "error.team.providersUnsupported": "הגדרות ספקים אינן נתמכות בחיבור הזה.",
-  "error.team.providerNotManaged": "OpenBot אינו מנהל את ה-CLI של הספק הזה.",
+  "error.team.providerNotManaged": "Openbot Infinite אינו מנהל את ה-CLI של הספק הזה.",
   "error.team.channelsUnsupported": "צ'אטים של ערוצים אינם נתמכים בחיבור הזה.",
   "error.team.channelContextUnsupported": "החיבור הזה אינו תומך בשיחה חדשה או בדחיסה בערוץ.",
   "error.team.channelPictureUnsupported": "תמונות ערוץ אינן נתמכות בחיבור הזה.",
@@ -95,6 +95,7 @@ export const messages = {
   "error.team.chatColorsUnsupported": "צבעי צ'אטים אינם נתמכים בחיבור הזה.",
   "error.team.routineRunPlaceUnsupported": "החיבור הזה אינו יכול לשנות היכן שגרה רצה.",
   "error.team.routinePauseReasonsUnsupported": "החיבור הזה אינו יכול להציג מדוע שגרה מושהית.",
+  "error.team.routineFailureHoldsUnsupported": "החיבור הזה אינו יכול להציג אילו שגרות Openbot Infinite האט או השהה.",
   "error.team.activeQueuesUnsupported": "חיבור זה לא יכול להציג את התורים של כל הסוכנים.",
   "error.team.routinesOnceUnsupported": "החיבור הזה אינו יכול לשמור שגרות חד-פעמיות.",
   "error.team.routineRunCommandUnsupported": "החיבור הזה אינו יכול לתת את פקודת ההרצה של שגרה.",
@@ -116,11 +117,11 @@ export const messages = {
   "error.team.dashboardPagesUnsupported": "דפי לוח המחוונים אינם נתמכים בחיבור הזה.",
   "error.team.workflowFoldersUnsupported": "החיבור הזה אינו תומך בתיקיות של תהליכי עבודה.",
   "error.team.agentNotificationLevelsUnsupported":
-    "השרת הזה אינו יכול לשמור רמת התראות אישית לכל סוכן. יש לעדכן את OpenBot במחשב שמריץ אותו.",
+    "השרת הזה אינו יכול לשמור רמת התראות אישית לכל סוכן. יש לעדכן את Openbot Infinite במחשב שמריץ אותו.",
   "error.team.notificationRulesUnsupported":
-    "השרת הזה אינו יכול לשמור את כללי ההתראות שלך. יש לעדכן את OpenBot במחשב שמריץ אותו.",
+    "השרת הזה אינו יכול לשמור את כללי ההתראות שלך. יש לעדכן את Openbot Infinite במחשב שמריץ אותו.",
   "error.team.sidebarPinsUnsupported":
-    "השרת הזה אינו יכול לשמור את הצ'אטים המוצמדים שלך בכל המכשירים. יש לעדכן את OpenBot במחשב שמריץ אותו.",
+    "השרת הזה אינו יכול לשמור את הצ'אטים המוצמדים שלך בכל המכשירים. יש לעדכן את Openbot Infinite במחשב שמריץ אותו.",
   "error.team.agentInstructionsUnsupported": "עריכת הוראות סוכן אינה נתמכת בחיבור הזה.",
   "error.team.agentPublishUnsupported": "פרסום סוכנים אינו נתמך בחיבור הזה.",
   "error.team.agentUpdateUnsupported": "עדכון סוכנים אינו נתמך בחיבור הזה.",
@@ -132,12 +133,16 @@ export const messages = {
   "error.team.conversationFileSearchUnsupported": "חיפוש קבצים אינו נתמך בחיבור הזה.",
   "error.team.threadMessageSearchUnsupported": "חיפוש בשרשורים צדדיים אינו נתמך בחיבור הזה.",
   "error.team.sideQuestionUnsupported": "שאלות צד אינן נתמכות בחיבור הזה.",
-  "error.team.liveVoiceUnsupported": "השרת הזה אינו תומך בקול החי של Codex. יש לעדכן את OpenBot במחשב שמריץ אותו.",
+  "error.team.liveVoiceUnsupported":
+    "השרת הזה אינו תומך בקול החי של Codex. יש לעדכן את Openbot Infinite במחשב שמריץ אותו.",
   "error.team.geminiLiveVoiceUnsupported":
-    "השרת הזה אינו תומך בקול החי של Gemini. יש לעדכן את OpenBot במחשב שמריץ אותו.",
-  "error.team.clientComputerUnsupported": "השרת הזה אינו תומך במחשבים משותפים. יש לעדכן את OpenBot במחשב שמריץ אותו.",
+    "השרת הזה אינו תומך בקול החי של Gemini. יש לעדכן את Openbot Infinite במחשב שמריץ אותו.",
+  "error.team.layeredVoiceUnsupported": "השרת הזה לא תומך בקול המהיר. עדכנו את Openbot Infinite במחשב שמריץ אותו.",
+  "error.team.clientComputerUnsupported":
+    "השרת הזה אינו תומך במחשבים משותפים. יש לעדכן את Openbot Infinite במחשב שמריץ אותו.",
   "error.team.clientComputerCommandUnknown": "הסוכן כבר לא ממתין לפעולה הזו במחשב שלך.",
-  "error.team.routineFlowsUnsupported": "השרת הזה אינו תומך בתהליכי שגרה. יש לעדכן את OpenBot במחשב שמריץ אותו.",
+  "error.team.routineFlowsUnsupported":
+    "השרת הזה אינו תומך בתהליכי שגרה. יש לעדכן את Openbot Infinite במחשב שמריץ אותו.",
   "error.team.routineCanvasTooLarge":
     "קנבס השגרה הזה גדול מדי לשליחה למכשיר הזה. יש לקצר את הוראות השגרה במחשב שמריץ את השרת.",
   "error.team.conversationPageTooLarge":
@@ -197,14 +202,15 @@ export const messages = {
   "error.team.browserViewUnavailable": "תצוגת הדפדפן החיה אינה זמינה.",
   "error.team.browserSessionNotFound": "סשן תצוגת הדפדפן לא נמצא.",
   "error.team.mcpUnsupported": "שרתי MCP אינם נתמכים בחיבור הזה.",
-  "error.team.mcpServerListNeedsUpdate": "יש לעדכן את OpenBot במכשיר הזה כדי להשתמש ביותר מ-{limit} שרתי MCP בשרת הזה.",
+  "error.team.mcpServerListNeedsUpdate":
+    "יש לעדכן את Openbot Infinite במכשיר הזה כדי להשתמש ביותר מ-{limit} שרתי MCP בשרת הזה.",
   "error.team.providerAccountListNeedsUpdate":
-    "יש לעדכן את OpenBot במכשיר הזה כדי להשתמש ביותר מ-{limit} חשבונות של ספק אחד בשרת הזה.",
+    "יש לעדכן את Openbot Infinite במכשיר הזה כדי להשתמש ביותר מ-{limit} חשבונות של ספק אחד בשרת הזה.",
   "error.team.storageUnsupported": "אחסון אינו נתמך בחיבור הזה.",
   "error.team.machineResourcesUnsupported": "מעקב אחר שימוש במחשב אינו נתמך בחיבור הזה.",
   "error.team.machineAlertMemberInvalid": "רק בעלים או מנהל של השרת הזה יכולים לקבל התראות מחשב.",
   "error.team.hostedSitesUnsupported": "אתרים אינם נתמכים בחיבור הזה.",
-  "error.team.hostedSitesUnregistered": "השרת הזה אינו רשום ב-OpenBot, ולכן אין לו אתרים.",
+  "error.team.hostedSitesUnregistered": "השרת הזה אינו רשום ב-Openbot Infinite, ולכן אין לו אתרים.",
   "error.team.hostedSiteNotFound": "האתר לא נמצא.",
   "error.team.markUnreadUnsupported": "הלקוח הזה אינו תומך בסימון שיחות כלא נקראו.",
   "error.team.inviteServiceUnavailable": "שירות ההזמנות אינו זמין.",
@@ -228,12 +234,14 @@ export const messages = {
   "error.team.mcpServerNotYours": "רק מי שהוסיף את שרת ה-MCP הזה, או מנהל, יכול לשנות אותו.",
   "error.team.ownerRequired": "רק הבעלים של השרת הזה יכול לבצע זאת.",
   "error.team.requestTooLarge": "גוף הבקשה גדול מדי.",
-  "error.team.signInRelayUnsupported": "השרת הזה אינו יכול להעביר התחברויות. יש לעדכן את OpenBot במארח.",
-  "error.team.connectorsUnsupported": "השרת הזה אינו יכול לנהל את החיבורים שלו מכאן. יש לעדכן את OpenBot במארח.",
-  "error.team.vaultUnsupported": "השרת הזה אינו יכול לפתוח את הכספת שלו מכאן. יש לעדכן את OpenBot במארח.",
+  "error.team.signInRelayUnsupported": "השרת הזה אינו יכול להעביר התחברויות. יש לעדכן את Openbot Infinite במארח.",
+  "error.team.connectorsUnsupported":
+    "השרת הזה אינו יכול לנהל את החיבורים שלו מכאן. יש לעדכן את Openbot Infinite במארח.",
+  "error.team.vaultUnsupported": "השרת הזה אינו יכול לפתוח את הכספת שלו מכאן. יש לעדכן את Openbot Infinite במארח.",
   "error.team.vaultResetReadable": "אפשר לקרוא את הכספת בשרת הזה, ולכן היא לא אופסה.",
-  "error.team.discordAccessUnsupported": "השרת הזה אינו יכול להגדיר תפקידים ב-Discord. יש לעדכן בו את OpenBot.",
-  "error.team.connectorPageRefused": "השרת שלח דף ש-OpenBot אינו פותח.",
+  "error.team.discordAccessUnsupported":
+    "השרת הזה אינו יכול להגדיר תפקידים ב-Discord. יש לעדכן בו את Openbot Infinite.",
+  "error.team.connectorPageRefused": "השרת שלח דף ש-Openbot Infinite אינו פותח.",
   "error.team.signInRelayUnknown": "ההתחברות הזו הסתיימה או שאינה קיימת.",
   "error.team.signInRelayUsed": "ההתחברות הזו כבר נשלחה.",
   "error.team.signInRelayMismatch": "הכתובת הזו אינה מההתחברות הזו.",
@@ -250,10 +258,11 @@ export const messages = {
   "error.team.backgroundProcessesUnsupported": "החיבור הזה לא תומך בתהליכי רקע.",
   "error.team.providerUseUnsupported": "החיבור הזה לא תומך בהפעלה ובכיבוי של ספקים.",
   "error.team.providerUseInvalid": "לספק הזה אין מתג הפעלה וכיבוי.",
-  "error.team.mediaApprovalChoiceUnsupported": "השרת הזה לא תומך בבחירת מודל באישורי מדיה. יש לעדכן את OpenBot בשרת.",
+  "error.team.mediaApprovalChoiceUnsupported":
+    "השרת הזה לא תומך בבחירת מודל באישורי מדיה. יש לעדכן את Openbot Infinite בשרת.",
   "error.team.mediaApprovalChoiceInvalid": "הבחירה באישור המדיה אינה תקינה.",
-  "error.team.remoteChatContentUnsupported": "החיבור הזה לא תומך בהגדרת התוכן המרוחק. עדכן את OpenBot בשרת.",
+  "error.team.remoteChatContentUnsupported": "החיבור הזה לא תומך בהגדרת התוכן המרוחק. עדכן את Openbot Infinite בשרת.",
   "error.team.remoteChatContentRequired": "הגדרת התוכן המרוחק חייבת להיות פועלת או כבויה.",
-  "error.team.turnRetryUnsupported": "השרת הזה לא יכול לנסות שוב תור. עדכן את OpenBot בשרת.",
+  "error.team.turnRetryUnsupported": "השרת הזה לא יכול לנסות שוב תור. עדכן את Openbot Infinite בשרת.",
   "error.team.retryModelInvalid": "מודל הניסיון החוזר לא תקין.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -54,7 +54,7 @@ export const messages = {
   "import.guide.commandNote":
     "Ketik di obrolan Hermes. Di terminal, jalankan hermes skills install dengan nama yang sama. Hermes memindai keahlian sebelum menginstalnya.",
   "import.guide.hermesSkillNote":
-    "Simpan sebagai ~/.hermes/skills/Openbot Infinite-export/SKILL.md. Hermes menemukannya di obrolan berikutnya. Keahlian ini tidak disertakan dalam ekspor.",
+    "Simpan sebagai ~/.hermes/skills/openbot-export/SKILL.md. Hermes menemukannya di obrolan berikutnya. Keahlian ini tidak disertakan dalam ekspor.",
   "import.guide.hermesMessageNote":
     "Hermes menanyakan profil yang akan diekspor, lalu menyimpan file .zip ke Unduhan. Kunci dan server MCP tetap ada di Hermes.",
   "import.review.title": "Ekspor {source}",

@@ -6,7 +6,7 @@ export const messages = {
   "startup.failedBody":
     "{message}\n\nお使いのデータは初期化も上書きもされていません。復旧の手順はトラブルシューティングガイドをご覧ください。",
   "startup.damagedDataBody":
-    "このコンピューターの Openbot Infinite のデータが破損しているため、Openbot Infinite はデータを開けません。お使いのデータは初期化も上書きもされていません。\n\nOpenbot Infinite のデータフォルダーは削除しないでください。もう一度試す前に、フォルダーのコピーを作成してください。何度か試しても Openbot Infinite が開かない場合は、復旧ウィンドウが表示されます。そこで診断情報を書き出し、そのファイルをレポートと一緒に送ってください。",
+    "このコンピューターの Openbot Infinite のデータが破損しているため、Openbot Infinite はデータを開けません。お使いのデータは初期化も上書きもされていません。\n\nOpenBot のデータフォルダーは削除しないでください。もう一度試す前に、フォルダーのコピーを作成してください。何度か試しても Openbot Infinite が開かない場合は、復旧ウィンドウが表示されます。そこで診断情報を書き出し、そのファイルをレポートと一緒に送ってください。",
   "startup.archiveChangedTitle": "Openbot Infinite のファイルが変更されました",
   "startup.archiveChangedBody":
     "別のプログラムが Openbot Infinite のファイル app.asar を変更しました。Openbot Infinite は今は動作していますが、終了すると次は起動しません。\n\n修復するには、Openbot Infinite をもう一度インストールしてください。ローカルのデータはそのまま残ります。",
@@ -25,6 +25,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "最新の Openbot Infinite が開きませんでした",
   "startup.newerDataLoopBody":
     "新しいバージョンの Openbot Infinite がデータを保存したため、このバージョン ({version}) では開けません。Openbot Infinite {loopVersion} は開く前に何度も続けて停止したため、再インストールしません。\n\n{loopVersion} より新しいバージョンが公開されたら、それをインストールしてください。サポートが必要な場合は、ガイドを開いてください。\n\nローカルデータはリセットも上書きもされていません。",
+  "startup.missingDataTitle": "エージェントとチャットが見つかりません",
+  "startup.missingDataBody":
+    "このコンピュータには以前使用した Openbot Infinite のエージェントフォルダがありますが、Openbot Infinite のデータファイルがありません。続行すると、Openbot Infinite はエージェントもチャットもない状態で起動します。エージェントフォルダは残ります。\n\nバックアップがある場合は、Openbot Infinite を終了し、先に Openbot Infinite のデータフォルダを復元してください。",
+  "startup.missingDataStart": "空の状態で開始",
   "startup.newerDataReleases": "リリースを表示",
   "startup.windowBlockedTitle": "Openbot Infinite のウィンドウを開けませんでした",
   "startup.windowBlockedBody":
@@ -35,7 +39,7 @@ export const messages = {
   "startup.recoveryTitle": "Openbot Infinite を開けませんでした",
   "startup.recoveryBody": {
     other:
-      "OpenBot {version} は開く前に {count} 回続けて停止しました。ローカルデータはリセットも上書きもされていません。",
+      "Openbot Infinite {version} は開く前に {count} 回続けて停止しました。ローカルデータはリセットも上書きもされていません。",
   },
   "startup.recoveryHint":
     "もう一度試すか、最後に開けたバージョンをインストールしてください。サポートが必要な場合は、診断情報を書き出し、そのファイルをレポートと一緒に送ってください。",
@@ -51,7 +55,10 @@ export const messages = {
   "startup.recoveryQuit": "終了",
   "startup.recoveryDiagnosticsSaved": "診断ファイルを保存しました。",
   "startup.recoveryActionFailed": "Openbot Infinite はこの操作を実行できませんでした。",
-  "startup.databaseCheckTitle": "データベースを確認しています",
-  "startup.databaseCheckBody":
-    "Openbot Infinite は起動前にデータを確認しています。データベースが大きい場合、数分かかることがあります。",
+  "startup.databaseTitle": "データを準備しています",
+  "startup.databaseBody": "完了すると Openbot Infinite が自動的に開きます。",
+  "startup.databaseReading": "データを読み込んでいます",
+  "startup.databaseReadAmount": "{total} 中 {read}",
+  "startup.databaseUpdating": "このバージョンに合わせてデータを更新しています",
+  "startup.databaseChecking": "データに破損がないか確認しています",
 } as const satisfies PartialTranslation<typeof source>;

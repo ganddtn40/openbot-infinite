@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/infinite";
 
 export const messages = {
   "error.infinite.unavailable": "Mesin Infinite sedang tidak tersedia.",
-  "error.infinite.badResponse": "Mesin Infinite mengirim jawaban yang tidak dapat dibaca OpenBot.",
+  "error.infinite.badResponse": "Mesin Infinite mengirim jawaban yang tidak dapat dibaca Openbot Infinite.",
   "error.infinite.requestFailed": "Mesin Infinite menolak permintaan (HTTP {status}).",
   "error.infinite.controlToken":
     "Token kontrol mesin Infinite hilang atau tidak valid. Hapus control.token lalu mulai ulang mesin.",

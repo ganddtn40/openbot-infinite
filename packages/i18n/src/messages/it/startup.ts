@@ -25,6 +25,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "L’ultima versione di Openbot Infinite non si è aperta",
   "startup.newerDataLoopBody":
     "Una versione più recente di Openbot Infinite ha salvato i tuoi dati e questa versione ({version}) non può aprirli. Openbot Infinite {loopVersion} si è fermato prima di aprirsi più volte di seguito, quindi non viene installato di nuovo.\n\nInstalla una versione più recente di {loopVersion} quando sarà disponibile. Per ricevere aiuto, apri la guida.\n\nI tuoi dati locali non sono stati reimpostati né sovrascritti.",
+  "startup.missingDataTitle": "Openbot Infinite non trova i tuoi agenti e le tue chat",
+  "startup.missingDataBody":
+    "Questo computer contiene cartelle di agenti di un uso precedente di Openbot Infinite, ma il file di dati di Openbot Infinite manca. Se continui, Openbot Infinite si avvia senza agenti e senza chat. Le cartelle degli agenti restano.\n\nSe hai un backup, esci da Openbot Infinite e ripristina prima la cartella dati di Openbot Infinite.",
+  "startup.missingDataStart": "Avvia vuoto",
   "startup.newerDataReleases": "Mostra versioni",
   "startup.windowBlockedTitle": "Openbot Infinite non è riuscito ad aprire la sua finestra",
   "startup.windowBlockedBody":
@@ -34,9 +38,9 @@ export const messages = {
   "startup.recoveryWindowTitle": "Ripristino di Openbot Infinite",
   "startup.recoveryTitle": "Openbot Infinite non si è aperto",
   "startup.recoveryBody": {
-    one: "OpenBot {version} si è chiuso prima di aprirsi, {count} volta di seguito. I tuoi dati locali non sono stati reimpostati né sovrascritti.",
+    one: "Openbot Infinite {version} si è chiuso prima di aprirsi, {count} volta di seguito. I tuoi dati locali non sono stati reimpostati né sovrascritti.",
     other:
-      "OpenBot {version} si è chiuso prima di aprirsi, {count} volte di seguito. I tuoi dati locali non sono stati reimpostati né sovrascritti.",
+      "Openbot Infinite {version} si è chiuso prima di aprirsi, {count} volte di seguito. I tuoi dati locali non sono stati reimpostati né sovrascritti.",
   },
   "startup.recoveryHint":
     "Riprova, oppure installa l’ultima versione che si è aperta. Per ricevere aiuto, esporta la diagnostica e invia il file con la tua segnalazione.",
@@ -52,7 +56,10 @@ export const messages = {
   "startup.recoveryQuit": "Esci",
   "startup.recoveryDiagnosticsSaved": "Il file di diagnostica è stato salvato.",
   "startup.recoveryActionFailed": "Openbot Infinite non è riuscito a eseguire questa azione.",
-  "startup.databaseCheckTitle": "Controllo del database",
-  "startup.databaseCheckBody":
-    "Openbot Infinite controlla i tuoi dati prima di aprirsi. Con un database grande, può richiedere alcuni minuti.",
+  "startup.databaseTitle": "Preparazione dei tuoi dati",
+  "startup.databaseBody": "Openbot Infinite si aprirà da solo al termine.",
+  "startup.databaseReading": "Lettura dei tuoi dati",
+  "startup.databaseReadAmount": "{read} di {total}",
+  "startup.databaseUpdating": "Aggiornamento dei tuoi dati per questa versione",
+  "startup.databaseChecking": "Controllo di eventuali danni ai tuoi dati",
 } as const satisfies PartialTranslation<typeof source>;

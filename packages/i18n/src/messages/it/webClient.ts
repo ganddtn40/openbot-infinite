@@ -12,6 +12,9 @@ export const messages = {
   "webClient.slowLoad.title": "Openbot Infinite sta impiegando più del solito",
   "webClient.slowLoad.body": "Controlla la connessione a internet, poi ricarica la pagina.",
   "webClient.slowLoad.reload": "Ricarica",
+  "webClient.oldBrowser.title": "Questo browser è troppo vecchio per Openbot Infinite",
+  "webClient.oldBrowser.body":
+    "Aggiorna il browser o il dispositivo, poi riapri questa pagina. Se non ci sono aggiornamenti, usa Openbot Infinite su un dispositivo più recente.",
   "webClient.login.failed": "L’accesso non è riuscito.",
   "webClient.login.requestFailed": "La richiesta all’account non è riuscita.",
   "webClient.login.sessionFailed": "Impossibile verificare questa sessione.",
@@ -35,7 +38,7 @@ export const messages = {
   "webClient.connect.stepInstall": "Installa Openbot Infinite sul tuo computer e aprilo.",
   "webClient.connect.stepSignIn": "Accedi con il tuo indirizzo email.",
   "webClient.connect.stepRemote":
-    "In Openbot Infinite, apri Impostazioni server > Membri e attiva Pubblica questo server.",
+    "In Openbot Infinite, apri Impostazioni server > Membri e attiva «Pubblica il server».",
   "webClient.notice.download": "Ottieni Openbot Infinite",
   "webClient.notice.createServer": "Crea un server ospitato",
   "webClient.notice.join": "Entra con un invito",
@@ -60,7 +63,9 @@ export const messages = {
   "webClient.voice.notUnderstood":
     "Openbot Infinite non ha capito questa registrazione. Parla di nuovo. Se succede ancora, il proprietario o un amministratore di questo server può scegliere un altro modello in Impostazioni server → Agenti → Riconoscimento vocale.",
   "webClient.voice.liveTimedOut":
-    "La voce dal vivo di Codex non si è avviata in tempo. Controlla la connessione a internet e riprova.",
+    "La voce dal vivo di GPT non si è avviata in tempo. Controlla la connessione a internet e riprova.",
+  "webClient.voice.liveUnavailable":
+    "OpenAI non è riuscita ad avviare la voce dal vivo. La causa può essere l'account ChatGPT di questo server o un problema di OpenAI. Riprova più tardi, oppure usa un altro account ChatGPT su questo server.",
   "webClient.settings.preferences.title": "Preferenze",
   "webClient.settings.preferences.description": "Scegli la lingua e i suoni di Openbot Infinite per questo browser.",
   "webClient.error.checkConversation": "Prima di inviare di nuovo, controlla la conversazione.",

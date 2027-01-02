@@ -2,17 +2,25 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/email";
 
 export const messages = {
-  "error.email.serverTooOld": "Este servidor no admite el correo. Actualiza OpenBot en el equipo que lo ejecuta.",
+  "error.email.serverTooOld":
+    "Este servidor no admite el correo. Actualiza Openbot Infinite en el equipo que lo ejecuta.",
   "error.email.tooLargeToSend": "Este correo es demasiado grande para enviarlo a este cliente.",
   "error.email.auth": "El servidor de correo no acepta este nombre de usuario y esta contraseña.",
+  "error.email.imapOff":
+    "IMAP está desactivado en este buzón, por eso Openbot Infinite no puede leerlo. Activa IMAP en los ajustes de tu proveedor de correo o comprueba que tu plan de correo lo incluya.",
   "error.email.appPassword":
     "Este proveedor necesita una contraseña de aplicación, no tu contraseña normal. Crea una contraseña de aplicación en los ajustes de tu cuenta y úsala aquí.",
   "error.email.appPasswordRefused":
     "El proveedor no aceptó el nombre de usuario o la contraseña de aplicación. Comprueba ambos: una contraseña normal no funciona, y el nombre de usuario en «Ajustes del servidor» puede ser distinto de tu dirección de correo.",
   "error.email.oauthOnly":
-    "Este proveedor solo acepta su propio inicio de sesión, no una contraseña. OpenBot todavía no puede conectarse a él.",
+    "Este proveedor solo acepta su propio inicio de sesión, no una contraseña. Openbot Infinite todavía no puede conectarse a él.",
+  "error.email.signInAgain": "Microsoft cerró la sesión de este buzón. Vuelve a iniciar sesión en la página de correo.",
+  "error.email.microsoftRefused":
+    "Microsoft no abrió este buzón. Elige la cuenta de Microsoft de esta dirección y comprueba que IMAP esté activado en los ajustes de Outlook. Si es una cuenta de trabajo o escolar, pide a tu administrador que active IMAP.",
+  "error.email.microsoftDeclined":
+    "El inicio de sesión con Microsoft no terminó. Si es una cuenta de trabajo o escolar, puede que un administrador tenga que aprobar Openbot Infinite primero.",
   "error.email.network":
-    "OpenBot no puede conectarse al servidor de correo. Comprueba el nombre del servidor, el puerto y la conexión a internet.",
+    "Openbot Infinite no puede conectarse al servidor de correo. Comprueba el nombre del servidor, el puerto y la conexión a internet.",
   "error.email.tls":
     "El servidor de correo no dio una conexión segura válida. Comprueba el nombre del servidor y el ajuste de seguridad.",
   "error.email.timeout": "El servidor de correo no respondió a tiempo. Vuelve a intentarlo.",
@@ -33,7 +41,7 @@ export const messages = {
   "error.email.missing": "Esto ya no existe. Vuelve a cargar el correo.",
   "error.email.tooLarge": "Los archivos son demasiado grandes. Envía menos archivos o archivos más pequeños.",
   "error.email.filesGone": "Los archivos adjuntos ya no están en el servidor. Quítalos y adjúntalos de nuevo.",
-  "error.email.secretStorage": "OpenBot no puede guardar la contraseña del correo en este equipo.",
-  "error.email.saveFailed": "OpenBot no puede guardar los ajustes del correo en este equipo.",
+  "error.email.secretStorage": "Openbot Infinite no puede guardar la contraseña del correo en este equipo.",
+  "error.email.saveFailed": "Openbot Infinite no puede guardar los ajustes del correo en este equipo.",
   "error.email.noReply": "El modelo no escribió una respuesta. Inténtalo de nuevo.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -14,14 +14,20 @@ export const messages = {
   "error.billing.planChangeUnavailable": "Bu plan değişikliği bu sunucu için kullanılamaz.",
   "error.billing.planPaymentFailed": "Yeni planın ödemesi başarısız oldu. Ödeme yöntemini güncelleyip tekrar deneyin.",
   "error.billing.planQuoteExpired": "Fiyat değişti. Yeni fiyatı kontrol edip tekrar deneyin.",
-  "error.billing.licenseExists": "Bu hesabın zaten bir lisansı var. Bunun yerine kullanıcı sayısını değiştirin.",
+  "error.billing.licenseExists": "Bu hesabın zaten bir lisansı var. Bunun yerine lisans sayısını değiştirin.",
   "error.billing.licenseCurrency": "Lisans, diğer planlarınızın para birimini kullanmalıdır.",
   "error.billing.planCurrency": "Yeni bir plan, diğer planlarınızın para birimini kullanmalıdır.",
-  "error.billing.licenseUsersInUse": "Lisans, şu anda onu kullanan kişilerden daha az kullanıcıya sahip olamaz.",
+  "error.billing.licenseUsersInUse":
+    "Lisans sayısı, lisansı olan kişilerin sayısından az olamaz. Önce bir kişiyi kaldırın.",
+  "error.billing.licenseSeatsFull": "Tüm lisanslar kullanımda. Lisans ekleyin veya bir kişiyi kaldırın.",
+  "error.billing.licenseRemovalIncomplete": "Kişi tüm sunuculardan kaldırılamadı. Yeniden deneyin.",
+  "error.billing.organizationManagersOnly": "Bunu yalnızca bu kuruluşun bir admini yapabilir.",
+  "error.billing.organizationOwnerOnly": "Bunu yalnızca bu kuruluşun sahibi yapabilir.",
   "error.billing.licensePaymentFailed":
     "Eklenen kullanıcıların ödemesi başarısız oldu. Ödeme yöntemini güncelleyip tekrar deneyin.",
   "error.billing.licenseUnavailable": "Lisanslar şu anda kullanılamıyor.",
-  "error.billing.googleAppsHostRequired": "Google uygulama çağrılarını yalnızca bir OpenBot sunucusu satın alabilir.",
+  "error.billing.googleAppsHostRequired":
+    "Google uygulama çağrılarını yalnızca bir Openbot Infinite sunucusu satın alabilir.",
   "error.billing.googleAppsRequestInvalid": "Google uygulama çağrıları isteği geçersiz.",
   "error.billing.googleAppsMonthInvalid":
     "Google uygulama çağrılarını yalnızca bu ay veya geçen ay için satın alabilirsiniz.",
@@ -30,11 +36,11 @@ export const messages = {
   "error.billing.mediaContentRefused":
     "Modelin güvenlik denetimi istemi veya görselleri reddetti. Gerçek kişileri, ünlü karakterleri, markaları, şiddeti ve yetişkin içeriğini sık sık reddeder. Bunları değiştirip yeniden deneyin. Hiç kredi kullanılmadı.",
   "error.billing.mediaResultInvalid": "Model, resim veya video olmayan bir dosya gönderdi. Başka bir model deneyin.",
-  "error.billing.licenseOneUser": "Bu lisans 1 kullanıcı içindir. Kullanıcı eklemek için Team'e geçin.",
+  "error.billing.licenseOneUser": "1 lisansınız var. Lisans eklemek için Team'e geçin.",
   "error.billing.licensePlanChange": "Bu lisans o plana geçemez. Lisansı iptal edip yeni planı satın alın.",
   "error.billing.noLicense": "Bu hesabın lisansı yok.",
   "error.billing.countryRequired":
-    "Ödemeden önce fatura ülkenizi belirtin. Bunun için OpenBot'u güncelleyin ve yeniden deneyin.",
+    "Ödemeden önce fatura ülkenizi belirtin. Bunun için Openbot Infinite'u güncelleyin ve yeniden deneyin.",
   "error.billing.detailsInvalid": "Ülkeyi ve KDV numarasını kontrol edin. KDV numarası seçilen ülkeye ait olmalıdır.",
   "error.billing.vatIdInvalid":
     "AB KDV sistemi bu KDV numarasını tanımıyor. Numarayı kontrol edin veya KDV numarası olmadan devam edin.",

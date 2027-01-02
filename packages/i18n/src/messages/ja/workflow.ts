@@ -408,8 +408,8 @@ export const messages = {
   "workflow.github.event.pr.checksFailed": "チェックの失敗",
   "workflow.github.event.pr.merged": "プルリクエストのマージ",
   "workflow.github.event.comment": "新しいコメント",
-  "workflow.github.event.mention": "@Openbot Infinitegit へのメンション",
-  "workflow.github.event.assigned": "@Openbot Infinitegit に割り当て",
+  "workflow.github.event.mention": "@openbotgit へのメンション",
+  "workflow.github.event.assigned": "@openbotgit に割り当て",
   "workflow.github.trigger.event": "イベント",
   "workflow.github.trigger.labelAdded": "追加されたラベル",
   "workflow.github.trigger.hasLabel": "ラベルを含む",
@@ -428,6 +428,10 @@ export const messages = {
   "workflow.github.alert.missing": "Openbot Infinite は GitHub 上の {repository} を参照できません。",
   "workflow.github.alert.readOnly": "Openbot Infinite は {repository} の Issue とプルリクエストを変更できません。",
   "workflow.github.alert.eventsOff": "GitHub はまだ {repository} のイベントを送信していません。",
+  "workflow.github.alert.hostRemoved":
+    "この Openbot Infinite はアカウントから削除されたため、GitHub イベントを受信できません。",
+  "workflow.github.alert.reconnecting":
+    "現在 {repository} のイベントが届いていません。Openbot Infinite が自動で再接続を試みています。",
   "workflow.github.alert.notReceiving":
     "Openbot Infinite は現在 {repository} のイベントを受信していません。再接続するまで、新しいイベントで実行は始まりません。",
   "workflow.github.alert.noEvent":
@@ -542,6 +546,8 @@ export const messages = {
   "workflow.canvas.label": "ワークフローキャンバス: {name}",
   "workflow.canvas.untitled": "無題のワークフロー",
   "workflow.canvas.opening": "ワークフローを開いています…",
+  "workflow.canvas.failed.title": "このワークフローを開けませんでした",
+  "workflow.canvas.failed.open": "{name}を開く",
   "workflow.canvas.updating": "更新中…",
   "workflow.canvas.copyOf": "{name} のコピー",
   "workflow.canvas.step": "ステップ",
@@ -768,11 +774,6 @@ export const messages = {
   "workflow.canvas.deleteUndo.action": "元に戻す",
   "workflow.canvas.deleteConfirm.title": "{name} を削除しますか？",
   "workflow.canvas.deleteConfirm.body": "ワークフローとその実行履歴は、サーバーのすべてのメンバーから削除されます。",
-  "workflow.canvas.none.lead": "手順の設定は一度だけ。",
-  "workflow.canvas.none.title": "あとは{run}だけ。",
-  "workflow.canvas.none.run": "動かす",
-  "workflow.canvas.none.trigger": "トリガーがワークフローを開始します。",
-  "workflow.canvas.none.handoff": "各ステップが結果を次のステップに渡します。",
   "workflow.builder.minimize": "ワークフローチャットを最小化",
   "workflow.builder.expand": "ワークフローチャットを展開",
   "workflow.builder.title": "ワークフローのチャット",
@@ -794,7 +795,7 @@ export const messages = {
   "workflow.builder.change.linked": "接続",
   "workflow.page.failed": "Openbot Infinite で実行できませんでした。もう一度お試しください。",
   "workflow.page.needsNewerApp":
-    "このワークフローには新しいバージョンの Openbot Infinite のステップがあります。変更するには Openbot Infinite を更新してください。",
+    "このワークフローには新しいバージョンの Openbot Infinite のステップがあります。変更するには、このコンピュータの Openbot Infinite アプリを更新してください。",
   "workflow.page.needsReload":
     "このワークフローには新しいバージョンの Openbot Infinite のステップがあります。変更するには、このページを再読み込みしてください。",
   "workflow.page.manageOnly": "このワークフローを変更するには、各エージェントの管理アクセスが必要です。",

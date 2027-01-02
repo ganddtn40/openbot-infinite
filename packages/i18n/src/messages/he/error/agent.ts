@@ -11,7 +11,7 @@ export const messages = {
     "ארגומנטים שגויים להיסטוריה: {detail} תקן את הארגומנטים ונסה שוב. openbot.tool_describe מחזיר את הסכמה.",
   "error.agent.toolRequestInvalid": "ארגומנטים לא תקינים לגילוי כלים. יש להשתמש בסכימה המוצהרת ובשם כלי מקורי מלא.",
   "error.agent.mcpTaskToolsOff":
-    "הכלי לא רץ. הכלים של OpenBot כבויים במשימה ששלח שרת אחר או אפליקציה. רק האצלה פועלת, כשהגישה של השולח מתירה אותה. אין לנסות כלים אחרים של OpenBot במשימה הזו. יש לתת את התשובה כטקסט.",
+    "הכלי לא רץ. הכלים של Openbot Infinite כבויים במשימה ששלח שרת אחר או אפליקציה. רק האצלה פועלת, כשהגישה של השולח מתירה אותה. אין לנסות כלים אחרים של Openbot Infinite במשימה הזו. יש לתת את התשובה כטקסט.",
   "error.agent.toolCallArgumentsNotObject":
     "הכלי לא רץ. ב-tool_call, arguments חייב להיות אובייקט JSON ולא טקסט. יש לשלוח את הקריאה שוב עם arguments כאובייקט.",
   "error.agent.toolCallDiscoveryTool":
@@ -27,7 +27,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "הכלי לא רץ. {name} צריך אובייקט או רשימה ב-{paths}, אבל כל אחד מפריטי הרשימה האלה הגיע כ-null. יש לשלוח את הקריאה שוב ולתת כל אחד מהפריטים האלה כמחרוזת שמכילה את ה-JSON שלו.",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe לא מצא כלי OpenBot בשם {names}. הוא מתאר רק את כלי OpenBot והדפדפן ש-openbot.tool_search מציג, ולא כלי MCP.",
+    "tool_describe לא מצא כלי Openbot Infinite בשם {names}. הוא מתאר רק את כלי Openbot Infinite והדפדפן ש-openbot.tool_search מציג, ולא כלי MCP.",
   "error.agent.toolDescribeDiscoveryNames": "קרא ל-{names} ישירות. tool_describe לא מתאר את כלי החיפוש.",
   "error.agent.routineScheduleArgumentsInvalid":
     "לוח הזמנים של השגרה אינו תקין: {detail} יש לתקן את לוח הזמנים ולנסות שוב. openbot.tool_describe מחזיר את הסכמה.",
@@ -48,12 +48,12 @@ export const messages = {
   "error.agent.gone": "הסוכן הזה כבר לא קיים.",
   "error.agent.instructionsTooLarge": "קובץ ההנחיות גדול מדי לפתיחה כאן. יש לקצר אותו בעורך טקסט.",
   "error.agent.instructionsOutside":
-    "קובץ ההנחיות מקשר למקום מחוץ לסביבת העבודה של הסוכן, ולכן OpenBot אינו פותח אותו.",
+    "קובץ ההנחיות מקשר למקום מחוץ לסביבת העבודה של הסוכן, ולכן Openbot Infinite אינו פותח אותו.",
   "error.agent.instructionsReadFailed": "לא ניתן לקרוא את קובץ ההנחיות.",
   "error.agent.instructionsSaveFailed": "לא ניתן לשמור את קובץ ההנחיות.",
   "error.agent.profileGenerationBusy": "יצירת הפרופיל עמוסה. יש לנסות שוב בעוד רגע.",
   "error.agent.routineHiddenText":
-    "בשגרה הזו יש חלקים שסקריפטים לא יכולים לראות, כמו כתובות אימייל או מפתחות, והעדכון היה מוחק אותם. יש לשלוח את הטקסט עם הערכים האמיתיים, או לשנות את השגרה ב-OpenBot.",
+    "בשגרה הזו יש חלקים שסקריפטים לא יכולים לראות, כמו כתובות אימייל או מפתחות, והעדכון היה מוחק אותם. יש לשלוח את הטקסט עם הערכים האמיתיים, או לשנות את השגרה ב-Openbot Infinite.",
   "error.agent.instructionsChanged": "הסוכן שינה את קובץ ההנחיות. השינוי האחרון שלך לא נשמר. יש לבצע אותו שוב.",
   "error.agent.initialMessageRequired": "נדרשת הודעה ראשונית.",
   "error.agent.initialMessageTooLong": "ההודעה הראשונית ארוכה מדי.",
@@ -75,6 +75,8 @@ export const messages = {
     'מודל הסוכן שנבחר "{model}" אינו זמין: {provider} אינו מפרסם אותו. יש להשתמש באחד מהערכים ש-{provider} מפרסם עבור המודל הזה: {models}.',
   "error.agent.modelProviderMismatch": "המודל שנבחר אינו שייך לספק הזה.",
   "error.agent.modelNotListed": 'המודל "{model}" אינו זמין. המודלים הזמינים: {models}.',
+  "error.agent.modelOnOtherAccounts":
+    "{reason} חשבונות מחוברים שיכולים להריץ אותו: {accounts}. כדי להשתמש באחד מהם, יש לקרוא שוב ל-start_task עם ה-provider וה-providerAccountId שלו.",
   "error.agent.modelEndpointLoading": "המודל ״{model}״ עדיין אינו זמין. {reason} לאחר מכן יש לנסות שוב.",
   "error.agent.endpointLoading": "{runner} קורא את השינוי האחרון של נקודת הקצה הזו כשהמשימה הנוכחית שלו מסתיימת.",
   "error.agent.endpointWaitsForAgents":
@@ -91,7 +93,7 @@ export const messages = {
     'המודל "{model}" אינו תומך ברמת החשיבה "{effort}". הרמות הנתמכות: {efforts}.',
   "error.agent.reasoningEffortNotConfigurable": 'למודל "{model}" אין הגדרה של רמת חשיבה, ולכן אי אפשר לשנות אותה.',
   "error.agent.reasoningEffortsPending":
-    'OpenBot עדיין לא קרא את רמות החשיבה של המודל "{model}". יש להגדיר עכשיו את המודל בלי רמה, ולהגדיר את הרמה שוב בעוד כמה דקות.',
+    'Openbot Infinite עדיין לא קרא את רמות החשיבה של המודל "{model}". יש להגדיר עכשיו את המודל בלי רמה, ולהגדיר את הרמה שוב בעוד כמה דקות.',
   "error.agent.providerNotConnected": "{provider} אינו מחובר. יש לחבר אותו בהגדרות השרת ← ספקים.",
   "error.agent.noStartingModelInSettings":
     "אין מודל זמין ב-{provider}, וגם לאף ספק מחובר אחר אין. יש להתחבר לספק, או לשנות את ספק ברירת המחדל בהגדרות השרת ← ספקים.",
@@ -103,9 +105,15 @@ export const messages = {
   "error.agent.waitBeforeClearContext": "יש להמתין לסיום התור הפעיל ולריקון התור לפני תחילת צ'אט חדש.",
   "error.agent.stopBeforeClearContext":
     "הסוכן עובד עכשיו, או שהודעות ממתינות בתור שלו. צריך לעצור את הסוכן ולמחוק את ההודעות הממתינות, או לחכות שיסיים. אחר כך אפשר להתחיל צ'אט חדש.",
+  "error.agent.compactWhileWorking": "הסוכן עובד עכשיו. כדי לדחוס את ההקשר, צריך לחכות שיסיים או לעצור אותו.",
+  "error.agent.stopBeforeCompactContext":
+    "הסוכן עובד עכשיו או דוחס את ההקשר שלו, או שהודעות ממתינות בתור שלו. צריך לעצור את הסוכן ולמחוק את ההודעות הממתינות, או לחכות שיסיים. אחר כך אפשר לדחוס את ההקשר.",
   "error.agent.waitBeforeCompactContext": "יש להמתין לסיום התור הפעיל ולריקון התור לפני דחיסת ההקשר.",
   "error.agent.waitBeforeDeleteHistory": "יש להמתין לסיום התור הפעיל ולריקון התור לפני מחיקת ההיסטוריה.",
   "error.agent.compactContextUnavailable": "הסוכן הזה לא יכול לדחוס את ההקשר שלו כעת.",
+  "error.agent.endpointReloadWaits": "{provider} יופעל מחדש אחרי שהמשימות שרצות בו יסתיימו. אפשר לנסות שוב אז.",
+  "error.agent.compactProviderUnavailable":
+    "הספק של הסוכן הזה לא עובד כרגע. יש לרענן את הספקים, ואז לדחוס שוב את ההקשר.",
   "error.agent.unknown": "סוכן לא מוכר: {id}",
   "error.agent.onlyUserWidensSettings":
     "רק המשתמש יכול לתת לסוכן גישה מלאה או להפעיל שליטה במחשב. יש לבקש מהמשתמש לשנות זאת בהגדרות הסוכן.",
@@ -114,38 +122,43 @@ export const messages = {
   "error.agent.hostLimit": "במארח יכולים להיות עד {limit} סוכנים.",
   "error.agent.changedWhileDuplicating": "הסוכן השתנה בזמן השכפול. יש לנסות שוב.",
   "error.agent.duplicatedAgentGone": "הסוכן המשוכפל כבר לא קיים.",
-  "error.agent.stateCorrupt": "מצב הסוכנים פגום או מגרסה חדשה יותר של OpenBot; OpenBot מסרב לדרוס אותו.",
-  "error.agent.oldRoleField": "פרופילי הסוכנים השמורים משתמשים בשדה role הישן; יש לעדכן את הנתונים לפני הפעלת OpenBot.",
-  "error.agent.duplicateIds": "מצב הסוכנים מכיל מזהי סוכן כפולים; OpenBot מסרב לדרוס אותו.",
-  "error.agent.copyNameFailed": "OpenBot לא הצליח ליצור שם ייחודי להעתק הסוכן.",
+  "error.agent.stateCorrupt":
+    "מצב הסוכנים פגום או מגרסה חדשה יותר של Openbot Infinite; Openbot Infinite מסרב לדרוס אותו.",
+  "error.agent.oldRoleField":
+    "פרופילי הסוכנים השמורים משתמשים בשדה role הישן; יש לעדכן את הנתונים לפני הפעלת Openbot Infinite.",
+  "error.agent.duplicateIds": "מצב הסוכנים מכיל מזהי סוכן כפולים; Openbot Infinite מסרב לדרוס אותו.",
+  "error.agent.copyNameFailed": "Openbot Infinite לא הצליח ליצור שם ייחודי להעתק הסוכן.",
   "error.agent.endpointRemoved": "נקודת הקצה שהסוכן הזה השתמש בה הוסרה. יש לבחור עבורו מודל אחר.",
   "error.agent.turnStalled":
-    "{provider} הפסיק להגיב, ולכן OpenBot סיים את התור הזה. יש לשלוח את ההודעה שוב, או לבחור מודל אחר.",
+    "{provider} הפסיק להגיב, ולכן Openbot Infinite סיים את התור הזה. יש לשלוח את ההודעה שוב, או לבחור מודל אחר.",
   "error.agent.endpointUnreachable":
-    "המחשב שמריץ את הסוכן הזה לא מצליח להתחבר אל {provider}, ולכן OpenBot סיים את התור הזה. יש לוודא ש-{provider} פועל ושהמחשב הזה יכול להגיע אליו, או לבחור מודל אחר.",
-  "error.agent.stepStalled": 'השלב "{detail}" לא התקדם זמן רב, ולכן OpenBot סיים את התור הזה. יש לשלוח את ההודעה שוב.',
+    "המחשב שמריץ את הסוכן הזה לא מצליח להתחבר אל {provider}, ולכן Openbot Infinite סיים את התור הזה. יש לוודא ש-{provider} פועל ושהמחשב הזה יכול להגיע אליו, או לבחור מודל אחר.",
+  "error.agent.stepStalled":
+    'השלב "{detail}" לא התקדם זמן רב, ולכן Openbot Infinite סיים את התור הזה. יש לשלוח את ההודעה שוב.',
   "error.agent.promptCancelled": "{provider} ביטל את ההודעה הזו לפני שהתחילה. יש לשלוח את ההודעה שוב.",
   "error.agent.toolLoopStopped":
-    "{provider} חזר על שלב שנכשל פעמים רבות, ולכן OpenBot עצר את התור הזה. שלחו את ההודעה שוב, או בחרו מודל אחר.",
+    "{provider} חזר על שלב שנכשל פעמים רבות, ולכן Openbot Infinite עצר את התור הזה. שלחו את ההודעה שוב, או בחרו מודל אחר.",
   "error.agent.repeatedStepStopped":
-    "{provider} חזר על אותו שלב פעמים רבות, ולכן OpenBot עצר את התור הזה. שלחו את ההודעה שוב, או בחרו מודל אחר.",
+    "{provider} חזר על אותו שלב פעמים רבות, ולכן Openbot Infinite עצר את התור הזה. שלחו את ההודעה שוב, או בחרו מודל אחר.",
   "error.agent.repetitionStopped":
-    "{provider} כתב את אותו הטקסט שוב ושוב, ולכן OpenBot עצר את התור הזה. שלחו את ההודעה שוב, או בחרו מודל אחר.",
+    "{provider} כתב את אותו הטקסט שוב ושוב, ולכן Openbot Infinite עצר את התור הזה. שלחו את ההודעה שוב, או בחרו מודל אחר.",
   "error.agent.answerCutOff": "הסוכן נעצר לפני שסיים את התשובה שלו, ולכן התשובה אינה מלאה. שלחו את ההודעה שוב.",
   "error.agent.routineProviderStopped":
     "השגרה הזו נעצרה כי {provider} נעצר באופן בלתי צפוי. ייתכן שהעבודה שלה לא הושלמה. בקשו מהסוכן לסיים אותה, או הריצו את השגרה שוב.",
   "error.agent.routineRestarted":
-    "השגרה הזו נעצרה כי OpenBot הופעל מחדש. ייתכן שהעבודה שלה לא הושלמה. בקשו מהסוכן לסיים אותה, או הריצו את השגרה שוב.",
+    "השגרה הזו נעצרה כי Openbot Infinite הופעל מחדש. ייתכן שהעבודה שלה לא הושלמה. בקשו מהסוכן לסיים אותה, או הריצו את השגרה שוב.",
   "error.agent.compactionConnectionLost":
     "החיבור נפסק בזמן שהסוכן כיווץ את ההקשר שלו, ולכן המשימה נעצרה. יש לבדוק את חיבור האינטרנט ולשלוח הודעה כדי להמשיך.",
   "error.agent.compactionConnectionLostAddress":
     "החיבור נפסק בזמן שהסוכן כיווץ את ההקשר שלו, ולכן המשימה נעצרה. יש לבדוק את חיבור האינטרנט. יש לוודא גם ש-{variable} תחת משתנים בהגדרות של {provider} הוא כתובת ה-API של שירות המודלים שלך, ולרוב היא מסתיימת ב-/v1. לאחר מכן יש לשלוח הודעה.",
+  "error.agent.offlineRunsAgain":
+    "{provider} לא הצליח להשיב כי אין למחשב הזה חיבור לאינטרנט. ההודעה תופעל שוב כשהחיבור יחזור.",
   "error.agent.compactionLoopStopped":
-    "{provider} דחס את ההקשר שוב ושוב, ובכל פעם הוא נשאר מלא מדי כדי להמשיך, ולכן OpenBot עצר את התור הזה. בחר מודל עם חלון הקשר גדול יותר. אם אתה או הסוכן שיניתם מתי {provider} דוחס, בטל את השינוי.",
+    "{provider} דחס את ההקשר שוב ושוב, ובכל פעם הוא נשאר מלא מדי כדי להמשיך, ולכן Openbot Infinite עצר את התור הזה. בחר מודל עם חלון הקשר גדול יותר. אם אתה או הסוכן שיניתם מתי {provider} דוחס, בטל את השינוי.",
   "error.agent.compactionLoopFreshSession":
-    "{provider} דחס את ההקשר שוב ושוב, ובכל פעם הוא נשאר מלא מדי כדי להמשיך, ולכן OpenBot עצר את התור הזה. ההודעה הבאה שלך תתחיל סשן {provider} חדש בצ'אט הזה. הסוכן עלול לשכוח חלק מהפרטים של העבודה הקודמת שלו, לכן חזור על מה שחשוב.",
+    "{provider} דחס את ההקשר שוב ושוב, ובכל פעם הוא נשאר מלא מדי כדי להמשיך, ולכן Openbot Infinite עצר את התור הזה. ההודעה הבאה שלך תתחיל סשן {provider} חדש בצ'אט הזה. הסוכן עלול לשכוח חלק מהפרטים של העבודה הקודמת שלו, לכן חזור על מה שחשוב.",
   "error.agent.compactionRepeatStopped":
-    "{provider} נאלץ לקצר את הצ'אט הזה שוב ושוב בתור אחד, כי קובץ או תוצאה של כלי לא נכנסים לחלון ההקשר של המודל. OpenBot עצר את התור הזה. בקש מהסוכן לקרוא חלק קטן יותר מהקובץ, או בחר מודל עם חלון הקשר גדול יותר.",
+    "{provider} נאלץ לקצר את הצ'אט הזה שוב ושוב בתור אחד, כי קובץ או תוצאה של כלי לא נכנסים לחלון ההקשר של המודל. Openbot Infinite עצר את התור הזה. בקש מהסוכן לקרוא חלק קטן יותר מהקובץ, או בחר מודל עם חלון הקשר גדול יותר.",
   "error.agent.selectedGone": "הסוכן שנבחר כבר לא קיים.",
   "error.agent.profileEndpointsChanged": "נקודות הקצה המותאמות השתנו בזמן היצירה. יש לנסות שוב.",
   "error.agent.profileInvalid": "הספק החזיר פרופיל לא תקין. יש לנסות לשנות את ההנחיה.",
@@ -158,32 +171,34 @@ export const messages = {
   "error.agent.profileNotStarted": "הספק לא הצליח להתחיל ליצור את הפרופיל.",
   "error.agent.deletionBusy": "מחיקת הסוכן כבר מתבצעת.",
   "error.agent.stopBeforeDelete": "יש לעצור את הסוכן ולבטל את ההודעות שלו בתור לפני המחיקה.",
-  "error.agent.setupGuideProtected": "אפשר להסתיר או להעביר את הסוכן של OpenBot. אי אפשר למחוק אותו.",
+  "error.agent.setupGuideProtected": "אפשר להסתיר או להעביר את הסוכן של Openbot Infinite. אי אפשר למחוק אותו.",
   "error.agent.deleteIncomplete": "לא ניתן היה להסיר את נתוני הסוכן לגמרי. יש לנסות למחוק את הסוכן שוב.",
   "error.agent.deleteDataDamaged":
-    "הנתונים של OpenBot במחשב שהסוכן הזה פועל בו פגומים, ולכן לא ניתן היה למחוק את הסוכן. ניסיון נוסף לא יעזור. ייתכן שחלק מהקבצים של הסוכן הזה כבר הוסרו. יש לשמור עותק של תיקיית הנתונים של OpenBot במחשב ההוא.",
+    "הנתונים של Openbot Infinite במחשב שהסוכן הזה פועל בו פגומים, ולכן לא ניתן היה למחוק את הסוכן. ניסיון נוסף לא יעזור. ייתכן שחלק מהקבצים של הסוכן הזה כבר הוסרו. יש לשמור עותק של תיקיית הנתונים של Openbot Infinite במחשב ההוא.",
   "error.agent.deleteRepairLater":
-    "הנתונים של OpenBot במחשב שהסוכן הזה פועל בו פגומים, ו-OpenBot לא הצליח לתקן אותם כרגע. הסוכן לא נמחק, אבל ייתכן שחלק מהקבצים שלו כבר הוסרו. יש לוודא שיש במחשב מקום פנוי בדיסק ושהוא לא עמוס, ואז למחוק את הסוכן שוב מאוחר יותר.",
+    "הנתונים של Openbot Infinite במחשב שהסוכן הזה פועל בו פגומים, ו-Openbot Infinite לא הצליח לתקן אותם כרגע. הסוכן לא נמחק, אבל ייתכן שחלק מהקבצים שלו כבר הוסרו. יש לוודא שיש במחשב מקום פנוי בדיסק ושהוא לא עמוס, ואז למחוק את הסוכן שוב מאוחר יותר.",
   "error.agent.deleteFolderInUse":
-    "עבודה של סוכן אחר עדיין משתמשת בתיקייה של הסוכן הזה. יש למחוק את הסוכן שוב כשהעבודה הזו מסתיימת, או אחרי הפעלה מחדש של OpenBot.",
+    "עבודה של סוכן אחר עדיין משתמשת בתיקייה של הסוכן הזה. יש למחוק את הסוכן שוב כשהעבודה הזו מסתיימת, או אחרי הפעלה מחדש של Openbot Infinite.",
   "error.agent.deleteFolderLocked":
     "תוכנה אחרת עדיין משתמשת בתיקייה של הסוכן הזה, למשל תוכנה שהסוכן הפעיל. יש לסגור את התוכנה הזו או להפעיל מחדש את המחשב שהסוכן הזה פועל בו, ואז למחוק את הסוכן שוב.",
   "error.agent.deleteFolderNoPermission":
-    "ל-OpenBot אין הרשאה להסיר חלק מהקבצים בתיקייה של הסוכן הזה. יש לבקש ממנהל המחשב שהסוכן הזה פועל בו להסיר אותם, ואז למחוק את הסוכן שוב.",
+    "ל-Openbot Infinite אין הרשאה להסיר חלק מהקבצים בתיקייה של הסוכן הזה. יש לבקש ממנהל המחשב שהסוכן הזה פועל בו להסיר אותם, ואז למחוק את הסוכן שוב.",
+  "error.agent.deleteFolderPartlyRefused":
+    "ל-Openbot Infinite אין הרשאה להסיר חלק מהקבצים בתיקייה של הסוכן הזה. הסוכן לא נמחק, אבל ייתכן שחלק מהקבצים שלו כבר הוסרו. יש לבקש ממנהל המחשב שהסוכן הזה פועל בו להסיר את שאר הקבצים, ואז למחוק את הסוכן שוב.",
   "error.agent.deletedFolderHeld":
-    "תוכנה אחרת עדיין משתמשת בתיקייה של סוכן שנמחק. סגרו את התוכנה הזו ו-OpenBot יסיר את התיקייה בעצמו.",
+    "תוכנה אחרת עדיין משתמשת בתיקייה של סוכן שנמחק. סגרו את התוכנה הזו ו-Openbot Infinite יסיר את התיקייה בעצמו.",
   "error.agent.deletedFolderRefused":
-    "Windows סירב להסיר חלק מהקבצים של סוכן שנמחק. סגרו תוכנות שהסוכן הפעיל, או הפעילו מחדש את המחשב שבו הוא פעל, ו-OpenBot יסיר את הקבצים בעצמו. אם נשארים קבצים בתיקייה Agents של OpenBot, בקשו ממנהל המחשב להסיר אותם.",
+    "Windows סירב להסיר חלק מהקבצים של סוכן שנמחק. סגרו תוכנות שהסוכן הפעיל, או הפעילו מחדש את המחשב שבו הוא פעל, ו-Openbot Infinite יסיר את הקבצים בעצמו. אם נשארים קבצים בתיקייה Agents של Openbot Infinite, בקשו ממנהל המחשב להסיר אותם.",
   "error.agent.deleteWhenFolderFree":
-    "עבודה אחרת ב-OpenBot עדיין משתמשת בתיקייה של הסוכן הזה. OpenBot ימחק את הסוכן הזה כשהעבודה הזו תסתיים. אם OpenBot נסגר או מופעל מחדש לפני כן, יש למחוק את הסוכן שוב.",
+    "עבודה אחרת ב-Openbot Infinite עדיין משתמשת בתיקייה של הסוכן הזה. Openbot Infinite ימחק את הסוכן הזה כשהעבודה הזו תסתיים. אם Openbot Infinite נסגר או מופעל מחדש לפני כן, יש למחוק את הסוכן שוב.",
   "error.agent.duplicationBusy": "הסוכן הזה כבר משוכפל.",
   "error.agent.waitBeforeDuplicate": "יש להמתין שהסוכן יסיים ולרוקן את התור שלו לפני השכפול.",
   "error.agent.saveOtherAgent": "השמירה הזו שייכת לסוכן אחר.",
   "error.agent.savedGone": "הסוכן השמור כבר לא קיים.",
   "error.agent.storedProfileUnreadable":
-    'בפרופיל סוכן שמור יש ערך "{field}" שאי אפשר לקרוא; יש לעדכן את הנתונים לפני הפעלת OpenBot.',
+    'בפרופיל סוכן שמור יש ערך "{field}" שאי אפשר לקרוא; יש לעדכן את הנתונים לפני הפעלת Openbot Infinite.',
   "error.agent.storedProfileUnreadableId":
-    'בפרופיל הסוכן השמור {id} יש ערך "{field}" שאי אפשר לקרוא; יש לעדכן את הנתונים לפני הפעלת OpenBot.',
+    'בפרופיל הסוכן השמור {id} יש ערך "{field}" שאי אפשר לקרוא; יש לעדכן את הנתונים לפני הפעלת Openbot Infinite.',
   "error.agent.queueEditRejected": "עריכת התור נדחתה: {reason}",
   "error.agent.computerUseLocalOnly": "אפשר לשנות שליטה במחשב רק במחשב שמריץ את הסוכן.",
   "error.agent.automationLocalOnly": "אפשר לאפשר סקריפטים מקומיים רק במחשב שמריץ את הסוכן.",
@@ -200,7 +215,7 @@ export const messages = {
     "{provider} דחה את החיפוש באינטרנט. ייתכן שהוא חוסם את הרשת הזו: חלק מהשירותים חוסמים VPN, שרתי Proxy או מדינות מסוימות. ייתכן גם שהחשבון לא מורשה לחפש. כבו את ה-VPN או השתמשו ברשת אחרת, ואז חפשו שוב. אם זה נכשל שוב, בדקו את חשבון {provider}.",
   "error.agent.webSearchProviderBusy": "{provider} עסוק. המתינו כמה דקות, ואז חפשו שוב.",
   "error.agent.webSearchOffline":
-    "OpenBot לא הצליח להתחבר ל-{provider} לחיפוש באינטרנט. בדקו את החיבור לאינטרנט, ואז חפשו שוב.",
+    "Openbot Infinite לא הצליח להתחבר ל-{provider} לחיפוש באינטרנט. בדקו את החיבור לאינטרנט, ואז חפשו שוב.",
   "error.agent.webSearchUnavailable": "{provider} לא הצליח לבצע את החיפוש באינטרנט.",
   "error.agent.busyMessageModeLocalOnly": "אפשר להגדיר מה קורה להודעות בזמן שהסוכן עובד רק במחשב שמריץ את הסוכן.",
   "error.agent.backupModelsLocalOnly": "אפשר להגדיר מודלי גיבוי רק במחשב שמריץ את הסוכן.",
@@ -209,13 +224,13 @@ export const messages = {
   "error.agent.backupModelsWorkspaceOnly":
     "אף מודל גיבוי לא יכול להמשיך עכשיו: ב-Windows וב-Linux, מודלי הגיבוי של הסוכן הזה לא עובדים עם „סביבת עבודה בלבד”. כדי להמשיך עכשיו, שנו את ההרשאות ל„גישה מלאה” בהגדרות הסוכן, הוסיפו מודל גיבוי של Claude או ChatGPT, או חכו לאיפוס המגבלה.",
   "error.agent.backupModelsProviderPaused":
-    "אף מודל גיבוי לא יכול להמשיך עכשיו: הספק של מודל גיבוי לא הופעל כמה פעמים ברציפות. OpenBot מנסה להפעיל אותו שוב. כשהוא מופעל, שלח את ההודעה שוב. אם הוא לא מופעל, רענן את הספקים או המתן לאיפוס.",
+    "אף מודל גיבוי לא יכול להמשיך עכשיו: הספק של מודל גיבוי לא הופעל כמה פעמים ברציפות. Openbot Infinite מנסה להפעיל אותו שוב. כשהוא מופעל, שלח את ההודעה שוב. אם הוא לא מופעל, רענן את הספקים או המתן לאיפוס.",
   "error.agent.backupNoteAtLimit":
     "{detail}\n\nאף מודל גיבוי לא המשיך את העבודה: כל אחד מהם הגיע למגבלה שלו או נכשל לפני זמן קצר. הוסיפו מודל של ספק אחר בהגדרות הסוכן.",
   "error.agent.backupNoteWorkspaceOnly":
     "{detail}\n\nאף מודל גיבוי לא המשיך את העבודה: מודל גיבוי לא עובד כאן עם „סביבת עבודה בלבד”. הוסיפו מודל גיבוי של Claude או ChatGPT בהגדרות הסוכן.",
   "error.agent.backupNoteProviderPaused":
-    "{detail}\n\nאף מודל גיבוי לא המשיך את העבודה: הספק של מודל גיבוי לא הופעל כמה פעמים ברציפות. OpenBot מנסה להפעיל אותו שוב.",
+    "{detail}\n\nאף מודל גיבוי לא המשיך את העבודה: הספק של מודל גיבוי לא הופעל כמה פעמים ברציפות. Openbot Infinite מנסה להפעיל אותו שוב.",
   "error.agent.backupNoteStarting":
     "{detail}\n\nאף מודל גיבוי לא המשיך את העבודה: הספק של מודל גיבוי עדיין היה בתהליך הפעלה. נסו שוב בעוד רגע.",
   "error.agent.backupNoteSignIn":
@@ -225,12 +240,15 @@ export const messages = {
     "{detail}\n\nאף מודל גיבוי לא המשיך את העבודה: אף אחד מהם לא זמין עכשיו. בדקו את „מודלי גיבוי” בהגדרות הסוכן.",
   "error.agent.taskLimitLocalOnly": "אפשר להגדיר את מגבלת המשימות רק במחשב שמריץ את הסוכן.",
   "error.agent.localScriptsOff": "הסוכן הזה אינו מאפשר סקריפטים מקומיים.",
+  "error.agent.localScriptsViewOnly": "הסוכן הזה מאפשר לסקריפטים מקומיים לראות רק את השם, התמונה והמצב שלו.",
   "error.agent.localScriptsRateLimited":
     "סקריפטים מקומיים שלחו לסוכן הזה {limit} הודעות או בקשות שגרה בשעה האחרונה. יש לנסות שוב מאוחר יותר.",
   "error.agent.automationOff": "הסוכן הזה אינו מאפשר לסקריפטים מקומיים להריץ את השגרות שלו.",
   "error.agent.automationPayloadTooLong": "המטען ארוך מ-{limit} תווים.",
   "error.agent.automationRateLimited":
     "סקריפטים מקומיים הריצו את השגרות של הסוכן הזה {limit} פעמים בשעה האחרונה. יש לנסות שוב מאוחר יותר.",
+  "error.agent.workspaceOnlyNeedsMac":
+    "אצל הספק הזה, „סביבת עבודה בלבד” זמין רק ב-macOS. יש לבחור „לשאול קודם” או „גישה מלאה” בהגדרות הסוכן.",
   "error.agent.workspaceOnlyMacOnly":
     "מצב סביבת עבודה בלבד זמין לספק הזה רק ב-macOS. יש לבחור גישה מלאה בהגדרות הסוכן.",
   "error.agent.lowMemory":
@@ -239,11 +257,11 @@ export const messages = {
   "error.agent.lowMemoryComputer":
     "במחשב הזה חסר זיכרון. ההודעה שלך ממתינה בתור ותתחיל כשיתפנה זיכרון. יש לסגור אפליקציות שאינן בשימוש כדי לפנות זיכרון.",
   "error.agent.workspaceOnlyToolMissing":
-    "מצב סביבת עבודה בלבד דורש את {tool}, ש-OpenBot לא מצא. יש להתקין אותו, או לבחור גישה מלאה בהגדרות הסוכן.",
+    "מצב סביבת עבודה בלבד דורש את {tool}, ש-Openbot Infinite לא מצא. יש להתקין אותו, או לבחור גישה מלאה בהגדרות הסוכן.",
   "error.agent.codexSandboxUnavailable":
     "מצב סביבת עבודה בלבד דורש את ארגז החול של Codex, ש-Codex לא מצליח להפעיל במחשב הזה, ולכן הפקודות של הסוכן נכשלות. יש לבחור לשאול קודם או גישה מלאה בהגדרות הסוכן.",
   "error.agent.codexSandboxFolderRefused":
-    "„סביבת עבודה בלבד” לא יכולה להשתמש בתיקייה „{folder}”: Windows לא אפשר ל-Codex להגן עליה. OpenBot השאיר אותה בחוץ, אז שלח את ההודעה שוב. כדי שהסוכן יוכל לשנות שם קבצים, בחר „לשאול קודם” או „גישה מלאה” בהגדרות הסוכן.",
+    "„סביבת עבודה בלבד” לא יכולה להשתמש בתיקייה „{folder}”: Windows לא אפשר ל-Codex להגן עליה. Openbot Infinite השאיר אותה בחוץ, אז שלח את ההודעה שוב. כדי שהסוכן יוכל לשנות שם קבצים, בחר „לשאול קודם” או „גישה מלאה” בהגדרות הסוכן.",
   "error.agent.codexSandboxFoldersFailed":
     "„סביבת עבודה בלבד” לא הצליחה להכין את התיקיות של הסוכן הזה, ולכן הפקודות שלו נכשלות. הסר בהגדרות הסוכן תיקיות שאינן בדיסק של המחשב הזה, או בחר „לשאול קודם” או „גישה מלאה”.",
   "error.agent.codexSandboxLinkRefused":
@@ -265,7 +283,7 @@ export const messages = {
     "צילום מסך לא פועל בשיחה ב-Slack, ב-Discord או ב-Telegram, כי אנשים אחרים מקבלים את הקבצים שלו.",
   "error.agent.screenCaptureDeclined": "המשתמש לא אישר את צילום המסך הזה. דבר לא צולם.",
   "error.agent.creditMediaDeclined": "המשתמש לא אישר את היצירה הזו. לא נוצלו קרדיטים.",
-  "error.agent.creditMediaNotSaved": "הקובץ נוצר, אבל OpenBot לא הצליח לשמור אותו בצ׳אט.",
+  "error.agent.creditMediaNotSaved": "הקובץ נוצר, אבל Openbot Infinite לא הצליח לשמור אותו בצ׳אט.",
   "error.agent.mcpServerDeclined": "המשתמש לא אישר את שינוי שרת ה-MCP הזה. דבר לא השתנה.",
   "error.agent.mcpToolDeclined": "המשתמש לא אישר את הקריאה לכלי MCP הזה. הכלי לא הופעל.",
   "error.agent.mcpServerNotForAgent":
@@ -276,9 +294,9 @@ export const messages = {
   "error.agent.mcpServerHeadersNeedHttp":
     "שרת ה-MCP {name} מריץ פקודה מקומית, ולכן אינו מקבל כותרות. בקש מהמשתמש להזין את המפתחות שלו בחנות, אפליקציות, {name}.",
   "error.agent.mcpServerHeadersNeedPerson":
-    "רק המשתמש של OpenBot זה, בצ'אט איתך, יכול לתת את המפתחות של שרת ה-MCP {name}. בקש מהמשתמש להזין אותם בחנות, אפליקציות, {name}.",
+    "רק המשתמש של Openbot Infinite זה, בצ'אט איתך, יכול לתת את המפתחות של שרת ה-MCP {name}. בקש מהמשתמש להזין אותם בחנות, אפליקציות, {name}.",
   "error.agent.mcpServerBuiltIn":
-    "{name} הוא חלק מ-OpenBot, ולכן כלי ה-MCP לא יכולים לבדוק, להפעיל, לכבות או להסיר אותו. המשתמש שולט בו במחשב שמריץ את OpenBot: חיבור GitHub בחנות, אפליקציות, GitHub, ושליטה במחשב בהגדרות, שליטה במחשב.",
+    "{name} הוא חלק מ-Openbot Infinite, ולכן כלי ה-MCP לא יכולים לבדוק, להפעיל, לכבות או להסיר אותו. המשתמש שולט בו במחשב שמריץ את Openbot Infinite: חיבור GitHub בחנות, אפליקציות, GitHub, ושליטה במחשב בהגדרות, שליטה במחשב.",
   "error.agent.mcpServerUnknown": "אין שרת MCP בשם {name}. אפשר לקרוא ל-list_mcp_servers כדי לראות את השמות.",
   "error.agent.screenCaptureWindowMissing":
     "החלון הזה אינו פתוח כעת. יש לקרוא ל-list_capture_sources כדי לקבל את מזהי החלונות הנוכחיים.",
@@ -287,19 +305,32 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "האזור אינו בתוך תצוגה אחת. יש להשתמש בנקודות שולחן עבודה בתוך גבולות תצוגה אחת מתוך list_capture_sources.",
   "error.agent.screenCapturePermissionMissing":
-    "ל-OpenBot אין הרשאת Screen Recording. יש לבקש מהמשתמש לפתוח את System Settings > Privacy & Security > Screen & System Audio Recording, להפעיל את OpenBot, ואז לצאת מ-OpenBot ולפתוח אותו שוב.",
+    "ל-Openbot Infinite אין הרשאת Screen Recording. יש לבקש מהמשתמש לפתוח את System Settings > Privacy & Security > Screen & System Audio Recording, להפעיל את Openbot Infinite, ואז לצאת מ-Openbot Infinite ולפתוח אותו שוב.",
+  "error.agent.screenPermissionForUser":
+    "בהגדרות המערכת, אפשרו ל־Openbot Infinite להקליט את המסך. לאחר מכן סגרו את Openbot Infinite ופתחו אותו שוב.",
   "error.agent.screenCaptureListPermission":
-    "ל-OpenBot עדיין אין הרשאת Screen Recording, ולכן הוא לא יכול להציג את רשימת החלונות. כדי לצלם תצוגה, יש לקרוא ל-capture_screen עם target screen. המשתמש מאשר קודם את הצילום, ואז macOS עשוי לבקש מהמשתמש את ההרשאה.",
+    "ל-Openbot Infinite עדיין אין הרשאת Screen Recording, ולכן הוא לא יכול להציג את רשימת החלונות. כדי לצלם תצוגה, יש לקרוא ל-capture_screen עם target screen. המשתמש מאשר קודם את הצילום, ואז macOS עשוי לבקש מהמשתמש את ההרשאה.",
   "error.agent.screenCaptureEmptyWindows":
     "Windows החזירה תמונה ריקה. יש לבקש מהמשתמש לבטל את נעילת המחשב ולסגור תוכן מוגן. גם מדיניות של הארגון יכולה לחסום צילום מסך.",
   "error.agent.screenCaptureFailed": "צילום המסך נכשל. יש לנסות שוב.",
   "error.agent.screenCaptureDenied":
-    "שולחן העבודה לא אפשר ל-OpenBot לצלם את המסך. יש לאפשר צילומי מסך ל-OpenBot בהגדרות הפרטיות של שולחן העבודה ולנסות שוב.",
+    "שולחן העבודה לא אפשר ל-Openbot Infinite לצלם את המסך. יש לאפשר צילומי מסך ל-Openbot Infinite בהגדרות הפרטיות של שולחן העבודה ולנסות שוב.",
   "error.agent.screenCaptureMonitorUnknown":
-    "OpenBot לא יכול לזהות איזה מסך המערכת צילמה. אפשר לצרף צילום מסך לצ׳אט במקום זאת.",
+    "Openbot Infinite לא יכול לזהות איזה מסך המערכת צילמה. אפשר לצרף צילום מסך לצ׳אט במקום זאת.",
   "error.agent.terminalNoAgent": "התיקייה של הסוכן הזה לא נמצאת במחשב הזה.",
   "error.agent.terminalFailed": "לא ניתן היה להפעיל את המסוף.",
   "error.agent.retryUnavailable": "אי אפשר לנסות שוב את התור הזה עכשיו.",
+  "error.agent.retryAfterWork": "הסוכן כבר ביצע חלק מהעבודה בתור הזה. עצור אותו ושלח שוב את ההודעה.",
+  "error.agent.retryWorksAgain": "הסוכן שוב עובד. ההודעה לא נשלחה שוב.",
   "error.agent.retryModelUnavailable": "המודל הזה לא זמין עכשיו לסוכן הזה.",
   "error.agent.memorySourceAccount": "יש להתחבר קודם לאפליקציית הזיכרון עבור הסוכן הזה.",
+  "error.agent.subagentTimedOut": "פג הזמן הקצוב של תת-הסוכן.",
+  "error.agent.subagentStartFailed": "הפעלת השרשור של תת-הסוכן נכשלה.",
+  "error.agent.subagentDisconnected": "הספק של תת-הסוכן התנתק.",
+  "error.agent.subagentFailed": "תת-הסוכן נכשל.",
+  "error.agent.subagentReadOnlyUnavailable":
+    "{provider} לא יכול לבצע משימה לקריאה בלבד עם כלים במחשב הזה. אפשר להשתמש במודל של ChatGPT או Claude לתת-הסוכן, להפעיל אותו בלי כלים, או לתת לסוכן לבצע את המשימה בעצמו.",
+  "error.agent.subagentReadOnlyToolsRequired":
+    "{provider} לא יכול לבצע משימה לקריאה בלבד עם כלים במחשב הזה. אפשר להשתמש במודל של ChatGPT או Claude לתת-הסוכן, או לתת לסוכן לבצע את המשימה בעצמו.",
+  "error.agent.subagentNoAnswer": "תת-הסוכן הסתיים בלי תשובה. ייתכן שחלק מהעבודה כבר בוצע.",
 } as const satisfies PartialTranslation<typeof source>;

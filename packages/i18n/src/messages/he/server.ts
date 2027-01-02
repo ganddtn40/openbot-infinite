@@ -2,6 +2,8 @@ import type { PartialTranslation } from "../../message";
 import type { messages as source } from "../en/server";
 
 export const messages = {
+  "server.mcp.apps": "שימוש באפליקציות המחוברות של הסוכנים",
+  "server.mcp.appsShort": "אפליקציות",
   "server.mcp.place": "היכן האפליקציה פועלת",
   "server.mcp.placeLocal": "במחשב של השרת הזה",
   "server.mcp.placeLocalHint": "משתמש בכתובת מקומית. מחשבים אחרים לא יכולים להתחבר.",
@@ -27,6 +29,18 @@ export const messages = {
   "server.connection.planHint": "יש לפתוח את הגדרות החשבון כדי לבדוק את תוכנית השרת.",
   "server.connection.loadingHint": "אפשר לבחור שרת אחר בזמן שהשרת הזה נטען.",
   "server.connection.cachedHint": "תוכן שנטען וטיוטות נשמרים. פעולות השרת יתחדשו אחרי החיבור מחדש.",
+  "server.connection.waitingMessages": {
+    one: "הודעה אחת תישלח כאשר {name} יחזור.",
+    two: "שתי הודעות יישלחו כאשר {name} יחזור.",
+    other: "{count} הודעות יישלחו כאשר {name} יחזור.",
+  },
+  "server.connection.editWaiting": "העברה לטיוטות",
+  "server.connection.offlineReason":
+    "כנראה שהמחשב במצב שינה או כבוי, או ש-Openbot Infinite סגור בו. Openbot Infinite יתחבר שוב אוטומטית כשהמחשב יחזור.",
+  "server.connection.offlineOwnerStep":
+    "אם זה מחשב Mac או Windows, יש להפעיל את „{setting}” בהגדרות Openbot Infinite שלו. כדאי גם לוודא שהאפשרות „{publish}” מופעלת.",
+  "server.connection.offlineMemberStep": "אם הוא נשאר לא מחובר, אפשר לבקש מהבעלים להפעיל אותו.",
+  "server.connection.lastOnline": "מחובר לאחרונה: {time}",
   "server.connection.computerOffline":
     "{name} לא מחובר. יש לוודא שהמחשב שלו פועל, ש-Openbot Infinite פתוח, ושפרסום השרת הזה מופעל בהגדרות השרת > חברים.",
   "server.connection.conversationFailed": "לא ניתן לטעון את השיחה. אפשר לנסות שוב.",
@@ -101,9 +115,9 @@ export const messages = {
   "server.add.use.work": "עבודה",
   "server.add.license.people": "אנשים בעבודה",
   "server.add.license.minimum": {
-    one: "אדם אחד משתמש בשרתים שלך כרגע, ולכן אי אפשר לבחור פחות.",
-    two: "שני אנשים משתמשים בשרתים שלך כרגע, ולכן אי אפשר לבחור פחות.",
-    other: "{count} אנשים משתמשים בשרתים שלך כרגע, ולכן אי אפשר לבחור פחות.",
+    one: "כרגע מוקצה רישיון אחד ({count}), ולכן אי אפשר לבחור פחות.",
+    two: "כרגע מוקצים {count} רישיונות, ולכן אי אפשר לבחור פחות.",
+    other: "כרגע מוקצים {count} רישיונות, ולכן אי אפשר לבחור פחות.",
   },
   "server.add.license.bundle": "חבילה −{percent}%",
   "server.add.license.included": "כולל {license}",
@@ -130,6 +144,8 @@ export const messages = {
   "server.local.deleteConfirmDescription": "Openbot Infinite עוצר את השרת ומעביר את הסוכנים, הצ'אטים והקבצים שלו לפח.",
   "server.local.deleteDefaultDescription":
     "Openbot Infinite יופעל מחדש. מסד הנתונים, הצ׳אטים ותיקיות הסוכנים יישמרו למשך 30 יום ואז יועברו לסל המיחזור של המערכת. קבצים משותפים, הורדות ושרתים אחרים יישארו במקומם.",
+  "server.local.deleteSharedDescription":
+    "Openbot Infinite יופעל מחדש ויסיר את השרת הזה מהחשבון שלך. חשבון אחר במחשב הזה עדיין משתמש בו, ולכן הסוכנים, הצ׳אטים והקבצים יישארו במחשב הזה.",
   "server.local.pairingHost": "Mobile Connect משתמש בשרת {name}.",
   "server.local.pairingUnavailable": "כדי לצמד טלפון, יש לבחור שרת בבעלותך או להיכנס לחשבון בטלפון.",
   "server.local.deletedDefault": "שרת מקומי שנמחק",
@@ -137,6 +153,10 @@ export const messages = {
   "server.local.restore": "שחזור השרת",
   "server.local.restoreDescription":
     "Openbot Infinite ישחזר את הקבצים המקומיים ויופעל מחדש. ייתכן שיהיה צורך להזמין את החברים שוב.",
+  "server.local.leftDescription":
+    "חשבון אחר במחשב הזה עדיין משתמש בסוכנים, בצ׳אטים ובקבצים של השרת הזה. אפשר להוסיף את השרת לחשבון שלך שוב.",
+  "server.local.rejoinDescription":
+    "Openbot Infinite יציג שוב את השרת הזה בחשבון שלך ויופעל מחדש. ייתכן שיהיה צורך להזמין את החברים שוב.",
   "server.local.discard": "העברה לסל המיחזור",
   "server.local.discardDescription":
     "Openbot Infinite יעביר את הקבצים לסל המיחזור של המערכת כעת. לאחר מכן לא יהיה אפשר לשחזר שרת זה ב־Openbot Infinite.",
@@ -221,14 +241,13 @@ export const messages = {
   "server.hosted.tryAgain": "ניסיון חוזר",
   "server.role.admin": "מנהל",
   "server.role.member": "חבר",
-  "server.mute.for15Minutes": "ל-15 דקות",
-  "server.mute.for1Hour": "לשעה",
-  "server.mute.for3Hours": "ל-3 שעות",
-  "server.mute.for8Hours": "ל-8 שעות",
-  "server.mute.for24Hours": "ל-24 שעות",
-  "server.mute.untilTurnedOn": "עד שאפעיל מחדש",
-  "server.mute.muted": "מושתק",
-  "server.mute.mutedUntil": "מושתק עד {time}",
+  "server.pause.pause": "השהיה",
+  "server.pause.for1Hour": "השהיה לשעה",
+  "server.pause.untilTomorrow": "השהיה עד מחר",
+  "server.pause.resume": "חידוש",
+  "server.pause.resumeNow": "חידוש עכשיו",
+  "server.pause.paused": "בהשהיה",
+  "server.pause.pausedUntil": "בהשהיה עד {time}",
   "server.notificationLevel.all": "כל הפעילות",
   "server.notificationLevel.needsMe": "רק כשצריכים אותי",
   "server.notificationLevel.nothing": "כלום",
@@ -254,8 +273,6 @@ export const messages = {
   "server.rail.thisComputer": "במחשב הזה",
   "server.rail.notificationsMuted": "ההתראות מושתקות",
   "server.rail.actions": "פעולות שרת",
-  "server.rail.unmute": "ביטול השתקת השרת",
-  "server.rail.mute": "השתקת השרת",
   "server.rail.notificationSettings": "הגדרות התראות",
   "server.rail.settings": "הגדרות השרת",
   "server.rail.remove": "הסרת השרת",
@@ -339,7 +356,7 @@ export const messages = {
   "server.settings.storageTitle": "אחסון",
   "server.settings.storageDescription": "מה Openbot Infinite שומר בדיסק של השרת הזה, ופינוי מקום.",
   "server.settings.hostedSitesTitle": "אתרים",
-  "server.settings.hostedSitesDescription": "האתרים הסטטיים שסוכנים בשרת הזה פרסמו ב-Openbot Infinite.site.",
+  "server.settings.hostedSitesDescription": "האתרים הסטטיים שסוכנים בשרת הזה פרסמו ב-openbot.site.",
   "server.settings.importTitle": "ייבוא",
   "server.settings.importDescription": "העברת הסוכנים שלך מ-Grok Bot או מ-Hermes Agent לשרת הזה.",
   "server.settings.transferTitle": "העברה",
@@ -516,7 +533,8 @@ export const messages = {
   "server.settings.turnLimitUnlimited": "ללא הגבלה",
   "server.settings.turnLimitsLoadFailed": "לא ניתן לטעון את מגבלות השרשורים של השרת הזה.",
   "server.settings.agentTaskLimit": "שרשורים במקביל לכל סוכן",
-  "server.settings.agentTaskLimitDescription": "כמה שרשורים כל סוכן ללא מגבלה משלו יכול להריץ בו־זמנית.",
+  "server.settings.agentTaskLimitDescription":
+    "כמה שרשורים כל סוכן ללא מגבלה משלו יכול להריץ בו־זמנית. מעל 8, סוכן יכול גם להתחיל יותר שרשורים בעצמו.",
   "server.settings.agentTaskLimitDefault": "ברירת מחדל ({count})",
   "server.settings.agentLimit": "סוכנים בשרת הזה",
   "server.settings.agentLimitDescription": {
@@ -591,11 +609,11 @@ export const messages = {
   "server.settings.removeDescription": "הסרת השרת הזה משירות החשבונות עבור כל החברים. מתאים כשהמחשב שלו כבר אינו זמין.",
   "server.settings.removeConfirmTitle": "להסיר את {name}?",
   "server.settings.removeConfirmDescription":
-    "הפעולה מסירה את השרת מהחשבון שלך בכל המכשירים שלך ועבור כל החברים, ומסיימת את הגישה מרחוק. הקבצים והצ'אטים במחשב שלו נשארים שלמים. כדי להשתמש בו שוב, יש להפעיל את פרסום השרת הזה בהגדרות השרת > חברים באפליקציית Openbot Infinite באותו מחשב. אם באותו מחשב אין חלון של Openbot Infinite, יש להריץ בו Openbot Infinite mobile-connect. חברים אחרים יצטרכו הזמנה חדשה.",
+    "הפעולה מסירה את השרת מהחשבון שלך בכל המכשירים שלך ועבור כל החברים, ומסיימת את הגישה מרחוק. הקבצים והצ'אטים במחשב שלו נשארים שלמים. כדי להשתמש בו שוב, יש להפעיל את פרסום השרת הזה בהגדרות השרת > חברים באפליקציית Openbot Infinite באותו מחשב. אם באותו מחשב אין חלון של Openbot Infinite, יש להריץ בו openbot mobile-connect. חברים אחרים יצטרכו הזמנה חדשה.",
   "server.settings.removing": "מסיר…",
   "server.settings.removedTitle": "{name} הוסר",
   "server.settings.removedDescription":
-    "כדי להשתמש בו שוב, יש להפעיל את פרסום השרת הזה בהגדרות השרת > חברים באפליקציית Openbot Infinite במחשב שלו. אם באותו מחשב אין חלון של Openbot Infinite, יש להריץ בו Openbot Infinite mobile-connect.",
+    "כדי להשתמש בו שוב, יש להפעיל את פרסום השרת הזה בהגדרות השרת > חברים באפליקציית Openbot Infinite במחשב שלו. אם באותו מחשב אין חלון של Openbot Infinite, יש להריץ בו openbot mobile-connect.",
   "server.settings.leaveTitle": "עזיבת השרת",
   "server.settings.leaveDescription": "הסרת השרת הזה מרשימת השרתים שלך. השרת והחברים האחרים בו נשארים.",
   "server.settings.leaveConfirmTitle": "לעזוב את {name}?",
@@ -708,6 +726,17 @@ export const messages = {
   "server.invite.title": "הזמנת אנשים",
   "server.invite.description": "הזמנות חד-פעמיות פגות אחרי 24 שעות. קישור קבוע לעולם אינו פג ופועל לכל מי שיש לו אותו.",
   "server.invite.method": "שיטת הזמנה",
+  "server.organization.owner": "השרת הזה שייך ל־{name}",
+  "server.organization.access": "רק אנשים עם רישיון יכולים להצטרף.",
+  "server.organization.inviteDescription": "הזמנות חד־פעמיות פגות אחרי 24 שעות. קישור קבוע לא פג אף פעם.",
+  "server.organization.emailHint": "רק הבעלים או מנהל של הארגון יכול להזמין אדם ללא רישיון. הוא מקבל רישיון פנוי.",
+  "server.organization.linkHint":
+    "רק אנשים שכבר יש להם רישיון יכולים להצטרף באמצעות קישור. כדי לתת לאדם רישיון, יש להזמין אותו באימייל.",
+  "server.organization.guest": "אורח",
+  "server.organization.guestLicense": "רישיון מארגון אחר",
+  "server.organization.noLicense": "ללא רישיון",
+  "server.organization.unlicensed": "אנשים ללא רישיון שומרים על הגישה שלהם. אפשר לתת להם רישיון באזור החיוב בהגדרות.",
+  "server.organization.unlicensedAdmin": "אנשים ללא רישיון שומרים על הגישה שלהם. מנהל של הארגון יכול לתת להם רישיון.",
   "server.invite.email": "אימייל",
   "server.invite.link": "קישור הזמנה",
   "server.invite.permaLink": "קישור קבוע",
@@ -737,13 +766,18 @@ export const messages = {
     other:
       "התוכנית של השרת הזה מאפשרת {count} חברים, כולל הבעלים. כדי להזמין עוד אנשים, יש לשנות את התוכנית במסך החיוב.",
   },
+  "server.invite.fullLicense": {
+    one: "בשרת הזה יש את המספר המרבי של חבר אחד. כדי להזמין עוד אנשים, אפשר לרכוש רישיונות נוספים בהגדרות ← חיוב. לאחר מכן השרת שלך יוכל לכלול אדם אחד לכל רישיון.",
+    two: "בשרת הזה יש את המספר המרבי של שני חברים. כדי להזמין עוד אנשים, אפשר לרכוש רישיונות נוספים בהגדרות ← חיוב. לאחר מכן השרת שלך יוכל לכלול אדם אחד לכל רישיון.",
+    other:
+      "בשרת הזה יש את המספר המרבי של {count} חברים. כדי להזמין עוד אנשים, אפשר לרכוש רישיונות נוספים בהגדרות ← חיוב. לאחר מכן השרת שלך יוכל לכלול אדם אחד לכל רישיון.",
+  },
   "server.invite.planFullAskOwner": {
     one: "התוכנית של השרת הזה מאפשרת חבר אחד, כולל הבעלים. כדי להזמין עוד אנשים, יש לבקש מהבעלים לשנות את התוכנית.",
     two: "התוכנית של השרת הזה מאפשרת שני חברים, כולל הבעלים. כדי להזמין עוד אנשים, יש לבקש מהבעלים לשנות את התוכנית.",
     other:
       "התוכנית של השרת הזה מאפשרת {count} חברים, כולל הבעלים. כדי להזמין עוד אנשים, יש לבקש מהבעלים לשנות את התוכנית.",
   },
-  "server.invite.planFullLicense": "אין ברישיון שלך משתמש פנוי, ולכן אדם חדש גם מוסיף משתמש אחד לרישיון שלך.",
   "server.invite.qrLabel": "קוד QR של ההזמנה",
   "server.invite.qrDescription": "יש לסרוק את הקוד הזה ב-Openbot Infinite Mobile כדי להצטרף לשרת הזה.",
   "server.invite.accepted": "ההזמנה התקבלה",
@@ -834,11 +868,11 @@ export const messages = {
   "server.update.path.hosted":
     "השירות המתארח מוריד עדכונים ברקע. עדכון שהורד מתחיל כשהשרת מופעל בפעם הבאה. יש להמתין לסיום עבודה פעילה לפני עצירת השרת והמשכו. אם הוא נשאר בגרסה ישנה, יש ליצור קשר עם מנהל המארח.",
   "server.update.path.system":
-    "במארח, יש להריץ sudo Openbot Infinite update כדי להתקין את הגרסה האחרונה. הפקודה עוצרת את Openbot Infinite. יש להמתין קודם לסיום עבודה פעילה. הורדות אוטומטיות מותקנות באתחול הבא.",
+    "במארח, יש להריץ sudo openbot update כדי להתקין את הגרסה האחרונה. הפקודה עוצרת את Openbot Infinite. יש להמתין קודם לסיום עבודה פעילה. הורדות אוטומטיות מותקנות באתחול הבא.",
   "server.update.path.container":
     "במארח Docker, יש למשוך את תמונת Openbot Infinite החדשה וליצור את הקונטיינר מחדש עם אותם כרכי נתונים. יש להמתין קודם לסיום עבודה פעילה. יש לשמור את הכרכים הקיימים כדי לשמור על הנתונים.",
   "server.update.path.manual":
-    "ההתקנה הזו אינה יכולה להחליף את עצמה. יש לבקש ממנהל המארח להתקין את הגרסה התואמת מ-github.com/Openbot Infinite-hub/Openbot Infinite/releases. יש לשמור על נתוני Openbot Infinite הקיימים.",
+    "ההתקנה הזו אינה יכולה להחליף את עצמה. יש לבקש ממנהל המארח להתקין את הגרסה התואמת מ-github.com/openbot-hub/openbot/releases. יש לשמור על נתוני Openbot Infinite הקיימים.",
   "server.update.path.unavailable":
     "זוהי מהדורת פיתוח. יש להשתמש במהדורה מותקנת של Openbot Infinite כדי לבדוק עדכונים.",
   "server.update.check": "בדיקת עדכונים",
@@ -923,6 +957,15 @@ export const messages = {
   "server.update.reason.temporarySpace": "מקום פנוי לקבצים זמניים בשרת",
   "server.update.reason.initialization": "הפעלת Openbot Infinite",
   "server.update.reason.openQuestion": "תשובה לשאלה של סוכן",
+  "server.update.reason.computerInUse": "סיום השימוש שלך במחשב",
+  "server.update.reason.unsavedWork": "טקסט או קבצים שלא נשמרו",
+  "server.update.reason.openWindow": "חלון פתוח של Openbot Infinite",
+  "server.update.reason.openTerminal": "מסוף פתוח",
+  "server.update.reason.voiceCall": "שיחה קולית או הקלטה",
+  "server.update.reason.battery": "חיבור למטען",
+  "server.update.reason.routineDue": "שגרה שמתחילה בקרוב",
+  "server.update.reason.releaseCheck": "בדיקה של הגרסה",
+  "server.update.reason.clientUse": "אדם שמשתמש בשרת הזה",
   "server.update.reason.other": "עבודה אחרת",
   "server.restartNotice.waitingTitle": "{name} יופעל מחדש כדי להתקין עדכון",
   "server.restartNotice.waitingVersionTitle": "{name} יופעל מחדש כדי להתקין את Openbot Infinite {version}",
@@ -989,8 +1032,12 @@ export const messages = {
   "server.settings.computerAccess": "שיתוף המחשב הזה עם סוכנים",
   "server.settings.computerAccessDescription":
     "כך סוכנים בשרת הזה יוכלו להריץ פקודות, לקרוא ולכתוב קבצים, לפתוח דפים ולצלם את המסך במחשב הזה כשמבקשים מהם. רק ההודעות שלך יכולות להשתמש בזה, ורק כל עוד Openbot Infinite פתוח כאן.",
+  "server.settings.computerAccessUnattendedDescription":
+    "כך סוכנים בשרת הזה יוכלו להריץ פקודות, לקרוא ולכתוב קבצים, לפתוח דפים ולצלם את המסך במחשב הזה כשמבקשים מהם. סוכנים שמאשרים למטה יכולים להשתמש בו גם בלי הודעה ממך. זה עובד רק כל עוד Openbot Infinite פתוח כאן.",
   "server.settings.computerAccessComputerUseDescription":
     "סוכנים בשרת הזה יוכלו אז להריץ פקודות, לקרוא ולכתוב קבצים, לפתוח דפים, לצלם מסך ולהשתמש באפליקציות שלך עם העכבר והמקלדת דרך Computer Use במחשב הזה כשתבקש מהם. רק ההודעות שלך יכולות להשתמש בזה, ורק כל עוד Openbot Infinite פתוח כאן.",
+  "server.settings.computerAccessComputerUseUnattendedDescription":
+    "סוכנים בשרת הזה יוכלו אז להריץ פקודות, לקרוא ולכתוב קבצים, לפתוח דפים, לצלם מסך ולהשתמש באפליקציות שלך עם העכבר והמקלדת דרך Computer Use במחשב הזה כשתבקש מהם. סוכנים שמאשרים למטה יכולים להשתמש בו גם בלי הודעה ממך. זה עובד רק כל עוד Openbot Infinite פתוח כאן.",
   "server.settings.computerAccessMode": "אישור פעולות",
   "server.settings.computerAccessAsk": "לשאול בכל פעם",
   "server.settings.computerAccessFull": "גישה מלאה",
@@ -998,9 +1045,19 @@ export const messages = {
     "Openbot Infinite שואל לפני כל פעולה. אפשר לאשר סוכן תמיד עד לכיבוי השיתוף או ליציאה מ-Openbot Infinite.",
   "server.settings.computerAccessFullDescription":
     "סוכנים מבצעים פעולות בלי לשאול. יש להשתמש בזה רק בשרת מהימן: מי ששולט בו יוכל לשלוט גם במחשב הזה.",
+  "server.settings.computerUnattended": "שימוש בלי הודעה ממני",
+  "server.settings.computerUnattendedNone": "אף סוכן",
+  "server.settings.computerUnattendedChosen": "סוכנים נבחרים",
+  "server.settings.computerUnattendedNoneDescription": "סוכנים משתמשים במחשב הזה רק כשכותבים להם ישירות מהחשבון שלך.",
+  "server.settings.computerUnattendedOnDescription":
+    "הסוכנים האלה יכולים להשתמש במחשב הזה גם בשגרות, בערוצים וכשסוכן אחר מבקש מהם. כל מי שיכול לתת להם עבודה יכול להשתמש דרכם במחשב הזה, וחברי הערוץ יכולים לקרוא את התוצאות. עבודה שמתחילה מאימייל, מ-webhook או מצ'אט חיצוני נשארת חסומה.",
+  "server.settings.computerUnattendedAskNote":
+    'Openbot Infinite עדיין שואל לפני כל פעולה. כדי שסוכנים יעבדו גם בהיעדרך, יש להגדיר את «אישור פעולות» ל"גישה מלאה".',
   "server.settings.computerAccessLoadFailed": "לא ניתן לטעון את הגדרת שיתוף המחשב.",
   "server.computer.approve.title": "סוכן רוצה להשתמש במחשב הזה",
   "server.computer.approve.message": "{agent} בשרת {server} רוצה לבצע את הפעולה הזו במחשב שלך:",
+  "server.computer.approve.messageUnattended":
+    "{agent} בשרת {server} רוצה לבצע את הפעולה הזו במחשב שלך. העבודה הזו לא התחילה מהודעה שלך:",
   "server.computer.approve.run": "הרצת פקודה בתיקייה {folder}:\n\n{command}",
   "server.computer.approve.readFile": "קריאת הקובץ {path}",
   "server.computer.approve.writeFile": "כתיבת הקובץ {path}:\n\n{text}",
@@ -1012,8 +1069,56 @@ export const messages = {
   "server.computer.approve.computerUse": "שימוש בעכבר, במקלדת ובמסך של המחשב הזה: {tool}\n\n{arguments}",
   "server.computer.approve.deny": "דחייה",
   "server.computer.approve.allow": "אישור",
-  "server.computer.approve.always": "אישור תמיד לסוכן הזה",
+  "server.computer.approve.always": "לאשר את הסוכן הזה עד לכיבוי השיתוף",
   "server.settings.computerName": "שם המחשב",
   "server.settings.computerNameDescription":
     "הסוכנים משתמשים בשם הזה עבור המחשב הזה. כל השרתים שמשתפים איתם את המחשב רואים את אותו השם. אפשר להשאיר ריק כדי להשתמש בשם המערכת.",
+  "server.install.sshAddress": "כתובת SSH",
+  "server.install.sshPlaceholder": "root@203.0.113.7",
+  "server.install.sshHint":
+    "Openbot Infinite מתקין את עצמו על שרת Linux עם מפתח ה-SSH שלך. אפשר גם להריץ שם את הפקודה הזו:",
+  "server.install.sshInstall": "התקנה דרך SSH",
+  "server.install.sshFailed": "Openbot Infinite לא הצליח להתקין את עצמו דרך SSH.",
+  "server.install.sshChecking": "בודק את השרת…",
+  "server.install.sshInstalling": "מתקין את Openbot Infinite…",
+  "server.install.sshWaiting": "ממתין לחיבור השרת…",
+  "server.install.sshConnecting": "מתחבר דרך SSH…",
+  "server.settings.runnerSshConnected": "מחובר אל {address}",
+  "server.settings.runnerSshConnecting": "מתחבר אל {address}…",
+  "server.settings.runnerSshConnect": "חיבור",
+  "server.settings.sharingTitle": "שיתוף",
+  "server.settings.sharingDescription": "הרץ סוכנים על המחשבים האחרים שלך.",
+  "server.settings.sharingExperimental":
+    "הרצת סוכנים על מחשב אחר היא תכונה ניסיונית. היא עשויה להשתנות, וחלקים ממנה עלולים להיכשל.",
+  "server.settings.sharingAddComputer": "הוספת מחשב",
+  "server.settings.sharingHosts": "מהגדרות ה-SSH שלך",
+  "server.settings.sharingComputers": "המחשבים שלך",
+  "server.settings.sharingHost": "כתובת IP או שם SSH",
+  "server.settings.sharingPort": "יציאה",
+  "server.settings.sharingUser": "שם משתמש",
+  "server.settings.sharingSshHint": "Openbot Infinite נכנס עם מפתח ה-SSH שלך ומחפש שם את Openbot Infinite.",
+  "server.settings.sharingAdded": "{name} מחובר.",
+  "server.settings.sharingFailed": "Openbot Infinite לא הצליח להתחבר דרך SSH.",
+  "server.settings.sharingNotInstalled": "Openbot Infinite לא מותקן ב-{address}.",
+  "server.settings.sharingInstall": "התקנת Openbot Infinite",
+  "server.settings.sharingSignedOut": "Openbot Infinite נמצא ב-{address}, אבל הוא לא מחובר לחשבון שלך.",
+  "server.settings.sharingSignIn": "כניסה",
+  "server.settings.sharingEditComputer": "עריכת {name}",
+  "server.settings.sharingIconOption": "סמל {number}",
+  "server.settings.sharingLookFailed": "לא ניתן היה לשמור את המחשב.",
+  "server.settings.sharingUnknownHost":
+    "זה החיבור הראשון אל {address}. מפתח ה-SSH שלו הוא {fingerprint}. יש להמשיך רק אם זה המחשב שלך.",
+  "server.settings.sharingChangedHost":
+    "מפתח ה-SSH של {address} אינו המפתח שהמחשב הזה זוכר. זה תקין אחרי התקנה מחדש. אם לא התקנת אותו מחדש, אין להמשיך. המפתח החדש הוא {fingerprint}.",
+  "server.settings.sharingTrust": "מתן אמון וחיבור",
+  "server.settings.sharingFromAccount": "מהחשבון שלך",
+  "server.settings.sharingRemoveTitle": "להסיר את {name}?",
+  "server.settings.sharingRemoveDescription":
+    "סוכנים שפועלים שם ישתמשו שוב במחשב הזה. הקבצים ש-Openbot Infinite העתיק נשארים ב-{name}. אפשר להוסיף אותו שוב.",
+  "server.settings.sharingOverSsh": "מחובר דרך SSH",
+  "server.settings.sharingDirect": "חיבור ישיר",
+  "server.settings.sharingRelayed": "מחובר דרך הממסר של Openbot Infinite",
+  "server.settings.sharingMapSsh": "SSH",
+  "server.settings.sharingMapDirect": "ישיר",
+  "server.settings.sharingMapRelay": "ממסר",
 } as const satisfies PartialTranslation<typeof source>;

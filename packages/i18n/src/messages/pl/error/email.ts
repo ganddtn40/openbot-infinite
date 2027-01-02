@@ -2,17 +2,25 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/email";
 
 export const messages = {
-  "error.email.serverTooOld": "Ten serwer nie obsługuje poczty. Zaktualizuj OpenBot na komputerze, na którym działa.",
+  "error.email.serverTooOld":
+    "Ten serwer nie obsługuje poczty. Zaktualizuj Openbot Infinite na komputerze, na którym działa.",
   "error.email.tooLargeToSend": "Ten e-mail jest za duży, aby wysłać go do tego klienta.",
   "error.email.auth": "Serwer poczty nie akceptuje tej nazwy użytkownika i hasła.",
+  "error.email.imapOff":
+    "IMAP jest wyłączony dla tej skrzynki, więc Openbot Infinite nie może jej odczytać. Włącz IMAP w ustawieniach dostawcy poczty lub sprawdź, czy Twój plan pocztowy go obejmuje.",
   "error.email.appPassword":
     "Ten dostawca wymaga hasła aplikacji, a nie zwykłego hasła. Utwórz hasło aplikacji w ustawieniach konta i użyj go tutaj.",
   "error.email.appPasswordRefused":
     "Dostawca nie przyjął nazwy użytkownika lub hasła aplikacji. Sprawdź jedno i drugie: zwykłe hasło nie działa, a nazwa użytkownika w sekcji „Ustawienia serwera” może się różnić od adresu e-mail.",
   "error.email.oauthOnly":
-    "Ten dostawca akceptuje tylko własne logowanie, a nie hasło. OpenBot nie może się z nim jeszcze połączyć.",
+    "Ten dostawca akceptuje tylko własne logowanie, a nie hasło. Openbot Infinite nie może się z nim jeszcze połączyć.",
+  "error.email.signInAgain": "Microsoft zakończył logowanie do tej skrzynki. Zaloguj się ponownie na stronie E-mail.",
+  "error.email.microsoftRefused":
+    "Microsoft nie otworzył tej skrzynki. Wybierz konto Microsoft tego adresu i sprawdź, czy IMAP jest włączony w ustawieniach Outlooka. W przypadku konta służbowego lub szkolnego poproś administratora o włączenie IMAP.",
+  "error.email.microsoftDeclined":
+    "Logowanie przez Microsoft nie zostało dokończone. W przypadku konta służbowego lub szkolnego administrator może musieć najpierw zatwierdzić Openbot Infinite.",
   "error.email.network":
-    "OpenBot nie może połączyć się z serwerem poczty. Sprawdź nazwę serwera, port i połączenie z internetem.",
+    "Openbot Infinite nie może połączyć się z serwerem poczty. Sprawdź nazwę serwera, port i połączenie z internetem.",
   "error.email.tls":
     "Serwer poczty nie zapewnił prawidłowego bezpiecznego połączenia. Sprawdź nazwę serwera i ustawienie zabezpieczeń.",
   "error.email.timeout": "Serwer poczty nie odpowiedział na czas. Spróbuj ponownie.",
@@ -32,7 +40,7 @@ export const messages = {
   "error.email.missing": "To już nie istnieje. Wczytaj pocztę ponownie.",
   "error.email.tooLarge": "Pliki są za duże. Wyślij mniej plików lub mniejsze pliki.",
   "error.email.filesGone": "Załączonych plików nie ma już na serwerze. Usuń je i załącz ponownie.",
-  "error.email.secretStorage": "OpenBot nie może zapisać hasła poczty na tym komputerze.",
-  "error.email.saveFailed": "OpenBot nie może zapisać ustawień poczty na tym komputerze.",
+  "error.email.secretStorage": "Openbot Infinite nie może zapisać hasła poczty na tym komputerze.",
+  "error.email.saveFailed": "Openbot Infinite nie może zapisać ustawień poczty na tym komputerze.",
   "error.email.noReply": "Model nie napisał odpowiedzi. Spróbuj ponownie.",
 } as const satisfies PartialTranslation<typeof source>;

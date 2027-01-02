@@ -5,7 +5,7 @@
 // the boolean cannot express route scope: fastrouter (GPT-5.6 routes only), frogbot
 // (Google/Vertex routes only).
 
-import type { Plugin } from "@opencode/plugin"
+import type { Plugin } from "@opencode/plugin";
 
 const providerIDs = [
   "abliteration-ai",
@@ -20,16 +20,16 @@ const providerIDs = [
   "tencent-tokenhub",
   "upstage",
   "venice",
-] as const
+] as const;
 
 export async function setupPromptCacheKey(ctx: Pick<Plugin.Context, "provider">): Promise<void> {
   // Set on the provider so configured provider and model compatibility can override it.
   await ctx.provider.transform((providers) => {
     for (const id of providerIDs) {
-      if (!providers.get(id)) continue
+      if (!providers.get(id)) continue;
       providers.update(id, (provider) => {
-        provider.compatibility = { ...provider.compatibility, supportsPromptCacheKey: true }
-      })
+        provider.compatibility = { ...provider.compatibility, supportsPromptCacheKey: true };
+      });
     }
-  })
+  });
 }

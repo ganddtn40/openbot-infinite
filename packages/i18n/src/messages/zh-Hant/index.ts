@@ -104,7 +104,6 @@ export const zhHant = {
   ...workflow,
   ...agent,
   ...agentTemplate,
-  ...infinite,
   ...importAgent,
   ...files,
   ...island,
@@ -117,4 +116,5 @@ export const zhHant = {
   ...dashboard,
   ...email,
   ...wrapped,
+  ...infinite,
 } as const satisfies PartialTranslation<AppMessages>;

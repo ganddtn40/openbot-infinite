@@ -4,11 +4,13 @@ import type { messages as source } from "../../en/mobile/chat";
 export const messages = {
   "mobile.chat.dictation.microphoneOffTitle": "O microfone está sem permissão de acesso",
   "mobile.chat.dictation.microphoneOffMessage":
-    "Para ditar uma mensagem, permita que o OpenBot use o microfone e o reconhecimento de fala em Ajustes.",
+    "Para ditar uma mensagem, permita que o Openbot Infinite use o microfone e o reconhecimento de fala em Ajustes.",
   "mobile.chat.dictation.stopped": "O ditado parou",
   "mobile.chat.dictation.tryAgain": "Tente de novo.",
   "mobile.chat.dictation.microphoneUnavailable":
     "Não foi possível iniciar o microfone. Uma ligação ou outro app pode estar usando o microfone. Encerre e tente de novo.",
+  "mobile.chat.dictation.microphoneDidNotStart":
+    "O microfone não iniciou. Feche outros apps que usam o microfone ou alteram o som deste celular e tente de novo. Se não resolver, reinicie o celular.",
   "mobile.chat.dictation.unavailable": "O ditado não está disponível",
   "mobile.chat.dictation.languageUnsupported": "O reconhecimento de fala não oferece suporte ao seu idioma.",
   "mobile.chat.dictation.serviceUnavailable":
@@ -17,6 +19,12 @@ export const messages = {
   "mobile.chat.dictation.busy": "Outro app está usando o reconhecimento de fala. Tente de novo.",
   "mobile.chat.dictation.failed": "O reconhecimento de fala falhou. Tente de novo.",
   "mobile.chat.dictation.noWords": "Nenhuma palavra foi reconhecida. Tente de novo.",
+  "mobile.chat.dictation.cancel": "Cancelar ditado",
+  "mobile.chat.dictation.phase.sending": "Enviando",
+  "mobile.chat.dictation.phase.waiting": "Aguardando envio",
+  "mobile.chat.dictation.phase.failed": "Não enviada",
+  "mobile.chat.dictation.phase.kept": "Mantida como rascunho",
+  "mobile.chat.dictation.phase.empty": "Nenhuma palavra reconhecida",
   "mobile.chat.dictation.modelLoadFailed":
     "Não foi possível carregar o modelo de fala. Remova-o e baixe de novo em Configurações > Voz.",
   "mobile.chat.dictation.elevenLabsPermission":
@@ -189,6 +197,7 @@ export const messages = {
   "mobile.chat.backdrop.undo": "Desfazer",
   "mobile.chat.backdrop.dismiss": "Fechar",
   "mobile.chat.attachment.sharingUnavailable": "O compartilhamento de arquivos não está disponível neste dispositivo.",
+  "mobile.chat.attachment.missing": "Não está mais disponível. Anexe de novo.",
   "mobile.chat.attachment.unavailable": "O anexo não está disponível. Tente de novo.",
   "mobile.chat.attachment.downloadStopped": "O download parou. Ele recomeça quando o servidor se conectar.",
   "mobile.chat.attachment.openFailed": "Falha ao abrir o anexo",
@@ -225,12 +234,14 @@ export const messages = {
   "mobile.chat.attachment.unsupported":
     "{name}: escolha imagens, áudio MP3, vídeo MOV ou MP4, arquivos ZIP, PDF, documentos do Office, EML, texto, Markdown, dados ou arquivos-fonte.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: o computador anfitrião não aceita arquivos {type}. Para anexá-los, atualize o OpenBot nele.",
+    "{name}: o computador anfitrião não aceita arquivos {type}. Para anexá-los, atualize o Openbot Infinite nele.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: o computador anfitrião não aceita estes arquivos. Para anexá-los, atualize o OpenBot nele.",
+    "{name}: o computador anfitrião não aceita estes arquivos. Para anexá-los, atualize o Openbot Infinite nele.",
   "mobile.chat.attachment.nameTooLong": "Escolha um arquivo com nome mais curto.",
   "mobile.chat.attachment.damaged": "O anexo está danificado. Selecione-o de novo.",
   "mobile.chat.attachment.tooLarge": "{name} tem mais de {limit}.",
+  "mobile.chat.attachment.totalTooLarge":
+    "Neste celular, os arquivos de uma mensagem podem somar {limit}. Envie os outros em uma nova mensagem.",
   "mobile.chat.attachment.cameraPermission": "Permita o acesso à câmera em Ajustes para tirar uma foto.",
   "mobile.chat.attachment.cameraUnavailable": "Este dispositivo não tem câmera.",
   "mobile.chat.attachment.photoNotLoaded":
@@ -275,8 +286,14 @@ export const messages = {
   "mobile.chat.liveVoice.notSent": "A mensagem não foi enviada. Fale de novo.",
   "mobile.chat.liveVoice.offline": "O servidor não está conectado. A conversa continua quando ele se conectar de novo.",
   "mobile.chat.liveVoice.speakFailed": "Não foi possível ler a resposta em voz alta.",
+  "mobile.chat.liveVoice.speakerDidNotStart":
+    "O alto-falante não iniciou. Feche outros apps que reproduzem ou alteram o som deste celular e tente de novo. Se não resolver, reinicie o celular.",
   "mobile.chat.liveVoice.voiceNotReady": "Escolha uma voz em Ajustes > Voz.",
   "mobile.chat.liveVoice.voiceMissingTitle": "A voz de resposta não está pronta",
+  "mobile.chat.liveVoice.languageTitle": "Idioma errado?",
+  "mobile.chat.liveVoice.languageBody":
+    "Se a voz ao vivo escreveu suas palavras no idioma errado, escolha o idioma que você fala. Sua próxima chamada já vai esperar por ele.",
+  "mobile.chat.liveVoice.languageAction": "Escolher idioma",
   "mobile.chat.liveVoice.voiceModelMissing":
     "Para iniciar uma conversa por voz, baixe o modelo de voz em Ajustes > Voz.",
   "mobile.chat.liveVoice.languageUnsupported": "O Supertonic 3 não lê este idioma. Escolha outra voz em Ajustes > Voz.",
@@ -284,10 +301,11 @@ export const messages = {
   "mobile.chat.liveVoice.elevenLabsPermission":
     "Falta uma permissão na chave da ElevenLabs. Verifique em Ajustes > Voz.",
   "mobile.chat.liveVoice.networkNeeded": "A ElevenLabs precisa de conexão de rede.",
+  "mobile.chat.liveVoice.elevenLabsTimeout": "A ElevenLabs não respondeu. Verifique sua conexão e tente de novo.",
   "mobile.chat.liveVoice.voiceServerFailed":
     "O seu servidor de voz não conseguiu ler a resposta. Verifique-o em Definições > Voz.",
   "mobile.chat.liveVoice.gptUnsupported":
-    "Este servidor não suporta o GPT Live Voice. Atualize o OpenBot no computador que o executa.",
+    "Este servidor não suporta o GPT Live Voice. Atualize o Openbot Infinite no computador que o executa.",
   "mobile.chat.liveVoice.gptFailed":
     "Não foi possível iniciar o GPT Live Voice. Ative o microfone para tentar de novo.",
   "mobile.chat.liveVoice.gptEnded": "O GPT Live Voice parou. Ative o microfone para iniciá-lo de novo.",
@@ -296,7 +314,7 @@ export const messages = {
   "mobile.chat.liveVoice.gptFailedTitle": "Não foi possível iniciar o GPT Live Voice",
   "mobile.chat.liveVoice.gptEndedTitle": "O GPT Live Voice parou",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "Permita que o OpenBot use o microfone em Ajustes. Depois ative o microfone para tentar de novo.",
+    "Permita que o Openbot Infinite use o microfone em Ajustes. Depois ative o microfone para tentar de novo.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "A voz ao vivo do GPT não está neste servidor",
   "mobile.chat.liveVoice.gptCodexMissing":
     "O ChatGPT não está baixado no computador que executa este servidor, então a voz ao vivo do GPT não pode iniciar. Este chat usa a voz deste telefone.",
@@ -352,14 +370,15 @@ export const messages = {
   "mobile.chat.sideQuestion.send": "Enviar pergunta à parte",
   "mobile.chat.sideQuestion.emptyTitle": "Pergunte sobre este chat",
   "mobile.chat.sideQuestion.emptyBody":
-    "{name} lê este chat para responder. Nada daqui volta para o chat. Estas perguntas e respostas são temporárias, e o OpenBot não as salva.",
+    "{name} lê este chat para responder. Nada daqui volta para o chat. Estas perguntas e respostas são temporárias, e o Openbot Infinite não as salva.",
   "mobile.chat.sideQuestion.error": "O agente não respondeu. Sua pergunta voltou para a caixa abaixo.",
   "mobile.chat.sideQuestion.delete": "Excluir pergunta à parte",
   "mobile.chat.sideQuestion.deleteTitle": "Excluir esta pergunta à parte?",
   "mobile.chat.sideQuestion.deleteBody":
     "As perguntas e respostas estão só neste telefone. Não será possível recuperá-las.",
   "mobile.chat.sideQuestion.notFound": "Este agente não está mais no servidor.",
-  "mobile.chat.sideQuestion.unsupported": "Este host não pode responder perguntas à parte. Atualize o OpenBot no host.",
+  "mobile.chat.sideQuestion.unsupported":
+    "Este host não pode responder perguntas à parte. Atualize o Openbot Infinite no host.",
   "mobile.chat.pins.title": "Mensagens fixadas",
   "mobile.chat.pins.emptyTitle": "Nenhuma mensagem fixada",
   "mobile.chat.pins.emptyBody": "Toque e segure uma mensagem e toque em Fixar para mantê-la aqui.",
@@ -368,7 +387,7 @@ export const messages = {
   "mobile.chat.pins.unpin": "Desafixar",
   "mobile.chat.pins.failed": "A fixação não mudou.",
   "mobile.chat.pins.loadFailed": "Não foi possível carregar as mensagens fixadas.",
-  "mobile.chat.pins.unsupported": "Este host não pode fixar mensagens. Atualize o OpenBot no host.",
+  "mobile.chat.pins.unsupported": "Este host não pode fixar mensagens. Atualize o Openbot Infinite no host.",
   "mobile.chat.pins.mainChat": "Chat principal",
   "mobile.chat.pins.thread": "Thread lateral",
   "mobile.chat.pins.pinnedBy": "Fixada por {name}",
@@ -426,6 +445,7 @@ export const messages = {
   "mobile.chat.message.saveImagesToPhotos": { one: "Salvar imagem em Fotos", other: "Salvar {count} imagens em Fotos" },
   "mobile.chat.message.oneFile": "Um arquivo",
   "mobile.chat.message.text": "Texto da mensagem",
+  "mobile.chat.message.showFull": "Mostrar mensagem inteira",
   "mobile.chat.message.addReaction": "Adicionar reação",
   "mobile.chat.message.react": "Reagir com {emoji}",
   "mobile.chat.message.moreEmoji": "Mais emojis",
@@ -465,7 +485,6 @@ export const messages = {
   "mobile.chat.imageGallery.shareNeedsUpdate":
     "Para compartilhar várias imagens, é necessário ter a versão mais recente do app.",
   "mobile.chat.fileGallery.count": { one: "{count} arquivo", other: "{count} arquivos" },
-  "mobile.chat.fileGallery.seeAll": { one: "Ver {count} arquivo", other: "Ver todos os {count} arquivos" },
   "mobile.chat.fileGallery.position": "{current} de {total}",
   "mobile.chat.fileGallery.options": "Opções de arquivos",
   "mobile.chat.fileGallery.downloadAll": "Baixar tudo",
@@ -505,28 +524,28 @@ export const messages = {
   "mobile.chat.browserSecret.oneTimeCode": "Código único",
   "mobile.chat.browserSecret.takeoverTitle": "Controle do navegador",
   "mobile.chat.browserSecret.takeoverBody":
-    "Termine esta etapa no navegador do computador onde o OpenBot está rodando.",
+    "Termine esta etapa no navegador do computador onde o Openbot Infinite está rodando.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Entre no seu computador",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "Este site não aceita um login a partir do servidor. Abra este chat no app OpenBot para computador e entre por lá.",
+    "Este site não aceita um login a partir do servidor. Abra este chat no app Openbot Infinite para computador e entre por lá.",
   "mobile.chat.browserSecret.takeoverReload":
-    "O OpenBot não conseguiu terminar de inserir a senha ou o código. Os campos podem estar vazios de novo. Insira todos os valores outra vez, conclua qualquer verificação da página e faça login. Depois, recarregue a página antes de escolher Concluí.",
+    "O Openbot Infinite não conseguiu terminar de inserir a senha ou o código. Os campos podem estar vazios de novo. Insira todos os valores outra vez, conclua qualquer verificação da página e faça login. Depois, recarregue a página antes de escolher Concluí.",
   "mobile.chat.browserSecret.takeoverFailed": "Não foi possível concluir o pedido.",
   "mobile.chat.browserSecret.done": "Terminei",
   "mobile.chat.browserSecret.submitOnce": "Enviar uma vez para {origin}. Este valor não é adicionado ao chat.",
   "mobile.chat.browserSecret.submitFailed": "Não foi possível concluir o pedido. Verifique a conexão e tente de novo.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "O OpenBot não usou seu login salvo porque o agente executou um script nesta página. Para usá-lo, peça ao agente que recarregue a página e tente de novo.",
+    "O Openbot Infinite não usou seu login salvo porque o agente executou um script nesta página. Para usá-lo, peça ao agente que recarregue a página e tente de novo.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "O OpenBot não usou seu login salvo porque o agente escolheu o campo errado na página.",
+    "O Openbot Infinite não usou seu login salvo porque o agente escolheu o campo errado na página.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "O OpenBot não usou nenhum login salvo porque o agente não escolheu nenhum dos logins salvos para este site. Diga ao agente qual conta usar.",
+    "O Openbot Infinite não usou nenhum login salvo porque o agente não escolheu nenhum dos logins salvos para este site. Diga ao agente qual conta usar.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "O OpenBot não usou seu login salvo porque ele não tem senha para este site.",
+    "O Openbot Infinite não usou seu login salvo porque ele não tem senha para este site.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "O OpenBot não usou seu login salvo porque ele não tem chave do autenticador.",
+    "O Openbot Infinite não usou seu login salvo porque ele não tem chave do autenticador.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "O OpenBot não usou nenhum login salvo porque não conseguiu ler seu gerenciador de senhas.",
+    "O Openbot Infinite não usou nenhum login salvo porque não conseguiu ler seu gerenciador de senhas.",
   "mobile.chat.browserSecret.submit": "Confirmar",
   "mobile.chat.browserSecret.takeOver": "Assumir",
   "mobile.chat.starter.title": "No que devemos trabalhar primeiro?",
@@ -567,7 +586,14 @@ export const messages = {
   "mobile.chat.outbox.waitingForFailed": "Aguardando a mensagem não enviada",
   "mobile.chat.outbox.retryHeld": "Tentar novamente a mensagem não enviada",
   "mobile.chat.outbox.failed": "Não enviada",
+  "mobile.chat.outbox.expired": "Esta mensagem esperou mais de 24 horas. Enviar agora?",
+  "mobile.chat.outbox.sendNow": "Enviar agora",
   "mobile.chat.outbox.cancelSend": "Não enviar",
+  "mobile.chat.outbox.cancelTitle": "Não enviar esta mensagem?",
+  "mobile.chat.outbox.cancelBody":
+    "A mensagem e os arquivos dela são excluídos deste celular. Depois, as mensagens que esperam por ela podem ser enviadas.",
+  "mobile.chat.outbox.cancelUnconfirmedBody":
+    "O servidor talvez já tenha esta mensagem. Ela é removida apenas deste celular. Depois, as mensagens que esperam por ela podem ser enviadas.",
   "mobile.chat.outbox.menuHint": "Mostra as opções desta mensagem.",
   "mobile.chat.outbox.unconfirmed":
     "Não confirmada. Verifique o chat e depois toque e segure a mensagem para editá-la ou cancelá-la.",
@@ -583,6 +609,7 @@ export const messages = {
   "mobile.chat.reply.to": "Em resposta a: {text}",
   "mobile.chat.reply.attachment": "Arquivo anexo",
   "mobile.chat.reply.unavailable": "Mensagem não disponível",
+  "mobile.chat.reply.showOriginal": "Mostrar a mensagem original",
   "mobile.chat.reply.stillWorking": "Ainda trabalhando nisso",
   "mobile.chat.question.inputRequired": "Resposta necessária. {question}",
   "mobile.chat.activity.waitingForAnswer": "Esperando pela sua resposta",
@@ -606,7 +633,7 @@ export const messages = {
   "mobile.chat.approval.effect.permissions":
     "Permitir dá a {name} estas permissões em {server}. Negar mantém as permissões atuais.",
   "mobile.chat.approval.partial":
-    "{server} envia ao celular só o início desta solicitação. Para permiti-la, atualize o OpenBot em {server} ou abra este chat no app do OpenBot para computador. Você pode negá-la aqui.",
+    "{server} envia ao celular só o início desta solicitação. Para permiti-la, atualize o Openbot Infinite em {server} ou abra este chat no app do Openbot Infinite para computador. Você pode negá-la aqui.",
   "mobile.chat.approval.loading": "Carregando a solicitação completa…",
   "mobile.chat.approval.loadFailed": "Não foi possível carregar a solicitação completa. Você pode negá-la aqui.",
   "mobile.chat.approval.skill.replaceTitle": "Substituir a habilidade {skill} pela v{version}?",
@@ -614,11 +641,28 @@ export const messages = {
   "mobile.chat.approval.skill.editsLost": "Suas edições em {files} serão perdidas.",
   "mobile.chat.approval.skill.keepEdits": "Manter minhas edições",
   "mobile.chat.approval.skill.remove": "Remover",
+  "mobile.chat.approval.workflow.createTitle": "Criar {title}?",
+  "mobile.chat.approval.workflow.changeTitle": "Alterar {title}?",
+  "mobile.chat.approval.workflow.create": "Criar fluxo",
+  "mobile.chat.approval.workflow.approve": { one: "Aprovar {count} alteração", other: "Aprovar {count} alterações" },
+  "mobile.chat.approval.workflow.added": "Adicionado",
+  "mobile.chat.approval.workflow.changed": "Alterado",
+  "mobile.chat.approval.workflow.removed": "Removido",
+  "mobile.chat.approval.workflow.before": "Antes:",
+  "mobile.chat.approval.workflow.after": "Depois:",
+  "mobile.chat.approval.workflow.name": "Nome",
+  "mobile.chat.approval.workflow.connections": "Conexões",
+  "mobile.chat.approval.workflow.layout": "Posição das etapas",
+  "mobile.chat.approval.workflow.showAll": "Mostrar todas as alterações",
+  "mobile.chat.approval.workflow.showLess": "Mostrar menos",
+  "mobile.chat.approval.workflow.schedule.hourly": "Toda hora, no minuto {minute}",
+  "mobile.chat.approval.workflow.schedule.monthly": "Dia {day} de todo mês às {time}",
+  "mobile.chat.approval.workflow.schedule.cron": "Cron {expression}",
   "mobile.chat.approval.retry": "Tentar de novo",
   "mobile.chat.approval.report.bugHeadline": "Encontrou um erro? Vamos corrigi-lo.",
   "mobile.chat.approval.report.ideaHeadline": "Tem uma ideia? Vamos torná-la real.",
   "mobile.chat.approval.report.dontSend": "Agora não",
-  "mobile.chat.approval.report.send": "Enviar para a equipe do OpenBot",
+  "mobile.chat.approval.report.send": "Enviar para a equipe do Openbot Infinite",
   "mobile.chat.approval.report.phoneAdds": "Este celular adiciona ao relato:",
   "mobile.chat.approval.allow": "Permitir",
   "mobile.chat.approval.allowForRequest": "Permitir neste pedido",
@@ -632,10 +676,17 @@ export const messages = {
   "mobile.chat.activity.thinking": "Refletindo…",
   "mobile.chat.activity.starting": "Iniciando {provider}…",
   "mobile.chat.activity.waitingForProvider": "Aguardando {provider}…",
+  "mobile.chat.activity.backgroundWork": "Aguardando o trabalho em segundo plano…",
   "mobile.chat.providerSilent": {
     one: "{provider} não envia nada há {count} minuto.",
     other: "{provider} não envia nada há {count} minutos.",
   },
+  "mobile.chat.noAnswerTitle": "Ainda sem resposta",
+  "mobile.chat.noAnswerRetry":
+    "{provider} não envia nada há alguns minutos. Tentar novamente para este turno e envia sua mensagem de novo.",
+  "mobile.chat.noAnswerWorked":
+    "{provider} não envia nada há alguns minutos. Não é possível tentar novamente porque o agente pode já ter feito parte do trabalho. Espere ou pare o agente.",
+  "mobile.chat.noAnswerStop": "Parar",
   "mobile.chat.thinking.titleLive": "Pensando",
   "mobile.chat.thinking.titleDone": "Pensou por {duration}",
   "mobile.chat.thinking.summary": "Pensou por {duration} · {steps}",
@@ -685,6 +736,10 @@ export const messages = {
   "mobile.chat.queue.repliesEnded": "Solicitações encerradas",
   "mobile.chat.queue.providerRestart": "Aguardando {provider} reiniciar",
   "mobile.chat.queue.signIn": "Aguardando o login no {provider}",
+  "mobile.chat.queue.serverBusy": "Aguardando memória livre no host",
+  "mobile.chat.queue.turnLimit": "Aguardando um tópico livre no host",
+  "mobile.chat.queue.agentBusy": "Aguardando outro trabalho deste agente",
+  "mobile.chat.queue.oneTurn": "Aguardando o outro turno do agente",
   "mobile.chat.queue.usageLimit": "Limite de uso atingido",
   "mobile.chat.queue.usageLimitResets": "Limite de uso atingido · Renova em {time}",
   "mobile.chat.providerSignIn.title": "{provider} não está conectado",
@@ -693,6 +748,7 @@ export const messages = {
   "mobile.chat.queue.replyState.working": "Em andamento",
   "mobile.chat.queue.replyState.replied": "Respondeu",
   "mobile.chat.queue.replyState.failed": "Com falha",
+  "mobile.chat.queue.replyState.interrupted": "Interrompido",
   "mobile.chat.queue.repliesReadNext": "{name} lê as respostas em seguida.",
   "mobile.chat.queue.repliesWaitForAll": "{name} lê as respostas quando todos os colegas terminarem.",
   "mobile.chat.queue.repliesHide": "Ocultar esta lista",
@@ -722,6 +778,8 @@ export const messages = {
   "mobile.chat.queue.keep": "Não apagar",
   "mobile.chat.queue.editedElsewhere": "A mensagem está sendo editada em outro dispositivo.",
   "mobile.chat.queue.waitsForAgent": "Esperando outro agente",
+  "mobile.chat.queue.waitsForReport": "Depois do relatório atual",
+  "mobile.chat.queue.waitsForReportReason": "O agente está lendo um relatório, então a mensagem espera na fila.",
   "mobile.chat.queue.waitsForRoutine": "Esperando uma rotina",
   "mobile.chat.queue.waitsForRoutineReason": "Uma rotina está em execução, então a mensagem espera na fila.",
   "mobile.chat.queue.waitsForAgentReason":
@@ -730,7 +788,7 @@ export const messages = {
   "mobile.chat.queue.sendNowNeedsTurn": "Enviar agora precisa de um turno em execução.",
   "mobile.chat.queue.stillHoldingTitle": "A mensagem ainda está retida",
   "mobile.chat.queue.stillHoldingMessage":
-    "O OpenBot não conseguiu liberar esta mensagem, então o agente continua aguardando por ela. Tente de novo depois que o celular se reconectar.",
+    "O Openbot Infinite não conseguiu liberar esta mensagem, então o agente continua aguardando por ela. Tente de novo depois que o celular se reconectar.",
   "mobile.chat.queue.keepEditing": "Seguir editando",
   "mobile.chat.queue.leaveAnyway": "Sair assim mesmo",
   "mobile.chat.queue.discardTitle": "Descartar as alterações?",
@@ -740,7 +798,7 @@ export const messages = {
   "mobile.chat.queue.alreadyReceivedKept":
     "O agente já recebeu esta mensagem, então ela não pode ser alterada. Ao fechar esta tela, seu texto vai para a caixa de mensagem.",
   "mobile.chat.queue.holding": "Segurando a mensagem para você…",
-  "mobile.chat.queue.holdFailed": "O OpenBot não conseguiu segurar esta mensagem para edição.",
+  "mobile.chat.queue.holdFailed": "O Openbot Infinite não conseguiu segurar esta mensagem para edição.",
   "mobile.chat.queue.messageLabel": "Mensagem",
   "mobile.chat.queue.messagePlaceholder": "Escreva a mensagem",
   "mobile.chat.queue.save": "Salvar mensagem na fila",
@@ -776,14 +834,15 @@ export const messages = {
   "mobile.chat.threads.renameSave": "Salvar",
   "mobile.chat.threads.name": "Nome do tópico",
   "mobile.chat.threads.renameUnavailable":
-    "Você não pode renomear este tópico agora. Conecte-se ao servidor ou atualize o OpenBot no host.",
+    "Você não pode renomear este tópico agora. Conecte-se ao servidor ou atualize o Openbot Infinite no host.",
   "mobile.chat.threads.delete.action": "Excluir",
   "mobile.chat.threads.delete.title": "Excluir este tópico?",
   "mobile.chat.threads.delete.body":
-    "O OpenBot exclui o tópico, as mensagens e os arquivos dele para sempre. O chat principal não muda.",
+    "O Openbot Infinite exclui o tópico, as mensagens e os arquivos dele para sempre. O chat principal não muda.",
   "mobile.chat.threads.filesUnsupported":
-    "Este host não pode receber arquivos em um tópico. Atualize o OpenBot no host.",
-  "mobile.chat.threads.unsupported": "Este host não pode renomear nem excluir tópicos. Atualize o OpenBot no host.",
+    "Este host não pode receber arquivos em um tópico. Atualize o Openbot Infinite no host.",
+  "mobile.chat.threads.unsupported":
+    "Este host não pode renomear nem excluir tópicos. Atualize o Openbot Infinite no host.",
   "mobile.chat.threads.error.rename": "Não foi possível renomear o tópico.",
   "mobile.chat.threads.error.delete": "Não foi possível excluir o tópico.",
   "mobile.chat.channelWork.working": "Trabalhando em {channel}",
@@ -800,23 +859,29 @@ export const messages = {
   "mobile.chat.locationRequest.shared": "Localização partilhada",
   "mobile.chat.locationRequest.declined": "Não partilhada",
   "mobile.chat.locationRequest.unavailable": "O telemóvel não encontrou a sua localização. Tente novamente.",
-  "mobile.chat.locationRequest.denied": "Para partilhar a localização, permita que o OpenBot a use nos Ajustes.",
+  "mobile.chat.locationRequest.denied":
+    "Para partilhar a localização, permita que o Openbot Infinite a use nos Ajustes.",
   "mobile.chat.healthRequest.appName": "Saúde",
   "mobile.chat.healthRequest.share": "Compartilhar uma vez",
   "mobile.chat.healthRequest.save": "Salvar uma vez",
   "mobile.chat.healthRequest.alwaysAllow": "Permitir sempre",
+  "mobile.chat.healthRequest.alwaysAllowRoutine": "Permitir sempre esta rotina",
   "mobile.chat.healthRequest.decline": "Não compartilhar",
   "mobile.chat.healthRequest.declineSave": "Não salvar",
   "mobile.chat.healthRequest.alwaysAllowedRead":
     "Este agente lê seus dados do Saúde sem perguntar enquanto você usa o app.",
   "mobile.chat.healthRequest.alwaysAllowedWrite": "Este agente salva no Saúde sem perguntar enquanto você usa o app.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineRead":
+    "Esta rotina lê seus dados do Saúde sem perguntar enquanto este chat está aberto.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineWrite":
+    "Esta rotina salva no Saúde sem perguntar enquanto este chat está aberto.",
   "mobile.chat.healthRequest.askEveryTime": "Perguntar sempre",
   "mobile.chat.healthRequest.reading": "Lendo o Saúde…",
   "mobile.chat.healthRequest.loading": "Carregando a solicitação do Saúde…",
   "mobile.chat.healthRequest.notLoaded": "A solicitação do Saúde não carregou. Tente de novo.",
   "mobile.chat.healthRequest.saving": "Salvando no Saúde…",
   "mobile.chat.healthRequest.readPrivate": "O celular soma estes dados e envia o resultado uma vez para este agente.",
-  "mobile.chat.healthRequest.writePrivate": "O OpenBot salva estes registros no Saúde neste celular.",
+  "mobile.chat.healthRequest.writePrivate": "O Openbot Infinite salva estes registros no Saúde neste celular.",
   "mobile.chat.healthRequest.shared": "Dados de saúde compartilhados",
   "mobile.chat.healthRequest.saved": "Salvo no Saúde",
   "mobile.chat.healthRequest.declined": "Não compartilhados",
@@ -825,7 +890,7 @@ export const messages = {
   "mobile.chat.healthRequest.failed": "O Saúde não respondeu. Tente novamente.",
   "mobile.chat.healthRequest.deniedTitle": "O acesso ao Saúde está desativado",
   "mobile.chat.healthRequest.denied":
-    "Alguns registros não foram salvos. Para salvá-los, permita o OpenBot nos ajustes do Saúde.",
+    "Alguns registros não foram salvos. Para salvá-los, permita o Openbot Infinite nos ajustes do Saúde.",
   "mobile.chat.healthRequest.openSettings": "Abrir Ajustes",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",
@@ -887,7 +952,7 @@ export const messages = {
   "mobile.chat.appSuggestion.undo": "Desfazer",
   "mobile.chat.appSuggestion.notAllowed": "Só o proprietário do servidor ou um administrador pode conectar {name}.",
   "mobile.chat.appSuggestion.unavailable": "Este servidor não pode conectar {name}.",
-  "mobile.chat.appSuggestion.needsMac": "{name} só funciona em um Mac que executa o OpenBot.",
+  "mobile.chat.appSuggestion.needsMac": "{name} só funciona em um Mac que executa o Openbot Infinite.",
   "mobile.chat.mcpSignIn.signInNamed": "Entrar em {name}",
   "mobile.chat.mcpSignIn.signedIn": "Conectado",
   "mobile.chat.skillSuggestion.saveNamed": "Salvar {name} como habilidade",

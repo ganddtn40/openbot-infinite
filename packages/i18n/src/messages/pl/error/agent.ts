@@ -12,7 +12,7 @@ export const messages = {
   "error.agent.toolRequestInvalid":
     "Nieprawidłowe argumenty wyszukiwania narzędzi. Użyj zadeklarowanego schematu i oryginalnej kwalifikowanej nazwy narzędzia.",
   "error.agent.mcpTaskToolsOff":
-    "Narzędzie nie zostało uruchomione. Narzędzia OpenBot są wyłączone w zadaniu wysłanym przez inny serwer lub aplikację. Działa tylko delegowanie, gdy dostęp nadawcy na nie pozwala. Nie próbuj innych narzędzi OpenBot w tym zadaniu. Podaj odpowiedź jako tekst.",
+    "Narzędzie nie zostało uruchomione. Narzędzia Openbot Infinite są wyłączone w zadaniu wysłanym przez inny serwer lub aplikację. Działa tylko delegowanie, gdy dostęp nadawcy na nie pozwala. Nie próbuj innych narzędzi Openbot Infinite w tym zadaniu. Podaj odpowiedź jako tekst.",
   "error.agent.toolCallArgumentsNotObject":
     "Narzędzie nie zostało uruchomione. W tool_call pole arguments musi być obiektem JSON, a nie tekstem. Wyślij wywołanie ponownie z arguments jako obiektem.",
   "error.agent.toolCallDiscoveryTool":
@@ -28,7 +28,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "Narzędzie nie zostało uruchomione. {name} wymaga obiektu lub listy w {paths}, ale każdy z tych elementów listy dotarł jako null. Wyślij wywołanie ponownie i podaj każdy z tych elementów jako ciąg znaków z jego JSON.",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe nie znalazł narzędzia OpenBot o nazwie {names}. Opisuje tylko narzędzia OpenBot i przeglądarki, które podaje openbot.tool_search, a nie narzędzia MCP.",
+    "tool_describe nie znalazł narzędzia Openbot Infinite o nazwie {names}. Opisuje tylko narzędzia Openbot Infinite i przeglądarki, które podaje openbot.tool_search, a nie narzędzia MCP.",
   "error.agent.toolDescribeDiscoveryNames":
     "Wywołaj {names} bezpośrednio. tool_describe nie opisuje narzędzi wyszukiwania.",
   "error.agent.routineScheduleArgumentsInvalid":
@@ -50,12 +50,12 @@ export const messages = {
   "error.agent.gone": "Ten agent już nie istnieje.",
   "error.agent.instructionsTooLarge": "Plik instrukcji jest za duży, aby go tu otworzyć. Skróć go w edytorze tekstu.",
   "error.agent.instructionsOutside":
-    "Plik instrukcji wskazuje miejsce poza obszarem roboczym agenta, więc OpenBot go nie otwiera.",
+    "Plik instrukcji wskazuje miejsce poza obszarem roboczym agenta, więc Openbot Infinite go nie otwiera.",
   "error.agent.instructionsReadFailed": "Nie udało się odczytać pliku instrukcji.",
   "error.agent.instructionsSaveFailed": "Nie udało się zapisać pliku instrukcji.",
   "error.agent.profileGenerationBusy": "Generowanie profilu już trwa. Spróbuj ponownie za chwilę.",
   "error.agent.routineHiddenText":
-    "Ta rutyna ma fragmenty, których skrypty nie widzą, takie jak adresy e-mail lub klucze, a ta zmiana by je usunęła. Wyślij tekst z prawdziwymi wartościami albo zmień rutynę w OpenBot.",
+    "Ta rutyna ma fragmenty, których skrypty nie widzą, takie jak adresy e-mail lub klucze, a ta zmiana by je usunęła. Wyślij tekst z prawdziwymi wartościami albo zmień rutynę w Openbot Infinite.",
   "error.agent.instructionsChanged":
     "Agent zmienił plik instrukcji. Twoja ostatnia zmiana nie została zapisana. Wprowadź ją ponownie.",
   "error.agent.initialMessageRequired": "Wymagana jest wiadomość początkowa.",
@@ -83,6 +83,8 @@ export const messages = {
     "Wybrany model agenta „{model}” jest niedostępny: {provider} nie ma go na liście. Użyj jednej z wartości, które {provider} podaje dla tego modelu: {models}.",
   "error.agent.modelProviderMismatch": "Wybrany model nie należy do tego dostawcy.",
   "error.agent.modelNotListed": "Model „{model}” jest niedostępny. Dostępne modele: {models}.",
+  "error.agent.modelOnOtherAccounts":
+    "{reason} Połączone konta, które mogą go uruchomić: {accounts}. Aby użyć jednego z nich, wywołaj ponownie start_task z jego provider i providerAccountId.",
   "error.agent.modelEndpointLoading": "Model „{model}” nie jest jeszcze dostępny. {reason} Potem spróbuj ponownie.",
   "error.agent.endpointLoading": "{runner} odczyta ostatnią zmianę tego endpointu, gdy skończy bieżące zadanie.",
   "error.agent.endpointWaitsForAgents":
@@ -100,7 +102,7 @@ export const messages = {
   "error.agent.reasoningEffortNotConfigurable":
     "Model „{model}” nie ma ustawienia poziomu rozumowania, więc nie można go zmienić.",
   "error.agent.reasoningEffortsPending":
-    "OpenBot nie odczytał jeszcze poziomów rozumowania modelu „{model}”. Ustaw teraz model bez poziomu, a poziom ustaw ponownie za kilka minut.",
+    "Openbot Infinite nie odczytał jeszcze poziomów rozumowania modelu „{model}”. Ustaw teraz model bez poziomu, a poziom ustaw ponownie za kilka minut.",
   "error.agent.providerNotConnected":
     "{provider} nie jest połączony. Połącz go w sekcji Ustawienia serwera → Dostawcy.",
   "error.agent.noStartingModelInSettings":
@@ -114,9 +116,17 @@ export const messages = {
     "Poczekaj, aż bieżąca tura i kolejka się zakończą, zanim rozpoczniesz nowy czat.",
   "error.agent.stopBeforeClearContext":
     "Agent pracuje albo w jego kolejce czekają wiadomości. Zatrzymaj agenta i usuń oczekujące wiadomości albo poczekaj, aż skończy. Potem rozpocznij nowy czat.",
+  "error.agent.compactWhileWorking":
+    "Agent pracuje. Aby skompaktować kontekst, poczekaj, aż skończy, albo go zatrzymaj.",
+  "error.agent.stopBeforeCompactContext":
+    "Agent pracuje lub kompaktuje swój kontekst albo w jego kolejce czekają wiadomości. Zatrzymaj agenta i usuń oczekujące wiadomości albo poczekaj, aż skończy. Potem skompaktuj kontekst.",
   "error.agent.waitBeforeCompactContext": "Zanim skompaktujesz kontekst, poczekaj na koniec aktywnej tury i kolejki.",
   "error.agent.waitBeforeDeleteHistory": "Poczekaj, aż bieżąca tura i kolejka się zakończą, zanim usuniesz historię.",
   "error.agent.compactContextUnavailable": "Ten agent nie może teraz skompaktować kontekstu.",
+  "error.agent.endpointReloadWaits":
+    "{provider} uruchomi się ponownie po zakończeniu bieżących zadań. Spróbuj ponownie po tym.",
+  "error.agent.compactProviderUnavailable":
+    "Dostawca tego agenta teraz nie działa. Odśwież dostawców, a potem ponownie skompaktuj kontekst.",
   "error.agent.unknown": "Nieznany agent: {id}",
   "error.agent.onlyUserWidensSettings":
     "Tylko użytkownik może dać agentowi pełny dostęp lub włączyć Sterowanie komputerem. Poproś użytkownika o zmianę w ustawieniach agenta.",
@@ -125,41 +135,44 @@ export const messages = {
   "error.agent.hostLimit": "Host może mieć maksymalnie {limit} agentów.",
   "error.agent.changedWhileDuplicating": "Agent zmienił się podczas duplikowania. Spróbuj ponownie.",
   "error.agent.duplicatedAgentGone": "Zduplikowany agent już nie istnieje.",
-  "error.agent.stateCorrupt": "Stan agenta jest uszkodzony lub pochodzi z nowszej wersji OpenBot; odmowa nadpisania.",
+  "error.agent.stateCorrupt":
+    "Stan agenta jest uszkodzony lub pochodzi z nowszej wersji Openbot Infinite; odmowa nadpisania.",
   "error.agent.oldRoleField":
-    "Zapisane profile agentów używają starego pola roli; zaktualizuj dane przed uruchomieniem OpenBot.",
+    "Zapisane profile agentów używają starego pola roli; zaktualizuj dane przed uruchomieniem Openbot Infinite.",
   "error.agent.duplicateIds": "Stan agentów zawiera zduplikowane identyfikatory agentów; odmowa nadpisania.",
-  "error.agent.copyNameFailed": "OpenBot nie mógł utworzyć unikalnej nazwy kopii agenta.",
+  "error.agent.copyNameFailed": "Openbot Infinite nie mógł utworzyć unikalnej nazwy kopii agenta.",
   "error.agent.endpointRemoved": "Endpoint używany przez tego agenta został usunięty. Wybierz dla niego inny model.",
   "error.agent.turnStalled":
-    "{provider} przestał odpowiadać, więc OpenBot zakończył tę turę. Wyślij wiadomość ponownie albo wybierz inny model.",
+    "{provider} przestał odpowiadać, więc Openbot Infinite zakończył tę turę. Wyślij wiadomość ponownie albo wybierz inny model.",
   "error.agent.endpointUnreachable":
-    "Komputer, na którym działa ten agent, nie może połączyć się z {provider}, więc OpenBot zakończył tę turę. Sprawdź, czy {provider} działa i czy ten komputer może się z nim połączyć, albo wybierz inny model.",
+    "Komputer, na którym działa ten agent, nie może połączyć się z {provider}, więc Openbot Infinite zakończył tę turę. Sprawdź, czy {provider} działa i czy ten komputer może się z nim połączyć, albo wybierz inny model.",
   "error.agent.stepStalled":
-    "Krok „{detail}” długo nie robił postępów, więc OpenBot zakończył tę turę. Wyślij wiadomość ponownie.",
+    "Krok „{detail}” długo nie robił postępów, więc Openbot Infinite zakończył tę turę. Wyślij wiadomość ponownie.",
   "error.agent.promptCancelled": "{provider} anulował tę wiadomość, zanim się zaczęła. Wyślij wiadomość ponownie.",
   "error.agent.toolLoopStopped":
-    "{provider} wiele razy powtórzył nieudany krok, więc OpenBot zatrzymał tę turę. Wyślij wiadomość ponownie lub wybierz inny model.",
+    "{provider} wiele razy powtórzył nieudany krok, więc Openbot Infinite zatrzymał tę turę. Wyślij wiadomość ponownie lub wybierz inny model.",
   "error.agent.repeatedStepStopped":
-    "{provider} wiele razy powtórzył ten sam krok, więc OpenBot zatrzymał tę turę. Wyślij wiadomość ponownie lub wybierz inny model.",
+    "{provider} wiele razy powtórzył ten sam krok, więc Openbot Infinite zatrzymał tę turę. Wyślij wiadomość ponownie lub wybierz inny model.",
   "error.agent.repetitionStopped":
-    "{provider} wciąż pisał ten sam tekst, więc OpenBot zatrzymał tę turę. Wyślij wiadomość ponownie lub wybierz inny model.",
+    "{provider} wciąż pisał ten sam tekst, więc Openbot Infinite zatrzymał tę turę. Wyślij wiadomość ponownie lub wybierz inny model.",
   "error.agent.answerCutOff":
     "Agent zatrzymał się przed ukończeniem odpowiedzi, więc odpowiedź jest niepełna. Wyślij wiadomość ponownie.",
   "error.agent.routineProviderStopped":
     "Ta rutyna zatrzymała się, ponieważ {provider} nieoczekiwanie przestał działać. Jej praca może być niedokończona. Poproś agenta o jej dokończenie lub uruchom rutynę ponownie.",
   "error.agent.routineRestarted":
-    "Ta rutyna zatrzymała się, ponieważ OpenBot uruchomił się ponownie. Jej praca może być niedokończona. Poproś agenta o jej dokończenie lub uruchom rutynę ponownie.",
+    "Ta rutyna zatrzymała się, ponieważ Openbot Infinite uruchomił się ponownie. Jej praca może być niedokończona. Poproś agenta o jej dokończenie lub uruchom rutynę ponownie.",
   "error.agent.compactionConnectionLost":
     "Połączenie przerwało się, gdy agent kompaktował kontekst, więc zadanie się zatrzymało. Sprawdź połączenie z internetem, a potem wyślij wiadomość, aby kontynuować.",
   "error.agent.compactionConnectionLostAddress":
     "Połączenie przerwało się, gdy agent kompaktował kontekst, więc zadanie się zatrzymało. Sprawdź połączenie z internetem. Sprawdź też, czy {variable} w sekcji Zmienne w ustawieniach {provider} to adres API Twojej usługi modeli (często kończy się na /v1). Potem wyślij wiadomość.",
+  "error.agent.offlineRunsAgain":
+    "{provider} nie mógł odpowiedzieć, bo ten komputer nie ma połączenia z internetem. Wiadomość zostanie uruchomiona ponownie, gdy połączenie wróci.",
   "error.agent.compactionLoopStopped":
-    "{provider} kompaktował kontekst raz za razem i za każdym razem był on zbyt pełny, aby kontynuować, więc OpenBot zatrzymał tę turę. Wybierz model z większym oknem kontekstu. Jeśli ty lub agent zmieniliście, kiedy {provider} kompaktuje, cofnij tę zmianę.",
+    "{provider} kompaktował kontekst raz za razem i za każdym razem był on zbyt pełny, aby kontynuować, więc Openbot Infinite zatrzymał tę turę. Wybierz model z większym oknem kontekstu. Jeśli ty lub agent zmieniliście, kiedy {provider} kompaktuje, cofnij tę zmianę.",
   "error.agent.compactionLoopFreshSession":
-    "{provider} kompaktował kontekst raz za razem i za każdym razem był on zbyt pełny, aby kontynuować, więc OpenBot zatrzymał tę turę. Twoja następna wiadomość rozpocznie nową sesję {provider} w tym czacie. Agent może zapomnieć część szczegółów wcześniejszej pracy, więc powtórz to, co ważne.",
+    "{provider} kompaktował kontekst raz za razem i za każdym razem był on zbyt pełny, aby kontynuować, więc Openbot Infinite zatrzymał tę turę. Twoja następna wiadomość rozpocznie nową sesję {provider} w tym czacie. Agent może zapomnieć część szczegółów wcześniejszej pracy, więc powtórz to, co ważne.",
   "error.agent.compactionRepeatStopped":
-    "{provider} musiał wielokrotnie skracać ten czat w jednej turze, ponieważ plik lub wynik narzędzia nie mieści się w oknie kontekstu modelu. OpenBot zatrzymał tę turę. Poproś agenta o odczytanie mniejszej części pliku albo wybierz model z większym oknem kontekstu.",
+    "{provider} musiał wielokrotnie skracać ten czat w jednej turze, ponieważ plik lub wynik narzędzia nie mieści się w oknie kontekstu modelu. Openbot Infinite zatrzymał tę turę. Poproś agenta o odczytanie mniejszej części pliku albo wybierz model z większym oknem kontekstu.",
   "error.agent.selectedGone": "Wybrany agent już nie istnieje.",
   "error.agent.profileEndpointsChanged": "Własne endpointy zmieniły się w trakcie generowania. Spróbuj ponownie.",
   "error.agent.profileInvalid": "Dostawca zwrócił nieprawidłowy profil. Spróbuj zmienić prompt.",
@@ -173,32 +186,34 @@ export const messages = {
   "error.agent.profileNotStarted": "Dostawca nie mógł rozpocząć generowania profilu.",
   "error.agent.deletionBusy": "Usuwanie agenta już trwa.",
   "error.agent.stopBeforeDelete": "Zatrzymaj agenta i anuluj wiadomości w kolejce, zanim go usuniesz.",
-  "error.agent.setupGuideProtected": "Możesz ukryć lub przenieść agenta OpenBot. Nie możesz go usunąć.",
+  "error.agent.setupGuideProtected": "Możesz ukryć lub przenieść agenta Openbot Infinite. Nie możesz go usunąć.",
   "error.agent.deleteIncomplete": "Nie udało się całkowicie usunąć danych agenta. Spróbuj ponownie usunąć agenta.",
   "error.agent.deleteDataDamaged":
-    "Dane OpenBot na komputerze, na którym działa ten agent, są uszkodzone, dlatego nie udało się usunąć agenta. Ponowna próba nie pomoże. Niektóre pliki tego agenta mogły już zostać usunięte. Zachowaj kopię folderu danych OpenBot z tego komputera.",
+    "Dane Openbot Infinite na komputerze, na którym działa ten agent, są uszkodzone, dlatego nie udało się usunąć agenta. Ponowna próba nie pomoże. Niektóre pliki tego agenta mogły już zostać usunięte. Zachowaj kopię folderu danych Openbot Infinite z tego komputera.",
   "error.agent.deleteRepairLater":
-    "Dane OpenBot na komputerze, na którym działa ten agent, są uszkodzone i OpenBot nie mógł ich teraz naprawić. Agent nie został usunięty, ale niektóre jego pliki mogły już zostać usunięte. Upewnij się, że komputer ma wolne miejsce na dysku i nie jest obciążony, i usuń agenta ponownie później.",
+    "Dane Openbot Infinite na komputerze, na którym działa ten agent, są uszkodzone i Openbot Infinite nie mógł ich teraz naprawić. Agent nie został usunięty, ale niektóre jego pliki mogły już zostać usunięte. Upewnij się, że komputer ma wolne miejsce na dysku i nie jest obciążony, i usuń agenta ponownie później.",
   "error.agent.deleteFolderInUse":
-    "Praca innego agenta nadal używa folderu tego agenta. Usuń agenta ponownie, gdy ta praca się zakończy, lub po ponownym uruchomieniu OpenBot.",
+    "Praca innego agenta nadal używa folderu tego agenta. Usuń agenta ponownie, gdy ta praca się zakończy, lub po ponownym uruchomieniu Openbot Infinite.",
   "error.agent.deleteFolderLocked":
     "Inny program nadal używa folderu tego agenta, na przykład program uruchomiony przez agenta. Zamknij ten program lub uruchom ponownie komputer, na którym działa ten agent, a potem usuń agenta ponownie.",
   "error.agent.deleteFolderNoPermission":
-    "OpenBot nie ma uprawnień do usunięcia niektórych plików w folderze tego agenta. Poproś administratora komputera, na którym działa ten agent, o ich usunięcie, a potem usuń agenta ponownie.",
+    "Openbot Infinite nie ma uprawnień do usunięcia niektórych plików w folderze tego agenta. Poproś administratora komputera, na którym działa ten agent, o ich usunięcie, a potem usuń agenta ponownie.",
+  "error.agent.deleteFolderPartlyRefused":
+    "Openbot Infinite nie ma uprawnień do usunięcia niektórych plików w folderze tego agenta. Agent nie został usunięty, ale niektóre jego pliki mogły już zostać usunięte. Poproś administratora komputera, na którym działa ten agent, o usunięcie pozostałych, a potem usuń agenta ponownie.",
   "error.agent.deletedFolderHeld":
-    "Inny program nadal używa folderu usuniętego agenta. Zamknij ten program, a OpenBot sam usunie folder.",
+    "Inny program nadal używa folderu usuniętego agenta. Zamknij ten program, a Openbot Infinite sam usunie folder.",
   "error.agent.deletedFolderRefused":
-    "System Windows odmówił usunięcia niektórych plików usuniętego agenta. Zamknij programy uruchomione przez agenta albo uruchom ponownie jego komputer, a OpenBot sam usunie te pliki. Jeśli pliki zostaną w folderze Agents aplikacji OpenBot, poproś administratora o ich usunięcie.",
+    "System Windows odmówił usunięcia niektórych plików usuniętego agenta. Zamknij programy uruchomione przez agenta albo uruchom ponownie jego komputer, a Openbot Infinite sam usunie te pliki. Jeśli pliki zostaną w folderze Agents aplikacji Openbot Infinite, poproś administratora o ich usunięcie.",
   "error.agent.deleteWhenFolderFree":
-    "Inna praca w OpenBot nadal używa folderu tego agenta. OpenBot usunie tego agenta, gdy ta praca się zakończy. Jeśli OpenBot zostanie wcześniej zamknięty lub uruchomiony ponownie, usuń tego agenta ponownie.",
+    "Inna praca w Openbot Infinite nadal używa folderu tego agenta. Openbot Infinite usunie tego agenta, gdy ta praca się zakończy. Jeśli Openbot Infinite zostanie wcześniej zamknięty lub uruchomiony ponownie, usuń tego agenta ponownie.",
   "error.agent.duplicationBusy": "Ten agent jest już duplikowany.",
   "error.agent.waitBeforeDuplicate": "Poczekaj, aż agent skończy i opróżni kolejkę, zanim go zduplikujesz.",
   "error.agent.saveOtherAgent": "Ten zapis należy do innego agenta.",
   "error.agent.savedGone": "Zapisany agent już nie istnieje.",
   "error.agent.storedProfileUnreadable":
-    "Zapisany profil agenta ma nieczytelną wartość „{field}”; zaktualizuj dane przed uruchomieniem OpenBot.",
+    "Zapisany profil agenta ma nieczytelną wartość „{field}”; zaktualizuj dane przed uruchomieniem Openbot Infinite.",
   "error.agent.storedProfileUnreadableId":
-    "Zapisany profil agenta {id} ma nieczytelną wartość „{field}”; zaktualizuj dane przed uruchomieniem OpenBot.",
+    "Zapisany profil agenta {id} ma nieczytelną wartość „{field}”; zaktualizuj dane przed uruchomieniem Openbot Infinite.",
   "error.agent.queueEditRejected": "Odrzucono edycję kolejki: {reason}",
   "error.agent.computerUseLocalOnly":
     "Sterowanie komputerem można zmienić tylko na komputerze, na którym działa agent.",
@@ -216,7 +231,7 @@ export const messages = {
     "{provider} odrzucił wyszukiwanie w sieci. Może blokować tę sieć: niektóre usługi blokują VPN, serwery proxy lub niektóre kraje. Konto może też nie mieć zgody na wyszukiwanie. Wyłącz VPN albo użyj innej sieci, a potem wyszukaj ponownie. Jeśli znów się nie uda, sprawdź konto {provider}.",
   "error.agent.webSearchProviderBusy": "{provider} jest zajęty. Poczekaj kilka minut, a potem wyszukaj ponownie.",
   "error.agent.webSearchOffline":
-    "OpenBot nie mógł połączyć się z {provider}, aby wyszukać w sieci. Sprawdź połączenie z internetem, a potem wyszukaj ponownie.",
+    "Openbot Infinite nie mógł połączyć się z {provider}, aby wyszukać w sieci. Sprawdź połączenie z internetem, a potem wyszukaj ponownie.",
   "error.agent.webSearchUnavailable": "{provider} nie mógł wykonać wyszukiwania w sieci.",
   "error.agent.busyMessageModeLocalOnly":
     "Zachowanie wiadomości podczas pracy agenta można ustawić tylko na komputerze, na którym działa agent.",
@@ -226,13 +241,13 @@ export const messages = {
   "error.agent.backupModelsWorkspaceOnly":
     "Żaden model zapasowy nie może przejąć pracy: w Windows i Linux modele zapasowe tego agenta nie działają z ustawieniem Tylko obszar roboczy. Zmień Dostęp na Pełny dostęp w ustawieniach agenta, dodaj model zapasowy od Claude lub ChatGPT albo poczekaj na odnowienie limitu.",
   "error.agent.backupModelsProviderPaused":
-    "Żaden model zapasowy nie może teraz przejąć pracy: dostawca modelu zapasowego kilka razy z rzędu się nie uruchomił. OpenBot próbuje uruchomić go ponownie. Gdy się uruchomi, wyślij wiadomość jeszcze raz. Jeśli się nie uruchomi, odśwież dostawców lub poczekaj na reset.",
+    "Żaden model zapasowy nie może teraz przejąć pracy: dostawca modelu zapasowego kilka razy z rzędu się nie uruchomił. Openbot Infinite próbuje uruchomić go ponownie. Gdy się uruchomi, wyślij wiadomość jeszcze raz. Jeśli się nie uruchomi, odśwież dostawców lub poczekaj na reset.",
   "error.agent.backupNoteAtLimit":
     "{detail}\n\nŻaden model zapasowy nie przejął pracy: każdy osiągnął swój limit albo niedawno zawiódł. Dodaj w ustawieniach agenta model innego dostawcy.",
   "error.agent.backupNoteWorkspaceOnly":
     "{detail}\n\nŻaden model zapasowy nie przejął pracy: model zapasowy nie działa tutaj z ustawieniem Tylko obszar roboczy. Dodaj w ustawieniach agenta model zapasowy od Claude lub ChatGPT.",
   "error.agent.backupNoteProviderPaused":
-    "{detail}\n\nŻaden model zapasowy nie przejął pracy: dostawca modelu zapasowego kilka razy z rzędu się nie uruchomił. OpenBot próbuje uruchomić go ponownie.",
+    "{detail}\n\nŻaden model zapasowy nie przejął pracy: dostawca modelu zapasowego kilka razy z rzędu się nie uruchomił. Openbot Infinite próbuje uruchomić go ponownie.",
   "error.agent.backupNoteStarting":
     "{detail}\n\nŻaden model zapasowy nie przejął pracy: dostawca modelu zapasowego jeszcze się uruchamiał. Spróbuj ponownie za chwilę.",
   "error.agent.backupNoteSignIn":
@@ -242,12 +257,15 @@ export const messages = {
     "{detail}\n\nŻaden model zapasowy nie przejął pracy: żaden nie jest teraz dostępny. Sprawdź Modele zapasowe w ustawieniach agenta.",
   "error.agent.taskLimitLocalOnly": "Limit zadań można ustawić tylko na komputerze, na którym działa agent.",
   "error.agent.localScriptsOff": "Ten agent nie zezwala na lokalne skrypty.",
+  "error.agent.localScriptsViewOnly": "Ten agent zezwala lokalnym skryptom tylko na podgląd nazwy, awatara i stanu.",
   "error.agent.localScriptsRateLimited":
     "Lokalne skrypty wysłały do tego agenta {limit} żądań wiadomości lub rutyn w ciągu ostatniej godziny. Spróbuj ponownie później.",
   "error.agent.automationOff": "Ten agent nie zezwala lokalnym skryptom na uruchamianie jego rutyn.",
   "error.agent.automationPayloadTooLong": "Dane są dłuższe niż {limit} znaków.",
   "error.agent.automationRateLimited":
     "Lokalne skrypty uruchomiły rutyny tego agenta {limit} razy w ciągu ostatniej godziny. Spróbuj ponownie później.",
+  "error.agent.workspaceOnlyNeedsMac":
+    "U tego dostawcy tryb „Tylko obszar roboczy” działa wyłącznie w macOS. W ustawieniach agenta wybierz „Najpierw pytaj” lub „Pełny dostęp”.",
   "error.agent.workspaceOnlyMacOnly":
     "Tryb „Tylko obszar roboczy” jest dla tego dostawcy dostępny wyłącznie w macOS. Wybierz pełny dostęp w ustawieniach agenta.",
   "error.agent.lowMemory":
@@ -257,11 +275,11 @@ export const messages = {
   "error.agent.lowMemoryComputer":
     "Na tym komputerze brakuje pamięci. Twoja wiadomość czeka w kolejce i ruszy, gdy pamięć się zwolni. Zamknij nieużywane aplikacje, aby zwolnić pamięć.",
   "error.agent.workspaceOnlyToolMissing":
-    "Tryb „Tylko obszar roboczy” wymaga narzędzia {tool}, którego OpenBot nie znalazł. Zainstaluj je lub wybierz pełny dostęp w ustawieniach agenta.",
+    "Tryb „Tylko obszar roboczy” wymaga narzędzia {tool}, którego Openbot Infinite nie znalazł. Zainstaluj je lub wybierz pełny dostęp w ustawieniach agenta.",
   "error.agent.codexSandboxUnavailable":
     "Tryb „Tylko obszar roboczy” wymaga piaskownicy Codex, której Codex nie może uruchomić na tym komputerze, więc polecenia agenta kończą się błędem. Wybierz „Najpierw pytaj” lub „Pełny dostęp” w ustawieniach agenta.",
   "error.agent.codexSandboxFolderRefused":
-    "„Tylko obszar roboczy” nie może użyć folderu „{folder}”: Windows nie pozwolił Codex go zabezpieczyć. OpenBot go pominął, więc wyślij wiadomość jeszcze raz. Aby agent mógł zmieniać tam pliki, wybierz „Najpierw pytaj” lub „Pełny dostęp” w ustawieniach agenta.",
+    "„Tylko obszar roboczy” nie może użyć folderu „{folder}”: Windows nie pozwolił Codex go zabezpieczyć. Openbot Infinite go pominął, więc wyślij wiadomość jeszcze raz. Aby agent mógł zmieniać tam pliki, wybierz „Najpierw pytaj” lub „Pełny dostęp” w ustawieniach agenta.",
   "error.agent.codexSandboxFoldersFailed":
     "„Tylko obszar roboczy” nie może przygotować folderów tego agenta, więc jego polecenia kończą się błędem. W ustawieniach agenta usuń foldery, których nie ma na dysku tego komputera, albo wybierz „Najpierw pytaj” lub „Pełny dostęp”.",
   "error.agent.codexSandboxLinkRefused":
@@ -285,7 +303,7 @@ export const messages = {
   "error.agent.screenCaptureDeclined":
     "Użytkownik nie zezwolił na to przechwycenie ekranu. Nic nie zostało przechwycone.",
   "error.agent.creditMediaDeclined": "Użytkownik nie zezwolił na to generowanie. Nie wydano żadnych kredytów.",
-  "error.agent.creditMediaNotSaved": "Plik został utworzony, ale OpenBot nie mógł zapisać go w czacie.",
+  "error.agent.creditMediaNotSaved": "Plik został utworzony, ale Openbot Infinite nie mógł zapisać go w czacie.",
   "error.agent.mcpToolDeclined":
     "Użytkownik nie zezwolił na to wywołanie narzędzia MCP. Narzędzie nie zostało uruchomione.",
   "error.agent.mcpServerNotForAgent":
@@ -297,19 +315,33 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "Obszar nie mieści się w jednym wyświetlaczu. Użyj punktów pulpitu w granicach jednego wyświetlacza z list_capture_sources.",
   "error.agent.screenCapturePermissionMissing":
-    "OpenBot nie ma uprawnienia do nagrywania ekranu. Poproś użytkownika, aby otworzył Ustawienia systemowe > Prywatność i ochrona > Nagrywanie ekranu i dźwięku systemowego, włączył OpenBot, a potem zamknął i ponownie otworzył OpenBot.",
+    "Openbot Infinite nie ma uprawnienia do nagrywania ekranu. Poproś użytkownika, aby otworzył Ustawienia systemowe > Prywatność i ochrona > Nagrywanie ekranu i dźwięku systemowego, włączył Openbot Infinite, a potem zamknął i ponownie otworzył Openbot Infinite.",
+  "error.agent.screenPermissionForUser":
+    "W ustawieniach systemowych zezwól aplikacji Openbot Infinite na nagrywanie ekranu. Następnie zamknij Openbot Infinite i otwórz go ponownie.",
   "error.agent.screenCaptureListPermission":
-    "OpenBot nie ma jeszcze uprawnienia do nagrywania ekranu, więc nie może wyświetlić listy okien. Aby przechwycić ekran, wywołaj capture_screen z target screen. Użytkownik najpierw zatwierdza przechwycenie, a potem macOS może poprosić go o uprawnienie.",
+    "Openbot Infinite nie ma jeszcze uprawnienia do nagrywania ekranu, więc nie może wyświetlić listy okien. Aby przechwycić ekran, wywołaj capture_screen z target screen. Użytkownik najpierw zatwierdza przechwycenie, a potem macOS może poprosić go o uprawnienie.",
   "error.agent.screenCaptureEmptyWindows":
     "Windows zwrócił pusty obraz. Poproś użytkownika, aby odblokował komputer i zamknął chronione treści. Przechwytywanie ekranu może też blokować zasada organizacji.",
   "error.agent.screenCaptureFailed": "Przechwycenie ekranu nie powiodło się. Spróbuj ponownie.",
   "error.agent.screenCaptureDenied":
-    "Twój pulpit nie pozwolił OpenBot zrobić zrzutu ekranu. Zezwól OpenBot na zrzuty ekranu w ustawieniach prywatności pulpitu, a potem spróbuj ponownie.",
+    "Twój pulpit nie pozwolił Openbot Infinite zrobić zrzutu ekranu. Zezwól Openbot Infinite na zrzuty ekranu w ustawieniach prywatności pulpitu, a potem spróbuj ponownie.",
   "error.agent.screenCaptureMonitorUnknown":
-    "OpenBot nie może ustalić, który monitor przechwycił system. Zamiast tego dołącz zrzut ekranu do czatu.",
+    "Openbot Infinite nie może ustalić, który monitor przechwycił system. Zamiast tego dołącz zrzut ekranu do czatu.",
   "error.agent.terminalNoAgent": "Folderu tego agenta nie ma na tym komputerze.",
   "error.agent.terminalFailed": "Nie udało się uruchomić terminala.",
   "error.agent.retryUnavailable": "Tej tury nie można teraz ponowić.",
+  "error.agent.retryAfterWork":
+    "Agent wykonał już część pracy w tej turze. Zatrzymaj go, a potem wyślij wiadomość ponownie.",
+  "error.agent.retryWorksAgain": "Agent znowu pracuje. Wiadomość nie została wysłana ponownie.",
   "error.agent.retryModelUnavailable": "Ten model nie jest teraz dostępny dla tego agenta.",
   "error.agent.memorySourceAccount": "Najpierw zaloguj się do aplikacji pamięci dla tego agenta.",
+  "error.agent.subagentTimedOut": "Przekroczono limit czasu subagenta.",
+  "error.agent.subagentStartFailed": "Nie udało się uruchomić wątku subagenta.",
+  "error.agent.subagentDisconnected": "Dostawca subagenta rozłączył się.",
+  "error.agent.subagentFailed": "Subagent zakończył się błędem.",
+  "error.agent.subagentReadOnlyUnavailable":
+    "{provider} nie może wykonać na tym komputerze zadania tylko do odczytu z narzędziami. Użyj dla subagenta modelu ChatGPT lub Claude, uruchom go bez narzędzi albo pozwól agentowi wykonać zadanie samodzielnie.",
+  "error.agent.subagentReadOnlyToolsRequired":
+    "{provider} nie może wykonać na tym komputerze zadania tylko do odczytu z narzędziami. Użyj dla subagenta modelu ChatGPT lub Claude albo pozwól agentowi wykonać zadanie samodzielnie.",
+  "error.agent.subagentNoAnswer": "Subagent zakończył pracę bez odpowiedzi. Część pracy mogła już zostać wykonana.",
 } as const satisfies PartialTranslation<typeof source>;

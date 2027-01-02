@@ -3,8 +3,8 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} 不是合法的 JSON。",
-  "error.import.notAgentExport": "{manifest} 不是 OpenBot 智能体导出文件。",
-  "error.import.newerExportSkill": "该导出文件由更新版本的导出技能生成。请更新 OpenBot 后重试。",
+  "error.import.notAgentExport": "{manifest} 不是 Openbot Infinite 智能体导出文件。",
+  "error.import.newerExportSkill": "该导出文件由更新版本的导出技能生成。请更新 Openbot Infinite 后重试。",
   "error.import.noAgents": "该导出文件不包含任何助手。",
   "error.import.tooManyAgents": "该导出文件包含的助手超过 {limit} 个。",
   "error.import.tooManyChannels": "该导出文件包含的频道超过 {limit} 个。",
@@ -17,7 +17,7 @@ export const messages = {
     other: "{name}：已跳过 {count} 条记忆，因为它们为空或超过 {limit} 个字符。",
   },
   "error.import.memoryLimit": "{name}：仅导入前 {limit} 条记忆。",
-  "error.import.memoryInclusionReset": "{name}：OpenBot 无法恢复每次聊天都使用的记忆，因此重新进行了选择。",
+  "error.import.memoryInclusionReset": "{name}：Openbot Infinite 无法恢复每次聊天都使用的记忆，因此重新进行了选择。",
   "error.import.manifestMissing": "导出内容中必须有 {manifest}。",
   "error.import.skillFolderMissing": "{name}：技能文件夹 {skill} 里缺少 SKILL.md。",
   "error.import.avatarSkipped": "{name}：已跳过头像，因为它不是 512 KB 以内的 PNG、JPEG 或 WebP。",
@@ -50,8 +50,16 @@ export const messages = {
     one: "{name}：{count} 个技能不会导入，因为其文件夹名称是完整的电脑路径。",
     other: "{name}：{count} 个技能不会导入，因为其文件夹名称是完整的电脑路径。",
   },
+  "error.import.agentsWithoutItems": {
+    other:
+      "导出中有 {count} 个助手没有技能和自动化任务（{names}）。如果原来有，请重新导出，并改为导入新文件。每次导入都会添加助手的新副本。",
+  },
+  "error.import.unlistedSkillsSkipped": {
+    other:
+      "{count} 个技能不会导入，因为导出的列表中没有它们（助手：{names}）。如需这些技能，请重新导出，并改为导入新文件。",
+  },
   "error.import.onlyFullPaths":
-    "导出中的所有文件名都是完整的电脑路径，因此无法导入任何内容。请使用 OpenBot 导出助手重新导出。",
+    "导出中的所有文件名都是完整的电脑路径，因此无法导入任何内容。请使用 Openbot Infinite 导出助手重新导出。",
   "error.import.transferChannelThreadsLeftOut": "{name} 的话题不会转移，只转移其主聊天。",
   "error.import.transferFoldersLeftOut": "node_modules、.venv 和 .git 等文件夹不会包含在工作区文件中。",
   "error.import.empty": "该导出文件是空的。",
@@ -60,7 +68,7 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "该导出需要服务器上有 {size} GB 可用磁盘空间，目前只有 {free} GB 可用。请先释放服务器空间，然后重新选择导出文件。",
   "error.import.remoteZipTooLargeOldHost":
-    "此服务器只接受不超过 100 MB 的导出文件。请更新服务器上的 OpenBot，以导入更大的导出文件。",
+    "此服务器只接受不超过 100 MB 的导出文件。请更新服务器上的 Openbot Infinite，以导入更大的导出文件。",
   "error.import.skillKept": "{name}：服务器上已有技能“{skill}”，因此该助手使用那个技能。请让管理员更新它。",
   "error.import.skillRenamed": "{name}：技能“{skill}”的名称与另一个技能的名称过于相似，因此保存为“{renamed}”。",
   "error.import.hermesNoProfiles":
@@ -71,11 +79,12 @@ export const messages = {
     "{name}：SOUL.md 超过 {limit} 个字符，因此指令只保留它的开头部分。完整文件在 imported/hermes/SOUL.md。",
   "error.import.hermesSkillSkipped": "{name}：技能“{skill}”被跳过了。{reason}",
   "error.import.hermesSkillCodeAdded": "它包含读取配置文件时没有的代码。请重新读取以允许它。",
-  "error.import.hermesLinkNotSaved": "{name}：OpenBot 无法保存哪个助手来自该配置文件，因此下次导入会把它添加为新助手。",
+  "error.import.hermesLinkNotSaved":
+    "{name}：Openbot Infinite 无法保存哪个助手来自该配置文件，因此下次导入会把它添加为新助手。",
   "error.import.transferRemoteTooLarge":
     "用于已加入服务器的传输文件必须小于 100 MB。请关闭工作区文件，或导出更少的助手。",
-  "error.import.transferNotFile": "该文件不是 OpenBot 传输文件。",
-  "error.import.transferNewer": "该文件由更新版本的 OpenBot 生成。请更新 OpenBot 后重试。",
+  "error.import.transferNotFile": "该文件不是 Openbot Infinite 传输文件。",
+  "error.import.transferNewer": "该文件由更新版本的 Openbot Infinite 生成。请更新 Openbot Infinite 后重试。",
   "error.import.transferEmpty": "该文件不包含任何助手和设置。",
   "error.import.transferTooLarge":
     "传输文件必须小于 2 GB，且不超过 50,000 个文件。请关闭工作区文件，或导出更少的助手。",
@@ -83,6 +92,10 @@ export const messages = {
     "传输文件必须小于 64 GB，且不超过 500,000 个文件。请关闭工作区文件，或导出更少的助手。",
   "error.import.transferHostUpdate":
     "此服务器只接受小于 2 GB 且不超过 50,000 个文件的传输文件。请更新服务器以发送更大的文件。",
+  "error.import.transferCopyHistoryUnavailable":
+    "其中一台服务器无法复制对话记录。请在该服务器上更新 Openbot Infinite，或关闭“对话记录”。",
+  "error.import.transferMessagesHostUpdate":
+    "此服务器运行的是旧版 Openbot Infinite，无法导入对话和频道消息。要保留这些消息，请先更新服务器，再导入此文件。",
   "error.import.transferAgentInvalid": "文件中的助手 {number} 无效，因此已跳过。",
   "error.import.transferSettingsInvalid": "文件中的应用设置无效，因此没有导入。",
   "error.import.transferModelMissing":
@@ -108,14 +121,14 @@ export const messages = {
   "error.import.transferRoutineFlowSkipped": "导入时略去了一个自动化任务流程。{reason}",
   "error.import.transferCustomAgentCommand":
     "{name}：不会导入自定义助手，因为它们会运行命令。请检查命令“{command}”，然后在“设置”中重新添加该助手。",
-  "error.import.transferOlderSkillLimit": "旧版 OpenBot 只会导入每个助手的前 {limit} 项技能。",
+  "error.import.transferOlderSkillLimit": "旧版 Openbot Infinite 只会导入每个助手的前 {limit} 项技能。",
   "error.import.transferSkillLimit":
     "{name}：文件中只包含它 {total} 项技能中的前 {limit} 项，因为一个助手最多可以有 {limit} 项技能。",
   "error.import.transferFilesGone": {
     other: "导出期间有 {count} 个文件被删除，因此它们不在文件中。",
   },
   "error.import.transferFileBusy": "另一个程序正在使用“{item}”，因此导出无法读取它。关闭该程序，然后重试。",
-  "error.import.transferFileNoAccess": "OpenBot 没有读取“{item}”的权限。更改权限，然后重试。",
+  "error.import.transferFileNoAccess": "Openbot Infinite 没有读取“{item}”的权限。更改权限，然后重试。",
   "error.import.transferFilePathLong":
     "“{item}”的路径过长，因此导出无法读取它。移动它或为它重命名以缩短路径，然后重试。",
   "error.import.transferFileUnreadable": "导出无法读取“{item}”。关闭正在使用它的程序，或将它移出该文件夹，然后重试。",
@@ -129,6 +142,9 @@ export const messages = {
     other: "共享文件夹中有 {count} 个文件在这里已经存在，因此保持原样。",
   },
   "error.import.transferPartSkipped": "文件的部分内容无法导入。其他部分已在此服务器上，请不要再次导入该文件。",
+  "error.import.transferMessagesMissing":
+    "{name}：文件中缺少部分消息，或部分消息无法读取。其他消息会导入。请先不要删除原始内容。",
+  "error.import.transferMessagesTooLarge": "{name}：部分消息太大，无法传输，因此不在文件中。",
   "error.import.transferStalled": "服务器没有响应，上传已停止。检查网络连接，然后重试。",
   "error.import.transferDiskFull": "服务器上的可用磁盘空间不足，无法保存传输文件。请释放服务器上的空间，然后重试。",
   "error.import.transferQuotaReached": "服务器已达到存储上限，无法保存传输文件。请释放服务器上的空间，然后重试。",

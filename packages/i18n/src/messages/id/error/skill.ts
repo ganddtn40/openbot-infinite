@@ -29,7 +29,7 @@ export const messages = {
   "error.skill.removeModified": "Keahlian ini memiliki perubahan lokal. Konfirmasi penghapusan untuk menghapusnya.",
   "error.skill.notFound": "Keahlian tidak ditemukan.",
   "error.skill.folderSkillToggle":
-    "OpenBot tidak memasang keahlian ini, jadi tidak dapat mengaktifkan atau menonaktifkannya. Edit atau hapus di {location}.",
+    "Openbot Infinite tidak memasang keahlian ini, jadi tidak dapat mengaktifkan atau menonaktifkannya. Edit atau hapus di {location}.",
   "error.skill.disableModified":
     "Keahlian ini memiliki perubahan lokal. Simpan atau selaraskan kedua salinan penyedia sebelum menonaktifkannya.",
   "error.skill.disableDifferentChanges":
@@ -43,6 +43,10 @@ export const messages = {
   "error.skill.lockInvalid": "Catatan keahlian yang terinstal tidak valid dan dibiarkan tanpa perubahan.",
   "error.skill.recordDamaged": "Catatan instalasi keahlian ini rusak. Perbaiki atau hapus instalasi keahlian ini.",
   "error.skill.installPathSymlink": "Jalur instalasi keahlian tidak boleh berisi tautan simbolis.",
+  "error.skill.installPathLinked":
+    "Openbot Infinite tidak dapat mengubah keahlian ini karena {path} di folder agen adalah tautan. Jika Anda tidak memerlukan tautan itu, ganti dengan salinan file yang ditujunya, lalu coba lagi.",
+  "error.skill.agentFolderLinkBroken":
+    "Openbot Infinite tidak dapat mengubah keahlian ini karena folder agen adalah tautan yang tidak membuka folder apa pun. Pulihkan folder yang ditujunya, lalu coba lagi.",
   "error.skill.duplicateSlug": "Dua keahlian bernama “{slug}”. Ganti nama salah satunya sebelum memublikasikan.",
   "error.skill.publishNeedsRepair": "{name} memiliki perubahan lokal atau perlu diperbaiki sebelum dipublikasikan.",
   "error.skill.publishUntracked":
@@ -53,11 +57,15 @@ export const messages = {
   "error.skill.ownCopyOlder":
     "Keahlian {slug} milik agen ini adalah revisi lama dari keahlian ini. Ganti filenya dengan revisi ini, lalu tambahkan keahlian ini lagi.",
   "error.skill.managedSlug":
-    "OpenBot memberi setiap agen keahlian {slug} sendiri. Gunakan nama lain untuk keahlian ini.",
+    "Openbot Infinite memberi setiap agen keahlian {slug} sendiri. Gunakan nama lain untuk keahlian ini.",
+  "error.skill.managedReadOnly":
+    "Keahlian bawaan {slug} hanya dapat dibaca. Untuk menambahkan aturan pribadi, buka Instruksi di pengaturan agen.",
   "error.skill.templateMarkdownTooLarge":
     "{name}: ukuran SKILL.md melebihi 64 KB. Persingkat isinya sebelum memublikasikan.",
   "error.skill.localNoRevisions": "Keahlian lokal belum memiliki revisi yang dipublikasikan.",
   "error.skill.localNotFound": "Keahlian lokal ini tidak ada. Periksa ID-nya di daftar keahlian lokal.",
+  "error.skill.localIdNear":
+    "Tidak ada keahlian lokal dengan ID {id}. Keahlian {name} memiliki ID {nearId} yang hampir sama. Jika itu keahlian yang Anda maksud, coba lagi dengan ID keahlian tersebut.",
   "error.skill.localRevisionNotFound":
     "Keahlian lokal ini tidak memiliki revisi {revision}. Revisi terbaru adalah {latest}.",
   "error.skill.localRevisionDamaged":
@@ -77,11 +85,14 @@ export const messages = {
   "error.skill.pathSymlink": "Jalur keahlian tidak boleh berisi tautan simbolis.",
   "error.skill.folderNotRead": "{provider} tidak membaca {folder}. Salin folder ini ke {target}.",
   "error.skill.githubLinkInvalid": "Tempelkan tautan ke repositori atau folder GitHub.",
-  "error.skill.githubNotFound": "OpenBot tidak dapat membuka {repository}. Repositori bersifat pribadi atau tidak ada.",
+  "error.skill.githubNotFound":
+    "Openbot Infinite tidak dapat membuka {repository}. Repositori bersifat pribadi atau tidak ada.",
   "error.skill.githubNoSkills": "Tidak ada SKILL.md di {folder}.",
-  "error.skill.githubUnavailable": "OpenBot belum dapat membaca GitHub. Coba lagi nanti.",
-  "error.skill.githubRateLimited": "GitHub membatasi frekuensi akses OpenBot tanpa akun. Coba lagi dalam satu jam.",
-  "error.skill.githubTooLarge": "OpenBot tidak dapat membaca semua file di {repository}. Repositori terlalu besar.",
+  "error.skill.githubUnavailable": "Openbot Infinite belum dapat membaca GitHub. Coba lagi nanti.",
+  "error.skill.githubRateLimited":
+    "GitHub membatasi frekuensi akses Openbot Infinite tanpa akun. Coba lagi dalam satu jam.",
+  "error.skill.githubTooLarge":
+    "Openbot Infinite tidak dapat membaca semua file di {repository}. Repositori terlalu besar.",
   "error.skill.githubHostTooOld": "Perbarui server ini untuk menambahkan keahlian dari GitHub.",
   "error.skill.publishGithub": "{name} berasal dari GitHub. Anda hanya dapat memublikasikan keahlian yang Anda buat.",
 } as const satisfies PartialTranslation<typeof source>;

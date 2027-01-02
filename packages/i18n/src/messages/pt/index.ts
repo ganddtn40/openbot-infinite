@@ -1,4 +1,4 @@
-﻿import type { PartialTranslation } from "../../message";
+import type { PartialTranslation } from "../../message";
 import type { AppMessages } from "../en/index";
 import { messages as account } from "./account";
 import { messages as agent } from "./agent";
@@ -103,7 +103,6 @@ export const pt = {
   ...workflow,
   ...agent,
   ...agentTemplate,
-  ...infinite,
   ...importAgent,
   ...files,
   ...island,
@@ -116,4 +115,5 @@ export const pt = {
   ...dashboard,
   ...email,
   ...wrapped,
+  ...infinite,
 } as const satisfies PartialTranslation<AppMessages>;

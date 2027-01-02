@@ -103,7 +103,6 @@ export const id = {
   ...workflow,
   ...agent,
   ...agentTemplate,
-  ...infinite,
   ...importAgent,
   ...files,
   ...island,
@@ -116,4 +115,5 @@ export const id = {
   ...dashboard,
   ...email,
   ...wrapped,
+  ...infinite,
 } as const satisfies PartialTranslation<AppMessages>;

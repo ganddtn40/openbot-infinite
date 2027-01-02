@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "Su questo host gli eventi non sono disponibili.",
-  "error.backend.databaseIntegrity": "Il database di OpenBot non ha superato il controllo di integrità.",
+  "error.backend.databaseIntegrity": "Il database di Openbot Infinite non ha superato il controllo di integrità.",
   "error.backend.creditsHoldAdminOnly":
     "Solo un proprietario o un amministratore di questo server può consentire agli agenti di usare i crediti.",
   "error.backend.creditsHoldShort": "Non ci sono ancora abbastanza crediti.",
@@ -20,8 +20,8 @@ export const messages = {
   "error.backend.browserViewLimit": "Su questo host sono aperte troppe viste del browser.",
   "error.backend.browserViewEnded": "La vista in diretta di questa pagina è terminata.",
   "error.backend.browserViewFailed": "La vista in diretta di questa pagina non è riuscita.",
-  "error.backend.windowTemporarilyUnavailable": "La finestra di OpenBot non è temporaneamente disponibile.",
-  "error.backend.windowUnavailable": "La finestra di OpenBot non è disponibile al momento.",
+  "error.backend.windowTemporarilyUnavailable": "La finestra di Openbot Infinite non è temporaneamente disponibile.",
+  "error.backend.windowUnavailable": "La finestra di Openbot Infinite non è disponibile al momento.",
   "error.backend.sunshineApiHttp": "L’API di Sunshine non è riuscita con HTTP {status}.",
   "error.backend.sunshinePortsUnavailable":
     "Impossibile riservare una famiglia di porte Sunshine libera per il Desktop remoto.",
@@ -38,7 +38,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight ha rifiutato l’associazione di Sunshine.",
   "error.backend.moonlightNoPin": "Moonlight non ha fornito un PIN di associazione.",
   "error.backend.moonlightPairingIncomplete": "L’associazione di Moonlight non è stata completata.",
-  "error.backend.moonlightWebNotEmbedded": "Moonlight Web non è una build integrata in OpenBot.",
+  "error.backend.moonlightWebNotEmbedded": "Moonlight Web non è una build integrata in Openbot Infinite.",
   "error.backend.moonlightEmptyResponse": "Moonlight ha risposto senza contenuto.",
   "error.backend.remoteDesktopTimeout": "Tempo scaduto per la richiesta del desktop remoto.",
   "error.backend.moonlightApiHttp": "L’API di Moonlight non è riuscita con HTTP {status}.",
@@ -58,12 +58,12 @@ export const messages = {
   "error.backend.browserUserControlUnsupported":
     "Questo host remoto non supporta il controllo di una scheda del browser.",
   "error.backend.browserSignInUnsupported": "Questo host remoto non può ricevere un accesso da questo computer.",
-  "error.backend.browserSignInOpenFailed": "OpenBot non è riuscito ad aprire la finestra di accesso.",
+  "error.backend.browserSignInOpenFailed": "Openbot Infinite non è riuscito ad aprire la finestra di accesso.",
   "error.backend.browserSignInLoadFailed":
-    "OpenBot non è riuscito a caricare la pagina nella finestra di accesso. Controlla la connessione a internet, poi apri di nuovo la finestra di accesso.",
-  "error.backend.browserSignInReadFailed": "OpenBot non è riuscito a leggere l’accesso dalla finestra.",
+    "Openbot Infinite non è riuscito a caricare la pagina nella finestra di accesso. Controlla la connessione a internet, poi apri di nuovo la finestra di accesso.",
+  "error.backend.browserSignInReadFailed": "Openbot Infinite non è riuscito a leggere l’accesso dalla finestra.",
   "error.backend.browserSignInSitePrompt":
-    "Questo sito chiede il proprio nome utente e la propria password. OpenBot non può inviare questo tipo di accesso da questo computer.",
+    "Questo sito chiede il proprio nome utente e la propria password. Openbot Infinite non può inviare questo tipo di accesso da questo computer.",
   "error.backend.browserStopUnsupported": "Questo host remoto non può interrompere il caricamento di una pagina.",
   "error.backend.browserSiteDataUnsupported": "Questo host remoto non può cancellare i dati del sito.",
   "error.backend.browserSiteDataUnavailable":
@@ -86,19 +86,23 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine non è pronto. {reason}",
   "error.backend.channelLeadModelUnavailable": "Il modello dell’agente responsabile del canale non è disponibile.",
   "error.backend.contextCompactionIneffective":
-    "La compattazione non riduce questa chat: dopo due compattazioni usa ancora il {percent}% della finestra di contesto del modello, quindi OpenBot smette di compattarla. Strumenti e istruzioni usano la maggior parte della finestra. Disattiva i server MCP o l'uso del computer che questo agente non usa, oppure scegli un modello con una finestra più grande. Poi avvia una nuova chat.",
+    "La compattazione non riduce questa chat: dopo due compattazioni usa ancora il {percent}% della finestra di contesto del modello, quindi Openbot Infinite smette di compattarla. Strumenti e istruzioni usano la maggior parte della finestra. Disattiva i server MCP o l'uso del computer che questo agente non usa, oppure scegli un modello con una finestra più grande. Poi avvia una nuova chat.",
   "error.backend.contextCompactionStopped":
-    "Due compattazioni di fila di questa chat non sono riuscite, quindi OpenBot smette di compattarla automaticamente. Ogni tentativo invia l'intera chat al modello e consuma il limite del tuo piano. Seleziona «Compatta ora» per riprovare, oppure avvia una nuova chat.",
+    "Due compattazioni di fila di questa chat non sono riuscite, quindi Openbot Infinite smette di compattarla automaticamente. Ogni tentativo invia l'intera chat al modello e consuma il limite del tuo piano. Seleziona «Compatta ora» per riprovare, oppure avvia una nuova chat.",
+  "error.backend.contextCompactionStoppedLocal":
+    "Due compattazioni di fila di questa chat non sono riuscite, quindi Openbot Infinite smette di compattarla automaticamente. Seleziona «Compatta ora» per riprovare, oppure avvia una nuova chat.",
   "error.backend.contextCompactionRetrying":
-    "Il provider non è riuscito a compattare questa chat e riprova. I nuovi messaggi di questa chat attendono la fine della compattazione. Se non termina presto, OpenBot la interrompe e invia i tuoi messaggi.",
+    "Il provider non è riuscito a compattare questa chat e riprova. I nuovi messaggi di questa chat attendono la fine della compattazione. Se non termina presto, Openbot Infinite la interrompe e invia i tuoi messaggi.",
   "error.backend.contextCompactionFailed":
     "La compattazione di questa chat non è riuscita. La chat non è cambiata. I messaggi in attesa vanno ora all’agente.",
   "error.backend.contextCompactionRefused":
     "{provider} ha rifiutato di compattare questa chat. La chat non è cambiata. I messaggi in attesa vanno ora all’agente. Seleziona «Compatta ora» per riprovare, oppure avvia una nuova chat.",
   "error.backend.contextCompactionRefusedStopped":
-    "{provider} ha rifiutato di compattare questa chat. Due compattazioni di fila di questa chat non sono riuscite, quindi OpenBot smette di compattarla automaticamente. Seleziona «Compatta ora» per riprovare, oppure avvia una nuova chat.",
+    "{provider} ha rifiutato di compattare questa chat. Due compattazioni di fila di questa chat non sono riuscite, quindi Openbot Infinite smette di compattarla automaticamente. Seleziona «Compatta ora» per riprovare, oppure avvia una nuova chat.",
+  "error.backend.contextCompactionCancelled":
+    "Un'estensione di Pi ha annullato questa compattazione, quindi la chat non è cambiata. L'estensione può ridurre la chat da sola. Per consentire a Openbot Infinite di compattarla, cambia le impostazioni dell'estensione o disattivala.",
   "error.backend.contextCompactionTimedOut":
-    "La compattazione di questa chat ha richiesto troppo tempo, quindi OpenBot l’ha interrotta. La chat non è cambiata. I messaggi in attesa vanno ora all’agente.",
+    "La compattazione di questa chat ha richiesto troppo tempo, quindi Openbot Infinite l’ha interrotta. La chat non è cambiata. I messaggi in attesa vanno ora all’agente.",
   "error.backend.providerModelAtCapacity":
     "Il modello è al limite della capacità. Il provider riproverà tra qualche minuto. Per continuare ora, interrompi il turno e scegli un altro modello.",
   "error.backend.providerModelRerouted":
@@ -118,13 +122,15 @@ export const messages = {
   "error.backend.providerRetryingSignIn":
     "Il provider non è riuscito a completare questa richiesta {attempts} volte e riprova. L'ultima volta, il provider non ha accettato l'accesso. Se l'agente non continua, interrompi il turno.",
   "error.backend.providerRetryingLargeContext":
-    "Il provider non è riuscito a completare questa richiesta {attempts} volte e riprova. Questa chat usa il {percent}% della finestra di contesto del modello. Se l'agente non continua, interrompi il turno: OpenBot compatterà la chat prima del prossimo messaggio.",
+    "Il provider non è riuscito a completare questa richiesta {attempts} volte e riprova. Questa chat usa il {percent}% della finestra di contesto del modello. Se l'agente non continua, interrompi il turno: Openbot Infinite compatterà la chat prima del prossimo messaggio.",
   "error.backend.sharedDataUnavailable": "Dati condivisi non disponibili.",
   "error.backend.sharedTableMissing": "Questa tabella non esiste più.",
-  "error.backend.shuttingDown": "OpenBot è in fase di chiusura.",
+  "error.backend.shuttingDown": "Openbot Infinite è in fase di chiusura.",
   "error.backend.channelUnconfirmedStart":
     "Il canale ha l’avvio di un’assegnazione non confermato. Controlla il risultato prima di eliminarlo.",
   "error.backend.channelNotFound": "Il canale non è stato trovato.",
+  "error.backend.channelIdNear":
+    "Nessun canale ha l'ID {id}. Il canale {name} ha l'ID {nearId}, quasi uguale. Se intendi quel canale, riprova con il suo ID.",
   "error.backend.channelMemberUnavailable": "Uno dei membri del canale non è disponibile.",
   "error.backend.channelInstructionsTooLong":
     "Riduci le istruzioni a 2.000 caratteri. Le istruzioni più lunghe non vengono salvate.",
@@ -223,13 +229,17 @@ export const messages = {
   "error.backend.routineRunGone": "Questa esecuzione della routine non esiste più.",
   "error.backend.routineProviderFailures":
     "Le richieste al fornitore non sono riuscite nelle ultime tre esecuzioni pianificate di «{name}». La pianificazione è ancora attiva. Controlla la cronologia delle esecuzioni e il modello dell’agente.",
+  "error.backend.routineProviderFailuresSlowed":
+    "Le richieste al fornitore non sono riuscite nelle ultime tre esecuzioni pianificate di «{name}». Openbot Infinite la esegue meno spesso finché un’esecuzione non riesce. Controlla la cronologia delle esecuzioni e il modello dell’agente.",
   "error.backend.routineRunFailedNoReason":
     "L’esecuzione si è fermata con un errore, ma senza un motivo. Apri l’esecuzione per vedere cosa ha fatto l’agente.",
   "error.backend.routineRunNotStarted":
-    "OpenBot non ha potuto aprire la cartella dell’agente, quindi questa esecuzione non è partita.",
+    "Openbot Infinite non ha potuto aprire la cartella dell’agente, quindi questa esecuzione non è partita.",
+  "error.backend.scheduledRunFolderUnavailable":
+    "Openbot Infinite non ha potuto aprire la cartella dell’agente, quindi questa esecuzione non è partita. Quando la cartella è di nuovo disponibile, apri la routine e avvia un’esecuzione di prova.",
   "error.backend.turnNotStarted": "Il provider non ha avviato questo turno.",
   "error.backend.turnStartUnconfirmed":
-    "{provider} non ha confermato in tempo di aver avviato questo messaggio. OpenBot non lo invia di nuovo, così il lavoro non viene eseguito due volte. OpenBot attende fino a 5 minuti che l’agente inizi.",
+    "{provider} non ha confermato in tempo di aver avviato questo messaggio. Openbot Infinite non lo invia di nuovo, così il lavoro non viene eseguito due volte. Openbot Infinite attende fino a 5 minuti che l’agente inizi.",
   "error.backend.turnStartAbandoned":
     "L’agente non ha avviato questo messaggio entro 5 minuti. Invia di nuovo il messaggio.",
   "error.backend.routineResultConnectionOff":
@@ -274,7 +284,7 @@ export const messages = {
   "error.backend.fileGone": "Il file non c’è o è già stato eliminato.",
   "error.backend.managedAttachmentChanged": "L’allegato gestito manca o è cambiato: {name}",
   "error.backend.mailboxStateCorrupt":
-    "Lo stato della casella è danneggiato o proviene da una versione di OpenBot più recente; non viene sovrascritto.",
+    "Lo stato della casella è danneggiato o proviene da una versione di Openbot Infinite più recente; non viene sovrascritto.",
   "error.backend.recipientDeleting":
     "Il destinatario è in fase di eliminazione. Riprova quando l’eliminazione è terminata.",
   "error.backend.recipientHidden": "Questo agente è nascosto. Ripristinalo per inviare messaggi.",
@@ -293,7 +303,7 @@ export const messages = {
   "error.backend.imageGenerationInterrupted": "La generazione dell'immagine è stata interrotta.",
   "error.backend.grokVideoNoQuota": "Il tuo account Grok non può creare video. Genera il video con i crediti.",
   "error.backend.attachmentNotRegularFile": "È possibile allegare solo file normali: {name}",
-  "error.backend.attachmentCopyFailed": "OpenBot non ha potuto copiare {name}.",
+  "error.backend.attachmentCopyFailed": "Openbot Infinite non ha potuto copiare {name}.",
   "error.backend.routineNameRequired": "Serve il nome della routine.",
   "error.backend.routineNameTooLong": "Il nome della routine supera la lunghezza consentita.",
   "error.backend.routineInstructionRequired": "Serve l’istruzione della routine.",
@@ -318,7 +328,7 @@ export const messages = {
   "error.backend.routineRunStarting":
     "L’esecuzione di questa routine si sta ancora avviando. Riprova dopo l’avvio del suo turno.",
   "error.backend.routineRunNoSession":
-    "OpenBot non può interrompere l’esecuzione attiva della routine perché la sua sessione del provider non è disponibile.",
+    "Openbot Infinite non può interrompere l’esecuzione attiva della routine perché la sua sessione del provider non è disponibile.",
   "error.backend.interruptSelf": "Un agente non può interrompersi da solo.",
   "error.backend.interruptOtherWork":
     "Questo agente sta lavorando a un’attività che il tuo messaggio non ha avviato. Solo l’utente o chi ha inviato quell’attività può fermarla.",
@@ -328,7 +338,7 @@ export const messages = {
   "error.backend.interruptStartingCancelled":
     "Le tue richieste in coda sono state annullate. Il turno si sta ancora avviando. Per fermarlo, riprova dopo che è iniziato.",
   "error.backend.interruptNoSession":
-    "OpenBot non può interrompere questo agente perché la sessione del suo provider non è disponibile.",
+    "Openbot Infinite non può interrompere questo agente perché la sessione del suo provider non è disponibile.",
   "error.backend.memoryTextRequired": "Serve il testo della memoria.",
   "error.backend.memoryTextTooLong": "Il testo della memoria supera la lunghezza consentita.",
   "error.backend.mcpServerGone": "Il server MCP non esiste più.",
@@ -343,13 +353,17 @@ export const messages = {
   "error.backend.agentWaitLimit":
     "Questo agente ha già {count} attese aperte. Chiudi un’attesa con openbot.close_wait prima di aprirne un’altra.",
   "error.backend.agentWaitGone": "Questa attesa non è aperta. L’agente l’ha chiusa, oppure qualcuno l’ha annullata.",
+  "error.backend.agentWaitOtherAgent":
+    "Questa attesa è aperta, ma è di un altro agente. Per chiuderla, chiama di nuovo openbot.close_wait con agentId {agentId}.",
+  "error.backend.agentWaitUnknown":
+    "Nessuna attesa aperta ha questo ID. L’attesa è già chiusa, oppure l’ID è sbagliato. Il risultato elenca le attese aperte.",
   "error.backend.agentWaitNoRequest":
     "Un’attesa ha bisogno di un messaggio per continuare. Questo turno non ha nessun messaggio.",
   "error.backend.agentWaitOwnChatOnly":
     "Apri un’attesa nella tua chat o in un thread secondario. Un canale o una conversazione di messaggistica non può attendere.",
   "error.backend.agentWaitNoteRequired": "Scrivi una breve nota che dica a cosa serve l’attesa.",
   "error.backend.agentWaitUnknownFields":
-    "{fields}: non è un campo di openbot.await_event. Indica solo note e, se serve, routineId. OpenBot crea il waitId e lo restituisce nel risultato.",
+    "{fields}: non è un campo di openbot.await_event. Indica solo note e, se serve, routineId. Openbot Infinite crea il waitId e lo restituisce nel risultato.",
   "error.backend.agentWaitRoutineGone": "Questo agente non ha nessuna routine con questo ID.",
   "error.backend.agentWaitNoRoutine":
     "Solo l’esecuzione di una delle tue routine riattiva un’attesa, e non hai nessuna routine. Creane una con openbot.create_routine, poi apri l’attesa.",
@@ -367,9 +381,9 @@ export const messages = {
     "L’agente precedente ha finito senza un resoconto, quindi questo agente non è partito.",
   "error.backend.routineFlowEarlierAgentEnded":
     "L’agente precedente non ha finito il suo lavoro, quindi questo agente non è partito.",
-  "error.backend.mcpServerLimit": "OpenBot gestisce fino a {limit} server MCP.",
+  "error.backend.mcpServerLimit": "Openbot Infinite gestisce fino a {limit} server MCP.",
   "error.backend.mcpServerNameTaken": "Un server MCP con il nome {name} esiste già.",
-  "error.backend.mcpServerInvalid": "OpenBot non può salvare questa configurazione del server MCP.",
+  "error.backend.mcpServerInvalid": "Openbot Infinite non può salvare questa configurazione del server MCP.",
   "error.backend.mcpHeaderNameInvalid":
     "I nomi delle intestazioni non possono contenere spazi o simboli come : ( ) /. Usa un nome come Authorization e inserisci la chiave o il token in Valore.",
   "error.backend.mcpServerNoAnswer": "Nessuna risposta dal server entro {seconds} secondi.",
@@ -383,12 +397,19 @@ export const messages = {
   "error.backend.mcpSignInUnsavedAccountRefused":
     "Il server ha rifiutato questo account. Verifica che l’account abbia accesso oppure cambia account nel browser e riprova.",
   "error.backend.mcpSignInClientRefused":
-    "Il server di accesso non ha accettato OpenBot al completamento dell'accesso. Accedi di nuovo: OpenBot si registra di nuovo sul server.",
+    "Il server di accesso non ha accettato Openbot Infinite al completamento dell'accesso. Accedi di nuovo: Openbot Infinite si registra di nuovo sul server.",
   "error.backend.googleSignInNeedsAccount":
-    "Accedi prima al tuo account OpenBot. OpenBot ne ha bisogno per completare un accesso a Google.",
-  "error.backend.googleSignInUnavailable": "OpenBot non è riuscito a completare l'accesso a Google. Riprova più tardi.",
+    "Accedi prima al tuo account Openbot Infinite. Openbot Infinite ne ha bisogno per completare un accesso a Google.",
+  "error.backend.googleSignInUnavailable":
+    "Openbot Infinite non è riuscito a completare l'accesso a Google. Riprova più tardi.",
+  "error.backend.googleSignInHostRemoved":
+    "Questo Openbot Infinite è stato rimosso dal tuo account, quindi non può completare l'accesso a Google. Ricollegalo per continuare.",
+  "error.backend.googleSignInOtherAccount":
+    "Questo Openbot Infinite appartiene a un altro account Openbot Infinite. Accedi con quell'account per collegare le app Google.",
+  "error.backend.googleSignInServerDeleted":
+    "Il server locale di questo computer è stato eliminato, quindi non può completare l'accesso a Google. Ripristina il server per continuare.",
   "error.backend.googleMcpDailyLimit":
-    "{service} ha raggiunto il limite giornaliero di OpenBot per questo account Google. Funzionerà di nuovo domani.",
+    "{service} ha raggiunto il limite giornaliero di Openbot Infinite per questo account Google. Funzionerà di nuovo domani.",
   "error.backend.googleMcpLimited": "Google ha limitato l'uso di {service} per ora. Riprova più tardi.",
   "error.backend.googleAppsLimitReached":
     "{service} si è fermato: questo server ha usato il suo limite mensile di crediti per le app Google. Un proprietario o un amministratore può cambiare il limite in Impostazioni server > App Google.",
@@ -397,73 +418,77 @@ export const messages = {
   "error.backend.googleAppsBuyOnComputer":
     "{service} si è fermato: questo server ha usato le chiamate gratuite alle app Google di questo mese e non ha crediti sufficienti per altre. Le nuove chiamate gratuite iniziano il mese prossimo. Su un computer, un proprietario o un amministratore può acquistare crediti in Impostazioni server > App Google.",
   "error.backend.googleAppsCreditsUnavailable":
-    "OpenBot non riesce a ottenere crediti per le chiamate a {service} ora. Riprova più tardi.",
+    "Openbot Infinite non riesce a ottenere crediti per le chiamate a {service} ora. Riprova più tardi.",
   "error.backend.googleAppsMonthlyLimit":
     "Questo server non ha più chiamate pagate alle app Google questo mese. Aggiungi crediti, poi riprova.",
   "error.backend.googleCalendarWithheld":
-    "Google ha rifiutato questa richiesta: una regola di protezione dei dati di Google protegge uno o più calendari o eventi inclusi. OpenBot non può cambiare questa regola. Per leggere gli eventi, riprova solo con il calendario principale o con un intervallo di tempo più breve.",
+    "Google ha rifiutato questa richiesta: una regola di protezione dei dati di Google protegge uno o più calendari o eventi inclusi. Openbot Infinite non può cambiare questa regola. Per leggere gli eventi, riprova solo con il calendario principale o con un intervallo di tempo più breve.",
   "error.backend.mcpSignInAppRefused":
     "Il server di accesso non ha accettato l'app di accesso di questo server. Controlla l'ID client e il secret del client dell'app di accesso, poi accedi di nuovo.",
   "error.backend.mcpSignInAppSecretMissing":
     "Il server di accesso richiede un secret del client. Inserisci il secret del client nell'app di accesso di questo server, poi accedi di nuovo.",
   "error.backend.mcpCommandNotFound": "Il comando non è stato trovato: {command}",
   "error.backend.mcpPaperDesktopMissing":
-    "OpenBot non ha trovato Paper. Installa Paper Desktop sul computer su cui è in esecuzione OpenBot. Avvia Paper Desktop, apri un file e riprova a connetterti. Oppure collega l’app Paper Cloud, che funziona senza Paper Desktop.",
+    "Openbot Infinite non ha trovato Paper. Installa Paper Desktop sul computer su cui è in esecuzione Openbot Infinite. Avvia Paper Desktop, apri un file e riprova a connetterti. Oppure collega l’app Paper Cloud, che funziona senza Paper Desktop.",
   "error.backend.mcpProviderLimit":
     "Questo agente può usare solo un numero limitato di server MCP. Per usare questo server, disattiva un server MCP che non serve all’agente.",
   "error.backend.mcpWorkingDirectoryConfined":
     "Un agente con Solo workspace non può avviare un server MCP in una cartella di lavoro. Svuota la cartella di lavoro del server o scegli Accesso completo nelle impostazioni dell'agente.",
   "error.backend.mcpRegistrationRefused":
-    "Il server di accesso non accetta ancora OpenBot come app. La causa non è il tuo account. Usa un altro modo per connetterti, come un server MCP locale.",
+    "Il server di accesso non accetta ancora Openbot Infinite come app. La causa non è il tuo account. Usa un altro modo per connetterti, come un server MCP locale.",
   "error.backend.mcpRegistrationUnavailable":
-    "Il server di accesso non può registrare OpenBot come app. La causa non è il tuo account. Per connetterti, salva questo server in Marketplace, App, poi aggiungi un’app di accesso.",
+    "Il server di accesso non può registrare Openbot Infinite come app. La causa non è il tuo account. Per connetterti, salva questo server in Marketplace, App, poi aggiungi un’app di accesso.",
   "error.backend.mcpSignInAppNeeded":
-    "Il server di accesso non può registrare OpenBot come app. La causa non è il tuo account. Per connetterti, apri questo server in Marketplace, App, fai clic su Prova la connessione, poi aggiungi un’app di accesso.",
+    "Il server di accesso non può registrare Openbot Infinite come app. La causa non è il tuo account. Per connetterti, apri questo server in Marketplace, App, fai clic su Prova la connessione, poi aggiungi un’app di accesso.",
   "error.backend.mcpSignInAbandonedGeneric": "L’accesso è stato abbandonato.",
   "error.backend.mcpSignInForgotten": "L’accesso MCP è stato dimenticato mentre era in corso.",
   "error.backend.mcpSignInAbandoned": "L’accesso MCP è stato abbandonato.",
   "error.backend.mcpSignInNoBrowser": "Questo accesso MCP non riesce ad aprire un browser.",
   "error.backend.mcpSignInNotWebPage": "L’indirizzo di accesso non è una pagina web.",
   "error.backend.mcpSignInRequired": "Questo server richiede l'accesso. Scegli «Accedi» per continuare nel browser.",
-  "error.backend.mcpSignInOnHost": "Questo server richiede un accesso. Accedi nell’OpenBot sul computer host.",
+  "error.backend.mcpSignInOnHost": "Questo server richiede un accesso. Accedi nell’Openbot Infinite sul computer host.",
   "error.backend.mcpSignInRenewalUnreached":
-    "OpenBot non è riuscito a rinnovare ora l’accesso a questo server, perché il suo servizio di accesso non ha risposto. Sei ancora connesso. Riprova tra qualche minuto.",
+    "Openbot Infinite non è riuscito a rinnovare ora l’accesso a questo server, perché il suo servizio di accesso non ha risposto. Sei ancora connesso. Riprova tra qualche minuto.",
   "error.backend.mcpSignInNeedsHttps":
-    "Questo server richiede un accesso e OpenBot accede solo tramite https. Cambia l’URL in {url}.",
+    "Questo server richiede un accesso e Openbot Infinite accede solo tramite https. Cambia l’URL in {url}.",
   "error.backend.mcpSignInOtherAddress":
     "Questo server accetta l’accesso solo su {url}. Cambia l’URL con questo indirizzo, poi accedi di nuovo.",
   "error.backend.mcpSignInCancelled": "L’accesso è stato annullato.",
   "error.backend.mcpSignInTimedOut": "L’accesso non è stato completato nel browser.",
   "error.backend.mcpSignInReturnTaken":
-    "Un altro programma su questo computer blocca il ritorno dalla pagina di accesso. Chiudi le altre copie di OpenBot, riavvia OpenBot, poi accedi di nuovo. Puoi anche accedere dall’app OpenBot per telefono o da openbot.run/app.",
+    "Un altro programma su questo computer blocca il ritorno dalla pagina di accesso. Chiudi le altre copie di Openbot Infinite, riavvia Openbot Infinite, poi accedi di nuovo. Puoi anche accedere dall’app Openbot Infinite per telefono o da openbot.run/app.",
   "error.backend.mcpSignInRefused": "La pagina di accesso ha rifiutato l'accesso. Accedi di nuovo.",
   "error.backend.mcpSignInResponseTimedOut": "La risposta dell’accesso non è arrivata in tempo.",
   "error.backend.mcpSignInMetadataUnreadable":
-    "OpenBot non è riuscito a leggere le informazioni di accesso di questo server. Controlla l’indirizzo del server e riprova.",
+    "Openbot Infinite non è riuscito a leggere le informazioni di accesso di questo server. Controlla l’indirizzo del server e riprova.",
   "error.backend.mcpSignInAnswerUnreadable":
-    "Il server di accesso ha inviato una risposta che OpenBot non può leggere. Se il servizio ti fornisce una chiave API o un token, aggiungilo nelle impostazioni di questo server, poi verifica di nuovo la connessione.",
+    "Il server di accesso ha inviato una risposta che Openbot Infinite non può leggere. Se il servizio ti fornisce una chiave API o un token, aggiungilo nelle impostazioni di questo server, poi verifica di nuovo la connessione.",
   "error.backend.mcpSignInMetadataInvalid":
-    "Questo server ha inviato informazioni di accesso che OpenBot non può usare. Forse il server non conosce il proprio indirizzo: nell’app che esegue il server, imposta il suo URL, poi accedi di nuovo. Oppure, se il servizio ti fornisce una chiave API o un token, aggiungilo negli header, poi verifica di nuovo la connessione.",
+    "Questo server ha inviato informazioni di accesso che Openbot Infinite non può usare. Forse il server non conosce il proprio indirizzo: nell’app che esegue il server, imposta il suo URL, poi accedi di nuovo. Oppure, se il servizio ti fornisce una chiave API o un token, aggiungilo negli header, poi verifica di nuovo la connessione.",
   "error.backend.mcpServerExited":
     "Il server si è fermato prima di rispondere. Esegui il comando in un terminale per vedere il suo errore.",
   "error.backend.mcpServerExitedWithOutput": "Il server si è fermato prima di rispondere. Ha scritto: {detail}",
   "error.backend.mcpServerExitedWithCode":
     "Il server si è fermato con il codice di uscita {code} prima di rispondere. Ha scritto: {detail}",
   "error.backend.mcpServerExitedSilentlyWithCode":
-    "Il server si è fermato con il codice di uscita {code} prima di rispondere e non ha scritto alcun testo di errore. OpenBot lo avvia con meno variabili d'ambiente di un terminale, e non nella cartella del terminale. Se gli serve una variabile, come una chiave API, aggiungi il suo nome in Variabili d'ambiente passate: il server riceve allora il valore dal computer che esegue OpenBot. Se legge file da una cartella, imposta Directory di lavoro su quella cartella: allora solo gli agenti Claude e Codex ricevono questo server.",
+    "Il server si è fermato con il codice di uscita {code} prima di rispondere e non ha scritto alcun testo di errore. Openbot Infinite lo avvia con meno variabili d'ambiente di un terminale, e non nella cartella del terminale. Se gli serve una variabile, come una chiave API, aggiungi il suo nome in Variabili d'ambiente passate: il server riceve allora il valore dal computer che esegue Openbot Infinite. Se legge file da una cartella, imposta Directory di lavoro su quella cartella: allora solo gli agenti Claude e Codex ricevono questo server.",
   "error.backend.mcpServerDownloadFailed":
     "Il server non si è avviato perché il download non è riuscito. Controlla la connessione a internet, poi riprova.",
+  "error.backend.mcpServerDownloadUnfinished":
+    "Il server non si è avviato perché il download non è terminato entro {seconds} secondi. Nessuna chiave è stata ancora controllata. Riprova: le parti già scaricate vengono conservate.",
   "error.backend.mcpServerCaFileUnusable":
-    "Il server non si è avviato perché il file del certificato {path} manca o non è valido. Correggi o rimuovi la riga cafile nel file .npmrc o .bunfig.toml della cartella home del computer che esegue OpenBot, poi riprova.",
+    "Il server non si è avviato perché il file del certificato {path} manca o non è valido. Correggi o rimuovi la riga cafile nel file .npmrc o .bunfig.toml della cartella home del computer che esegue Openbot Infinite, poi riprova.",
   "error.backend.mcpServerFailedToStart": "Il server non si è avviato: {reason}",
   "error.backend.mcpServerProgramMissing":
-    "OpenBot non è riuscito ad avviare il server MCP {name}, perché il suo programma non è installato sul computer che esegue OpenBot. Installa l’app che fornisce {name} su quel computer, oppure disattiva {name} in Marketplace, App.",
+    "Openbot Infinite non è riuscito ad avviare il server MCP {name}, perché il suo programma non è installato sul computer che esegue Openbot Infinite. Installa l’app che fornisce {name} su quel computer, oppure disattiva {name} in Marketplace, App.",
   "error.backend.mcpServerToolNameUnsupported":
     "{provider} non può usare il server MCP {name} perché non accetta il nome dello strumento {tool}. Gli altri provider possono continuare a usare {name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} non può usare il server MCP {name}, perché il suo strumento {tool} ha un formato di input che {provider} non supporta. Gli agenti {provider} funzionano senza {name}. Gli agenti con altri provider possono ancora usarlo.",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider} non accetta questi strumenti del server MCP {name}: {tools}. Gli altri strumenti di {name} funzionano. Gli agenti con altri provider possono usare tutti i suoi strumenti.",
   "error.backend.mcpServerToolCheckPending":
-    "Gli agenti {provider} non usano il server MCP {name} in questa chat, perché {name} non ha inviato in tempo l’elenco dei suoi strumenti. Una chat successiva può usare {name} quando OpenBot ha controllato i suoi strumenti.",
+    "Gli agenti {provider} non usano il server MCP {name} in questa chat, perché {name} non ha inviato in tempo l’elenco dei suoi strumenti. Una chat successiva può usare {name} quando Openbot Infinite ha controllato i suoi strumenti.",
   "error.backend.mcpServerStartAbandoned":
     "{provider} ha smesso di attendere prima che il server si avviasse, quindi i suoi agenti non ricevono gli strumenti di questo server.",
   "error.backend.mcpServerStoppedDuringCall": "Il server MCP si è fermato prima di rispondere a questa chiamata.",
@@ -476,9 +501,9 @@ export const messages = {
   "error.backend.mcpServerKeyForProvider":
     "{provider} non è riuscito a usare il server MCP {name} perché il server chiede una chiave. Apri {name} in Marketplace, App, scegli Modifica e inserisci la chiave corretta in Header.",
   "error.backend.mcpServerFailedForProvider":
-    "{provider} non è riuscito ad avviare il server MCP {name}. Apri {name} in Marketplace, App, e scegli Prova la connessione per vedere la causa.",
+    "{provider} non è riuscito ad avviare il server MCP {name}. Apri {name} in Marketplace, App, e scegli Verifica la connessione per vedere la causa.",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} non è riuscito ad avviare il server MCP {name}. I suoi strumenti non sono disponibili per {provider}. {provider} avvia il server da solo, quindi la prova di connessione in OpenBot può riuscire. Avvia una nuova chat per riprovare.",
+    "{provider} non è riuscito ad avviare il server MCP {name}. I suoi strumenti non sono disponibili per {provider}. {provider} avvia il server da solo, quindi la prova di connessione in Openbot Infinite può riuscire. Avvia una nuova chat per riprovare.",
   "error.backend.mcpServerRateLimitedInProvider":
     "{provider} non è riuscito ad avviare il server MCP {name}, perché il server ha ricevuto troppe richieste. Attendi qualche minuto, poi avvia una nuova chat per riprovare.",
   "error.backend.mcpServerTimedOutInProvider":
@@ -487,8 +512,26 @@ export const messages = {
     "{provider} non è riuscito ad avviare il server MCP {name}, perché il server ora non è disponibile. Attendi qualche minuto, poi avvia una nuova chat per riprovare.",
   "error.backend.mcpServerUnreachableInProvider":
     "{provider} non è riuscito a raggiungere il server MCP {name}. Apri {name} in Marketplace, App, e verifica che l’indirizzo sia corretto e che il server sia attivo. Poi avvia una nuova chat per riprovare.",
+  "error.backend.mcpServerNoToolListInProvider":
+    "{provider} ha raggiunto il server MCP {name}, ma non ha ricevuto un elenco di strumenti utilizzabile. Verifica che l’app che esegue il server sia aperta, pronta e aggiornata. Attendi un minuto, poi invia un nuovo messaggio.",
+  "error.backend.mcpServerAccessRefusedInProvider":
+    "{provider} non è riuscito ad avviare il server MCP {name} perché il server ha negato l’accesso. Aprilo in Marketplace, App, e accedi di nuovo o controlla la chiave. Forse il tuo account non può usarlo.",
+  "error.backend.mcpServerSignInNotRenewedInProvider":
+    "{provider} non è riuscito ad avviare il server MCP {name} perché Openbot Infinite non ha potuto rinnovare l’accesso. Se l’avviso torna, apri il server in Marketplace, App, scegli Esci dall’account e accedi di nuovo.",
+  "error.backend.mcpServerAddressUnusableInProvider":
+    "{provider} non è riuscito ad avviare il server MCP {name} perché il suo indirizzo non ha dato una risposta utilizzabile. Apri il server in Marketplace, App, e controlla l’indirizzo.",
+  "error.backend.mcpServerNotStartedInProvider":
+    "{provider} non è riuscito ad avviare il server MCP {name}, quindi i suoi strumenti non sono disponibili. {provider} riproverà con un altro messaggio. Se l’avviso torna, forse un agente con un altro provider può usarlo.",
+  "error.backend.mcpServerLastStartFailed":
+    "Il test è riuscito, ma l’ultimo avvio da parte di {provider} non è riuscito. Invia un nuovo messaggio per riprovare. Il motivo era: {reason}",
+  "error.backend.mcpServerAnswerRefusedByProvider":
+    "{provider} non può usare il server MCP {name}, perché non accetta una risposta del server. Una nuova chat non aiuta. Gli agenti con altri provider possono forse usarlo.",
+  "error.backend.mcpServerAnswerRefusedAtLastStart":
+    "All'ultimo avvio del server MCP {name}, {provider} non ha accettato una risposta del server. Gli agenti con altri provider possono forse usarlo.",
+  "error.backend.mcpServerToolRefusedByProvider":
+    "{provider} non può usare il server MCP {name}, perché non accetta il formato dello strumento {tool}. Una nuova chat non aiuta. Gli agenti con altri provider possono forse usarlo.",
   "error.backend.mcpServerProgramNotFoundForProvider":
-    "{provider} non è riuscito ad avviare il server MCP {name} perché OpenBot non ha trovato il suo programma. Avvia una nuova chat per riprovare. Se ancora non si avvia, apri {name} in Marketplace, App, scegli Modifica e controlla il suo comando.",
+    "{provider} non è riuscito ad avviare il server MCP {name} perché Openbot Infinite non ha trovato il suo programma. Avvia una nuova chat per riprovare. Se ancora non si avvia, apri {name} in Marketplace, App, scegli Modifica e controlla il suo comando.",
   "error.backend.mcpServerNameConflictForProvider":
     "{provider} non può usare il server MCP {name} perché un altro server MCP ha lo stesso nome per {provider}. Apri {name} in Marketplace, App, scegli Modifica e dagli un nome diverso.",
   "error.backend.mcpServerWorkingDirectoryForProvider":
@@ -498,35 +541,45 @@ export const messages = {
   "error.backend.mcpServerOverLimitForProvider":
     "Gli agenti {provider} non ricevono il server MCP {name} perché possono usare solo un numero limitato di server MCP. Per usare {name}, disattiva un server MCP che non serve agli agenti.",
   "error.backend.mcpServerConnectionForProvider":
-    "{provider} non è riuscito a usare il server MCP {name} perché OpenBot non è riuscito a preparare la sua connessione. Riavvia OpenBot e riprova.",
+    "{provider} non è riuscito a usare il server MCP {name} perché Openbot Infinite non è riuscito a preparare la sua connessione. Riavvia Openbot Infinite e riprova.",
   "error.backend.githubToolsNotStarted":
     "{provider} non è riuscito a ottenere gli strumenti di GitHub, perché GitHub non ha risposto. Apri GitHub in Marketplace, App, e collegalo di nuovo se te lo chiede. Poi avvia una nuova chat per riprovare.",
   "error.backend.computerUseNotStarted":
-    "{provider} non è riuscito ad avviare il Controllo PC, quindi gli agenti ora non possono usare altre app. Avvia una nuova chat per riprovare. Se non funziona di nuovo, riavvia OpenBot e controlla la configurazione in Impostazioni, Controllo PC.",
+    "{provider} non è riuscito ad avviare il Controllo PC, quindi gli agenti ora non possono usare altre app. Avvia una nuova chat per riprovare. Se non funziona di nuovo, riavvia Openbot Infinite e controlla la configurazione in Impostazioni, Controllo PC.",
+  "error.backend.computerUseNotStartedInMainChat":
+    "Il Controllo PC non è partito per {agent} nella chat principale, quindi questo agente non può usare altre app lì. Avvia una nuova chat con lui per riprovare. Se non funziona di nuovo, riavvia Openbot Infinite e controlla Impostazioni, Controllo PC.",
+  "error.backend.computerUseNotStartedInThread":
+    "Il Controllo PC non è partito per {agent} in «{thread}», quindi questo agente non può usare altre app lì. Avvia una nuova chat o un nuovo thread per riprovare. Se non funziona di nuovo, riavvia Openbot Infinite e controlla Impostazioni, Controllo PC.",
+  "error.backend.codexAutoReviewRequired":
+    "La policy Codex della tua organizzazione richiede la revisione automatica. Codex approva o rifiuta le azioni di questo agente, quindi Openbot Infinite non ti chiede conferma prima.",
   "error.backend.mcpOAuthProxyUnavailable":
-    "OpenBot non è riuscito ad avviare la connessione di accesso locale per questo server. Riavvia OpenBot e riprova.",
+    "Openbot Infinite non è riuscito ad avviare la connessione di accesso locale per questo server. Riavvia Openbot Infinite e riprova.",
   "error.backend.mcpOAuthSignInNeeded":
-    "L'accesso a questo server MCP è terminato. L'utente deve accedere di nuovo in OpenBot.",
+    "L'accesso a questo server MCP è terminato. L'utente deve accedere di nuovo in Openbot Infinite.",
   "error.backend.mcpOAuthRenewalFailed":
-    "OpenBot non è riuscito a rinnovare ora l'accesso a questo server MCP. L'accesso resta salvato e la prossima richiesta riproverà. Se l'errore continua, l'utente può disconnettersi dal server in OpenBot e accedere di nuovo.",
+    "Openbot Infinite non è riuscito a rinnovare ora l'accesso a questo server MCP. L'accesso resta salvato e la prossima richiesta riproverà. Se l'errore continua, l'utente può disconnettersi dal server in Openbot Infinite e accedere di nuovo.",
   "error.backend.mcpOAuthScopeUnavailable":
-    "Il server MCP ha bisogno di più accesso per questa richiesta di quanto l’accesso Google di OpenBot possa dare. L’accesso resta valido per gli altri strumenti, e un nuovo accesso non può dare questo permesso. L’utente può fare questa azione nell’app stessa, per esempio sulla sua pagina web, oppure salvare in OpenBot una propria app di accesso per questo server.",
+    "Il server MCP ha bisogno di più accesso per questa richiesta di quanto l’accesso di Openbot Infinite possa dare. L’accesso resta valido per gli altri strumenti, e un nuovo accesso non può dare questo permesso. L’utente può fare questa azione nell’app stessa, per esempio sulla sua pagina web, oppure salvare in Openbot Infinite una propria app di accesso per questo server.",
   "error.backend.mcpServerUnreachable":
-    "OpenBot non è riuscito a raggiungere il server. Controlla l’URL e la tua rete.",
+    "Openbot Infinite non è riuscito a raggiungere il server. Controlla l’URL e la tua rete.",
+  "error.backend.mcpServerUnreachableAt":
+    "Il computer che esegue Openbot Infinite non è riuscito a connettersi a {host}. Verifica che un firewall, una VPN, un proxy o un filtro DNS su quel computer non blocchi questo indirizzo.",
   "error.backend.mcpServerCertificateUntrusted":
-    "OpenBot non considera attendibile il certificato di sicurezza di questo server. Assicurati che il computer che esegue OpenBot lo consideri attendibile. Se l'hai reso attendibile dopo l'avvio di OpenBot, chiudi OpenBot su quel computer e riaprilo.",
+    "Openbot Infinite non considera attendibile il certificato di sicurezza di questo server. Assicurati che il computer che esegue Openbot Infinite lo consideri attendibile. Se l'hai reso attendibile dopo l'avvio di Openbot Infinite, chiudi Openbot Infinite su quel computer e riaprilo.",
   "error.backend.mcpLocalServerOff":
     "Nessun server risponde a {address} su questo computer. Avvia il server, oppure attivalo nell’app che lo esegue, poi riprova.",
   "error.backend.mcpServerBlocked":
     "Questo computer ha bloccato la connessione al server. Controlla il firewall o il software di sicurezza e riprova.",
   "error.backend.mcpServerCookieCheck":
-    "Questo server richiede un controllo del browser che imposta un cookie. OpenBot non può conservare questo cookie, quindi non può connettersi. Chiedi al proprietario del server di rimuovere questo controllo per questo indirizzo, oppure usa un altro indirizzo.",
+    "Questo server richiede un controllo del browser che imposta un cookie. Openbot Infinite non può conservare questo cookie, quindi non può connettersi. Chiedi al proprietario del server di rimuovere questo controllo per questo indirizzo, oppure usa un altro indirizzo.",
   "error.backend.mcpServerIncompatible":
     "Qualcosa ha risposto a questo indirizzo, ma non come server MCP su Streamable HTTP. Controlla l’URL e aggiorna l’app che esegue il server.",
+  "error.backend.mcpServerNoToolList":
+    "Il server ha risposto, ma non ha fornito un elenco di strumenti che Openbot Infinite può usare. Verifica che l’app che esegue il server sia aperta, pronta e aggiornata, poi ripeti la prova.",
   "error.backend.mcpServerKeyNotAccepted":
     "Il server non ha accettato la chiave API. Controlla la chiave, poi riprova.",
   "error.backend.mcpRemoteBridge":
-    "{reason} Questo comando esegue il bridge mcp-remote. Scegli invece Streamable HTTP con l’URL {url}, e OpenBot ti fa accedere.",
+    "{reason} Questo comando esegue il bridge mcp-remote. Scegli invece Streamable HTTP con l’URL {url}, e Openbot Infinite ti fa accedere.",
   "error.backend.oauthNotHttps": "L’endpoint OAuth {origin} non è https, quindi le credenziali non sono state inviate.",
   "error.backend.oauthTooManyRedirects": "L’endpoint OAuth ha reindirizzato troppe volte.",
   "error.backend.oauthRedirectOrigin":
@@ -558,13 +611,17 @@ export const messages = {
   "error.backend.dashboardContent": "Il titolo o il contenuto della scheda è vuoto o troppo lungo.",
   "error.backend.dashboardRefresh":
     "L'aggiornamento automatico richiede un comando e un intervallo da 10 secondi a 1 giorno.",
+  "error.backend.dashboardTabLimit": "La Dashboard può contenere solo {limit} gruppi.",
+  "error.backend.dashboardTabGone": "Il gruppo non esiste o è già stato eliminato.",
+  "error.backend.dashboardTabAccess":
+    "Questo gruppo contiene schede di agenti che non puoi usare. Chiedi a un amministratore di modificarlo.",
   "error.backend.dashboardPageLimit": "La Dashboard può contenere solo {limit} pagine.",
   "error.backend.dashboardPageGone": "La pagina non esiste o è già stata rimossa.",
-  "error.backend.dashboardPagePublishUnavailable": "Accedi a OpenBot per pubblicare una pagina.",
+  "error.backend.dashboardPagePublishUnavailable": "Accedi a Openbot Infinite per pubblicare una pagina.",
   "error.backend.dashboardPageContent":
     "Il titolo o il testo della pagina è vuoto o troppo lungo, oppure le sue fonti o la sua routine non sono valide.",
   "error.backend.dashboardPageMasked":
-    "OpenBot nasconde i segreti quando mostra una pagina e nasconderebbe parte del testo di {field} alla riga {line}, carattere {column}. Lì una password, un PIN o una chiave salvati possono essere parte di una parola o di un colore, oppure un campo può avere un nome segreto come key. Cambia quella parte, poi scrivi di nuovo la pagina.",
+    "Openbot Infinite nasconde i segreti quando mostra una pagina e nasconderebbe parte del testo di {field} alla riga {line}, carattere {column}. Lì una password, un PIN o una chiave salvati possono essere parte di una parola o di un colore, oppure un campo può avere un nome segreto come key. Cambia quella parte, poi scrivi di nuovo la pagina.",
   "error.backend.workflowFolderLimit": "Un server può avere al massimo {limit} cartelle di workflow.",
   "error.backend.workflowFolderPlacementLimit": "Ci sono troppi workflow nelle cartelle.",
   "error.backend.sectionNameDuplicate": "Ogni sezione deve avere un nome diverso.",
@@ -579,7 +636,7 @@ export const messages = {
   "error.backend.spreadsheetTooLarge":
     "Questa cartella di lavoro è troppo grande per modificarla qui. Aprila in un’altra app.",
   "error.backend.spreadsheetSheetMissing": "Questo foglio non è più nella cartella di lavoro. Riapri il file.",
-  "error.backend.spreadsheetEditFailed": "OpenBot non è riuscito a modificare questa cartella di lavoro.",
+  "error.backend.spreadsheetEditFailed": "Openbot Infinite non è riuscito a modificare questa cartella di lavoro.",
   "error.backend.sharedPathNotFile": "Il percorso condiviso non indica un file.",
   "error.backend.workspaceFileOutside": "Il file del workspace deve trovarsi nel workspace dell’agente.",
   "error.backend.workspacePathNotFile": "Il percorso del workspace non indica un file.",
@@ -602,16 +659,21 @@ export const messages = {
   "error.backend.promptInactive": "Il prompt non è più attivo.",
   "error.backend.promptAnswerMismatch": "La risposta a un prompt non corrisponde a una domanda attiva.",
   "error.backend.promptChoiceOnly": "Questa domanda accetta solo le opzioni elencate. Rispondi con una di queste.",
+  "error.backend.promptTooManyChoices": {
+    one: "Questa domanda accetta solo {count} opzione. Rimuovi le altre, poi invia di nuovo la risposta.",
+    many: "Questa domanda accetta al massimo {count} opzioni. Rimuovine alcune, poi invia di nuovo la risposta.",
+    other: "Questa domanda accetta al massimo {count} opzioni. Rimuovine alcune, poi invia di nuovo la risposta.",
+  },
   "error.backend.approvalInactive": "L’approvazione non è più attiva.",
   "error.backend.feedbackNeedsPhone":
-    "Solo l'app OpenBot del telefono può inviare questa segnalazione, perché aggiunge la versione e il log di assistenza del telefono. Apri questa chat sul telefono. Se vedi questo messaggio lì, aggiorna l'app del telefono.",
+    "Solo l'app Openbot Infinite del telefono può inviare questa segnalazione, perché aggiunge la versione e il log di assistenza del telefono. Apri questa chat sul telefono. Se vedi questo messaggio lì, aggiorna l'app del telefono.",
   "error.backend.takeoverInactive": "Questo intervento nel browser non è più attivo.",
   "error.backend.authSubmitting": "L’invio dell’autenticazione è già in corso.",
-  "error.backend.apiKeyListFailed": "OpenBot non è riuscito a leggere le chiavi API salvate.",
-  "error.backend.apiKeySaveFailed": "OpenBot non è riuscito a salvare la chiave API. Riprova.",
+  "error.backend.apiKeyListFailed": "Openbot Infinite non è riuscito a leggere le chiavi API salvate.",
+  "error.backend.apiKeySaveFailed": "Openbot Infinite non è riuscito a salvare la chiave API. Riprova.",
   "error.backend.apiKeySaving": "La chiave API è già in fase di salvataggio.",
   "error.backend.apiKeyAnswerUnreadable":
-    "OpenBot non è riuscito a leggere la chiave API. Inserisci una chiave di massimo 8.000 caratteri e scegli chi può usarla.",
+    "Openbot Infinite non è riuscito a leggere la chiave API. Inserisci una chiave di massimo 8.000 caratteri e scegli chi può usarla.",
   "error.backend.authRequestInactive": "La richiesta di autenticazione sicura non è più attiva.",
   "error.backend.secureAuthUnavailable": "L’autenticazione sicura non è disponibile.",
   "error.backend.browserUrlRequired": "Serve un URL del browser.",
@@ -634,17 +696,17 @@ export const messages = {
   "error.backend.browserProxySignInRefused":
     "Il proxy {name} ha rifiutato l’accesso, quindi la pagina non si è aperta.",
   "error.backend.browserSystemProxyFailed":
-    "Il proxy nelle impostazioni del computer che esegue OpenBot non risponde o ha rifiutato la connessione, quindi la pagina non si è aperta. Controlla le impostazioni proxy di quel computer.",
+    "Il proxy nelle impostazioni del computer che esegue Openbot Infinite non risponde o ha rifiutato la connessione, quindi la pagina non si è aperta. Controlla le impostazioni proxy di quel computer.",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "Il sito o il proxy nelle impostazioni del computer che esegue OpenBot ha chiuso la connessione senza risposta, quindi la pagina non si è aperta. Se non si apre nessun sito, controlla le impostazioni proxy di quel computer.",
+    "Il sito o il proxy nelle impostazioni del computer che esegue Openbot Infinite ha chiuso la connessione senza risposta, quindi la pagina non si è aperta. Se non si apre nessun sito, controlla le impostazioni proxy di quel computer.",
   "error.backend.browserProfileProxyOrSiteClosed":
     "Il sito o il proxy di questo profilo del browser ha chiuso la connessione senza risposta, quindi la pagina non si è aperta. Se non si apre nessun sito, controlla il proxy del profilo.",
   "error.backend.browserProxyComputerUnreachable":
     "Il computer di questo profilo non risponde, quindi la pagina non si è aperta.",
   "error.backend.browserProxyMemberComputerOffline":
-    "Il computer di {name} è offline, quindi la pagina non si è aperta. Apri OpenBot su quel computer. Un proprietario o un amministratore può anche impostare il proxy di questo profilo del browser su «Automatico».",
+    "Il computer di {name} è offline, quindi la pagina non si è aperta. Apri Openbot Infinite su quel computer. Un proprietario o un amministratore può anche impostare il proxy di questo profilo del browser su «Automatico».",
   "error.backend.browserProxyComputerOffline":
-    "Il computer di questo profilo è offline, quindi la pagina non si è aperta. Apri OpenBot su quel computer. Un proprietario o un amministratore può anche impostare il proxy di questo profilo del browser su «Automatico».",
+    "Il computer di questo profilo è offline, quindi la pagina non si è aperta. Apri Openbot Infinite su quel computer. Un proprietario o un amministratore può anche impostare il proxy di questo profilo del browser su «Automatico».",
   "error.backend.browserProxyComputerSiteNotFound":
     "Il computer di questo profilo non trova questo sito, quindi la pagina non si è aperta. Controlla l’indirizzo. Se nessun sito si apre, controlla la connessione a internet di quel computer.",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -657,10 +719,14 @@ export const messages = {
     "La pagina è rimasta aperta: ci sono modifiche non salvate. Salvale o chiudi la scheda per eliminarle.",
   "error.backend.browserLowMemory":
     "Questo server ha poca memoria, quindi il browser non può aprire un’altra scheda. Chiudi una scheda oppure attendi che gli altri agenti finiscano.",
+  "error.backend.browserLowMemoryComputer":
+    "Questo computer ha poca memoria, quindi il browser non può aprire un’altra scheda. Chiudi una scheda oppure attendi che gli altri agenti finiscano.",
   "error.backend.browserNoMemory":
     "Su questo server la memoria è quasi finita, quindi il browser non può aprire una scheda ora. Attendi che gli altri agenti finiscano, poi riprova.",
+  "error.backend.browserNoMemoryComputer":
+    "Su questo computer la memoria è quasi finita, quindi il browser non può aprire una scheda ora. Attendi che gli altri agenti finiscano, poi riprova.",
   "error.backend.browserProcessLimit":
-    "Il browser non è riuscito a eseguire questa pagina, probabilmente perché questo server ha raggiunto il limite di {limit} processi e thread. Chiedi al proprietario del server di aumentare questo limite, ad esempio il limite di processi del suo container, poi riavvia OpenBot. {detail}",
+    "Il browser non è riuscito a eseguire questa pagina, probabilmente perché questo server ha raggiunto il limite di {limit} processi e thread. Chiedi al proprietario del server di aumentare questo limite, ad esempio il limite di processi del suo container, poi riavvia Openbot Infinite. {detail}",
   "error.backend.browserOpenFailed": "Apertura di {url} non riuscita: {reason}",
   "error.backend.popupSecureInput":
     "I popup sono bloccati durante l’inserimento sicuro. Termina o annulla l’inserimento sicuro, poi riprova dalla pagina.",
@@ -677,11 +743,14 @@ export const messages = {
   "error.backend.authDigitsRange": "I codici di autenticazione devono avere da 4 a 12 cifre.",
   "error.backend.authExpired": "Richiesta di autenticazione scaduta.",
   "error.backend.authDigitsRequired": "Inserisci tutte le cifre richieste.",
+  "error.backend.authCodeRequired": "Inserisci il codice completo.",
   "error.backend.browserViewProtected": "La vista del browser è protetta durante l’autenticazione.",
   "error.backend.browserPreviewPageChanged": "La pagina del browser è cambiata durante l’anteprima. Riprova.",
   "error.backend.browserInputProtected": "L’input del browser è protetto durante l’autenticazione.",
   "error.backend.browserScreenshotViewportCut":
     "Lo screenshot non ha potuto mostrare tutta l’area di visualizzazione emulata, perché la vista del browser ha cambiato dimensione durante l’acquisizione. Fai di nuovo lo screenshot.",
+  "error.backend.browserAppNotDrawing":
+    "Openbot Infinite ha smesso di disegnare le sue finestre, quindi il browser non può acquisire uno screenshot. Openbot Infinite prova a risolvere il problema quando il computer è sbloccato e in uso. Riprova tra un minuto. Se la finestra di Openbot Infinite è ancora bloccata, esci da Openbot Infinite e riaprilo.",
   "error.backend.browserTypingValueRefused":
     "Il campo non ha accettato il testo e ha mantenuto il suo valore. Usa il formato {format}.",
   "error.backend.browserTypingReadOnly": "Il campo è di sola lettura e ha mantenuto il suo valore.",
@@ -693,13 +762,13 @@ export const messages = {
     "Il server ha risposto {status}. Controlla l’URL. Il link potrebbe essere sbagliato, scaduto o eliminato.",
   "error.backend.mcpServerTemporaryFailure": "{host} ha un problema in questo momento. Riprova tra qualche minuto.",
   "error.backend.mcpServerBlocksNetwork":
-    "{host} blocca le connessioni dalla rete del computer che esegue OpenBot. Accedere di nuovo non serve. Riprova più tardi o usa un'altra rete.",
+    "{host} blocca le connessioni dalla rete del computer che esegue Openbot Infinite. Accedere di nuovo non serve. Riprova più tardi o usa un'altra rete.",
   "error.backend.mcpServerBearerKey":
     "Questo server usa una chiave API, non un accesso. Negli header, imposta la chiave su Authorization e il valore su Bearer, uno spazio e la tua chiave API.",
   "error.backend.mcpSignInAppUrl": "L’app di accesso richiede un URL del server valido.",
   "error.backend.mcpSignInAppClientId": "Inserisci l’ID client dell’app di accesso.",
   "error.backend.mcpSignInAppIssuerChanged":
-    "Il server di accesso di questo server MCP è cambiato, quindi OpenBot non gli ha inviato l’app di accesso. Se la modifica è corretta, rimuovi l’app di accesso e aggiungila di nuovo.",
+    "Il server di accesso di questo server MCP è cambiato, quindi Openbot Infinite non gli ha inviato l’app di accesso. Se la modifica è corretta, rimuovi l’app di accesso e aggiungila di nuovo.",
   "error.backend.mcpSignInAppNoServer":
     "Salva questo server MCP come server URL prima di aggiungere un’app di accesso.",
   "error.backend.mcpSignInAppUnavailable": "Questo computer non può conservare un’app di accesso.",
@@ -735,12 +804,15 @@ export const messages = {
   "error.backend.taskOpenLimitReached":
     "Questo agente ha {count} attività aperte. Chiudi un'attività, poi avviane o aprine un'altra.",
   "error.backend.taskRemoteUnsupported": "Le attività sono disponibili solo per gli agenti su questo computer.",
-  "error.backend.taskMessageFailed": "OpenBot non è riuscito a inviare il messaggio all’attività. Riprova più tardi.",
+  "error.backend.taskFollowUpFailed":
+    "Il messaggio successivo delle {time} UTC in «{title}» non è andato a buon fine. {reason}",
+  "error.backend.taskMessageFailed":
+    "Openbot Infinite non è riuscito a inviare il messaggio all’attività. Riprova più tardi.",
   "error.backend.taskStartFailed":
-    "OpenBot non è riuscito ad avviare l'attività. Esegui invece il lavoro in questo turno.",
-  "error.backend.uiBlockActionRunning": "OpenBot lo sta ancora facendo. Attendi che finisca.",
+    "Openbot Infinite non è riuscito ad avviare l'attività. Esegui invece il lavoro in questo turno.",
+  "error.backend.uiBlockActionRunning": "Openbot Infinite lo sta ancora facendo. Attendi che finisca.",
   "error.backend.gmailDraftChanged":
-    "La bozza è cambiata dopo che OpenBot l'ha mostrata, quindi non è stata inviata. Chiedi all'agente di mostrarla di nuovo.",
+    "La bozza è cambiata dopo che Openbot Infinite l'ha mostrata, quindi non è stata inviata. Chiedi all'agente di mostrarla di nuovo.",
   "error.backend.gmailSendFailed": "Gmail non ha inviato la bozza: {reason}",
   "error.backend.outlookSendFailed": "Outlook non ha inviato la bozza: {reason}",
   "error.backend.memorySourceSignedOut":
@@ -749,7 +821,7 @@ export const messages = {
     "{name} non è disponibile per questo agente. Chiedi all'utente di riconnetterlo nelle tue impostazioni.",
   "error.backend.webhookDomainInvalid": "Inserisci un nome di dominio, ad esempio hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
-    "OpenBot non è riuscito a raggiungere https://{domain}. Controlla il record DNS e il certificato TLS, poi riprova.",
+    "Openbot Infinite non è riuscito a raggiungere https://{domain}. Controlla il record DNS e il certificato TLS, poi riprova.",
   "error.backend.webhookDomainNotForwarded":
     "{domain} non invia le richieste webhook senza modifiche a hooks.openbot.run. Controlla il proxy, poi riprova.",
   "error.backend.dashboardPageChanged": "La pagina della dashboard è cambiata. Controllala e riprova.",

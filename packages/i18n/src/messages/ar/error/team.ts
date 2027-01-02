@@ -2,8 +2,8 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/team";
 
 export const messages = {
-  "error.team.ownerNotLinked": "هذا المضيف غير مرتبط بحساب مالك في OpenBot.",
-  "error.team.ownerEmailRequired": "سجّل الدخول بالبريد الإلكتروني في OpenBot الذي أنشأ هذا المضيف.",
+  "error.team.ownerNotLinked": "هذا المضيف غير مرتبط بحساب مالك في Openbot Infinite.",
+  "error.team.ownerEmailRequired": "سجّل الدخول بالبريد الإلكتروني في Openbot Infinite الذي أنشأ هذا المضيف.",
   "error.team.hostNotConfigured": "مضيف الفريق غير مُعَدّ.",
   "error.team.alreadyConfigured": "خادم الفريق مُعَدّ بالفعل.",
   "error.team.accountChangedDuringCreate": "تغيّر الحساب المسجّل أثناء إنشاء هذا الخادم.",
@@ -20,18 +20,18 @@ export const messages = {
   "error.team.inviteInvalid": "الدعوة غير صالحة أو منتهية الصلاحية.",
   "error.team.inviteEmailMismatch": "هذه الدعوة تخص عنوان بريد إلكتروني آخر.",
   "error.team.inviteEmailRateLimited": {
-    zero: "لا يستطيع OpenBot إرسال المزيد من الرسائل الآن. انتظر {count} دقيقة، ثم أرسل الدعوة مرة أخرى.",
-    one: "لا يستطيع OpenBot إرسال المزيد من الرسائل الآن. انتظر دقيقة واحدة، ثم أرسل الدعوة مرة أخرى.",
-    two: "لا يستطيع OpenBot إرسال المزيد من الرسائل الآن. انتظر دقيقتين، ثم أرسل الدعوة مرة أخرى.",
-    few: "لا يستطيع OpenBot إرسال المزيد من الرسائل الآن. انتظر {count} دقائق، ثم أرسل الدعوة مرة أخرى.",
-    many: "لا يستطيع OpenBot إرسال المزيد من الرسائل الآن. انتظر {count} دقيقة، ثم أرسل الدعوة مرة أخرى.",
-    other: "لا يستطيع OpenBot إرسال المزيد من الرسائل الآن. انتظر {count} دقيقة، ثم أرسل الدعوة مرة أخرى.",
+    zero: "لا يستطيع Openbot Infinite إرسال المزيد من الرسائل الآن. انتظر {count} دقيقة، ثم أرسل الدعوة مرة أخرى.",
+    one: "لا يستطيع Openbot Infinite إرسال المزيد من الرسائل الآن. انتظر دقيقة واحدة، ثم أرسل الدعوة مرة أخرى.",
+    two: "لا يستطيع Openbot Infinite إرسال المزيد من الرسائل الآن. انتظر دقيقتين، ثم أرسل الدعوة مرة أخرى.",
+    few: "لا يستطيع Openbot Infinite إرسال المزيد من الرسائل الآن. انتظر {count} دقائق، ثم أرسل الدعوة مرة أخرى.",
+    many: "لا يستطيع Openbot Infinite إرسال المزيد من الرسائل الآن. انتظر {count} دقيقة، ثم أرسل الدعوة مرة أخرى.",
+    other: "لا يستطيع Openbot Infinite إرسال المزيد من الرسائل الآن. انتظر {count} دقيقة، ثم أرسل الدعوة مرة أخرى.",
   },
   "error.team.memberDisabled": "عضو الفريق هذا معطّل.",
   "error.team.memberLimit": "يمكن أن يملك المضيف حتى {limit} من الأعضاء.",
-  "error.team.accountNotMember": "حساب OpenBot هذا ليس عضوًا في الفريق.",
+  "error.team.accountNotMember": "حساب Openbot Infinite هذا ليس عضوًا في الفريق.",
   "error.team.usernameTaken": "اسم المستخدم هذا مستخدم بالفعل.",
-  "error.team.inviteRequiresAccount": "تتطلب هذه الدعوة حساب OpenBot موثّقًا.",
+  "error.team.inviteRequiresAccount": "تتطلب هذه الدعوة حساب Openbot Infinite موثّقًا.",
   "error.team.loginIncorrect": "اسم المستخدم أو كلمة المرور غير صحيحة.",
   "error.team.currentPasswordIncorrect": "كلمة المرور الحالية غير صحيحة.",
   "error.team.memberNotFound": "لم يُعثر على عضو الفريق.",
@@ -54,7 +54,7 @@ export const messages = {
     "يجب أن يحتوي اسم المستخدم على 3 إلى 32 من الأحرف أو الأرقام أو النقاط أو الشرطات أو الشرطات السفلية.",
   "error.team.passwordLength": "يجب أن تحتوي كلمة المرور على 12 إلى 256 حرفًا.",
   "error.team.bindFailed": "تعذّر ربط واجهة API للفريق.",
-  "error.team.signInRequired": "يلزم تسجيل الدخول إلى OpenBot.",
+  "error.team.signInRequired": "يلزم تسجيل الدخول إلى Openbot Infinite.",
   "error.team.authenticationRequired": "تلزم المصادقة.",
   "error.team.agentNotFound": "لم يُعثر على الوكيل.",
   "error.team.routeNotFound": "لم يُعثر على المسار.",
@@ -64,17 +64,17 @@ export const messages = {
     "لم تُفتح الصفحة لأن وكيل ملف تعريف المتصفح هذا لا يردّ أو رفض تسجيل الدخول. يمكن للمالك أو المسؤول التحقق من الوكيل.",
   "error.team.tooManySignInAttempts": "محاولات تسجيل دخول كثيرة جدًا. أعد المحاولة لاحقًا.",
   "error.team.newAddressSignInLimit":
-    "لا يوجד حساب OpenBot لعنوان البريد الإلكتروني هذا بعد، لذلك يتلقى عددًا قليلًا فقط من رموز تسجيل الدخول. حاول مرة أخرى لاحقًا.",
-  "error.team.clientUpdateRequired": "حدّث عميل OpenBot هذا قبل الاتصال بهذا المضيف.",
-  "error.team.hostUpdateRequired": "حدّث OpenBot على المضيف قبل الاتصال.",
-  "error.team.serverSafeMode": "هذا الخادم في الوضع الآمن لأن OpenBot لا يبدأ عليه.",
+    "لا يوجד حساب Openbot Infinite لعنوان البريد الإلكتروني هذا بعد، لذلك يتلقى عددًا قليلًا فقط من رموز تسجيل الدخول. حاول مرة أخرى لاحقًا.",
+  "error.team.clientUpdateRequired": "حدّث عميل Openbot Infinite هذا قبل الاتصال بهذا المضيف.",
+  "error.team.hostUpdateRequired": "حدّث Openbot Infinite على المضيف قبل الاتصال.",
+  "error.team.serverSafeMode": "هذا الخادم في الوضع الآمن لأن Openbot Infinite لا يبدأ عليه.",
   "error.team.serverSafeModeNewerDatabase":
-    "لا يستطيع OpenBot {version} على هذا الخادم فتح بياناته، لأن إصدارًا أحدث من OpenBot حفظها. يحل إصدار أحدث من OpenBot على الخادم هذه المشكلة.",
+    "لا يستطيع Openbot Infinite {version} على هذا الخادم فتح بياناته، لأن إصدارًا أحدث من Openbot Infinite حفظها. يحل إصدار أحدث من Openbot Infinite على الخادم هذه المشكلة.",
   "error.team.serverSafeModeStartFailed":
-    "توقف OpenBot {version} على هذا الخادم بعد فشل بدئه مرات عديدة. يحل إصدار أحدث من OpenBot على الخادم هذه المشكلة.",
+    "توقف Openbot Infinite {version} على هذا الخادم بعد فشل بدئه مرات عديدة. يحل إصدار أحدث من Openbot Infinite على الخادم هذه المشكلة.",
   "error.team.sidebarLayoutUnavailable": "تخطيط الشريط الجانبي غير متاح.",
   "error.team.providersUnsupported": "إعدادات المزوّد غير مدعومة في هذا الاتصال.",
-  "error.team.providerNotManaged": "لا يدير OpenBot واجهة CLI لهذا المزوّد.",
+  "error.team.providerNotManaged": "لا يدير Openbot Infinite واجهة CLI لهذا المزوّد.",
   "error.team.channelsUnsupported": "دردشات القنوات غير مدعومة في هذا الاتصال.",
   "error.team.channelContextUnsupported": "هذا الاتصال لا يدعم محادثة جديدة أو الضغط في قناة.",
   "error.team.channelPictureUnsupported": "صور القنوات غير مدعومة في هذا الاتصال.",
@@ -99,6 +99,8 @@ export const messages = {
   "error.team.chatColorsUnsupported": "ألوان الدردشة غير مدعومة في هذا الاتصال.",
   "error.team.routineRunPlaceUnsupported": "لا يمكن لهذا الاتصال تغيير مكان تشغيل المهمة الدورية.",
   "error.team.routinePauseReasonsUnsupported": "لا يمكن لهذا الاتصال عرض سبب إيقاف المهمة الدورية مؤقتًا.",
+  "error.team.routineFailureHoldsUnsupported":
+    "لا يمكن لهذا الاتصال عرض المهام الدورية التي أبطأها Openbot Infinite أو أوقفها مؤقتًا.",
   "error.team.activeQueuesUnsupported": "لا يمكن لهذا الاتصال عرض قوائم انتظار جميع الوكلاء.",
   "error.team.routinesOnceUnsupported": "لا يمكن لهذا الاتصال حفظ المهام الدورية التي تعمل مرة واحدة.",
   "error.team.routineRunCommandUnsupported": "لا يمكن لهذا الاتصال إعطاء أمر تشغيل المهمة الدورية.",
@@ -120,11 +122,11 @@ export const messages = {
   "error.team.dashboardPagesUnsupported": "صفحات لوحة المعلومات غير مدعومة في هذا الاتصال.",
   "error.team.workflowFoldersUnsupported": "لا يدعم هذا الاتصال مجلدات مسارات العمل.",
   "error.team.agentNotificationLevelsUnsupported":
-    "لا يمكن لهذا الخادم حفظ مستوى الإشعارات الخاص بك لكل وكيل. حدّث OpenBot على الحاسوب الذي يشغّله.",
+    "لا يمكن لهذا الخادم حفظ مستوى الإشعارات الخاص بك لكل وكيل. حدّث Openbot Infinite على الحاسوب الذي يشغّله.",
   "error.team.notificationRulesUnsupported":
-    "لا يمكن لهذا الخادم حفظ قواعد الإشعارات الخاصة بك. حدّث OpenBot على الحاسوب الذي يشغّله.",
+    "لا يمكن لهذا الخادم حفظ قواعد الإشعارات الخاصة بك. حدّث Openbot Infinite على الحاسوب الذي يشغّله.",
   "error.team.sidebarPinsUnsupported":
-    "لا يمكن لهذا الخادم حفظ دردشاتك المثبّتة لكل أجهزتك. حدّث OpenBot على الحاسوب الذي يشغّله.",
+    "لا يمكن لهذا الخادم حفظ دردشاتك المثبّتة لكل أجهزتك. حدّث Openbot Infinite على الحاسوب الذي يشغّله.",
   "error.team.agentInstructionsUnsupported": "تعديل تعليمات الوكيل غير مدعوم في هذا الاتصال.",
   "error.team.agentPublishUnsupported": "نشر الوكلاء غير مدعوم في هذا الاتصال.",
   "error.team.agentUpdateUnsupported": "تحديث الوكلاء غير مدعوم في هذا الاتصال.",
@@ -136,11 +138,16 @@ export const messages = {
   "error.team.conversationFileSearchUnsupported": "البحث في الملفات غير مدعوم في هذا الاتصال.",
   "error.team.threadMessageSearchUnsupported": "البحث في المحادثات الجانبية غير مدعوم في هذا الاتصال.",
   "error.team.sideQuestionUnsupported": "الأسئلة الجانبية غير مدعومة في هذا الاتصال.",
-  "error.team.liveVoiceUnsupported": "لا يدعم هذا الخادم صوت Codex المباشر. حدّث OpenBot على الحاسوب الذي يشغّله.",
-  "error.team.geminiLiveVoiceUnsupported": "لا يدعم هذا الخادم صوت Gemini المباشر. حدّث OpenBot على الحاسوب الذي يشغّله.",
-  "error.team.clientComputerUnsupported": "لا يدعم هذا الخادم الحواسيب المشتركة. حدّث OpenBot على الحاسوب الذي يشغّله.",
+  "error.team.liveVoiceUnsupported":
+    "لا يدعم هذا الخادم صوت Codex المباشر. حدّث Openbot Infinite على الحاسوب الذي يشغّله.",
+  "error.team.geminiLiveVoiceUnsupported":
+    "لا يدعم هذا الخادم صوت Gemini المباشر. حدّث Openbot Infinite على الحاسوب الذي يشغّله.",
+  "error.team.layeredVoiceUnsupported": "لا يدعم هذا الخادم الصوت السريع. حدّث Openbot Infinite على الحاسوب الذي يشغّله.",
+  "error.team.clientComputerUnsupported":
+    "لا يدعم هذا الخادم الحواسيب المشتركة. حدّث Openbot Infinite على الحاسوب الذي يشغّله.",
   "error.team.clientComputerCommandUnknown": "لم يعد الوكيل ينتظر هذا الإجراء على حاسوبك.",
-  "error.team.routineFlowsUnsupported": "لا يدعم هذا الخادم تدفقات المهام الدورية. حدّث OpenBot على الحاسوب الذي يشغّله.",
+  "error.team.routineFlowsUnsupported":
+    "لا يدعم هذا الخادم تدفقات المهام الدورية. حدّث Openbot Infinite على الحاسوب الذي يشغّله.",
   "error.team.routineCanvasTooLarge":
     "لوحة هذه المهمة الدورية كبيرة جدًا لإرسالها إلى هذا الجهاز. اختصر تعليمات المهمة الدورية على الحاسوب الذي يشغّل الخادم.",
   "error.team.conversationPageTooLarge":
@@ -201,14 +208,14 @@ export const messages = {
   "error.team.browserSessionNotFound": "لم يُعثر على جلسة عرض المتصفح.",
   "error.team.mcpUnsupported": "خوادم MCP غير مدعومة في هذا الاتصال.",
   "error.team.mcpServerListNeedsUpdate":
-    "حدّث OpenBot على هذا الجهاز لاستخدام أكثر من {limit} من خوادم MCP على هذا الخادم.",
+    "حدّث Openbot Infinite على هذا الجهاز لاستخدام أكثر من {limit} من خوادم MCP على هذا الخادم.",
   "error.team.providerAccountListNeedsUpdate":
-    "حدّث OpenBot على هذا الجهاز لاستخدام أكثر من {limit} من الحسابات لمزوّد واحد على هذا الخادم.",
+    "حدّث Openbot Infinite على هذا الجهاز لاستخدام أكثر من {limit} من الحسابات لمزوّد واحد على هذا الخادم.",
   "error.team.storageUnsupported": "التخزين غير مدعوم في هذا الاتصال.",
   "error.team.machineResourcesUnsupported": "استخدام الجهاز غير مدعوم في هذا الاتصال.",
   "error.team.machineAlertMemberInvalid": "يمكن فقط لمالك هذا الخادم أو مسؤوله تلقي تنبيهات الجهاز.",
   "error.team.hostedSitesUnsupported": "المواقع غير مدعومة في هذا الاتصال.",
-  "error.team.hostedSitesUnregistered": "هذا الخادم غير مسجّل في OpenBot، لذا لا مواقع له.",
+  "error.team.hostedSitesUnregistered": "هذا الخادم غير مسجّل في Openbot Infinite، لذا لا مواقع له.",
   "error.team.hostedSiteNotFound": "لم يُعثر على الموقع.",
   "error.team.markUnreadUnsupported": "لا يدعم هذا العميل تعليم المحادثات كغير مقروءة.",
   "error.team.inviteServiceUnavailable": "خدمة الدعوات غير متاحة.",
@@ -232,12 +239,13 @@ export const messages = {
   "error.team.mcpServerNotYours": "لا يمكن تغيير خادم MCP هذا إلا للشخص الذي أضافه أو لمسؤول.",
   "error.team.ownerRequired": "لا يمكن إلا لمالك هذا الخادم فعل ذلك.",
   "error.team.requestTooLarge": "نص الطلب كبير جدًا.",
-  "error.team.signInRelayUnsupported": "لا يمكن لهذا الخادم تمرير عمليات تسجيل الدخول. حدّث OpenBot على المضيف.",
-  "error.team.connectorsUnsupported": "لا يمكن لهذا الخادم إدارة اتصالاته من هنا. حدّث OpenBot على المضيف.",
-  "error.team.vaultUnsupported": "لا يمكن لهذا الخادم فتح الخزنة من هنا. حدّث OpenBot على المضيف.",
+  "error.team.signInRelayUnsupported":
+    "لا يمكن لهذا الخادم تمرير عمليات تسجيل الدخول. حدّث Openbot Infinite على المضيف.",
+  "error.team.connectorsUnsupported": "لا يمكن لهذا الخادم إدارة اتصالاته من هنا. حدّث Openbot Infinite على المضيف.",
+  "error.team.vaultUnsupported": "لا يمكن لهذا الخادم فتح الخزنة من هنا. حدّث Openbot Infinite على المضيف.",
   "error.team.vaultResetReadable": "الخزنة على هذا الخادم قابلة للقراءة، لذا لم يُعَد تعيينها.",
-  "error.team.discordAccessUnsupported": "لا يمكن لهذا الخادم تعيين أدوار Discord. حدّث OpenBot عليه.",
-  "error.team.connectorPageRefused": "أرسل الخادم صفحة لا يفتحها OpenBot.",
+  "error.team.discordAccessUnsupported": "لا يمكن لهذا الخادم تعيين أدوار Discord. حدّث Openbot Infinite عليه.",
+  "error.team.connectorPageRefused": "أرسل الخادم صفحة لا يفتحها Openbot Infinite.",
   "error.team.signInRelayUnknown": "انتهى تسجيل الدخول هذا أو غير موجود.",
   "error.team.signInRelayUsed": "أُرسل تسجيل الدخول هذا بالفعل.",
   "error.team.signInRelayMismatch": "هذا العنوان ليس من تسجيل الدخول هذا.",
@@ -255,10 +263,11 @@ export const messages = {
   "error.team.providerUseUnsupported": "هذا الاتصال لا يدعم تشغيل المزوّدين وإيقافهم.",
   "error.team.providerUseInvalid": "هذا المزوّد ليس له مفتاح تشغيل وإيقاف.",
   "error.team.mediaApprovalChoiceUnsupported":
-    "هذا الخادم لا يدعم اختيار النموذج في موافقات الوسائط. حدّث OpenBot على الخادم.",
+    "هذا الخادم لا يدعم اختيار النموذج في موافقات الوسائط. حدّث Openbot Infinite على الخادم.",
   "error.team.mediaApprovalChoiceInvalid": "اختيار موافقة الوسائط غير صالح.",
-  "error.team.remoteChatContentUnsupported": "هذا الاتصال لا يدعم إعداد المحتوى البعيد. حدّث OpenBot على الخادم.",
+  "error.team.remoteChatContentUnsupported":
+    "هذا الاتصال لا يدعم إعداد المحتوى البعيد. حدّث Openbot Infinite على الخادم.",
   "error.team.remoteChatContentRequired": "يجب أن يكون إعداد المحتوى البعيد مفعّلًا أو متوقفًا.",
-  "error.team.turnRetryUnsupported": "لا يستطيع هذا الخادم إعادة جولة. حدّث OpenBot على الخادم.",
+  "error.team.turnRetryUnsupported": "لا يستطيع هذا الخادم إعادة جولة. حدّث Openbot Infinite على الخادم.",
   "error.team.retryModelInvalid": "نموذج إعادة المحاولة غير صالح.",
 } as const satisfies PartialTranslation<typeof source>;

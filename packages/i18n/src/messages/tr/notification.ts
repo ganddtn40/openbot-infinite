@@ -6,10 +6,20 @@ export const messages = {
   "notification.needsApproval": "Onayınızı bekliyor.",
   "notification.needsBrowserStep": "Tarayıcıda bir adımı tamamlamanız gerekiyor.",
   "notification.waitsForSignIn": "{provider} oturumunun açılmasını bekliyor.",
+  "notification.requestReminder.one": "Hâlâ sizi bekliyor: {request}",
+  "notification.requestReminder.many": {
+    one: "{count} istek hâlâ sizi bekliyor.",
+    other: "{count} istek hâlâ sizi bekliyor.",
+  },
+  "notification.requestReminder.agents": {
+    one: "{count} ajan sizi bekliyor",
+    other: "{count} ajan sizi bekliyor",
+  },
   "notification.needsApprovalFor": "Onayınıza ihtiyaç duyuyor: {action}",
   "notification.finished": "Çalışmayı bitirdi.",
   "notification.workflowApproval": "Bir adım onayınızı bekliyor.",
   "notification.workflowOutput": "Bir iş akışının yeni bir sonucu var.",
+  "notification.workflowFailed": "İş akışı başarısız oldu. Nedenini görmek için açın.",
   "notification.failed": "Hata nedeniyle durdu.",
   "notification.workStopped": "İş bitmeden durdu. Devam edin veya yeniden atayın.",
   "notification.subagentFailed": "Bir alt ajan bir hatayla durdu.",
@@ -18,8 +28,8 @@ export const messages = {
   "notification.channelMessage": "Bir mesaj gönderdi.",
   "notification.usageLimit.title": "{provider} hesabı sınırına ulaştı",
   "notification.usageLimit.body": {
-    one: "{count} ajan bekliyor. OpenBot daha sonra tekrar deneyecek.",
-    other: "{count} ajan bekliyor. OpenBot daha sonra tekrar deneyecek.",
+    one: "{count} ajan bekliyor. Openbot Infinite daha sonra tekrar deneyecek.",
+    other: "{count} ajan bekliyor. Openbot Infinite daha sonra tekrar deneyecek.",
   },
   "notification.usageLimit.bodyResets": {
     one: "{count} ajan bekliyor. Sıfırlanma: {reset}.",

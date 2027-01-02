@@ -2,14 +2,16 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/server";
 
 export const messages = {
-  "mobile.server.incomingMcp.relayHint": "İstekler ve yanıtlar OpenBot üzerinden geçer. OpenBot bunları saklamaz.",
+  "mobile.server.incomingMcp.relayHint":
+    "İstekler ve yanıtlar Openbot Infinite üzerinden geçer. Openbot Infinite bunları saklamaz.",
+  "mobile.server.incomingMcp.action.apps": "Ajanların bağlı uygulamalarını kullan",
+  "mobile.server.incomingMcp.short.apps": "Uygulamalar",
   "mobile.server.drawer.local": "Bu cihazda",
   "mobile.server.remoteDesktop.title": "Bilgisayarı kontrol et",
   "mobile.server.remoteDesktop.unlockPrompt": "Bilgisayarı kontrol etmek için kilidi açın",
   "mobile.server.remoteDesktop.connecting": "Bilgisayara bağlanılıyor…",
-  "mobile.server.remoteDesktop.unsupported": "Bu sunucu ekranını paylaşamıyor. Bilgisayardaki OpenBot'u güncelleyin.",
-  "mobile.server.remoteDesktop.notReady":
-    "Bu bilgisayarda uzak masaüstü kurulmamış. Bilgisayardaki OpenBot'ta Ayarlar'dan kurun.",
+  "mobile.server.remoteDesktop.unsupported":
+    "Bu sunucu ekranını paylaşamıyor. Bilgisayardaki Openbot Infinite'u güncelleyin.",
   "mobile.server.remoteDesktop.offline": "Sunucu bağlı değil. Çevrim içi olduğunda tekrar deneyin.",
   "mobile.server.remoteDesktop.appUpdate": "Bir bilgisayarı kontrol etmek için uygulamayı güncelleyin.",
   "mobile.server.remoteDesktop.streamNotReady": "Bilgisayar ekranını göndermedi. Tekrar deneyin.",
@@ -120,10 +122,10 @@ export const messages = {
   "mobile.server.drawer.hiddenServers": "Gizli sunucular",
   "mobile.server.drawer.hideFailed": "{name} gizlenemedi",
   "mobile.server.drawer.showFailed": "{name} gösterilemedi",
-  "mobile.server.drawer.actionFailed": "OpenBot bu işlemi tamamlayamadı. Tekrar deneyin.",
+  "mobile.server.drawer.actionFailed": "Openbot Infinite bu işlemi tamamlayamadı. Tekrar deneyin.",
   "mobile.server.drawer.moveUp": "Yukarı çıkar",
   "mobile.server.drawer.moveDown": "Aşağı indir",
-  "mobile.server.drawer.orderHint": "OpenBot ilk sunucuda açılır. Sıra bu cihazda kaydedilir.",
+  "mobile.server.drawer.orderHint": "Openbot Infinite ilk sunucuda açılır. Sıra bu cihazda kaydedilir.",
   "mobile.server.drawer.title": "Sunucularım",
   "mobile.server.drawer.serverSettings": "Sunucu ayarları",
   "mobile.server.drawer.serverListHint": "Sunucuları gösterir veya gizler",
@@ -150,8 +152,8 @@ export const messages = {
   "mobile.server.drawer.close": "Sunucu menüsünü kapat",
   "mobile.server.invite.noExpiry": "{role} · Süresiz",
   "mobile.server.invite.expires": "{role} · Bitiş: {date}",
-  "mobile.server.invite.loadFailed": "OpenBot bu daveti getiremedi.",
-  "mobile.server.invite.joinFailed": "OpenBot bu sunucuya katılamıyor.",
+  "mobile.server.invite.loadFailed": "Openbot Infinite bu daveti getiremedi.",
+  "mobile.server.invite.joinFailed": "Openbot Infinite bu sunucuya katılamıyor.",
   "mobile.server.invite.checking": "Davet denetleniyor…",
   "mobile.server.invite.unavailable": "Davet geçerli değil",
   "mobile.server.invite.verifying": "Sunucunun kimliği doğrulanıyor.",
@@ -199,7 +201,7 @@ export const messages = {
     "{name} sunucusunu çalıştıran bilgisayarda, kendi ajanları, sohbetleri ve dosyalarıyla.",
   "mobile.server.local.title": "Yeni sunucu",
   "mobile.server.local.description":
-    "Sunucu, {name} sunucusunu çalıştıran bilgisayarda kendi ajanları, sohbetleri ve dosyalarıyla çalışır. OpenBot o bilgisayarda çalıştığı sürece kullanılabilir.",
+    "Sunucu, {name} sunucusunu çalıştıran bilgisayarda kendi ajanları, sohbetleri ve dosyalarıyla çalışır. Openbot Infinite o bilgisayarda çalıştığı sürece kullanılabilir.",
   "mobile.server.local.nameLabel": "Sunucu adı",
   "mobile.server.local.nameTooShort": "En az {limit} karakter kullanın.",
   "mobile.server.local.create": "Oluştur",
@@ -211,15 +213,15 @@ export const messages = {
   "mobile.server.local.createdOn": "{name}, {computer} ile aynı bilgisayarda çalışıyor.",
   "mobile.server.local.waiting": "{name} sunucusunun çevrimiçi olması bekleniyor…",
   "mobile.server.local.notPublished":
-    "{name} çalışıyor ancak bu telefon onu henüz açamıyor. {computer} sunucusunu çalıştıran bilgisayardaki OpenBot'ta oturum açık olduğundan ve çevrimiçi olduğundan emin olun.",
+    "{name} çalışıyor ancak bu telefon onu henüz açamıyor. {computer} sunucusunu çalıştıran bilgisayardaki Openbot Infinite'ta oturum açık olduğundan ve çevrimiçi olduğundan emin olun.",
   "mobile.server.local.open": "Sunucuyu aç",
   "mobile.server.local.ownerOnly": "Bu bilgisayarda yalnızca sahip sunucu oluşturabilir.",
-  "mobile.server.local.unsupported": "Burada sunucu oluşturmak için bu bilgisayardaki OpenBot'u güncelleyin.",
+  "mobile.server.local.unsupported": "Burada sunucu oluşturmak için bu bilgisayardaki Openbot Infinite'u güncelleyin.",
   "mobile.server.local.deleteOffline":
-    "Bu sunucuyu yalnızca kendi bilgisayarı silebilir. O bilgisayarda OpenBot'u açın ve tekrar deneyin.",
+    "Bu sunucuyu yalnızca kendi bilgisayarı silebilir. O bilgisayarda Openbot Infinite'u açın ve tekrar deneyin.",
   "mobile.server.hosted.intro.title": "Ajanlarınız her zaman açık",
   "mobile.server.hosted.intro.description":
-    "Bulut sunucusu, bilgisayarınız kapalıyken ajanlarınızı ve rutinlerinizi çalıştırır. OpenBot onu kurar ve çalışır durumda tutar.",
+    "Bulut sunucusu, bilgisayarınız kapalıyken ajanlarınızı ve rutinlerinizi çalıştırır. Openbot Infinite onu kurar ve çalışır durumda tutar.",
   "mobile.server.hosted.yourServers": "Sunucularınız",
   "mobile.server.hosted.soldOut": "Tükendi",
   "mobile.server.hosted.serverPlan": "{plan} · {interval}",
@@ -237,7 +239,7 @@ export const messages = {
   "mobile.server.hosted.paymentTitle": "Ödeme bekleniyor",
   "mobile.server.hosted.paymentDescription": "Kurulum, ödeme onaylandığında başlar.",
   "mobile.server.hosted.progressTitle": "{name} kuruluyor",
-  "mobile.server.hosted.progressDescription": "OpenBot sizin için özel bir makine hazırlıyor.",
+  "mobile.server.hosted.progressDescription": "Openbot Infinite sizin için özel bir makine hazırlıyor.",
   "mobile.server.hosted.closeHint":
     "Bu sayfayı kapatabilirsiniz. Kurulum devam eder ve sunucu hazır olduğunda listenizde görünür.",
   "mobile.server.hosted.readyTitle": "{name} hazır",
@@ -245,21 +247,21 @@ export const messages = {
   "mobile.server.hosted.open": "Sunucuyu aç",
   "mobile.server.hosted.failedTitle": "Sunucu başlatılamadı",
   "mobile.server.hosted.failedDescription":
-    "Tekrar deneyin. Yeniden başarısız olursa sunucuyu bilgisayarınızdaki OpenBot'ta Ayarlar'dan silin.",
+    "Tekrar deneyin. Yeniden başarısız olursa sunucuyu bilgisayarınızdaki Openbot Infinite'ta Ayarlar'dan silin.",
   "mobile.server.hosted.retrying": "Başlatılıyor…",
   "mobile.server.hosted.expiredTitle": "Ödeme sayfasının süresi doldu",
   "mobile.server.hosted.expiredDescription": "Sunucu için ödeme yapılmadığından sunucu kaldırıldı.",
   "mobile.server.hosted.step.payment": "Ödemeyi onayla",
   "mobile.server.hosted.step.create": "Makineyi oluştur",
-  "mobile.server.hosted.step.start": "OpenBot'u başlat",
+  "mobile.server.hosted.step.start": "Openbot Infinite'u başlat",
   "mobile.server.hosted.step.connect": "Hesabınıza bağlan",
   "mobile.server.hosted.detail.payment": "Stripe bekleniyor",
   "mobile.server.hosted.detail.reserve": "Özel bir makine ayrılıyor",
-  "mobile.server.hosted.detail.copy": "OpenBot makineye kopyalanıyor",
+  "mobile.server.hosted.detail.copy": "Openbot Infinite makineye kopyalanıyor",
   "mobile.server.hosted.detail.key": "Tek seferlik giriş anahtarı ekleniyor",
   "mobile.server.hosted.detail.boot": "Makine açılıyor",
-  "mobile.server.hosted.detail.app": "OpenBot başlatılıyor",
-  "mobile.server.hosted.detail.wait": "OpenBot'un yanıt vermesi bekleniyor",
+  "mobile.server.hosted.detail.app": "Openbot Infinite başlatılıyor",
+  "mobile.server.hosted.detail.wait": "Openbot Infinite'un yanıt vermesi bekleniyor",
   "mobile.server.hosted.detail.signIn": "Sizin adınıza oturum açılıyor",
   "mobile.server.hosted.detail.publish": "Sunucu hesabınıza ekleniyor",
   "mobile.server.hosted.detail.check": "Bağlantı kontrol ediliyor",
@@ -267,7 +269,7 @@ export const messages = {
   "mobile.server.hosted.stepActive": "devam ediyor",
   "mobile.server.hosted.stepPending": "başlamadı",
   "mobile.server.hosted.stepFailed": "başarısız",
-  "mobile.server.scan.notInvitation": "Bu QR kod bir OpenBot daveti değil.",
+  "mobile.server.scan.notInvitation": "Bu QR kod bir Openbot Infinite daveti değil.",
   "mobile.server.scan.title": "Daveti okut",
   "mobile.server.role.owner": "sahip",
   "mobile.server.role.admin": "admin",
@@ -277,40 +279,72 @@ export const messages = {
   "mobile.server.role.memberLabel": "Katılımcı",
   "mobile.server.unavailable": "Bu sunucu artık kullanılamıyor.",
   "mobile.server.openUpdates": "Güncellemeleri aç",
-  "mobile.server.routines.timeZone": "Saatler {zone} saat diliminde",
-  "mobile.server.routines.todayTitle": "Bugün · {day}",
   "mobile.server.routines.view": "Görünüm",
-  "mobile.server.routines.viewDay": "Gün",
   "mobile.server.routines.viewWeek": "Hafta",
-  "mobile.server.routines.more": { one: "{count} tane daha", other: "{count} tane daha" },
-  "mobile.server.routines.showAll": {
-    one: "{day} günündeki {count} çalıştırmayı göster",
-    other: "{day} günündeki {count} çalıştırmanın tümünü göster",
-  },
   "mobile.server.routines.previousWeek": "Önceki hafta",
   "mobile.server.routines.nextWeek": "Sonraki hafta",
   "mobile.server.routines.today": "Bugün",
-  "mobile.server.routines.range": "{start} – {end}",
   "mobile.server.routines.dayLabel": { one: "{day}, {count} çalıştırma", other: "{day}, {count} çalıştırma" },
   "mobile.server.routines.dayEmpty": "Bu günde çalıştırma yok.",
-  "mobile.server.routines.upcoming": "Yaklaşan",
-  "mobile.server.routines.upcomingEmpty": "Yaklaşan çalıştırma yok.",
   "mobile.server.routines.empty": "Planlanmış rutin yok.",
   "mobile.server.routines.loading": "Rutinler yükleniyor…",
   "mobile.server.routines.loadFailed": "Rutinler yüklenemedi.",
   "mobile.server.routines.offline": "Rutinlerini görmek için bu sunucuya bağlanın.",
+  "mobile.server.routines.entryMeta": "{when} · {owner} · {status}",
+  "mobile.server.routines.entryMetaShort": "{when} · {status}",
+  "mobile.server.routines.viewMonth": "Ay",
+  "mobile.server.routines.previousMonth": "Önceki ay",
+  "mobile.server.routines.nextMonth": "Sonraki ay",
+  "mobile.server.routines.chooseMonth": "Ay seç",
+  "mobile.server.routines.pickerMonth": "Ay",
+  "mobile.server.routines.pickerYear": "Yıl",
+  "mobile.server.routines.showMonth": "Ayı göster",
+  "mobile.server.routines.showWeek": "Haftayı göster",
+  "mobile.server.routines.filter": "Filtre",
+  "mobile.server.routines.filterOn": { one: "Filtre, {count} etkin", other: "Filtre, {count} etkin" },
+  "mobile.server.routines.filterRemove": "Filtreyi kaldır: {name}",
+  "mobile.server.routines.filterReset": "Sıfırla",
+  "mobile.server.routines.filterResetAll": "Filtreleri sıfırla",
+  "mobile.server.routines.agent": "Ajan",
+  "mobile.server.routines.all": "Tümü",
+  "mobile.server.routines.agentCount": { one: "{count} ajan", other: "{count} ajan" },
+  "mobile.server.routines.noMatches": "Filtrelerle eşleşen çalıştırma yok.",
+  "mobile.server.routines.frequentRoutines": "Sık çalışan rutinler",
+  "mobile.server.routines.frequentDetail": "Günde 3'ten fazla çalıştırma",
+  "mobile.server.routines.frequentHidden": "Sık çalışanlar gizli",
+  "mobile.server.routines.statusTitle": "Durum",
+  "mobile.server.routines.runCount": { one: "{count} çalıştırma", other: "{count} çalıştırma" },
+  "mobile.server.routines.withRoutines": "Rutini olanlar",
+  "mobile.server.routines.withoutRoutines": "Rutini olmayanlar",
   "mobile.server.routines.todayAt": "Bugün {time}",
   "mobile.server.routines.tomorrowAt": "Yarın {time}",
   "mobile.server.routines.dayAt": "{day} {time}",
-  "mobile.server.routines.entryMeta": "{when} · {owner} · {status}",
-  "mobile.server.routines.entryMetaShort": "{when} · {status}",
+  "mobile.server.routines.more": { one: "{count} tane daha", other: "{count} tane daha" },
+  "mobile.server.routines.needsAttention": "İlgi gerekiyor",
+  "mobile.server.routines.upNext": "Sıradaki",
+  "mobile.server.routines.planned": "Planlanan",
+  "mobile.server.routines.failedAt": "{time} saatinde başarısız oldu",
+  "mobile.server.routines.failedOf": {
+    one: "{count} çalıştırmadan {failed} başarısız",
+    other: "{count} çalıştırmadan {failed} başarısız",
+  },
+  "mobile.server.routines.now": "Şimdi",
+  "mobile.server.routines.inMinutes": { one: "{count} dk sonra", other: "{count} dk sonra" },
+  "mobile.server.routines.inHours": { one: "{count} sa sonra", other: "{count} sa sonra" },
+  "mobile.server.routines.inHoursMinutes": "{hours} sa {minutes} dk sonra",
+  "mobile.server.routines.completedTitle": "Tamamlanan",
+  "mobile.server.routines.frequentTitle": "Sık",
+  "mobile.server.routines.filterNeedsUpdate":
+    "Bu sunucuda filtreler için çok fazla çalıştırma var. Ana bilgisayardaki Openbot Infinite'u güncelleyin.",
+  "mobile.server.routines.partialDay":
+    "Bu sunucuda, sürümünün burada listeleyebileceğinden fazla çalıştırma var. Tümünü görmek için ana bilgisayardaki Openbot Infinite'u güncelleyin.",
   "mobile.server.routines.status.active": "Etkin",
   "mobile.server.routines.status.paused": "Duraklatıldı",
   "mobile.server.routines.status.failed": "Başarısız",
   "mobile.server.routines.status.completed": "Tamamlandı",
   "mobile.server.routines.zoneTime": "{city} saatiyle",
   "mobile.server.threads.unsupported":
-    "Bu ana bilgisayar mesaj dizilerini desteklemiyor. Ana bilgisayardaki OpenBot'u güncelleyin.",
+    "Bu ana bilgisayar mesaj dizilerini desteklemiyor. Ana bilgisayardaki Openbot Infinite'u güncelleyin.",
   "mobile.server.threads.agentLabel": "Diziyi {name} ile başlat",
   "mobile.server.threads.section.needsYou": "Seni bekliyor",
   "mobile.server.threads.section.closed": "Arşivlendi",
@@ -366,6 +400,7 @@ export const messages = {
   "mobile.server.threads.archiveFinished.undo": "Geri al",
   "mobile.server.threads.reopen": "Geri yükle",
   "mobile.server.threads.queued": "Bu dizide bekleyen mesajlar",
+  "mobile.server.threads.queuedCount": { one: "{count} mesaj bekliyor", other: "{count} mesaj bekliyor" },
   "mobile.server.threads.failedTitle": "Dizi başarısız oldu",
   "mobile.server.threads.failedBody": "Sağlayıcı bir neden belirtmedi. Yeniden denemek için mesaj gönder.",
   "mobile.server.threads.messagePlaceholder": "Diziye mesaj",
@@ -390,19 +425,20 @@ export const messages = {
   "mobile.server.settings.restartConfirm": "Yeniden başlat",
   "mobile.server.settings.restarted": "{name} yeniden başlatılıyor",
   "mobile.server.settings.restartFailedTitle": "{name} yeniden başlatılamadı",
-  "mobile.server.settings.restartUnsupported": "Buradan yeniden başlatmak için bu sunucudaki OpenBot'u güncelleyin.",
+  "mobile.server.settings.restartUnsupported":
+    "Buradan yeniden başlatmak için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.leaveTitle": "{name} sunucusundan ayrılınsın mı?",
   "mobile.server.settings.leaveBody": "Yeniden katılmak için başka bir davete ihtiyacınız olur.",
   "mobile.server.settings.leave": "Sunucudan çık",
   "mobile.server.settings.removeTitle": "{name} kaldırılsın mı?",
   "mobile.server.settings.removeBody":
-    "Bu işlem sunucuyu tüm cihazlarınızda ve tüm üyeler için hesabınızdan kaldırır. Bilgisayarındaki dosyalar ve sohbetler kalır. Yeniden kullanmak için o bilgisayardaki OpenBot uygulamasında Sunucunun ayarları > Katılımcılar bölümünde Bu sunucuyu yayınla seçeneğini açın. O bilgisayarda OpenBot penceresi yoksa orada openbot mobile-connect komutunu çalıştırın. Diğer üyelere yeni bir davet gerekir.",
+    "Bu işlem sunucuyu tüm cihazlarınızda ve tüm üyeler için hesabınızdan kaldırır. Bilgisayarındaki dosyalar ve sohbetler kalır. Yeniden kullanmak için o bilgisayardaki Openbot Infinite uygulamasında Sunucunun ayarları > Katılımcılar bölümünde Bu sunucuyu yayınla seçeneğini açın. O bilgisayarda Openbot Infinite penceresi yoksa orada openbot mobile-connect komutunu çalıştırın. Diğer üyelere yeni bir davet gerekir.",
   "mobile.server.settings.remove": "Sunucuyu kaldır",
   "mobile.server.settings.hide": "Sunucuyu gizle",
   "mobile.server.settings.show": "Sunucuyu göster",
   "mobile.server.settings.deleteTitle": "{name} silinsin mi?",
   "mobile.server.settings.deleteBody":
-    "OpenBot sunucuyu bilgisayarında durdurur ve ajanlarını, sohbetlerini ve dosyalarını o bilgisayarın çöp kutusuna taşır. Sunucu tüm cihazlarınızdaki sunucu listesinden çıkar.",
+    "Openbot Infinite sunucuyu bilgisayarında durdurur ve ajanlarını, sohbetlerini ve dosyalarını o bilgisayarın çöp kutusuna taşır. Sunucu tüm cihazlarınızdaki sunucu listesinden çıkar.",
   "mobile.server.settings.delete": "Sunucuyu sil",
   "mobile.server.settings.name": "Sunucunun adı",
   "mobile.server.settings.nameLength": "{min} ile {max} arasında karakter kullanın.",
@@ -415,7 +451,7 @@ export const messages = {
   "mobile.server.settings.logoSaveFailed": "Logo kaydedilemedi",
   "mobile.server.settings.identityNotAllowed": "Sunucu adını ve logosunu yalnızca sahip veya yönetici değiştirebilir.",
   "mobile.server.settings.identityUnsupported":
-    "Adı ve logosunu buradan değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Adı ve logosunu buradan değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.identityOffline": "Sunucunun adını ve logosunu değiştirmek için ona bağlı olmalısınız.",
   "mobile.server.settings.appearance": "Şekil ve renk",
   "mobile.server.settings.appearanceShape": "Şekil",
@@ -439,9 +475,9 @@ export const messages = {
   "mobile.server.members.full":
     "Bu sunucu en fazla {limit} üye sınırında. Yeni bir kişiyi davet etmek için bir üyeyi kaldırın.",
   "mobile.server.members.planFull": {
-    one: "Bu sunucunun planı, sahibi dahil {count} üyeye izin verir. Daha fazla kişi davet etmek için planı bilgisayarınızdaki OpenBot'ta değiştirin.",
+    one: "Bu sunucunun planı, sahibi dahil {count} üyeye izin verir. Daha fazla kişi davet etmek için planı bilgisayarınızdaki Openbot Infinite'ta değiştirin.",
     other:
-      "Bu sunucunun planı, sahibi dahil {count} üyeye izin verir. Daha fazla kişi davet etmek için planı bilgisayarınızdaki OpenBot'ta değiştirin.",
+      "Bu sunucunun planı, sahibi dahil {count} üyeye izin verir. Daha fazla kişi davet etmek için planı bilgisayarınızdaki Openbot Infinite'ta değiştirin.",
   },
   "mobile.server.members.planFullAskOwner": {
     one: "Bu sunucunun planı, sahibi dahil {count} üyeye izin verir. Daha fazla kişi davet etmek için sunucu sahibinden planı değiştirmesini isteyin.",
@@ -464,6 +500,15 @@ export const messages = {
   "mobile.server.members.limitCount": {
     other: "{limit} üyenin {count} tanesi",
   },
+  "mobile.server.members.licensed": "Openbot Infinite lisansı",
+  "mobile.server.organization.access": "Bu sunucu {name} kuruluşuna ait. Yalnızca lisansı olan kişiler katılabilir.",
+  "mobile.server.organization.emailHint":
+    "Lisansı olmayan bir kişiyi yalnızca kuruluşun sahibi veya bir admini davet edebilir. Boş bir lisans alır.",
+  "mobile.server.organization.linkHint":
+    "Bağlantıyla yalnızca zaten lisansı olan kişiler katılabilir. Birine lisans vermek için onu e-posta ile davet edin.",
+  "mobile.server.organization.guest": "Konuk",
+  "mobile.server.organization.noLicense": "Lisans yok",
+  "mobile.server.members.licensedCredits": { one: "Ayda {amount} kredi", other: "Ayda {amount} kredi" },
   "mobile.server.members.loadFailedTitle": "Üyeler yüklenemedi",
   "mobile.server.members.empty": "Hiç üye yok.",
   "mobile.server.members.loading": "Üyeler getiriliyor…",
@@ -491,7 +536,7 @@ export const messages = {
   "mobile.server.storage.category.caches": "Önbelleğe alınan sunucu dosyaları",
   "mobile.server.storage.category.runtimes": "Sağlayıcı çalışma zamanları",
   "mobile.server.storage.category.logs": "Günlükler",
-  "mobile.server.storage.total": "{name} üzerinde OpenBot",
+  "mobile.server.storage.total": "{name} üzerinde Openbot Infinite",
   "mobile.server.storage.used": "Kullanılan",
   "mobile.server.storage.byType": "Türe göre depolama",
   "mobile.server.storage.free": "Bu diskte {size} boş alan",
@@ -512,10 +557,10 @@ export const messages = {
   "mobile.server.storage.clearTitle.caches": "Önbelleğe alınan sunucu dosyaları temizlensin mi?",
   "mobile.server.storage.clearTitle.logs": "Günlükler temizlensin mi?",
   "mobile.server.storage.clearBody.caches":
-    "Sunucu dosyalarının kopyaları. OpenBot açtığınızda bunları tekrar indirir.",
+    "Sunucu dosyalarının kopyaları. Openbot Infinite açtığınızda bunları tekrar indirir.",
   "mobile.server.storage.clearBody.logs": "Tanılama günlükleri. Yeni günlükler hemen başlar.",
   "mobile.server.storage.clearFailed": "Veriler temizlenemedi",
-  "mobile.server.storage.clearFailedBody": "OpenBot sunucudaki bu verileri temizleyemedi.",
+  "mobile.server.storage.clearFailedBody": "Openbot Infinite sunucudaki bu verileri temizleyemedi.",
   "mobile.server.storage.noFiles": "Bu sunucuda depolanan dosya yok.",
   "mobile.server.library.type.all": "Tümü",
   "mobile.server.library.type.images": "Görseller",
@@ -527,6 +572,7 @@ export const messages = {
   "mobile.server.library.fileType": "Dosya türü",
   "mobile.server.library.emptyTitle": "Henüz dosya yok",
   "mobile.server.library.emptyBody": "Eklediğiniz dosyalar ve ajanların oluşturduğu dosyalar burada gösterilir.",
+  "mobile.server.library.leftOut": "Bazı dosyalar gösterilmiyor. Kitaplık en fazla {limit} dosya gösterir.",
   "mobile.server.library.noMatches": "Eşleşen dosya yok",
   "mobile.server.library.showInChat": "Sohbette göster",
   "mobile.server.library.share": "Paylaş",
@@ -599,14 +645,14 @@ export const messages = {
   "mobile.server.settings.timezoneLoadFailed": "Sunucunun saat dilimi yüklenemedi.",
   "mobile.server.settings.timezoneSaveFailed": "Saat dilimi kaydedilemedi. Tekrar deneyin.",
   "mobile.server.settings.timezoneUnsupported":
-    "Saat dilimini burada değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Saat dilimini burada değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.signalHomeAutomatic": "Otomatik",
   "mobile.server.settings.signalHomeNearest": "En yakın Signal sunucusu",
   "mobile.server.settings.signalHomeInUse": "Kullanımda: {name}",
   "mobile.server.settings.signalHomeLoading": "Signal sunucuları ölçülüyor…",
   "mobile.server.settings.signalHomeSaveFailed": "Signal sunucusu değiştirilemedi. Yeniden deneyin.",
   "mobile.server.settings.signalHomeUnsupported":
-    "Signal sunucusunu buradan değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Signal sunucusunu buradan değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.signalHomeDescription":
     "Üyeler bu sunucuya bu Signal sunucusu üzerinden bağlanır. Gecikmesi daha düşük bir Signal sunucusu daha hızlı bağlantı sağlar.",
   "mobile.server.settings.signalHomeFallback":
@@ -633,7 +679,7 @@ export const messages = {
   "mobile.server.settings.voiceModelLoadFailed": "Sunucunun konuşma tanıma modeli yüklenemedi.",
   "mobile.server.settings.voiceModelSaveFailed": "Konuşma tanıma modeli değiştirilemedi. Tekrar deneyin.",
   "mobile.server.settings.voiceModelUnsupported":
-    "Konuşma tanımayı buradan değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Konuşma tanımayı buradan değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.voiceModelReady": "Hazır",
   "mobile.server.settings.voiceModelDownloading": "İndiriliyor: {percent}",
   "mobile.server.settings.voiceModelSize": "{size} indirme",
@@ -654,7 +700,8 @@ export const messages = {
   "mobile.server.settings.keyChangeFailed": "Sunucu anahtarı değiştirilemedi. Tekrar deneyin.",
   "mobile.server.settings.keyChangeFailedTitle": "Sunucu anahtarı değiştirilemedi",
   "mobile.server.settings.keyOwnerOnly": "Sunucu anahtarını yalnızca sahip değiştirebilir.",
-  "mobile.server.settings.keyUnsupported": "Anahtarını burada değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+  "mobile.server.settings.keyUnsupported":
+    "Anahtarını burada değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.turnLimit": "Aynı anda mesaj dizileri",
   "mobile.server.settings.turnLimitDescription":
     "Bu sunucuda aynı anda kaç ajan mesaj dizisinin çalışabileceği. Daha fazla dizi daha fazla bellek kullanır.",
@@ -665,10 +712,10 @@ export const messages = {
   "mobile.server.settings.turnLimitsLoadFailed": "Bu sunucunun mesaj dizisi sınırları yüklenemedi.",
   "mobile.server.settings.turnLimitsSaveFailed": "Mesaj dizisi sınırı kaydedilemedi. Tekrar deneyin.",
   "mobile.server.settings.turnLimitsUnsupported":
-    "Mesaj dizisi sınırını burada değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Mesaj dizisi sınırını burada değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.agentTaskLimit": "Ajan başına paralel mesaj dizileri",
   "mobile.server.settings.agentTaskLimitDescription":
-    "Kendi sınırı olmayan her ajanın aynı anda kaç mesaj dizisi çalıştırabileceği.",
+    "Kendi sınırı olmayan her ajanın aynı anda kaç mesaj dizisi çalıştırabileceği. 8’in üzerinde, bir ajan kendisi de daha fazla mesaj dizisi başlatabilir.",
   "mobile.server.settings.agentTaskLimitDefault": "Varsayılan ({count})",
   "mobile.server.settings.agentLimit": "Bu sunucudaki ajanlar",
   "mobile.server.settings.agentLimitDescription": {
@@ -677,23 +724,23 @@ export const messages = {
   },
   "mobile.server.settings.agentLimitDefault": "Varsayılan ({count})",
   "mobile.server.settings.agentLimitOldApps":
-    "Bu sunucuda {count} ajandan fazlası olduğunda, güncel olmayan OpenBot uygulamaları güncellenene kadar sunucuya bağlanamaz.",
+    "Bu sunucuda {count} ajandan fazlası olduğunda, güncel olmayan Openbot Infinite uygulamaları güncellenene kadar sunucuya bağlanamaz.",
   "mobile.server.settings.agentLimitLoadFailed": "Bu sunucunun ajan sınırı yüklenemedi.",
   "mobile.server.settings.agentLimitSaveFailed": "Ajan sınırı kaydedilemedi. Tekrar deneyin.",
   "mobile.server.settings.agentLimitUnsupported":
-    "Ajan sınırını burada değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Ajan sınırını burada değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.memoryLimit": "Ajan başına bellek",
   "mobile.server.settings.memoryLimitDescription": "Bu sunucudaki her ajanın tutabileceği bellek sayısı.",
   "mobile.server.settings.memoryLimitLoadFailed": "Bu sunucunun bellek sınırı yüklenemedi.",
   "mobile.server.settings.memoryLimitSaveFailed": "Anı sınırı kaydedilemedi. Tekrar deneyin.",
   "mobile.server.settings.memoryLimitUnsupported":
-    "Anı sınırını burada değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Anı sınırını burada değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.mediaApprovalCredits": "Şu miktarı aşınca sor",
   "mobile.server.settings.mediaApprovalCreditsUnit": "kredi",
   "mobile.server.settings.mediaApprovalCreditsLoadFailed": "Bu sunucunun kredi onay sınırı yüklenemedi.",
   "mobile.server.settings.mediaApprovalCreditsSaveFailed": "Kredi onay sınırı kaydedilemedi. Tekrar deneyin.",
   "mobile.server.settings.mediaApprovalCreditsUnsupported":
-    "Kredi onay sınırını buradan değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Kredi onay sınırını buradan değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.mediaApprovalAgents": "Ajanlar kredi kullanabilir",
   "mobile.server.settings.mediaApprovalAgentsSaveFailed": "Ajanların kredi kullanımı değiştirilemedi. Tekrar deneyin.",
   "mobile.server.settings.mediaApprovalAsk": "Kredi gerektiğinde sor",
@@ -709,7 +756,7 @@ export const messages = {
   "mobile.server.settings.skillLimitLoadFailed": "Bu sunucunun beceri sınırı yüklenemedi.",
   "mobile.server.settings.skillLimitSaveFailed": "Beceri sınırı kaydedilemedi. Tekrar deneyin.",
   "mobile.server.settings.skillLimitUnsupported":
-    "Beceri sınırını burada değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Beceri sınırını burada değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.skillLearning": "Beceri öğrenme",
   "mobile.server.settings.skillLearningDescription":
     "Bu sunucudaki ajanların öğrendiklerini beceri olarak kaydedip kaydetmeyeceği.",
@@ -726,7 +773,8 @@ export const messages = {
     "Sohbetlerde diğer web sitelerinden resimleri ve site simgelerini gösterir. Kapalıyken bunlar bağlantı olarak görünür; diyagramlar ve sayfalar yalnızca dokunduğunuzda yüklenir. Bu, bu sunucudaki herkes için geçerlidir.",
   "mobile.server.settings.remoteChatContentLoadFailed": "Dış içerik ayarı yüklenemedi.",
   "mobile.server.settings.learningSaveFailed": "Bu ayar kaydedilemedi. Tekrar deneyin.",
-  "mobile.server.settings.learningUnsupported": "Bu ayarı burada değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+  "mobile.server.settings.learningUnsupported":
+    "Bu ayarı burada değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.responseStyleDescription":
     "Doğal: ajanlar çalışırken kısa güncellemeler gönderir ve sohbet bunları gösterir. Klasik: ajanlar bitirdiklerinde bir kez yanıt verir.",
   "mobile.server.settings.responseStyleNatural": "Doğal",
@@ -742,19 +790,19 @@ export const messages = {
   "mobile.server.settings.sharedInstructionsLoadFailed": "Hakkımda ve kurallar yüklenemedi.",
   "mobile.server.settings.sharedInstructionsSaveFailed": "Metin kaydedilemedi. Tekrar deneyin.",
   "mobile.server.settings.sharedInstructionsUnsupported":
-    "Hakkımda ve kuralları burada değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Hakkımda ve kuralları burada değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.settings.personalityLoadFailed": "Sunucu kişiliği yüklenemedi.",
   "mobile.server.settings.personalitySaveFailed": "Yanıt stili kaydedilemedi. Tekrar deneyin.",
   "mobile.server.settings.personalityUnsupported":
-    "Yanıt stilini burada değiştirmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Yanıt stilini burada değiştirmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.route.browserProfiles": "Tarayıcı profilleri",
   "mobile.server.browserProfiles.unavailable":
     "Çevrimiçi bir sunucunun tarayıcı profillerini yalnızca sahibi veya bir yönetici yönetebilir.",
   "mobile.server.browserProfiles.unsupported":
-    "Tarayıcı profillerini burada yönetmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "Tarayıcı profillerini burada yönetmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.browserProfiles.loading": "Tarayıcı profilleri yükleniyor…",
-  "mobile.server.browserProfiles.loadFailed": "OpenBot tarayıcı profillerini yükleyemedi.",
-  "mobile.server.browserProfiles.saveFailed": "OpenBot tarayıcı profilini değiştiremedi.",
+  "mobile.server.browserProfiles.loadFailed": "Openbot Infinite tarayıcı profillerini yükleyemedi.",
+  "mobile.server.browserProfiles.saveFailed": "Openbot Infinite tarayıcı profilini değiştiremedi.",
   "mobile.server.browserProfiles.description":
     "Her profil kendi oturum açma bilgilerini, çerezlerini ve site verilerini sunucuyu çalıştıran bilgisayarda tutar. Aynı profili kullanan ajanlar oturumlarını paylaşır.",
   "mobile.server.browserProfiles.shared": "Ortak",
@@ -788,13 +836,14 @@ export const messages = {
   "mobile.server.browserProfiles.deleteBody":
     "Bu, profilin oturum açma bilgilerini, çerezlerini ve site verilerini siler. Açık sekmeleri kapanır.",
   "mobile.server.browserProfiles.deleteAgents": "Bu ajanlar ortak profile geçer: {agents}.",
-  "mobile.server.browserProxies.unsupported": "Proxy'lerini burada yönetmek için bu sunucudaki OpenBot'u güncelleyin.",
+  "mobile.server.browserProxies.unsupported":
+    "Proxy'lerini burada yönetmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.browserProxies.loading": "Proxy'ler yükleniyor…",
-  "mobile.server.browserProxies.loadFailed": "OpenBot proxy'leri yükleyemedi.",
-  "mobile.server.browserProxies.saveFailed": "OpenBot proxy'yi değiştiremedi.",
+  "mobile.server.browserProxies.loadFailed": "Openbot Infinite proxy'leri yükleyemedi.",
+  "mobile.server.browserProxies.saveFailed": "Openbot Infinite proxy'yi değiştiremedi.",
   "mobile.server.browserProxies.title": "Proxy'ler",
   "mobile.server.browserProxies.sectionHint":
-    "Proxy'si olan bir profil, sayfalarını o proxy üzerinden açar. Bir üye, bilgisayarını OpenBot masaüstü uygulamasından paylaşır.",
+    "Proxy'si olan bir profil, sayfalarını o proxy üzerinden açar. Bir üye, bilgisayarını Openbot Infinite masaüstü uygulamasından paylaşır.",
   "mobile.server.browserProxies.limit": "Bir sunucuda en fazla {limit} proxy olabilir.",
   "mobile.server.browserProxies.add": "Proxy ekle",
   "mobile.server.browserProxies.new": "Yeni proxy",
@@ -821,7 +870,7 @@ export const messages = {
   "mobile.server.browserProxies.addressInvalid":
     "Bu bir proxy adresi değil. socks5://host:1080, http://user:password@host:3128 veya host:port:user:password kullanın.",
   "mobile.server.browserProxies.computerHint":
-    "Bu bilgisayarı kullanan profillerin sayfaları, üyesi bilgisayarı OpenBot masaüstü uygulamasından paylaştığı sürece bu bilgisayarın internet bağlantısı üzerinden çıkar. Bilgisayar yalnızca herkese açık internet adreslerini açar.",
+    "Bu bilgisayarı kullanan profillerin sayfaları, üyesi bilgisayarı Openbot Infinite masaüstü uygulamasından paylaştığı sürece bu bilgisayarın internet bağlantısı üzerinden çıkar. Bilgisayar yalnızca herkese açık internet adreslerini açar.",
   "mobile.server.browserProxies.profilesTitle": "Profiller",
   "mobile.server.browserProxies.delete": "Proxy'yi sil",
   "mobile.server.browserProxies.deleteHint": "Silme, bu proxy'nin profillerini “Otomatik” ayarına geçirir.",
@@ -839,7 +888,9 @@ export const messages = {
   "mobile.server.browserProxies.choiceHint":
     "“Otomatik”, sunucuyu çalıştıran bilgisayarın proxy ayarlarını kullanır. Bir değişiklik profilin açık sekmelerini kapatır.",
   "mobile.server.browserProxies.shareHint":
-    "Bilgisayarınızı kullanmak için onu OpenBot masaüstü uygulamasında paylaşın.",
+    "Bilgisayarınızı kullanmak için onu Openbot Infinite masaüstü uygulamasında paylaşın.",
+  "mobile.server.vault.statusUnreadable":
+    "{host} üzerindeki Openbot Infinite, Vault dosyasını okuyamıyor. {host} üzerinde sistem anahtarlığının kilidini açın, ardından Openbot Infinite'tan çıkıp yeniden açın. Oradaki Vault'u yalnızca bu işe yaramazsa sıfırlayın.",
   "mobile.server.vault.importFailedTitle": "Parolalar içe aktarılamadı",
   "mobile.server.vault.payWithoutAsking": "Sormadan öde",
   "mobile.server.vault.cardLimitPayment": "Ödeme başına limit (USD)",
@@ -852,7 +903,8 @@ export const messages = {
   "mobile.server.route.connectors": "Bağlayıcılar",
   "mobile.server.connectors.unavailable":
     "Bağlayıcılarını yönetmek için bu sunucuya sahip veya yönetici olarak bağlanın.",
-  "mobile.server.connectors.unsupported": "Bağlayıcılarını burada yönetmek için bu sunucudaki OpenBot'u güncelleyin.",
+  "mobile.server.connectors.unsupported":
+    "Bağlayıcılarını burada yönetmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.connectors.loading": "Bağlayıcılar yükleniyor…",
   "mobile.server.connectors.localOnly": "Yalnızca masaüstü uygulaması",
   "mobile.server.connectors.statusConnected": "Bağlandı",
@@ -864,7 +916,7 @@ export const messages = {
   "mobile.server.connectors.statusPaused": "Duraklatıldı",
   "mobile.server.connectors.readFailed": "Bu bağlantının durumu okunamadı.",
   "mobile.server.connectors.helpReconnecting":
-    "OpenBot {app} bağlantısını kendiliğinden yeniden kuruyor. O zamana kadar oradaki mesajları yanıtlamaz.",
+    "Openbot Infinite {app} bağlantısını kendiliğinden yeniden kuruyor. O zamana kadar oradaki mesajları yanıtlamaz.",
   "mobile.server.connectors.loadFailedTitle": "Bu bağlayıcı yüklenemedi",
   "mobile.server.connectors.actionFailed": "{name} bağlantısı değiştirilemedi. Tekrar deneyin.",
   "mobile.server.connectors.openFailed": "Sunucunun verdiği sayfa açılamadı.",
@@ -879,7 +931,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.description":
     "{host} üzerindeki tarayıcı girişlerini Bitwarden veya Vaultwarden'dan doldurun.",
   "mobile.server.connectors.bitwarden.howItWorks":
-    "{host} kendi Bitwarden CLI'si ile oturum açar. Kasanızda Shared with OpenBot adlı bir klasör oluşturun ve içine yalnızca ajanların kullanabileceği girişleri koyun. Web kasasında Ayarlar › Güvenlik › Anahtarlar'ı açın ve API anahtarınızı görüntüleyin.",
+    "{host} kendi Bitwarden CLI'si ile oturum açar. Kasanızda Shared with Openbot Infinite adlı bir klasör oluşturun ve içine yalnızca ajanların kullanabileceği girişleri koyun. Web kasasında Ayarlar › Güvenlik › Anahtarlar'ı açın ve API anahtarınızı görüntüleyin.",
   "mobile.server.connectors.bitwarden.serverUrl": "Sunucu adresi",
   "mobile.server.connectors.bitwarden.serverUrlHint":
     "Bitwarden veya Vaultwarden sunucunuzun adresi. {host} bu adrese HTTPS ile ulaşabilmelidir.",
@@ -893,7 +945,7 @@ export const messages = {
   "mobile.server.connectors.bitwarden.connectingBody":
     "{host} Bitwarden'da oturum açıyor. İlk oturum açma birkaç dakika sürebilir.",
   "mobile.server.connectors.bitwarden.folderTitle": "Paylaşılan klasör",
-  "mobile.server.connectors.bitwarden.folderName": "Shared with OpenBot",
+  "mobile.server.connectors.bitwarden.folderName": "Shared with Openbot Infinite",
   "mobile.server.connectors.bitwarden.folderKind": "Bitwarden'daki klasör",
   "mobile.server.connectors.bitwarden.folderFooter":
     "Ajanların bir girişle oturum açmasına izin vermek için girişi Bitwarden'da bu klasöre taşıyın. Durdurmak için kaldırın.",
@@ -904,7 +956,7 @@ export const messages = {
   "mobile.server.connectors.github.title": "GitHub",
   "mobile.server.connectors.github.description":
     "{host} sunucusundaki ajanlar GitHub depolarınızı, sorunlarınızı (issues), çekme isteklerinizi (pull requests), gh ve git araçlarını kullanabilir.",
-  "mobile.server.connectors.github.unavailable": "Bu sunucudaki OpenBot GitHub'ı bağlayamıyor.",
+  "mobile.server.connectors.github.unavailable": "Bu sunucudaki Openbot Infinite GitHub'ı bağlayamıyor.",
   "mobile.server.connectors.github.connect": "GitHub'a bağlan",
   "mobile.server.connectors.github.codeTitle": "Bu kodu GitHub'a yazın",
   "mobile.server.connectors.github.codeFooter":
@@ -916,11 +968,11 @@ export const messages = {
     "GitHub araçlarını, gh ve git'i kapsar. Bir ajan, çalıştığı bilgisayarda kayıtlı bir GitHub oturumunu yine de bulabilir.",
   "mobile.server.connectors.github.chooseRepositories": "Depoları seç",
   "mobile.server.connectors.github.repositoriesFooter":
-    "Ajanlar yalnızca OpenBot GitHub Uygulamasının yüklü olduğu depoları kullanabilir.",
+    "Ajanlar yalnızca Openbot Infinite GitHub Uygulamasının yüklü olduğu depoları kullanabilir.",
   "mobile.server.connectors.github.repositoriesTitle": "Depolar",
   "mobile.server.connectors.github.repositoriesLoading": "Depolar GitHub'dan okunuyor",
-  "mobile.server.connectors.github.repositoriesFailed": "OpenBot depoları GitHub'dan okuyamadı.",
-  "mobile.server.connectors.github.noRepositories": "OpenBot GitHub Uygulaması henüz bir depoya yüklenmedi.",
+  "mobile.server.connectors.github.repositoriesFailed": "Openbot Infinite depoları GitHub'dan okuyamadı.",
+  "mobile.server.connectors.github.noRepositories": "Openbot Infinite GitHub Uygulaması henüz bir depoya yüklenmedi.",
   "mobile.server.connectors.github.moreRepositories": {
     one: "Ve {count} depo daha",
     other: "Ve {count} depo daha",
@@ -934,7 +986,7 @@ export const messages = {
   "mobile.server.connectors.github.disconnect": "GitHub bağlantısını kes",
   "mobile.server.connectors.github.disconnectTitle": "GitHub bağlantısı kesilsin mi?",
   "mobile.server.connectors.github.disconnectBody":
-    "Bu işlem @{login} oturumunu {host} üzerinden kaldırır ve tüm ajanlar GitHub araçlarını, gh ve git erişimini kaybeder. Ardından OpenBot yetkisini kaldırabileceğiniz GitHub açılır.",
+    "Bu işlem @{login} oturumunu {host} üzerinden kaldırır ve tüm ajanlar GitHub araçlarını, gh ve git erişimini kaybeder. Ardından Openbot Infinite yetkisini kaldırabileceğiniz GitHub açılır.",
   "mobile.server.connectors.github.accountsTitle": "Hesaplar",
   "mobile.server.connectors.github.accountsFooter":
     "Ajanlar her depoya erişebilen hesabı kullanır. İlk hesap varsayılandır.",
@@ -944,14 +996,14 @@ export const messages = {
   "mobile.server.connectors.github.removeAccountTitle": "@{login} kaldırılsın mı?",
   "mobile.server.connectors.github.expiredAccountTitle": "@{login} oturumunun süresi doldu",
   "mobile.server.connectors.github.removeAccountBody":
-    "{host} üzerindeki ajanlar yalnızca @{login} hesabının erişebildiği depoları kaybeder. Diğer GitHub hesapları bağlı kalır. Ardından GitHub açılır; orada OpenBot erişimini iptal edebilirsiniz.",
+    "{host} üzerindeki ajanlar yalnızca @{login} hesabının erişebildiği depoları kaybeder. Diğer GitHub hesapları bağlı kalır. Ardından GitHub açılır; orada Openbot Infinite erişimini iptal edebilirsiniz.",
   "mobile.server.connectors.github.disconnectAllBody":
-    "Bu, tüm GitHub hesaplarını {host} üzerinden kaldırır ve her ajan GitHub araçlarını, gh ve git'i kaybeder. Ardından GitHub açılır; orada OpenBot erişimini iptal edebilirsiniz.",
+    "Bu, tüm GitHub hesaplarını {host} üzerinden kaldırır ve her ajan GitHub araçlarını, gh ve git'i kaybeder. Ardından GitHub açılır; orada Openbot Infinite erişimini iptal edebilirsiniz.",
   "mobile.server.connectors.onePassword.title": "1Password",
   "mobile.server.connectors.onePassword.description":
-    "Ayrı bir 1Password kasasını bir hizmet hesabıyla {host} üzerindeki OpenBot ile paylaşın; böylece {host} üzerindeki ajanlar onun tarayıcısında sitelere oturum açabilir.",
+    "Ayrı bir 1Password kasasını bir hizmet hesabıyla {host} üzerindeki Openbot Infinite ile paylaşın; böylece {host} üzerindeki ajanlar onun tarayıcısında sitelere oturum açabilir.",
   "mobile.server.connectors.onePassword.howItWorks":
-    "1Password.com'da yalnızca OpenBot ile paylaştığınız kasayı okuyabilen bir hizmet hesabı oluşturun ve belirtecini buraya yapıştırın. {host} belirteci denetler ve saklar; bu telefon saklamaz. Ajanlar hiçbir zaman parola görmez.",
+    "1Password.com'da yalnızca Openbot Infinite ile paylaştığınız kasayı okuyabilen bir hizmet hesabı oluşturun ve belirtecini buraya yapıştırın. {host} belirteci denetler ve saklar; bu telefon saklamaz. Ajanlar hiçbir zaman parola görmez.",
   "mobile.server.connectors.onePassword.token": "Hizmet hesabı belirteci",
   "mobile.server.connectors.onePassword.tokenPlaceholder": "ops_…",
   "mobile.server.connectors.onePassword.connect": "1Password'e bağlan",
@@ -968,9 +1020,9 @@ export const messages = {
     "{host} belirteci unutur. Kasa ve hizmet hesabı 1Password'de kalır; artık gerekmiyorsa onları orada kaldırın.",
   "mobile.server.connectors.protonPass.title": "Proton Pass",
   "mobile.server.connectors.protonPass.description":
-    "{host} üzerindeki OpenBot ile bir Proton Pass kasası paylaşın; böylece {host} üzerindeki ajanlar onun tarayıcısında sitelere giriş yapabilir.",
+    "{host} üzerindeki Openbot Infinite ile bir Proton Pass kasası paylaşın; böylece {host} üzerindeki ajanlar onun tarayıcısında sitelere giriş yapabilir.",
   "mobile.server.connectors.protonPass.keyHelp":
-    "Proton Pass'te yalnızca OpenBot ile paylaştığınız kasayı okuyabilen bir erişim anahtarı oluşturun ve buraya yapıştırın. Anahtarı {host} saklar; bu telefon saklamaz.",
+    "Proton Pass'te yalnızca Openbot Infinite ile paylaştığınız kasayı okuyabilen bir erişim anahtarı oluşturun ve buraya yapıştırın. Anahtarı {host} saklar; bu telefon saklamaz.",
   "mobile.server.connectors.protonPass.keyPlaceholder": "pst_…",
   "mobile.server.connectors.protonPass.plan":
     "Proton planınız Proton Pass komut satırı aracını içermiyor. Pass Plus içeren bir Proton planı gerekir. Mail Plus gibi diğer ücretli planlar bunu içermez. Hesabınızın planını değiştirin, ardından yeniden bağlanın.",
@@ -1018,7 +1070,7 @@ export const messages = {
   },
   "mobile.server.connectors.slack.connect": "Slack'e bağlan",
   "mobile.server.connectors.slack.connectFooter":
-    "Slack bir tarayıcıda açılır. Sağ üst köşeden çalışma alanını seçin, ardından İzin Ver'e dokunun. OpenBot, OpenBot adında bir uygulama yükler ve bu uygulama her genel kanala katılır.",
+    "Slack bir tarayıcıda açılır. Sağ üst köşeden çalışma alanını seçin, ardından İzin Ver'e dokunun. Openbot Infinite, Openbot Infinite adında bir uygulama yükler ve bu uygulama her genel kanala katılır.",
   "mobile.server.connectors.slack.add": "Çalışma alanı ekle",
   "mobile.server.connectors.slack.limit": {
     one: "En fazla {count} çalışma alanı bağlayabilirsiniz.",
@@ -1028,14 +1080,15 @@ export const messages = {
   "mobile.server.connectors.slack.workspaceDescription":
     "Kullanıcılar @OpenBot'tan bahseder veya doğrudan mesaj gönderir.",
   "mobile.server.connectors.slack.missingScopes":
-    "OpenBot Slack'te şu izinlere sahip değil: {scopes}. Çalışma alanı bağlantısını kesin, ardından tekrar bağlayın.",
-  "mobile.server.connectors.slack.retryAt": "Slack OpenBot'tan beklemesini istedi. {time} saatinde tekrar deneyecek.",
+    "Openbot Infinite Slack'te şu izinlere sahip değil: {scopes}. Çalışma alanı bağlantısını kesin, ardından tekrar bağlayın.",
+  "mobile.server.connectors.slack.retryAt":
+    "Slack Openbot Infinite'tan beklemesini istedi. {time} saatinde tekrar deneyecek.",
   "mobile.server.connectors.slack.helpInvalidToken":
-    "Slack artık bu çalışma alanında OpenBot'u kabul etmiyor. Kaldırılmış olabilir. Çalışma alanını tekrar bağlayın.",
+    "Slack artık bu çalışma alanında Openbot Infinite'u kabul etmiyor. Kaldırılmış olabilir. Çalışma alanını tekrar bağlayın.",
   "mobile.server.connectors.slack.helpSecretStorage":
-    "OpenBot {host} üzerindeki kayıtlı belirteçleri okuyamıyor. Çalışma alanı bağlantısını kesin, ardından tekrar bağlayın.",
+    "Openbot Infinite {host} üzerindeki kayıtlı belirteçleri okuyamıyor. Çalışma alanı bağlantısını kesin, ardından tekrar bağlayın.",
   "mobile.server.connectors.slack.helpRelay":
-    "{host} üzerindeki OpenBot Slack etkinliklerini alamıyor. {host} üzerinde oturum açın, Sunucu ayarlarında sunucuya bir ad verin ve OpenBot'u açık tutun.",
+    "{host} üzerindeki Openbot Infinite Slack etkinliklerini alamıyor. {host} üzerinde oturum açın, Sunucu ayarlarında sunucuya bir ad verin ve Openbot Infinite'u açık tutun.",
   "mobile.server.connectors.slack.helpNotLinked":
     "Bu çalışma alanı {host} sunucusuna bağlı değil. Bağlamak için Yeniden bağlan'a dokunun.",
   "mobile.server.connectors.slack.orchestratorTitle": "Slack Düzenleyicisi",
@@ -1044,12 +1097,13 @@ export const messages = {
   "mobile.server.connectors.slack.orchestratorNone": "Slack Düzenleyicisini ekleyin, aksi takdirde Slack yanıt alamaz.",
   "mobile.server.connectors.slack.addAgent": "Slack Düzenleyicisini ekle",
   "mobile.server.connectors.slack.note":
-    "OpenBot her genel kanala ve her yeni kanala kendiliğinden katılır. Özel bir kanal için onu davet edin: /invite @OpenBot.",
+    "Openbot Infinite her genel kanala ve her yeni kanala kendiliğinden katılır. Özel bir kanal için onu davet edin: /invite @OpenBot.",
   "mobile.server.connectors.slack.disconnectTitle": "{workspace} bağlantısı kesilsin mi?",
   "mobile.server.connectors.slack.disconnectBody":
-    "OpenBot {workspace} içinde yanıt vermeyi durdurur ve Slack belirtecini {host} sunucusundan kaldırır.",
-  "mobile.server.connectors.slack.disconnectKept": "Konuşmalar ve Slack Düzenleyicisi OpenBot'ta kalır.",
-  "mobile.server.connectors.slack.disconnectDeleted": "Slack Düzenleyicisi ve konuşmaları OpenBot'tan silinir.",
+    "Openbot Infinite {workspace} içinde yanıt vermeyi durdurur ve Slack belirtecini {host} sunucusundan kaldırır.",
+  "mobile.server.connectors.slack.disconnectKept": "Konuşmalar ve Slack Düzenleyicisi Openbot Infinite'ta kalır.",
+  "mobile.server.connectors.slack.disconnectDeleted":
+    "Slack Düzenleyicisi ve konuşmaları Openbot Infinite'tan silinir.",
   "mobile.server.connectors.slack.agentPromptTitle": "Slack Düzenleyicisi eklensin mi?",
   "mobile.server.connectors.slack.agentPromptBody":
     "Bu yeni ajan, {workspace} içinde @OpenBot'a gönderilen her şeyi yanıtlar.",
@@ -1063,7 +1117,7 @@ export const messages = {
   },
   "mobile.server.connectors.discord.connect": "Discord'a bağlan",
   "mobile.server.connectors.discord.connectFooter":
-    "Discord bir tarayıcıda açılır. Discord sunucusunu seçin, ardından Yetkilendir'e dokunun. OpenBot, OpenBot adında bir bot ekler.",
+    "Discord bir tarayıcıda açılır. Discord sunucusunu seçin, ardından Yetkilendir'e dokunun. Openbot Infinite, Openbot Infinite adında bir bot ekler.",
   "mobile.server.connectors.discord.add": "Discord sunucusu ekle",
   "mobile.server.connectors.discord.limit": {
     one: "En fazla {count} Discord sunucusu bağlayabilirsiniz.",
@@ -1071,17 +1125,17 @@ export const messages = {
   },
   "mobile.server.connectors.discord.workspaceTitle": "Discord sunucusu",
   "mobile.server.connectors.discord.workspaceDescription":
-    "Bir kanalda @OpenBot'tan bahsedin. Devam etmek için OpenBot'a yanıt verin.",
+    "Bir kanalda @OpenBot'tan bahsedin. Devam etmek için Openbot Infinite'a yanıt verin.",
   "mobile.server.connectors.discord.missingScopes":
-    "OpenBot Discord'da şu izinlere sahip değil: {scopes}. Discord sunucusu bağlantısını kesin, ardından tekrar bağlayın.",
+    "Openbot Infinite Discord'da şu izinlere sahip değil: {scopes}. Discord sunucusu bağlantısını kesin, ardından tekrar bağlayın.",
   "mobile.server.connectors.discord.retryAt":
-    "Discord OpenBot'tan beklemesini istedi. {time} saatinde tekrar deneyecek.",
+    "Discord Openbot Infinite'tan beklemesini istedi. {time} saatinde tekrar deneyecek.",
   "mobile.server.connectors.discord.helpInvalidToken":
-    "Discord artık bu Discord sunucusunda OpenBot'u kabul etmiyor. Kaldırılmış olabilir. Discord sunucusunu tekrar bağlayın.",
+    "Discord artık bu Discord sunucusunda Openbot Infinite'u kabul etmiyor. Kaldırılmış olabilir. Discord sunucusunu tekrar bağlayın.",
   "mobile.server.connectors.discord.helpSecretStorage":
-    "OpenBot {host} üzerindeki kayıtlı belirteçleri okuyamıyor. Discord sunucusu bağlantısını kesin, ardından tekrar bağlayın.",
+    "Openbot Infinite {host} üzerindeki kayıtlı belirteçleri okuyamıyor. Discord sunucusu bağlantısını kesin, ardından tekrar bağlayın.",
   "mobile.server.connectors.discord.helpRelay":
-    "{host} üzerindeki OpenBot Discord etkinliklerini alamıyor. {host} üzerinde oturum açın, Sunucu ayarlarında sunucuya bir ad verin ve OpenBot'u açık tutun.",
+    "{host} üzerindeki Openbot Infinite Discord etkinliklerini alamıyor. {host} üzerinde oturum açın, Sunucu ayarlarında sunucuya bir ad verin ve Openbot Infinite'u açık tutun.",
   "mobile.server.connectors.discord.helpNotLinked":
     "Bu Discord sunucusu {host} sunucusuna bağlı değil. Bağlamak için Yeniden bağlan'a dokunun.",
   "mobile.server.connectors.discord.orchestratorTitle": "Discord Düzenleyicisi",
@@ -1090,19 +1144,20 @@ export const messages = {
   "mobile.server.connectors.discord.orchestratorNone":
     "Discord Düzenleyicisini ekleyin, aksi takdirde Discord yanıt alamaz.",
   "mobile.server.connectors.discord.addAgent": "Discord Düzenleyicisini ekle",
-  "mobile.server.connectors.discord.note": "OpenBot, rolünün görebildiği kanalları görür.",
+  "mobile.server.connectors.discord.note": "Openbot Infinite, rolünün görebildiği kanalları görür.",
   "mobile.server.connectors.discord.disconnectTitle": "{workspace} bağlantısı kesilsin mi?",
   "mobile.server.connectors.discord.disconnectBody":
-    "OpenBot {workspace} içinde yanıt vermeyi bırakır ve Discord bağlantısını {host} sunucusundan kaldırır.",
-  "mobile.server.connectors.discord.disconnectKept": "Konuşmalar ve Discord Düzenleyicisi OpenBot'ta kalır.",
-  "mobile.server.connectors.discord.disconnectDeleted": "Discord Düzenleyicisi ve konuşmaları OpenBot'tan silinir.",
+    "Openbot Infinite {workspace} içinde yanıt vermeyi bırakır ve Discord bağlantısını {host} sunucusundan kaldırır.",
+  "mobile.server.connectors.discord.disconnectKept": "Konuşmalar ve Discord Düzenleyicisi Openbot Infinite'ta kalır.",
+  "mobile.server.connectors.discord.disconnectDeleted":
+    "Discord Düzenleyicisi ve konuşmaları Openbot Infinite'tan silinir.",
   "mobile.server.connectors.discord.agentPromptTitle": "Discord Düzenleyicisi eklensin mi?",
   "mobile.server.connectors.discord.agentPromptBody":
     "Bu yeni ajan, {workspace} içinde @OpenBot'a gönderilen her şeyi yanıtlar.",
   "mobile.server.connectors.discord.installFailed": "Discord yetkilendirmeyi tamamlamadı. Tekrar deneyin.",
   "mobile.server.connectors.telegram.title": "Telegram",
   "mobile.server.connectors.telegram.description":
-    "OpenBot botunu bir Telegram grubuna ekleyin veya botla doğrudan bir sohbet açın. Telegram Düzenleyicisi doğru ajana sorar ve yanıtlar.",
+    "Openbot Infinite botunu bir Telegram grubuna ekleyin veya botla doğrudan bir sohbet açın. Telegram Düzenleyicisi doğru ajana sorar ve yanıtlar.",
   "mobile.server.connectors.telegram.attention": {
     one: "{count} sohbet için işlem gerekiyor",
     other: "{count} sohbet için işlem gerekiyor",
@@ -1114,13 +1169,13 @@ export const messages = {
   "mobile.server.connectors.telegram.helpRemoved":
     "Bot kaldırıldı ya da grup bir süper gruba dönüştü. “Başka bir sohbet bağlayın” ile yeniden bağlayın.",
   "mobile.server.connectors.telegram.helpRelay":
-    "{host} üzerindeki OpenBot Telegram mesajlarını alamıyor. {host} üzerinde oturum açın, Sunucu ayarlarında sunucuya bir ad verin ve OpenBot'u açık tutun.",
+    "{host} üzerindeki Openbot Infinite Telegram mesajlarını alamıyor. {host} üzerinde oturum açın, Sunucu ayarlarında sunucuya bir ad verin ve Openbot Infinite'u açık tutun.",
   "mobile.server.connectors.telegram.helpError":
-    "OpenBot bu sohbete ulaşamıyor. Yeniden bağlanın veya sohbetin bağlantısını kesin.",
+    "Openbot Infinite bu sohbete ulaşamıyor. Yeniden bağlanın veya sohbetin bağlantısını kesin.",
   "mobile.server.connectors.telegram.helpNotLinked":
     "Bu sohbet {host} sunucusuna bağlı değil. Bağlamak için Yeniden bağlan'a dokunun.",
   "mobile.server.connectors.telegram.retryAt":
-    "Telegram OpenBot'tan beklemesini istedi. {time} saatinde tekrar deneyecek.",
+    "Telegram Openbot Infinite'tan beklemesini istedi. {time} saatinde tekrar deneyecek.",
   "mobile.server.connectors.telegram.linkTitle": "Bir sohbet bağla",
   "mobile.server.connectors.telegram.linkAnother": "Başka bir sohbet bağlayın",
   "mobile.server.connectors.telegram.linkFooter":
@@ -1133,17 +1188,53 @@ export const messages = {
   "mobile.server.connectors.telegram.openDirectChat": "Doğrudan sohbet aç",
   "mobile.server.connectors.telegram.orchestratorTitle": "Telegram Düzenleyicisi",
   "mobile.server.connectors.telegram.orchestratorDescription":
-    "Bu ajan tüm Telegram sohbetlerinizden OpenBot'a gelen mesajları alır. Kısa olanları kendisi yanıtlar, diğer işleri doğru ajana iletir ve yanıtı sohbette paylaşır.",
+    "Bu ajan tüm Telegram sohbetlerinizden Openbot Infinite'a gelen mesajları alır. Kısa olanları kendisi yanıtlar, diğer işleri doğru ajana iletir ve yanıtı sohbette paylaşır.",
   "mobile.server.connectors.telegram.orchestratorNone":
     "Telegram Düzenleyicisini ekleyin, aksi takdirde Telegram yanıt alamaz.",
   "mobile.server.connectors.telegram.addAgent": "Telegram Düzenleyicisini ekle",
   "mobile.server.connectors.telegram.disconnectTitle": "{chat} bağlantısı kesilsin mi?",
   "mobile.server.connectors.telegram.disconnectBody":
-    "OpenBot botu {chat} sohbetinden ayrılır ve OpenBot orada yanıt vermeyi bırakır.",
-  "mobile.server.connectors.telegram.disconnectKept": "Konuşmalar ve Telegram Düzenleyicisi OpenBot'ta kalır.",
+    "Openbot Infinite botu {chat} sohbetinden ayrılır ve Openbot Infinite orada yanıt vermeyi bırakır.",
+  "mobile.server.connectors.telegram.disconnectKept": "Konuşmalar ve Telegram Düzenleyicisi Openbot Infinite'ta kalır.",
   "mobile.server.connectors.telegram.disconnectDeleted":
-    "Bu son sohbet olduğundan Telegram Düzenleyicisi ve konuşmaları OpenBot'tan silinir.",
+    "Bu son sohbet olduğundan Telegram Düzenleyicisi ve konuşmaları Openbot Infinite'tan silinir.",
   "mobile.server.connectors.whatsapp.title": "WhatsApp",
+  "mobile.server.connectors.whatsapp.whoCanWrite": "Kimler yazabilir",
+  "mobile.server.connectors.whatsapp.whoAnswers": "Kim yanıtlar",
+  "mobile.server.connectors.whatsapp.addSender": "Kişi veya grup ekle",
+  "mobile.server.connectors.whatsapp.onlyYou": "Yalnızca siz",
+  "mobile.server.connectors.whatsapp.requestsNote": "Yalnızca kişi size aynı kodu verdiyse onaylayın.",
+  "mobile.server.connectors.whatsapp.otherPeople": "Diğer kişiler",
+  "mobile.server.connectors.whatsapp.otherNoReply": "Yanıt yok",
+  "mobile.server.connectors.whatsapp.otherCode": "Kod alır",
+  "mobile.server.connectors.whatsapp.replies": "Yanıtlar",
+  "mobile.server.connectors.whatsapp.workingMessageDescription":
+    "Bunu yalnızca “Kendine mesaj gönder” sohbetiniz alır.",
+  "mobile.server.connectors.whatsapp.statusReactions": "👀 ve ✅ ile tepki ver",
+  "mobile.server.connectors.whatsapp.privateGroupFailures": "Grup hatalarını yalnızca bana gönder",
+  "mobile.server.connectors.whatsapp.sendersEmpty": "Yalnızca siz yazabilirsiniz.",
+  "mobile.server.connectors.whatsapp.note": "Siz “Kendine mesaj gönder” sohbetinize yazarsınız.",
+  "mobile.server.connectors.whatsapp.replyDetail": "Ajanlar bu kişiye yanıt verir.",
+  "mobile.server.connectors.whatsapp.mentionsDetail":
+    "Biri numarayı etiketlediğinde veya ona yanıt verdiğinde yanıtlar.",
+  "mobile.server.connectors.whatsapp.senderSearch": "Kişi ve grup ara",
+  "mobile.server.connectors.whatsapp.senderGone": "Bu kişi veya grup artık listede değil.",
+  "mobile.server.connectors.whatsapp.sendersNoMatch": "Bu ada sahip kişi veya grup yok.",
+  "mobile.server.connectors.whatsapp.numberGone": "Bu numara artık bağlı değil.",
+  "mobile.server.connectors.whatsapp.statusMessagesOther":
+    "Diğer kişiler kod aldığında, doğrudan sohbetleri kendi “Ekip arkadaşına atandı” metninizi ve bir istek durduğunda veya yanıtsız bittiğinde kısa bir mesaj da alır.",
+  "mobile.server.connectors.whatsapp.accessReply": "İş verebilir",
+  "mobile.server.connectors.whatsapp.accessMentions": "Yalnızca bahsetmeler",
+  "mobile.server.connectors.whatsapp.accessEvery": "Her mesaj",
+  "mobile.server.connectors.whatsapp.accessRead": "Salt okunur",
+  "mobile.server.connectors.whatsapp.everyMessageDetail": "Ajan bu gruptaki her mesajı okur ve istekleri yanıtlar.",
+  "mobile.server.connectors.whatsapp.readOnlyDetail":
+    "Ajanlar bu sohbeti okuyabilir ve Openbot Infinite buraya asla yazmaz.",
+  "mobile.server.connectors.whatsapp.chats": { one: "{count} sohbet", other: "{count} sohbet" },
+  "mobile.server.connectors.whatsapp.waiting": {
+    one: "{count} kişi yazmak istiyor",
+    other: "{count} kişi yazmak istiyor",
+  },
   "mobile.server.connectors.whatsapp.description":
     "Bir WhatsApp numarasını bu sunucuya bağlayın. WhatsApp Düzenleyicisi doğru ajana sorar ve yanıtlar.",
   "mobile.server.connectors.whatsapp.attention": {
@@ -1152,54 +1243,36 @@ export const messages = {
   },
   "mobile.server.connectors.whatsapp.numbersTitle": "Numaralar",
   "mobile.server.connectors.whatsapp.linkNumber": "Numara bağla",
-  "mobile.server.connectors.whatsapp.ownNumberNote":
-    "“Kendine mesaj gönder” sohbetiniz ve izin verdiğiniz kişiler OpenBot'a ulaşır.",
-  "mobile.server.connectors.whatsapp.dedicatedNote":
-    "“Kendine mesaj gönder” sohbetiniz ve izin verdiğiniz kişiler OpenBot'a ulaşır. Diğer kişiler size iletmeleri için bir kod alır.",
   "mobile.server.connectors.whatsapp.helpLoggedOut":
     "WhatsApp bu sunucuyu bağlı cihazlardan kaldırdı. Numarayı yeniden bağlayın.",
   "mobile.server.connectors.whatsapp.helpError":
-    "OpenBot bu numarada WhatsApp'a ulaşamıyor. Yeniden bağlanın veya numaranın bağlantısını kesin.",
+    "Openbot Infinite bu numarada WhatsApp'a ulaşamıyor. Yeniden bağlanın veya numaranın bağlantısını kesin.",
   "mobile.server.connectors.whatsapp.helpReconnecting":
-    "OpenBot'un WhatsApp bağlantısı koptu ve kendiliğinden yeniden bağlanıyor. Ajan gönderileri birkaç dakika bekler.",
+    "Openbot Infinite'un WhatsApp bağlantısı koptu ve kendiliğinden yeniden bağlanıyor. Ajan gönderileri birkaç dakika bekler.",
   "mobile.server.connectors.whatsapp.helpKeysUnreadable":
-    "OpenBot bu numaranın kayıtlı anahtarlarını okuyamıyor. Numarayı yeniden bağlayın.",
+    "Openbot Infinite bu numaranın kayıtlı anahtarlarını okuyamıyor. Numarayı yeniden bağlayın.",
   "mobile.server.connectors.whatsapp.retryAt":
-    "WhatsApp OpenBot'tan beklemesini istedi. {time} saatinde tekrar deneyecek.",
+    "WhatsApp Openbot Infinite'tan beklemesini istedi. {time} saatinde tekrar deneyecek.",
   "mobile.server.connectors.whatsapp.linkAgain": "Yeniden bağla",
-  "mobile.server.connectors.whatsapp.ownNumber": "Kişisel numara",
-  "mobile.server.connectors.whatsapp.ownNumberDescription":
-    "Yalnızca “Kendine mesaj gönder” sohbetiniz ve izin verdiğiniz kişiler yazabilir. Diğer kişiler yanıt almaz. Kapalıyken OpenBot tanımadığınız kişilere bir kodla yanıt verir.",
   "mobile.server.connectors.whatsapp.workingMessage": "“Üzerinde çalışılıyor…” mesajı",
-  "mobile.server.connectors.whatsapp.workingMessageDescription":
-    "OpenBot bunu ajan çalışırken gönderir, sonra yanıtla değiştirir. Önceki bir isteği bekleyen istek de bir bekleme mesajı alır. Bu mesajları yalnızca “Kendine mesaj gönder” sohbetiniz alır, diğer sohbetler ve gruplar almaz. “Kişisel numara” kapalıyken doğrudan sohbet yine de kendi “Ekip arkadaşına atandı” metninizi ve bir istek durduğunda veya yanıtsız bittiğinde kısa bir mesaj alır. Yalnızca yanıtı göndermek için kapatın.",
-  "mobile.server.connectors.whatsapp.statusReactions": "Durum tepkileri",
-  "mobile.server.connectors.whatsapp.statusReactionsDescription":
-    "OpenBot bir mesaj geldiğinde 👀, yanıt hazır olduğunda ✅ tepkisi verir. Hiç tepki göndermemek için kapatın.",
-  "mobile.server.connectors.whatsapp.privateGroupFailures": "Grup hata bildirimlerini özel olarak gönder",
-  "mobile.server.connectors.whatsapp.privateGroupFailuresDescription":
-    "OpenBot bildirimi, grup adını ve saati “Kendine mesaj gönder” sohbetine gönderir. Gruba bildirim veya ❌ tepkisi gönderilmez.",
   "mobile.server.connectors.whatsapp.failureLanguage": "Bildirim dili",
-  "mobile.server.connectors.whatsapp.orchestratorTitle": "WhatsApp Düzenleyicisi",
   "mobile.server.connectors.whatsapp.orchestratorDescription":
-    "Bu ajan bağlı tüm numaralarınızdan OpenBot'a gelen mesajları alır. Kısa olanları kendisi yanıtlar, diğer işleri doğru ajana iletir ve WhatsApp'ta yanıt verir.",
+    "Bu ajan bağlı tüm numaralarınızdan Openbot Infinite'a gelen mesajları alır. Kısa olanları kendisi yanıtlar, diğer işleri doğru ajana iletir ve WhatsApp'ta yanıt verir.",
   "mobile.server.connectors.whatsapp.orchestratorNone":
     "WhatsApp Düzenleyicisini ekleyin, aksi takdirde WhatsApp yanıt alamaz.",
   "mobile.server.connectors.whatsapp.addAgent": "WhatsApp Düzenleyicisini ekleyin",
-  "mobile.server.connectors.whatsapp.note":
-    "Kişisel numaranızda “Kendine mesaj gönder” sohbetinize yazın. İzin verdiğiniz kişiler numaraya yazar.",
   "mobile.server.connectors.whatsapp.linkTitle": "WhatsApp'ı bağlayın",
   "mobile.server.connectors.whatsapp.linkDescription":
     "Numarayı seçin, ardından telefonunuzdaki WhatsApp'tan bu sunucuyu bağlayın.",
   "mobile.server.connectors.whatsapp.codeOnly":
-    "Telefonda eşleme koduyla bağlayın. Bunun yerine QR kodu taramak için bilgisayarda OpenBot'u kullanın.",
+    "Telefonda eşleme koduyla bağlayın. Bunun yerine QR kodu taramak için bilgisayarda Openbot Infinite'u kullanın.",
   "mobile.server.connectors.whatsapp.kindLabel": "Numara",
   "mobile.server.connectors.whatsapp.kindPersonal": "Kişisel numaram",
   "mobile.server.connectors.whatsapp.kindPersonalDescription":
-    "OpenBot yalnızca “Kendine mesaj gönder” sohbetinizi ve izin verdiğiniz kişileri yanıtlar. Diğer kişiler yanıt almaz.",
-  "mobile.server.connectors.whatsapp.kindDedicated": "Yalnızca OpenBot için bir numara",
+    "Openbot Infinite yalnızca “Kendine mesaj gönder” sohbetinizi ve izin verdiğiniz kişileri yanıtlar. Diğer kişiler yanıt almaz.",
+  "mobile.server.connectors.whatsapp.kindDedicated": "Yalnızca Openbot Infinite için bir numara",
   "mobile.server.connectors.whatsapp.kindDedicatedDescription":
-    "OpenBot bu numaradan tanımadığınız her kişiye, size iletmesi için bir kodla yanıt verir. Onları burada onaylarsınız.",
+    "Openbot Infinite bu numaradan tanımadığınız her kişiye, size iletmesi için bir kodla yanıt verir. Onları burada onaylarsınız.",
   "mobile.server.connectors.whatsapp.phoneLabel": "Telefon numarası",
   "mobile.server.connectors.whatsapp.phoneDescription": "+44 7700 900123 gibi ülke koduyla birlikte.",
   "mobile.server.connectors.whatsapp.phoneInvalid": "Telefon numarasını ülke koduyla birlikte yazın.",
@@ -1218,40 +1291,30 @@ export const messages = {
   "mobile.server.connectors.whatsapp.failedBusy":
     "Başka bir bağlama işlemi sürüyor. Bitmesini bekleyin, sonra tekrar deneyin.",
   "mobile.server.connectors.whatsapp.failedUnavailable":
-    "OpenBot WhatsApp'a ulaşamıyor. İnternet bağlantısını kontrol edin.",
+    "Openbot Infinite WhatsApp'a ulaşamıyor. İnternet bağlantısını kontrol edin.",
   "mobile.server.connectors.whatsapp.failedDeclined":
-    "WhatsApp, OpenBot bağlantısını kabul etmedi. Birkaç dakika bekleyin, sonra tekrar deneyin.",
+    "WhatsApp, Openbot Infinite bağlantısını kabul etmedi. Birkaç dakika bekleyin, sonra tekrar deneyin.",
   "mobile.server.connectors.whatsapp.tryAgain": "Tekrar dene",
   "mobile.server.connectors.whatsapp.agentStepDescription":
-    "Bu yeni ajan, {number} üzerinde ve daha sonra bağladığınız her numarada OpenBot'a gelen mesajları yanıtlar.",
-  "mobile.server.connectors.whatsapp.doneTitle": "OpenBot {number} ile bağlandı",
+    "Bu yeni ajan, {number} üzerinde ve daha sonra bağladığınız her numarada Openbot Infinite'a gelen mesajları yanıtlar.",
+  "mobile.server.connectors.whatsapp.doneTitle": "Openbot Infinite {number} ile bağlandı",
   "mobile.server.connectors.whatsapp.done": "Bitti",
   "mobile.server.connectors.whatsapp.disconnectTitle": "{number} bağlantısı kesilsin mi?",
   "mobile.server.connectors.whatsapp.disconnectBody":
-    "OpenBot {number} üzerinde WhatsApp oturumunu kapatır. OpenBot kapalıysa cihazı WhatsApp > Bağlı cihazlar bölümünden de kaldırın.",
+    "Openbot Infinite {number} üzerinde WhatsApp oturumunu kapatır. Openbot Infinite kapalıysa cihazı WhatsApp > Bağlı cihazlar bölümünden de kaldırın.",
   "mobile.server.connectors.whatsapp.disconnectEffect": "Kişiler artık {number} üzerinden ajanlarınıza ulaşamaz.",
-  "mobile.server.connectors.whatsapp.removeEffectKept": "Konuşmalar ve WhatsApp Düzenleyicisi OpenBot'ta kalır.",
+  "mobile.server.connectors.whatsapp.removeEffectKept":
+    "Konuşmalar ve WhatsApp Düzenleyicisi Openbot Infinite'ta kalır.",
   "mobile.server.connectors.whatsapp.removeEffectKeptLast":
-    "Konuşmalar ve WhatsApp Düzenleyicisi OpenBot'ta kalır. Artık ihtiyacın yoksa ajanı silebilirsin.",
+    "Konuşmalar ve WhatsApp Düzenleyicisi Openbot Infinite'ta kalır. Artık ihtiyacın yoksa ajanı silebilirsin.",
   "mobile.server.connectors.whatsapp.removeEffectDeleted":
-    "Bu son numara olduğundan WhatsApp Düzenleyicisi ve konuşmaları OpenBot'tan silinir.",
+    "Bu son numara olduğundan WhatsApp Düzenleyicisi ve konuşmaları Openbot Infinite'tan silinir.",
   "mobile.server.connectors.whatsapp.keep": "Bağlı tut",
-  "mobile.server.connectors.whatsapp.sendersTitle": "{number} için kimler yazabilir",
-  "mobile.server.connectors.whatsapp.sendersDescription": "Bu kişiler ve gruplar ajanlarınıza iş verebilir.",
-  "mobile.server.connectors.whatsapp.sendersEmpty": "Yalnızca siz yazabilirsiniz. Bir kişi veya grup ekleyin.",
   "mobile.server.connectors.whatsapp.sendersLimit": "Bir numara en fazla {count} kişiye ve gruba izin verebilir.",
+  "mobile.server.connectors.whatsapp.sendersPaused":
+    "Bu numara duraklatıldı. Grup eklemek için önce “{setting}” ayarını açın.",
   "mobile.server.connectors.whatsapp.senderGroup": "Grup",
   "mobile.server.connectors.whatsapp.removeSender": "Kaldır",
-  "mobile.server.connectors.whatsapp.senderReadOnlyRow": "{kind} · Salt okunur",
-  "mobile.server.connectors.whatsapp.makeReadOnly": "Salt okunur yap",
-  "mobile.server.connectors.whatsapp.allowWork": "İş vermesine izin ver",
-  "mobile.server.connectors.whatsapp.readOnlyDetail":
-    "Salt okunur: ajanlar bu sohbeti okuyabilir ve OpenBot buraya asla yazmaz.",
-  "mobile.server.connectors.whatsapp.senderEveryMessageRow": "{kind} · Her mesaj",
-  "mobile.server.connectors.whatsapp.answerEveryMessage": "Her mesaja yanıt ver",
-  "mobile.server.connectors.whatsapp.answerMentionsOnly": "Yalnızca bahsetmelere yanıt ver",
-  "mobile.server.connectors.whatsapp.everyMessageDetail":
-    "Her mesaj: ajan bu gruptaki her mesajı okur ve yalnızca mesaj kendisine olduğunda yanıt verir.",
   "mobile.server.connectors.whatsapp.addContact": "Kişi ekle",
   "mobile.server.connectors.whatsapp.addGroup": "Grup ekle",
   "mobile.server.connectors.whatsapp.contactTitle": "Bir kişi ekleyin",
@@ -1265,14 +1328,10 @@ export const messages = {
     "Bu gruptaki kişiler numarayı etiketlediğinde veya mesajlarını yanıtladığında ajanlarınıza iş verebilir.",
   "mobile.server.connectors.whatsapp.groupSearch": "Grup ara",
   "mobile.server.connectors.whatsapp.groupsLoading": "Gruplar okunuyor…",
-  "mobile.server.connectors.whatsapp.groupsLoadFailed": "OpenBot grupları okuyamadı",
+  "mobile.server.connectors.whatsapp.groupsLoadFailed": "Openbot Infinite grupları okuyamadı",
   "mobile.server.connectors.whatsapp.groupsEmpty": "Bu numara hiçbir grupta değil.",
   "mobile.server.connectors.whatsapp.groupsNoMatch": "Bu adda bir grup yok.",
   "mobile.server.connectors.whatsapp.groupAdded": "Eklendi",
-  "mobile.server.connectors.whatsapp.requestsTitle": "{number} için istekler",
-  "mobile.server.connectors.whatsapp.requestsDescription":
-    "Bu kişiler numaraya yazdı ve bir kod aldı. Bir kişiyi yalnızca size aynı kodu verdiyse onaylayın. Bir isteği reddederseniz kişi yeni bir kod almak için yeniden yazabilir.",
-  "mobile.server.connectors.whatsapp.requestsEmpty": "İstek yok.",
   "mobile.server.connectors.whatsapp.requestDetail": "Kod {code} · {number}",
   "mobile.server.connectors.whatsapp.approve": "Onayla",
   "mobile.server.connectors.whatsapp.deny": "Reddet",
@@ -1291,9 +1350,10 @@ export const messages = {
   "mobile.server.providers.runtimesFailed": "Bu sunucunun indirmeleri yüklenemedi.",
   "mobile.server.providers.unavailable":
     "Sağlayıcılarını yönetmek için bu sunucuya sahip veya yönetici olarak bağlanın.",
-  "mobile.server.providers.unsupported": "Sağlayıcılarını burada yönetmek için bu sunucudaki OpenBot'u güncelleyin.",
+  "mobile.server.providers.unsupported":
+    "Sağlayıcılarını burada yönetmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.providers.signInUnsupported": "Bu sunucu, bu sağlayıcıda telefondan oturum açamaz.",
-  "mobile.server.providers.actionFailed": "OpenBot bu işlemi tamamlayamadı. Tekrar deneyin.",
+  "mobile.server.providers.actionFailed": "Openbot Infinite bu işlemi tamamlayamadı. Tekrar deneyin.",
   "mobile.server.providers.actionFailedTitle": "İşlem tamamlanamadı",
   "mobile.server.providers.openFailed": "Oturum açma sayfası açılamadı.",
   "mobile.server.providers.copyFailed": "Kod kopyalanamadı.",
@@ -1303,11 +1363,11 @@ export const messages = {
   "mobile.server.providers.connect": "Bağlan",
   "mobile.server.providers.reconnect": "Yeniden bağlan",
   "mobile.server.providers.connectHint":
-    "Sunucu oturum açmayı başlatır. Ardından OpenBot adımları gösterir ve bunları bu telefonda tamamlarsınız.",
+    "Sunucu oturum açmayı başlatır. Ardından Openbot Infinite adımları gösterir ve bunları bu telefonda tamamlarsınız.",
   "mobile.server.providers.relayHint":
-    "OpenBot, sağlayıcının oturum açma sayfasını bu telefonda açar. Bir şeyi geri kopyalamanız gerekirse OpenBot önce adımları gösterir.",
-  "mobile.server.providers.connectOnComputer": "Bu sağlayıcıyı bir bilgisayardaki OpenBot'ta bağlayın.",
-  "mobile.server.providers.turnOnOnComputer": "Bu sağlayıcıyı bir bilgisayardaki OpenBot'ta açın.",
+    "Openbot Infinite, sağlayıcının oturum açma sayfasını bu telefonda açar. Bir şeyi geri kopyalamanız gerekirse Openbot Infinite önce adımları gösterir.",
+  "mobile.server.providers.connectOnComputer": "Bu sağlayıcıyı bir bilgisayardaki Openbot Infinite'ta bağlayın.",
+  "mobile.server.providers.turnOnOnComputer": "Bu sağlayıcıyı bir bilgisayardaki Openbot Infinite'ta açın.",
   "mobile.server.providers.signInTo": "{name} oturumu aç",
   "mobile.server.providers.starting": "Sunucuda oturum açma başlatılıyor…",
   "mobile.server.providers.openPage": "Oturum açma sayfasını aç",
@@ -1318,15 +1378,15 @@ export const messages = {
     "Bir bilgisayarda ChatGPT'de güvenlik ayarlarını açın ve Codex için cihaz koduyla oturum açmayı açın. İş hesabında bunu çalışma alanı yöneticiniz açar.",
   "mobile.server.providers.codeStepCopy": "Kodu kopyalayın.",
   "mobile.server.providers.codeStepEnter": "Oturum açma sayfasını açın ve kodu girin.",
-  "mobile.server.providers.codeStepReturn": "OpenBot'a dönün. Oturum açma kendiliğinden tamamlanır.",
+  "mobile.server.providers.codeStepReturn": "Openbot Infinite'a dönün. Oturum açma kendiliğinden tamamlanır.",
   "mobile.server.providers.pasteStepSignIn": "Oturum açma sayfasını açın ve oturum açın.",
   "mobile.server.providers.pasteStepCopy": "Sayfanın gösterdiği kodu kopyalayın.",
-  "mobile.server.providers.pasteStepReturn": "OpenBot'a dönün ve kodu aşağıya yapıştırın.",
+  "mobile.server.providers.pasteStepReturn": "Openbot Infinite'a dönün ve kodu aşağıya yapıştırın.",
   "mobile.server.providers.relayStepSignIn": "Oturum açma sayfasını açın ve oturum açın.",
   "mobile.server.providers.relayStepBlank": "Son sayfa yüklenmez. Bu doğrudur.",
   "mobile.server.providers.relayStepCopy": "Adres çubuğuna dokunun ve adresin tamamını kopyalayın.",
-  "mobile.server.providers.relayStepReturn": "OpenBot'a dönün ve adresi aşağıya yapıştırın.",
-  "mobile.server.providers.linkHint": "Sayfada oturum açın. OpenBot kendiliğinden devam eder.",
+  "mobile.server.providers.relayStepReturn": "Openbot Infinite'a dönün ve adresi aşağıya yapıştırın.",
+  "mobile.server.providers.linkHint": "Sayfada oturum açın. Openbot Infinite kendiliğinden devam eder.",
   "mobile.server.providers.relayWaiting": "Sunucudan oturum açma sayfası bekleniyor…",
   "mobile.server.providers.code": "Sayfadaki kod",
   "mobile.server.providers.codePlaceholder": "Kodu buraya yapıştırın",
@@ -1407,7 +1467,7 @@ export const messages = {
   "mobile.server.providers.accountsPooledHint":
     "Ajanlar bu hesapları paylaşır. Yeni bir hesap bu telefonda kendi sayfasından oturum açar.",
   "mobile.server.providers.accountsPooledOnComputer":
-    "Ajanlar bu hesapları paylaşır. Hesap eklemek için bir bilgisayarda OpenBot'u kullanın.",
+    "Ajanlar bu hesapları paylaşır. Hesap eklemek için bir bilgisayarda Openbot Infinite'u kullanın.",
   "mobile.server.providers.inUse": "Kullanımda",
   "mobile.server.providers.notInPool": "Havuz dışı",
   "mobile.server.providers.leaveOutOfPool": "Havuzdan çıkar",
@@ -1452,7 +1512,7 @@ export const messages = {
   "mobile.server.providers.compactWindowHint":
     "Sohbet bu boyuta ulaştığında Claude Code eski turları özetler. Düşük değer turları hızlı ve ucuz tutar. Yüksek değer daha fazla ayrıntı tutar. Daha küçük pencereli bir model kendi sınırında sıkıştırır.",
   "mobile.server.providers.compactWindowOpenBotHint":
-    "Sohbet bu boyuta ulaştığında OpenBot eski turları özetler. Düşük değer turları hızlı ve ucuz tutar. Yüksek değer daha fazla ayrıntı tutar. Daha küçük pencereli bir model kendi sınırında sıkıştırır.",
+    "Sohbet bu boyuta ulaştığında Openbot Infinite eski turları özetler. Düşük değer turları hızlı ve ucuz tutar. Yüksek değer daha fazla ayrıntı tutar. Daha küçük pencereli bir model kendi sınırında sıkıştırır.",
   "mobile.server.providers.compactWindowDefault": "Claude Code varsayılanı",
   "mobile.server.providers.compactWindowModelLimit": "Model sınırı",
   "mobile.server.providers.compactWindowTokens": "{size} token",
@@ -1476,12 +1536,12 @@ export const messages = {
   "mobile.server.providers.disconnect": "Bağlantıyı kes",
   "mobile.server.providers.deleteTitle": "{name} sil",
   "mobile.server.providers.deleteBody":
-    "OpenBot'un {name} için indirdiği CLI silinir ({size}). Hesaplar, oturumlar ve ajanlar kalır.",
+    "Openbot Infinite'un {name} için indirdiği CLI silinir ({size}). Hesaplar, oturumlar ve ajanlar kalır.",
   "mobile.server.providers.disconnectTitle": "{name} bağlantısı kesilsin mi?",
   "mobile.server.providers.disconnectBody":
-    "OpenBot sunucuda {provider} oturumunu kapatır. Ajanlar {provider} yeniden bağlanana kadar bekler.",
+    "Openbot Infinite sunucuda {provider} oturumunu kapatır. Ajanlar {provider} yeniden bağlanana kadar bekler.",
   "mobile.server.providers.disconnectUsesKeyBody":
-    "OpenBot sunucuda {provider} oturumunu kapatır. Ardından ajanlar kayıtlı API anahtarını kullanır ve Anthropic anahtarın API kredisini faturalandırır.",
+    "Openbot Infinite sunucuda {provider} oturumunu kapatır. Ardından ajanlar kayıtlı API anahtarını kullanır ve Anthropic anahtarın API kredisini faturalandırır.",
   "mobile.server.providers.resetUsage": "Kullanımı sıfırla",
   "mobile.server.providers.resettingUsage": "Sıfırlanıyor…",
   "mobile.server.providers.resetUsageTitle": "{name} kullanımı sıfırlansın mı?",
@@ -1500,7 +1560,7 @@ export const messages = {
   "mobile.server.providers.sectionRuntime": "Çalışma ortamı",
   "mobile.server.providers.updateTo": "{version} sürümüne güncelle",
   "mobile.server.providers.versionInstalledByUser": "{version} · senin yüklediğin",
-  "mobile.server.providers.versionDownloaded": "{version} · OpenBot tarafından indirildi",
+  "mobile.server.providers.versionDownloaded": "{version} · Openbot Infinite tarafından indirildi",
   "mobile.server.providers.keyFree": "Ücretsiz",
   "mobile.server.providers.keyOptional": "İsteğe bağlı. Bir anahtar ücretli modeller ekler.",
   "mobile.server.providers.geminiKeyInUse":
@@ -1534,19 +1594,20 @@ export const messages = {
   "mobile.server.customProviders.removeFailedTitle": "Uç nokta kaldırılamadı",
   "mobile.server.customProviders.unreadableUnnamed": "Adsız uç nokta",
   "mobile.server.customProviders.unreadable":
-    "OpenBot bu kayıtlı uç noktayı okuyamıyor, bu yüzden ajanlar onun modellerini kullanamıyor. Kaldırın, sonra yeniden ekleyin.",
+    "Openbot Infinite bu kayıtlı uç noktayı okuyamıyor, bu yüzden ajanlar onun modellerini kullanamıyor. Kaldırın, sonra yeniden ekleyin.",
   "mobile.server.customProviders.unreadableRemoveBody":
     "Kayıtlı adresi, modelleri ve API anahtarı silinir. Bunu geri alamazsınız.",
   "mobile.server.customProviders.unreadableList":
-    "OpenBot kayıtlı uç noktalarınızın dosyasını okuyamıyor, bu yüzden ajanlar onların modellerini kullanamıyor. Yeni bir liste başlatın, sonra uç noktalarınızı yeniden ekleyin. OpenBot eski dosyayı saklar.",
+    "Openbot Infinite kayıtlı uç noktalarınızın dosyasını okuyamıyor, bu yüzden ajanlar onların modellerini kullanamıyor. Yeni bir liste başlatın, sonra uç noktalarınızı yeniden ekleyin. Openbot Infinite eski dosyayı saklar.",
   "mobile.server.customProviders.newList": "Yeni liste başlat",
   "mobile.server.customProviders.newListTitle": "Yeni liste başlatılsın mı?",
   "mobile.server.customProviders.newListBody":
-    "Yeni liste boştur, bu yüzden uç noktalarınızı ve API anahtarlarını yeniden eklemeniz gerekir. OpenBot eski dosyayı saklar.",
+    "Yeni liste boştur, bu yüzden uç noktalarınızı ve API anahtarlarını yeniden eklemeniz gerekir. Openbot Infinite eski dosyayı saklar.",
   "mobile.server.customProviders.newListFailed": "Yeni liste başlatılamadı.",
-  "mobile.server.mcp.unsupported": "MCP sunucularını burada yönetmek için bu sunucudaki OpenBot'u güncelleyin.",
+  "mobile.server.mcp.unsupported":
+    "MCP sunucularını burada yönetmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.mcp.accessUnsupported":
-    "MCP sunucularını kimin alacağını seçmek için bu sunucudaki OpenBot'u güncelleyin.",
+    "MCP sunucularını kimin alacağını seçmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.mcp.loading": "MCP sunucuları yükleniyor…",
   "mobile.server.mcp.loadFailed": "Bu sunucunun MCP sunucuları yüklenemedi.",
   "mobile.server.mcp.gone": "Bu MCP sunucusu artık bu sunucuda değil.",
@@ -1556,7 +1617,7 @@ export const messages = {
     "Bu değerler harici bir bağlantıdan geliyor. Sunucuyu eklemeden önce adı ve adresi kontrol et.",
   "mobile.server.mcp.name": "Ad",
   "mobile.server.mcp.namePlaceholder": "MCP sunucusu adı",
-  "mobile.server.mcp.nameReserved": "OpenBot {name} adını zaten kullanıyor.",
+  "mobile.server.mcp.nameReserved": "Openbot Infinite {name} adını zaten kullanıyor.",
   "mobile.server.mcp.transport": "Aktarım",
   "mobile.server.mcp.stdio": "Komut (STDIO)",
   "mobile.server.mcp.http": "URL (HTTP)",
@@ -1567,12 +1628,12 @@ export const messages = {
   "mobile.server.mcp.command": "Komut",
   "mobile.server.mcp.commandHint": "Yalnızca program. Sonraki her kelimeyi Argümanlar alanına yazın.",
   "mobile.server.mcp.arguments": "Argümanlar",
-  "mobile.server.mcp.argumentsHint": "OpenBot her argümanı programa tek bir kelime olarak verir.",
+  "mobile.server.mcp.argumentsHint": "Openbot Infinite her argümanı programa tek bir kelime olarak verir.",
   "mobile.server.mcp.addArgument": "Argüman ekle",
   "mobile.server.mcp.argument": "Argüman {position}",
   "mobile.server.mcp.removeArgument": "Argüman {position} kaldır",
   "mobile.server.mcp.environment": "Ortam değişkenleri",
-  "mobile.server.mcp.environmentHint": "OpenBot bu değişkenleri MCP sunucusu başladığında verir.",
+  "mobile.server.mcp.environmentHint": "Openbot Infinite bu değişkenleri MCP sunucusu başladığında verir.",
   "mobile.server.mcp.addVariable": "Değişken ekle",
   "mobile.server.mcp.variableKey": "Değişken {position} adı",
   "mobile.server.mcp.variableValue": "Değişken {position} değeri",
@@ -1587,7 +1648,7 @@ export const messages = {
   "mobile.server.mcp.url": "Sunucu URL'si",
   "mobile.server.mcp.urlInvalid": "Bir http veya https adresi girin.",
   "mobile.server.mcp.headers": "Başlıklar",
-  "mobile.server.mcp.headersHint": "OpenBot bu başlıkları her istekle gönderir.",
+  "mobile.server.mcp.headersHint": "Openbot Infinite bu başlıkları her istekle gönderir.",
   "mobile.server.mcp.addHeader": "Başlık ekle",
   "mobile.server.mcp.headerName": "Başlık {position} adı",
   "mobile.server.mcp.headerValue": "Başlık {position} değeri",
@@ -1605,21 +1666,21 @@ export const messages = {
   "mobile.server.mcp.noTools":
     "Bağlandı ama sunucu hiç araç sunmuyor. Hizmetin kendi ayarlarında hangi araçların açık olduğunu kontrol edin, sonra yeniden test edin.",
   "mobile.server.mcp.signInOnComputer":
-    "Bu MCP sunucusu oturum açmanızı istiyor. Bir bilgisayardaki OpenBot'tan oturum açın, sonra yeniden test edin.",
+    "Bu MCP sunucusu oturum açmanızı istiyor. Bir bilgisayardaki Openbot Infinite'tan oturum açın, sonra yeniden test edin.",
   "mobile.server.mcp.signIn": "Oturum aç",
   "mobile.server.mcp.signInHere":
     "Bu MCP sunucusu oturum açmanızı istiyor. Oturum aç'a dokunun, sonra yeniden test edin.",
   "mobile.server.mcp.signInNotOffered":
-    "Bu sunucu OpenBot'un oturum açmasına izin vermiyor. Adresinde veya başlıklarında anahtar kabul eden bir sunucunun oturum açmaya ihtiyacı yoktur: araçları bulup bulmadığını görmek için Bağlantıyı test et'e dokunun. Hiç araç bulamazsa yerel bir MCP sunucusu gibi başka bir yolla bağlanın.",
+    "Bu sunucu Openbot Infinite'un oturum açmasına izin vermiyor. Adresinde veya başlıklarında anahtar kabul eden bir sunucunun oturum açmaya ihtiyacı yoktur: araçları bulup bulmadığını görmek için Bağlantıyı test et'e dokunun. Hiç araç bulamazsa yerel bir MCP sunucusu gibi başka bir yolla bağlanın.",
   "mobile.server.mcp.signInApp.needed":
-    "Oturum açma sunucusu OpenBot'u uygulama olarak kaydedemiyor. Hesabınız bunun nedeni değildir. Bu sayfada Oturum açma uygulaması'nı açın, kendi uygulamanızı ekleyin, ardından Oturum aç'a dokunun.",
+    "Oturum açma sunucusu Openbot Infinite'u uygulama olarak kaydedemiyor. Hesabınız bunun nedeni değildir. Bu sayfada Oturum açma uygulaması'nı açın, kendi uygulamanızı ekleyin, ardından Oturum aç'a dokunun.",
   "mobile.server.mcp.signInApp.neededSaveFirst":
-    "Oturum açma sunucusu OpenBot'u uygulama olarak kaydedemiyor. Hesabınız bunun nedeni değildir. Önce bu sunucuyu kaydedin. Ardından yeniden açın, Bağlantıyı test et'e dokunun ve bir oturum açma uygulaması ekleyin.",
+    "Oturum açma sunucusu Openbot Infinite'u uygulama olarak kaydedemiyor. Hesabınız bunun nedeni değildir. Önce bu sunucuyu kaydedin. Ardından yeniden açın, Bağlantıyı test et'e dokunun ve bir oturum açma uygulaması ekleyin.",
   "mobile.server.mcp.signInApp.neededOnComputer":
-    "Oturum açma sunucusu OpenBot'u uygulama olarak kaydedemiyor. Hesabınız bunun nedeni değildir. Bir bilgisayardaki OpenBot'ta bu sunucuyu Pazaryeri, Uygulamalar bölümünde açın, Bağlantıyı test et'e tıklayın ve bir oturum açma uygulaması ekleyin. Ardından burada oturum açın.",
+    "Oturum açma sunucusu Openbot Infinite'u uygulama olarak kaydedemiyor. Hesabınız bunun nedeni değildir. Bir bilgisayardaki Openbot Infinite'ta bu sunucuyu Pazaryeri, Uygulamalar bölümünde açın, Bağlantıyı test et'e tıklayın ve bir oturum açma uygulaması ekleyin. Ardından burada oturum açın.",
   "mobile.server.mcp.signInApp.title": "Oturum açma uygulaması",
   "mobile.server.mcp.signInApp.description":
-    "Sunucunun sağlayıcısına kaydettiğiniz bir OAuth uygulamasını kullanın. Sunucu OpenBot'u kendisi kaydedemediğinde OpenBot bu uygulamayı kullanır. OpenBot'un kendini kaydetmesi için boş bırakın.",
+    "Sunucunun sağlayıcısına kaydettiğiniz bir OAuth uygulamasını kullanın. Sunucu Openbot Infinite'u kendisi kaydedemediğinde Openbot Infinite bu uygulamayı kullanır. Openbot Infinite'un kendini kaydetmesi için boş bırakın.",
   "mobile.server.mcp.signInApp.loadFailed": "Oturum açma uygulaması okunamadı.",
   "mobile.server.mcp.signInApp.callbackUrl": "Dönüş URL'si",
   "mobile.server.mcp.signInApp.callbackUrlHint":
@@ -1638,11 +1699,11 @@ export const messages = {
   "mobile.server.mcp.signInApp.save": "Uygulamayı kaydet",
   "mobile.server.mcp.signInApp.remove": "Uygulamayı kaldır",
   "mobile.server.mcp.signInApp.removeTitle": "Oturum açma uygulaması kaldırılsın mı?",
-  "mobile.server.mcp.signInApp.removeBody": "Bu işlem OpenBot'un bu MCP sunucusundaki oturumunu da kapatır.",
+  "mobile.server.mcp.signInApp.removeBody": "Bu işlem Openbot Infinite'un bu MCP sunucusundaki oturumunu da kapatır.",
   "mobile.server.mcp.signedInDescription": "{server} bu MCP sunucusunda oturum açtı.",
   "mobile.server.mcp.signOut": "Oturumu kapat",
   "mobile.server.mcp.saveFailed": "Değişiklik kaydedilemedi. Tekrar deneyin.",
-  "mobile.server.mcp.actionFailed": "OpenBot bu işlemi tamamlayamadı. Tekrar deneyin.",
+  "mobile.server.mcp.actionFailed": "Openbot Infinite bu işlemi tamamlayamadı. Tekrar deneyin.",
   "mobile.server.mcp.toggleFailedTitle": "{name} değiştirilemedi",
   "mobile.server.mcp.signOutFailedTitle": "{name} oturumu kapatılamadı",
   "mobile.server.mcp.removeFailedTitle": "{name} kaldırılamadı",
@@ -1685,7 +1746,11 @@ export const messages = {
   "mobile.server.planLimits.empty": "Henüz hiçbir sağlayıcı limitlerini bildirmedi.",
   "mobile.server.planLimits.notReported": "Kullanım verisi yok",
   "mobile.server.planLimits.readFailed": "Kullanım okunamadı",
+  "mobile.server.planLimits.verifyAccount":
+    "Google'ın bu hesabı doğrulaması gerekiyor. Hesabı bir tarayıcıda doğrulayın.",
   "mobile.server.planLimits.sameAccount": "{name} ile aynı hesap",
+  "mobile.server.planLimits.accountsLeftOut":
+    "Bu sohbeti başka kişiler de açabilir, bu yüzden bazı hesaplar burada gösterilmiyor. Ajan listesinin üstündeki “Plan limitleri” görebildiğin tüm hesapları gösterir.",
   "mobile.server.planLimits.more": "+{number}",
   "mobile.server.planLimits.window.limit": "Limit",
   "mobile.server.planLimits.window.weekly": "Haftalık",
@@ -1702,8 +1767,8 @@ export const messages = {
   "mobile.server.planLimits.money.spentThisMonth": "Bu ay harcanan",
   "mobile.server.settings.updates": "Güncellemeler",
   "mobile.server.settings.updateAvailable": "Güncelleme var",
-  "mobile.server.update.hostTitle": "{name} üzerinde OpenBot",
-  "mobile.server.update.version": "OpenBot {version}",
+  "mobile.server.update.hostTitle": "{name} üzerinde Openbot Infinite",
+  "mobile.server.update.version": "Openbot Infinite {version}",
   "mobile.server.update.status.idle": "En son sürümü bulmak için güncellemeleri denetleyin.",
   "mobile.server.update.status.checking": "Güncellemeler denetleniyor…",
   "mobile.server.update.status.available": "{version} sürümü mevcut.",
@@ -1711,28 +1776,28 @@ export const messages = {
   "mobile.server.update.status.downloadingUnknown": "{version} indiriliyor…",
   "mobile.server.update.status.ready": "{version} indirildi.",
   "mobile.server.update.status.installing": "{name}, güncellemeyi yüklemek için yeniden başlatılıyor.",
-  "mobile.server.update.status.upToDate": "{name} üzerinde OpenBot güncel.",
+  "mobile.server.update.status.upToDate": "{name} üzerinde Openbot Infinite güncel.",
   "mobile.server.update.status.checkFailed": "{name} güncellemeleri denetleyemedi. Tekrar deneyin.",
   "mobile.server.update.status.downloadFailed": "{name} güncellemeyi indiremedi. Tekrar deneyin.",
   "mobile.server.update.status.installFailed":
-    "{name} güncellemeyi yükleyemedi. O bilgisayarın başka hiçbir kullanıcısının OpenBot çalıştırmadığından emin olun, ardından tekrar deneyin.",
+    "{name} güncellemeyi yükleyemedi. O bilgisayarın başka hiçbir kullanıcısının Openbot Infinite çalıştırmadığından emin olun, ardından tekrar deneyin.",
   "mobile.server.update.releaseCheckFailed":
     "{name} sürüm akışını okuyamadı. Ana makinenin ağ bağlantısını kontrol edin, ardından tekrar deneyin.",
   "mobile.server.update.releaseUnavailable":
     "Bu derleme için sürüm denetimleri kullanılamıyor. Ana makine yöneticisinden uyumlu bir sürümü kontrol etmesini isteyin.",
   "mobile.server.update.externalTitle": "Kurulumu ana makine yönetir",
   "mobile.server.update.path.hostManager":
-    "OpenBot Host Manager, tüm kullanıcılar boştayken güncellemeleri yükler. Bir güncelleme başlamazsa ana makine yöneticisinden Host Manager durumunu kontrol etmesini isteyin.",
+    "Openbot Infinite Host Manager, tüm kullanıcılar boştayken güncellemeleri yükler. Bir güncelleme başlamazsa ana makine yöneticisinden Host Manager durumunu kontrol etmesini isteyin.",
   "mobile.server.update.path.hosted":
     "Barındırılan hizmet güncellemeleri arka planda indirir. İndirilen bir güncelleme, sunucu bir sonraki başlatılışında başlar. Sunucuyu durdurup sürdürmeden önce etkin çalışmanın bitmesini bekleyin. Sunucu eski bir sürümde kalırsa ana makine yöneticisiyle iletişime geçin.",
   "mobile.server.update.path.system":
-    "En son sürümü yüklemek için ana makinede sudo openbot update komutunu çalıştırın. Bu komut OpenBot'u durdurur. Önce etkin çalışmanın bitmesini bekleyin. Otomatik indirmeler bir sonraki önyüklemede yüklenir.",
+    "En son sürümü yüklemek için ana makinede sudo openbot update komutunu çalıştırın. Bu komut Openbot Infinite'u durdurur. Önce etkin çalışmanın bitmesini bekleyin. Otomatik indirmeler bir sonraki önyüklemede yüklenir.",
   "mobile.server.update.path.container":
-    "Docker ana makinesinde yeni OpenBot görüntüsünü çekin ve kapsayıcıyı aynı veri birimleriyle yeniden oluşturun. Önce etkin çalışmanın bitmesini bekleyin. Verilerinizi korumak için mevcut birimleri saklayın.",
+    "Docker ana makinesinde yeni Openbot Infinite görüntüsünü çekin ve kapsayıcıyı aynı veri birimleriyle yeniden oluşturun. Önce etkin çalışmanın bitmesini bekleyin. Verilerinizi korumak için mevcut birimleri saklayın.",
   "mobile.server.update.path.manual":
-    "Bu kurulum kendini değiştiremez. Ana makine yöneticisinden uyumlu sürümü github.com/openbot-hub/openbot/releases adresinden yüklemesini isteyin. Mevcut OpenBot verilerini saklayın.",
+    "Bu kurulum kendini değiştiremez. Ana makine yöneticisinden uyumlu sürümü github.com/openbot-hub/openbot/releases adresinden yüklemesini isteyin. Mevcut Openbot Infinite verilerini saklayın.",
   "mobile.server.update.path.unavailable":
-    "Bu bir geliştirme derlemesidir. Güncellemeleri denetlemek için yüklü bir OpenBot sürümü kullanın.",
+    "Bu bir geliştirme derlemesidir. Güncellemeleri denetlemek için yüklü bir Openbot Infinite sürümü kullanın.",
   "mobile.server.update.check": "Güncellemeleri denetle",
   "mobile.server.update.start": "Boşta olduğunda güncelle",
   "mobile.server.update.restartNow": "Şimdi yeniden başlat",
@@ -1743,7 +1808,7 @@ export const messages = {
   "mobile.server.update.requestedBy": "{member} bu güncellemeyi istedi.",
   "mobile.server.update.automatic": "{name} güncellemeleri otomatik olarak yükler.",
   "mobile.server.update.autoDownloadTitle": "Güncellemeleri otomatik olarak indir",
-  "mobile.server.update.autoDownloadDescription": "{name}, OpenBot'un her yeni sürümü çıktığında indirir.",
+  "mobile.server.update.autoDownloadDescription": "{name}, Openbot Infinite'un her yeni sürümü çıktığında indirir.",
   "mobile.server.update.autoInstallTitle": "Güncellemeleri otomatik olarak yükle",
   "mobile.server.update.autoInstallDescription":
     "{name}, ajanları boşta olduğunda indirilen güncellemeyle yeniden başlar. Üyelerin bağlantısı kısa bir süre için kesilir ve otomatik olarak tekrar bağlanır.",
@@ -1752,20 +1817,20 @@ export const messages = {
   "mobile.server.update.waitingFor": "{reasons} bekleniyor.",
   "mobile.server.update.disabledTitle": "Uzaktan güncellemeler kapalı",
   "mobile.server.update.disabledDescription":
-    "{name} kullanıcısı sunucu üyelerinin güncelleme yapmasını kapattı. OpenBot uygulamasını güncellemesini veya o bilgisayarda Ayarlar > Güncellemeler bölümünü açıp “Sunucu üyelerinin güncelleme yapmasına izin ver” seçeneğini açmasını isteyin.",
-  "mobile.server.update.managedTitle": "Güncellemeleri OpenBot Host Manager yönetiyor",
+    "{name} kullanıcısı sunucu üyelerinin güncelleme yapmasını kapattı. Openbot Infinite uygulamasını güncellemesini veya o bilgisayarda Ayarlar > Güncellemeler bölümünü açıp “Sunucu üyelerinin güncelleme yapmasına izin ver” seçeneğini açmasını isteyin.",
+  "mobile.server.update.managedTitle": "Güncellemeleri Openbot Infinite Host Manager yönetiyor",
   "mobile.server.update.managedDescription":
-    "OpenBot Host Manager, {name} sunucusunu günceller. Ana makine yöneticisiyle iletişime geçin.",
+    "Openbot Infinite Host Manager, {name} sunucusunu günceller. Ana makine yöneticisiyle iletişime geçin.",
   "mobile.server.update.unsupportedTitle": "{name} kendini güncelleyemiyor",
   "mobile.server.update.unsupportedDescription":
-    "Bu OpenBot derlemesinde güncelleyici yok. {name} üzerine yeni bir sürüm yükleyin.",
+    "Bu Openbot Infinite derlemesinde güncelleyici yok. {name} üzerine yeni bir sürüm yükleyin.",
   "mobile.server.update.restarting": "Yeniden başlatılıyor…",
   "mobile.server.update.loadFailed": "{name} güncelleme durumu yüklenemedi.",
-  "mobile.server.update.dialog.offerTitle": "{name} sunucusunu OpenBot {version} sürümüne güncelle",
+  "mobile.server.update.dialog.offerTitle": "{name} sunucusunu Openbot Infinite {version} sürümüne güncelle",
   "mobile.server.update.dialog.offerDescription":
-    "{name}, OpenBot {current} kullanıyor. Önce güncellemeyi indirir, ardından yeniden başlar.",
+    "{name}, Openbot Infinite {current} kullanıyor. Önce güncellemeyi indirir, ardından yeniden başlar.",
   "mobile.server.update.dialog.offerReadyDescription":
-    "{name}, OpenBot {current} kullanıyor. Güncelleme indirildi. {name}, güncellemeyi yüklemek için yeniden başlar.",
+    "{name}, Openbot Infinite {current} kullanıyor. Güncelleme indirildi. {name}, güncellemeyi yüklemek için yeniden başlar.",
   "mobile.server.update.dialog.waitIdleDescription":
     "Yeniden başlatma, ajan turlarının ve rutin çalıştırmalarının bitmesini bekler.",
   "mobile.server.update.dialog.updateNow": "Şimdi güncelle",
@@ -1782,17 +1847,17 @@ export const messages = {
   "mobile.server.update.reason.browserControl": "bir ajan tarafından tarayıcı kontrolü",
   "mobile.server.update.reason.updateOperation": "başka bir güncelleme adımı",
   "mobile.server.update.reason.temporarySpace": "sunucudaki geçici dosyalar için boş alan",
-  "mobile.server.update.reason.initialization": "OpenBot'un başlatılması",
+  "mobile.server.update.reason.initialization": "Openbot Infinite'un başlatılması",
   "mobile.server.update.reason.other": "diğer çalışmalar",
   "mobile.server.update.actionFailed": "Sunucu eylemi başarısız oldu.",
   "mobile.server.update.actionFailedTitle": "Güncelleme işlemi tamamlanamadı",
-  "mobile.server.update.unavailable": "OpenBot güncellemelerini görmek için bu sunucuya bağlanın.",
+  "mobile.server.update.unavailable": "Openbot Infinite güncellemelerini görmek için bu sunucuya bağlanın.",
   "mobile.server.update.loading": "Güncellemeler yükleniyor…",
   "mobile.server.settings.sites": "Siteler",
   "mobile.server.settings.siteCount": { one: "{count} / {limit}", other: "{count} / {limit}" },
   "mobile.server.sites.usage": { one: "{count} siteden {used} tanesi", other: "{count} siteden {used} tanesi" },
   "mobile.server.sites.expiryNote":
-    "Sitelerin süresi yayımlandıktan 30 gün sonra dolar. Bir ajandan bir site yayımlamasını veya güncellemesini isteyin.",
+    "Siteler, siz silene kadar yayında kalır. Bir ajandan bir site yayımlamasını veya güncellemesini isteyin.",
   "mobile.server.sites.empty": "Bu sunucunun henüz barındırılan bir sitesi yok. Bir ajandan yayımlamasını isteyin.",
   "mobile.server.sites.loading": "Siteler yükleniyor…",
   "mobile.server.sites.loadFailed": "Barındırılan siteler yüklenemedi.",
@@ -1803,13 +1868,13 @@ export const messages = {
   "mobile.server.sites.deleteDescription": "Bu adres hemen 410 Gone döndürecektir.",
   "mobile.server.sites.deleteFailed": "Site silinemedi.",
   "mobile.server.sites.openFailed": "Site açılamadı.",
-  "mobile.server.sites.unsupported": "Sitelerini burada görmek için bu sunucudaki OpenBot'u güncelleyin.",
+  "mobile.server.sites.unsupported": "Sitelerini burada görmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.sites.offline": "Sitelerini görmek için bu sunucuya bağlanın.",
   "mobile.server.route.roles": "İzinler",
   "mobile.server.route.role": "Rol",
   "mobile.server.roles.description":
     "Üyelerin kullanabileceği ajanları seçin. Sahipler ve yöneticiler tüm ajanları kullanabilir.",
-  "mobile.server.roles.unsupported": "Rolleri yönetmek için bu sunucudaki OpenBot'u güncelleyin.",
+  "mobile.server.roles.unsupported": "Rolleri yönetmek için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.roles.loading": "Roller yükleniyor…",
   "mobile.server.roles.loadFailed": "Bu sunucunun rolleri yüklenemedi.",
   "mobile.server.roles.saveFailed": "Roller kaydedilemedi. Tekrar deneyin.",
@@ -1867,7 +1932,7 @@ export const messages = {
   "mobile.server.route.audit": "Denetim günlüğü",
   "mobile.server.audit.description":
     "Bu sunucunun üyelerinde, rollerinde ve ajan erişiminde yapılan değişiklikler, en yenisi önce. Sunucu en yeni 500 değişikliği tutar.",
-  "mobile.server.audit.unsupported": "Denetim günlüğünü görmek için bu sunucudaki OpenBot’u güncelleyin.",
+  "mobile.server.audit.unsupported": "Denetim günlüğünü görmek için bu sunucudaki Openbot Infinite’u güncelleyin.",
   "mobile.server.audit.loading": "Değişiklikler yükleniyor…",
   "mobile.server.audit.loadFailed": "Bu sunucunun denetim günlüğü yüklenemedi.",
   "mobile.server.audit.filter": "Değişiklik türü",
@@ -1892,7 +1957,8 @@ export const messages = {
   "mobile.server.audit.roleMemberRemoved": "{member}, {role} rolünden çıkarıldı",
   "mobile.server.audit.agentLevel": "{role} için {agent}: {change}",
   "mobile.server.settings.importAgents": "Ajanları içe aktar",
-  "mobile.server.import.unsupported": "Ajanları buradan içe aktarmak için bu sunucudaki OpenBot'u güncelleyin.",
+  "mobile.server.import.unsupported":
+    "Ajanları buradan içe aktarmak için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.import.unavailable": "Ajanları içe aktarmak için bu sunucuya bağlanın.",
   "mobile.server.import.count.agent": { one: "{count} ajan", other: "{count} ajan" },
   "mobile.server.import.count.channel": { one: "{count} kanal", other: "{count} kanal" },
@@ -1902,10 +1968,10 @@ export const messages = {
   "mobile.server.import.count.file": { one: "{count} dosya", other: "{count} dosya" },
   "mobile.server.import.sourceTitle": "Ajanlarınız şu anda nerede?",
   "mobile.server.import.sourceLede":
-    "OpenBot onları bu sunucuya kopyalar. Herhangi bir şey değişmeden önce her öğeyi görürsünüz.",
+    "Openbot Infinite onları bu sunucuya kopyalar. Herhangi bir şey değişmeden önce her öğeyi görürsünüz.",
   "mobile.server.import.hermesNote": "Hermes'ten bir .zip dosyası dışa aktarın.",
   "mobile.server.import.grokNote": "Bulutta. Oradaki bir dışa aktarma ajanı bir .zip dosyası oluşturur.",
-  "mobile.server.import.transfer": "Başka bir OpenBot sunucusu",
+  "mobile.server.import.transfer": "Başka bir Openbot Infinite sunucusu",
   "mobile.server.import.transferNote": "Ajanları ve ayarları birlikte taşımak için Aktarım'ı kullanın.",
   "mobile.server.import.grokLede":
     "Grok Bot'taki bir dışa aktarma ajanı; isimleri, talimatları, avatarları, becerileri, rutinleri, bellekleri ve dahil ettiğiniz dosyaları tek bir .zip dosyasına paketler.",
@@ -1949,7 +2015,7 @@ export const messages = {
   "mobile.server.import.importBoth": "{agents} ve {channels} içe aktar",
   "mobile.server.import.importing": "İçe aktarılıyor…",
   "mobile.server.import.waitForResult":
-    "OpenBot dosyaları, becerileri, bellekleri ve kanalları içe aktarmayı tamamlamadan önce ajanlar görünebilir. Sonucu bekleyin. İçe aktarmayı yeniden başlatmayın.",
+    "Openbot Infinite dosyaları, becerileri, bellekleri ve kanalları içe aktarmayı tamamlamadan önce ajanlar görünebilir. Sonucu bekleyin. İçe aktarmayı yeniden başlatmayın.",
   "mobile.server.import.applyFailed": "İçe aktarma tamamlanamadı.",
   "mobile.server.import.duplicatesTitle": "Yinelenen ajanlar içe aktarılsın mı?",
   "mobile.server.import.duplicatesBody":
@@ -1967,7 +2033,7 @@ export const messages = {
   "mobile.server.settings.transfer": "Aktarım",
   "mobile.server.route.transferExport": "Dışa aktar",
   "mobile.server.route.transferImport": "İçe aktar",
-  "mobile.server.transfer.unsupported": "Aktarımı buradan yapmak için bu sunucudaki OpenBot'u güncelleyin.",
+  "mobile.server.transfer.unsupported": "Aktarımı buradan yapmak için bu sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.transfer.unavailable": "Aktarım yapmak için bu sunucuya sahip veya yönetici olarak bağlanın.",
   "mobile.server.transfer.title": "Bu sunucuyu başka bir bilgisayara taşıyın",
   "mobile.server.transfer.lede": "Ajanları, becerileri, rutinleri, bellekleri ve dosyaları tek bir dosyada toplanır.",
@@ -2009,8 +2075,8 @@ export const messages = {
   "mobile.server.transfer.reading": "Dosya okunuyor…",
   "mobile.server.transfer.sending": "Dosya gönderiliyor… %{percent}",
   "mobile.server.transfer.openFailed": "Dosya açılamadı.",
-  "mobile.server.transfer.source": "OpenBot {version} · {date} tarihinde dışa aktarıldı",
-  "mobile.server.transfer.sourceNoDate": "OpenBot {version}",
+  "mobile.server.transfer.source": "Openbot Infinite {version} · {date} tarihinde dışa aktarıldı",
+  "mobile.server.transfer.sourceNoDate": "Openbot Infinite {version}",
   "mobile.server.transfer.importWarnings": "İçe aktarma başlamadan önce",
   "mobile.server.transfer.importAgents": "Dosyadaki ajanlar",
   "mobile.server.transfer.nameExists": "Ad zaten kullanılıyor",
@@ -2054,7 +2120,7 @@ export const messages = {
     "Ajanları kopyalamak için başka bir sunucuya sahip veya yönetici olarak bağlanın.",
   "mobile.server.route.ownerTransfer": "Sahipliği devret",
   "mobile.server.ownerTransfer.unavailable": "Sahipliği devretmek için bu sunucuya sahibi olarak bağlanın.",
-  "mobile.server.ownerTransfer.hosted": "Bu sunucuyu OpenBot barındırıyor, bu yüzden sahibi değiştirilemez.",
+  "mobile.server.ownerTransfer.hosted": "Bu sunucuyu Openbot Infinite barındırıyor, bu yüzden sahibi değiştirilemez.",
   "mobile.server.ownerTransfer.lede":
     "Yeni sahip bir e-posta alır ve bu e-postayla oturum açmışken kabul etmelidir. Ardından bu sunucudan çıkarılırsınız.",
   "mobile.server.ownerTransfer.email": "Yeni sahibin e-postası",
@@ -2080,7 +2146,7 @@ export const messages = {
   "mobile.server.ownerTransfer.cancelFailed": "Devir iptal edilmedi.",
   "mobile.server.ownerTransfer.incomingTitle": "{server} sunucusunun sahibi olunsun mu?",
   "mobile.server.ownerTransfer.incomingBody":
-    "{name} sizi {server} sunucusunun sahibi yapmak istiyor. Sunucunun tam denetimini alırsınız; ajanları, sohbetleri, rutinleri ve kayıtlı oturumları sunucuda kalır. {name} erişimi kaybeder. Sunucuyu çalıştıran bilgisayarda hâlâ oturum açabilen herkes OpenBot hesabınızı kullanabilir. O bilgisayarın parolalarını ve SSH anahtarlarını değiştirin.",
+    "{name} sizi {server} sunucusunun sahibi yapmak istiyor. Sunucunun tam denetimini alırsınız; ajanları, sohbetleri, rutinleri ve kayıtlı oturumları sunucuda kalır. {name} erişimi kaybeder. Sunucuyu çalıştıran bilgisayarda hâlâ oturum açabilen herkes Openbot Infinite hesabınızı kullanabilir. O bilgisayarın parolalarını ve SSH anahtarlarını değiştirin.",
   "mobile.server.ownerTransfer.accept": "Kabul et",
   "mobile.server.ownerTransfer.decline": "Reddet",
   "mobile.server.ownerTransfer.accepted": "Artık {server} sunucusunun sahibisiniz.",
@@ -2114,7 +2180,7 @@ export const messages = {
   "mobile.server.providers.updateAllFailedTitle": "Bazı güncellemeler başlamadı",
   "mobile.server.route.googleApps": "Google uygulamaları",
   "mobile.server.googleApps.unsupported":
-    "Bu sunucu Google uygulamaları kullanımını gösteremiyor. Sunucudaki OpenBot'u güncelleyin.",
+    "Bu sunucu Google uygulamaları kullanımını gösteremiyor. Sunucudaki Openbot Infinite'u güncelleyin.",
   "mobile.server.googleApps.loadFailed": "Google uygulamaları kullanımı yüklenemedi.",
   "mobile.server.googleApps.loading": "Google uygulamaları kullanımı yükleniyor…",
   "mobile.server.googleApps.limitSaveFailed": "Aylık kredi sınırı kaydedilemedi. Tekrar deneyin.",

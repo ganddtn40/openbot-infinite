@@ -29,7 +29,7 @@ export const messages = {
   "error.skill.removeModified": "В этом навыке есть локальные изменения. Подтвердите удаление, чтобы удалить их.",
   "error.skill.notFound": "Такого навыка нет.",
   "error.skill.folderSkillToggle":
-    "OpenBot не устанавливал этот навык, поэтому не может его включить или отключить. Измените или удалите его здесь: {location}.",
+    "Openbot Infinite не устанавливал этот навык, поэтому не может его включить или отключить. Измените или удалите его здесь: {location}.",
   "error.skill.disableModified":
     "В этом навыке есть локальные изменения. Прежде чем отключать его, сохраните или согласуйте обе копии у провайдеров.",
   "error.skill.disableDifferentChanges":
@@ -43,6 +43,10 @@ export const messages = {
   "error.skill.lockInvalid": "Запись об установленном навыке недопустима. Она оставлена без изменений.",
   "error.skill.recordDamaged": "Запись об установке этого навыка повреждена. Восстановите навык или удалите его.",
   "error.skill.installPathSymlink": "В путях установки навыков не может быть символических ссылок.",
+  "error.skill.installPathLinked":
+    "Openbot Infinite не может изменить этот навык: {path} в папке агента — это ссылка. Если ссылка не нужна, замените её копией файлов, на которые она указывает, и повторите попытку.",
+  "error.skill.agentFolderLinkBroken":
+    "Openbot Infinite не может изменить этот навык: папка агента — это ссылка, которая не открывает папку. Восстановите папку, на которую она указывает, и повторите попытку.",
   "error.skill.duplicateSlug": 'Два навыка называются "{slug}". Переименуйте один из них, прежде чем публиковать.',
   "error.skill.publishNeedsRepair": "У {name} есть локальные изменения, или его нужно восстановить перед публикацией.",
   "error.skill.publishUntracked":
@@ -52,10 +56,14 @@ export const messages = {
     "У этого агента уже есть собственный навык с именем {slug}. Попросите агента переименовать или удалить этот навык, а затем снова добавьте этот навык.",
   "error.skill.ownCopyOlder":
     "Собственный навык {slug} этого агента — более старая ревизия этого навыка. Замените его файлы этой ревизией, а затем снова добавьте навык.",
-  "error.skill.managedSlug": "OpenBot даёт каждому агенту свой навык {slug}. Дайте этому навыку другое имя.",
+  "error.skill.managedSlug": "Openbot Infinite даёт каждому агенту свой навык {slug}. Дайте этому навыку другое имя.",
+  "error.skill.managedReadOnly":
+    "Встроенный навык {slug} доступен только для чтения. Чтобы добавить личные правила, откройте «Инструкции» в настройках агента.",
   "error.skill.templateMarkdownTooLarge": "{name}: SKILL.md больше 64 КБ. Сократите его перед публикацией.",
   "error.skill.localNoRevisions": "Опубликованных ревизий у локального навыка нет.",
   "error.skill.localNotFound": "Этого локального навыка нет. Проверьте его ID в списке локальных навыков.",
+  "error.skill.localIdNear":
+    "Нет локального навыка с ID {id}. У навыка {name} почти такой же ID: {nearId}. Если вы имели в виду этот навык, повторите попытку с его ID.",
   "error.skill.localRevisionNotFound": "У этого локального навыка нет ревизии {revision}. Последняя ревизия: {latest}.",
   "error.skill.localRevisionDamaged":
     "Ревизия {revision} этого навыка повреждена. Сохраните навык ещё раз из его папки. Если не получится, скопируйте его папку, удалите навык и создайте его заново из копии.",
@@ -75,12 +83,13 @@ export const messages = {
   "error.skill.pathSymlink": "В путях навыков не может быть символических ссылок.",
   "error.skill.folderNotRead": "{provider} не читает папку {folder}. Скопируйте её в {target}.",
   "error.skill.githubLinkInvalid": "Вставьте ссылку на репозиторий или папку GitHub.",
-  "error.skill.githubNotFound": "OpenBot не может открыть {repository}. Репозиторий закрыт или не существует.",
+  "error.skill.githubNotFound": "Openbot Infinite не может открыть {repository}. Репозиторий закрыт или не существует.",
   "error.skill.githubNoSkills": "В {folder} нет SKILL.md.",
-  "error.skill.githubUnavailable": "OpenBot сейчас не может прочитать GitHub. Повторите попытку позже.",
+  "error.skill.githubUnavailable": "Openbot Infinite сейчас не может прочитать GitHub. Повторите попытку позже.",
   "error.skill.githubRateLimited":
-    "GitHub ограничивает, как часто OpenBot может читать его без аккаунта. Повторите попытку через час.",
-  "error.skill.githubTooLarge": "OpenBot не может прочитать все файлы {repository}. Репозиторий слишком большой.",
+    "GitHub ограничивает, как часто Openbot Infinite может читать его без аккаунта. Повторите попытку через час.",
+  "error.skill.githubTooLarge":
+    "Openbot Infinite не может прочитать все файлы {repository}. Репозиторий слишком большой.",
   "error.skill.githubHostTooOld": "Обновите этот сервер, чтобы добавлять навыки из GitHub.",
   "error.skill.publishGithub": "{name} взят из GitHub. Публиковать можно только навыки, которые вы создали.",
 } as const satisfies PartialTranslation<typeof source>;

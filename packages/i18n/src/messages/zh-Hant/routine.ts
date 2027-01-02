@@ -177,9 +177,7 @@ export const messages = {
   "routine.card.updated": "已更新自動化任務",
   "routine.card.open": "檢視自動化任務 {name}",
   "routine.card.webhookCreated": "已建立 Webhook 自動化任務",
-  "routine.card.webhookSecretNote": "要取得簽名金鑰，請重新生成。助手拿不到該金鑰。",
 
-  "routine.card.webhookSecretAgentNote": "要取得簽名金鑰，請重新生成，或將其轉交給 {name}。",
   "routine.card.webhookUpdated": "已更新 Webhook 自動化任務",
   "routine.card.webhookChanged": "更改尚未儲存",
   "routine.card.webhookSaveFailed": "事件儲存失敗。",
@@ -226,6 +224,10 @@ export const messages = {
   "routine.calendar.upcoming": "接下來的執行",
   "routine.calendar.upcomingEmpty": "接下來沒有要執行的任務。",
   "routine.calendar.dayEmpty": "這天沒有執行。",
+  "routine.calendar.dayOnlyRepeating": "這天只有重複執行的自動化任務。",
+  "routine.calendar.repeating": "重複執行",
+  "routine.calendar.failedToday": { other: "今天失敗 {count} 次" },
+  "routine.calendar.less": "收起",
   "routine.calendar.emptyLead": "設定一次。",
   "routine.calendar.emptyTitle": "醒來就{done}。",
   "routine.calendar.emptyDone": "已完成",
@@ -270,6 +272,7 @@ export const messages = {
   "routine.settings.create": "新建自動化任務",
   "routine.settings.loading": "自動化任務載入中…",
   "routine.settings.empty": "尚無自動化任務。",
+  "routine.settings.webhooksForAdmins": "只有伺服器所有者或管理員可以檢視 Webhook 自動化任務。",
   "routine.settings.paused": "暫停中",
 
   "routine.settings.pausedByRun": "已被 {time} 的執行暫停",
@@ -313,6 +316,8 @@ export const messages = {
 
   "routine.webhook.hostRemoved":
     "本 Openbot Infinite 已從你的帳戶中移除，因此該端點已失效。請重新連線以取得新端點，並將其提供給傳送方。",
+  "routine.webhook.secretUnreadable":
+    "Openbot Infinite 無法讀取該自動化任務的簽名金鑰，因此會拒絕每個請求。請重新生成金鑰，並將新金鑰提供給傳送方。",
   "routine.webhook.connectAgain": "重新連線",
   "routine.webhook.connectAgainFailed": "無法重新連線本 Openbot Infinite。請重試。",
   "routine.webhook.events": "觸發事件",
@@ -332,14 +337,16 @@ export const messages = {
   "routine.webhook.addFilter": "新增過濾條件",
   "routine.webhook.removeFilter": "刪除過濾條件",
   "routine.webhook.secretTitle": "簽名金鑰（Secret）",
-  "routine.webhook.secretWarning": "請立即複製此金鑰。它不會再次顯示。",
-  "routine.webhook.secretHidden": "已隱去",
+  "routine.webhook.newSecret": "新金鑰",
+  "routine.webhook.moreSecretActions": "設定金鑰的其他方式",
+  "routine.webhook.secretOnce": "僅顯示一次",
+  "routine.webhook.secretKeyRule": "請將包含 whsec_ 的完整文字用作 HMAC 金鑰。Standard Webhooks 庫會自動解碼。",
+  "routine.webhook.senderCannotSign": "傳送方無法簽名？",
   "routine.webhook.copySecret": "複製該金鑰",
   "routine.webhook.secretUrl": "帶金鑰的 URL",
   "routine.webhook.copySecretUrl": "複製帶金鑰的 URL",
   "routine.webhook.secretUrlHint":
     "請將此 URL 提供給無法生成 Openbot Infinite 簽名的傳送方（如 Tally 或 Gumroad）。它接受任意 JSON 正文或表單正文。",
-  "routine.webhook.regenerateSecret": "重新生成簽名金鑰（Secret）",
   "routine.webhook.regenerateTitle": "要重新生成簽名金鑰嗎？",
   "routine.webhook.regenerateDescription": "目前金鑰會立即失效。在傳送方改用新金鑰之前，用舊金鑰簽名的請求會被拒絕。",
   "routine.webhook.regenerateConfirm": "確認重新生成",
@@ -351,6 +358,16 @@ export const messages = {
   "routine.webhook.senderSecretLabel": "傳送方金鑰",
   "routine.webhook.senderSecretConfirm": "使用金鑰",
   "routine.webhook.senderSecretFailed": "無法儲存傳送方的金鑰。",
+  "routine.webhook.verifyNotion": "驗證 Notion Webhook",
+  "routine.webhook.notionTitle": "驗證 Notion Webhook",
+  "routine.webhook.notionWaiting":
+    "使用此例程的端點在 Notion 中建立 Webhook 訂閱。Openbot Infinite 會在此等待 Notion 的驗證令牌。",
+  "routine.webhook.notionReady": "將此令牌貼上到 Notion 中以完成驗證。Openbot Infinite 已將其儲存為簽名金鑰。",
+  "routine.webhook.notionToken": "驗證令牌",
+  "routine.webhook.notionCopyToken": "複製驗證令牌",
+  "routine.webhook.notionFailed": "無法開始 Notion Webhook 驗證。",
+  "routine.webhook.notionExpired": "驗證已超時。請重新開始以等待 Notion。",
+  "routine.webhook.notionRetry": "重試",
   "routine.webhook.giveSecret": "將簽名金鑰轉交給 {name}",
   "routine.webhook.giveSecretTitle": "將新的簽名金鑰轉交給 {name}？",
   "routine.webhook.giveSecretDescription":
@@ -365,7 +382,7 @@ export const messages = {
   "routine.webhook.stepSecret": "在傳送方配置簽名金鑰",
   "routine.webhook.stepSecretHint": "傳送方用此金鑰為每個請求籤名。Openbot Infinite 會拒絕沒有有效簽名的請求。",
   "routine.webhook.howToSign": "請求籤名方法",
-  "routine.webhook.howToSignHint": "請把金鑰儲存在傳送方的 Openbot Infinite_WEBHOOK_SECRET 中，不要寫進程式碼。",
+  "routine.webhook.howToSignHint": "請把金鑰儲存在傳送方的 OPENBOT_WEBHOOK_SECRET 中，不要寫進程式碼。",
   "routine.webhook.stepTest": "發出一個測試事件",
   "routine.webhook.stepTestHint":
     "Openbot Infinite 會為匹配此自動化任務的事件簽名，並像真實請求一樣接收它。自動化任務會執行一次。",
@@ -388,6 +405,7 @@ export const messages = {
   "routine.settings.limitPolicy.wait": "等待並在重置後執行",
   "routine.settings.limitPolicy.skip": "這次不執行",
   "routine.settings.missedPolicy": "Openbot Infinite 在計劃時間處於關閉狀態時",
+  "routine.settings.missedPolicyBusy": "Openbot Infinite 在計劃時間處於關閉或忙碌狀態時",
   "routine.settings.missedPolicy.skip": "這次不執行",
   "routine.settings.missedPolicy.runOnce": "Openbot Infinite 開啟時執行一次",
 
@@ -415,7 +433,7 @@ export const messages = {
   "routine.webhook.domainLabel": "Webhook 域名",
   "routine.webhook.domainPlaceholder": "hooks.example.com",
   "routine.webhook.domainHint":
-    "此域名上的代理必須將每個請求原樣傳送到 hooks.Openbot Infinite.run。此伺服器的所有 Webhook 端點都會使用它。留空則使用預設域名。",
+    "此域名上的代理必須將每個請求原樣傳送到 hooks.openbot.run。此伺服器的所有 Webhook 端點都會使用它。留空則使用預設域名。",
   "routine.webhook.domainChecking": "正在檢查域名…",
   "routine.end.cutoffNotice": "自動化任務「{name}」已到結束時間，已經停止。不會再進行檢查。",
   "routine.settings.endTime.label": "結束時間",

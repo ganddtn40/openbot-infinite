@@ -93,7 +93,7 @@ export const messages = {
     "Openbot Infinite {app} bağlantısını kendiliğinden yeniden kuruyor. O zamana kadar oradaki mesajları yanıtlamaz.",
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "Kişiler Slack'te @Openbot Infinite'tan söz eder veya ona doğrudan mesaj gönderir. Slack Orchestrator doğru ajana sorar ve yanıtlar.",
+    "Kişiler Slack'te @OpenBot'tan söz eder veya ona doğrudan mesaj gönderir. Slack Orchestrator doğru ajana sorar ve yanıtlar.",
   "connector.slack.statusConnected": "Bağlı",
 
   "connector.slack.statusAttention": "Dikkat gerekiyor",
@@ -112,11 +112,11 @@ export const messages = {
   "connector.slack.addAgent": "Ajanı ekle",
   "connector.slack.actionFailed": "Slack bu değişikliği onaylamadı",
   "connector.slack.workspaceTitle": "Çalışma alanları",
-  "connector.slack.workspaceDescription": "Kişiler @Openbot Infinite'tan söz eder veya ona doğrudan mesaj gönderir.",
+  "connector.slack.workspaceDescription": "Kişiler @OpenBot'tan söz eder veya ona doğrudan mesaj gönderir.",
   "connector.slack.disconnectWorkspace": "Bağlantıyı kes",
   "connector.slack.disconnectAllTitle": "Slack bağlantısını kes",
   "connector.slack.disconnectAllSummary":
-    "Tüm çalışma alanlarının bağlantısı kesilir. Kimse ajanlarınıza artık @Openbot Infinite üzerinden ulaşamaz.",
+    "Tüm çalışma alanlarının bağlantısı kesilir. Kimse ajanlarınıza artık @OpenBot üzerinden ulaşamaz.",
   "connector.slack.disconnectAllSummaryOrchestrator":
     "Tüm çalışma alanlarının bağlantısı kesilir. Slack Düzenleyicisi ve sohbetleri Openbot Infinite'tan silinir.",
   "connector.slack.missingScopes":
@@ -132,7 +132,7 @@ export const messages = {
   "connector.slack.orchestratorNone": "Henüz yanıtlayan ajan yok",
   "connector.slack.orchestratorNoneDescription": "Slack Orchestrator'ı ekleyin, yoksa Slack yanıt alamaz.",
   "connector.slack.inviteNote":
-    "Openbot Infinite tüm herkese açık kanallara ve sonradan açılanlara kendisi katılır. Özel kanal için onu davet edin: /invite @Openbot Infinite.",
+    "Openbot Infinite tüm herkese açık kanallara ve sonradan açılanlara kendisi katılır. Özel kanal için onu davet edin: /invite @OpenBot.",
   "connector.slack.stepWorkspace": "Çalışma alanı",
   "connector.slack.stepAgent": "Ajan",
   "connector.slack.connectTitle": "Slack çalışma alanı bağla",
@@ -146,7 +146,7 @@ export const messages = {
   "connector.slack.connectFailed": "Slack bağlantısı tamamlanmadı. Yeniden denemek için aşağıdaki düğmeyi seçin.",
   "connector.slack.agentStepTitle": "Slack Orchestrator'ı ekleyin",
   "connector.slack.agentStepDescription":
-    "Bu yeni ajan, {workspace} çalışma alanında insanların @Openbot Infinite'a gönderdiği her şeyi yanıtlar.",
+    "Bu yeni ajan, {workspace} çalışma alanında insanların @OpenBot'a gönderdiği her şeyi yanıtlar.",
   "connector.slack.orchestratorName": "Slack Orchestrator",
   "connector.slack.orchestratorRole": "Slack'te yanıtlar ve ekibe sorar",
   "connector.slack.orchestratorDoesReceive": "Her Slack isteğini ilk o alır",
@@ -155,15 +155,14 @@ export const messages = {
   "connector.slack.orchestratorModel": "Model",
   "connector.slack.doneTitle": "Openbot Infinite, {workspace} içinde",
   "connector.slack.doneDescription":
-    "Herhangi bir herkese açık kanalda @Openbot Infinite'tan söz edin veya ona doğrudan mesaj gönderin.",
+    "Herhangi bir herkese açık kanalda @OpenBot'tan söz edin veya ona doğrudan mesaj gönderin.",
   "connector.slack.done": "Tamam",
   "connector.slack.disconnectTitle": "{workspace} bağlantısı koparılsın mı?",
   "connector.slack.disconnectDescription":
     "Openbot Infinite, {workspace} içinde yanıt vermeyi bırakır ve Slack belirtecini bu bilgisayardan kaldırır.",
   "connector.slack.disconnectDescriptionHost":
     "Openbot Infinite {workspace} içinde yanıt vermeyi durdurur ve Slack belirtecini {host} sunucusundan kaldırır.",
-  "connector.slack.disconnectEffect":
-    "{workspace} içindeki kişiler artık @Openbot Infinite üzerinden ajanlarınıza ulaşamaz.",
+  "connector.slack.disconnectEffect": "{workspace} içindeki kişiler artık @OpenBot üzerinden ajanlarınıza ulaşamaz.",
   "connector.slack.removeEffectKept": "Konuşmalar ve Slack Orchestrator Openbot Infinite'ta kalır.",
   "connector.slack.removeEffectDeleted": "Slack Düzenleyicisi ve konuşmaları Openbot Infinite'tan silinir.",
   "connector.slack.keep": "Bağlı kalsın",
@@ -180,7 +179,7 @@ export const messages = {
 
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "Kullanıcılar bir Discord sunucusunun kanalında @Openbot Infinite'tan bahseder. Discord Düzenleyicisi doğru ajana sorar ve yanıtlar.",
+    "Kullanıcılar bir Discord sunucusunun kanalında @OpenBot'tan bahseder. Discord Düzenleyicisi doğru ajana sorar ve yanıtlar.",
   "connector.discord.statusConnected": "Bağlandı",
   "connector.discord.statusAttention": "Dikkat gerekiyor",
   "connector.discord.summaryConnected": "{workspace} · Discord Düzenleyicisi yanıtlıyor",
@@ -199,11 +198,11 @@ export const messages = {
   "connector.discord.actionFailed": "Discord değişikliği kabul etmedi",
   "connector.discord.workspaceTitle": "Discord sunucuları",
   "connector.discord.workspaceDescription":
-    "Bir kanalda @Openbot Infinite'tan bahsedin. Devam etmek için Openbot Infinite'a yanıt verin.",
+    "Bir kanalda @OpenBot'tan bahsedin. Devam etmek için Openbot Infinite'a yanıt verin.",
   "connector.discord.disconnectWorkspace": "Bağlantıyı kes",
   "connector.discord.disconnectAllTitle": "Discord bağlantısını kes",
   "connector.discord.disconnectAllSummary":
-    "Tüm sunucuların bağlantısı kesilir. Kimse ajanlarınıza artık @Openbot Infinite üzerinden ulaşamaz.",
+    "Tüm sunucuların bağlantısı kesilir. Kimse ajanlarınıza artık @OpenBot üzerinden ulaşamaz.",
   "connector.discord.disconnectAllSummaryOrchestrator":
     "Tüm sunucuların bağlantısı kesilir. Discord Düzenleyicisi ve sohbetleri Openbot Infinite'tan silinir.",
   "connector.discord.missingScopes":
@@ -237,8 +236,7 @@ export const messages = {
   "connector.messaging.pasteLinkFailed":
     "Bu bağlantı çalışmadı. Bağlantıyı tarayıcı sayfasından yeniden kopyalayın ya da bu pencereyi kapatıp yeniden bağlanın.",
   "connector.discord.agentStepTitle": "Discord Düzenleyicisini ekleyin",
-  "connector.discord.agentStepDescription":
-    "Bu yeni ajan, {workspace} içinde @Openbot Infinite'a gönderilen her şeyi yanıtlar.",
+  "connector.discord.agentStepDescription": "Bu yeni ajan, {workspace} içinde @OpenBot'a gönderilen her şeyi yanıtlar.",
   "connector.discord.orchestratorName": "Discord Düzenleyicisi",
   "connector.discord.orchestratorRole": "Discord'da yanıt verir ve ekibe sorar",
   "connector.discord.orchestratorDoesReceive": "Her Discord isteğini ilk olarak alır",
@@ -247,7 +245,7 @@ export const messages = {
   "connector.discord.orchestratorModel": "Model",
   "connector.discord.doneTitle": "Openbot Infinite {workspace} içinde",
   "connector.discord.doneDescription":
-    "Bir kanalda @Openbot Infinite'tan bahsedin. Devam etmek için Openbot Infinite'a yanıt verin.",
+    "Bir kanalda @OpenBot'tan bahsedin. Devam etmek için Openbot Infinite'a yanıt verin.",
   "connector.discord.done": "Bitti",
   "connector.discord.disconnectTitle": "{workspace} bağlantısı kesilsin mi?",
   "connector.discord.disconnectDescription":
@@ -255,7 +253,7 @@ export const messages = {
   "connector.discord.disconnectDescriptionHost":
     "Openbot Infinite {workspace} içinde yanıt vermeyi bırakır ve Discord bağlantısını {host} sunucusundan kaldırır.",
   "connector.discord.disconnectEffect":
-    "{workspace} içindeki kişiler artık @Openbot Infinite aracılığıyla ajanlarınıza ulaşamaz.",
+    "{workspace} içindeki kişiler artık @OpenBot aracılığıyla ajanlarınıza ulaşamaz.",
   "connector.discord.removeEffectKept": "Konuşmalar ve Discord Düzenleyicisi Openbot Infinite'ta kalır.",
   "connector.discord.removeEffectDeleted": "Discord Düzenleyicisi ve konuşmaları Openbot Infinite'tan silinir.",
   "connector.discord.keep": "Bağlı tut",
@@ -524,6 +522,7 @@ export const messages = {
   "connector.whatsapp.sendersDescription": "Bu kişiler ve gruplar ajanlarınıza iş verebilir.",
   "connector.whatsapp.sendersEmpty": "Yalnızca siz yazabilirsiniz. Bir kişi veya grup ekleyin.",
   "connector.whatsapp.sendersLimit": "Bir numara en fazla {count} kişiye ve gruba izin verebilir.",
+  "connector.whatsapp.sendersPaused": "Bu numara duraklatıldı. Grup eklemek için önce “{action}” düğmesine tıklayın.",
   "connector.whatsapp.senderGroup": "Grup",
   "connector.whatsapp.removeSender": "Kaldır",
   "connector.whatsapp.senderAccess": "{name} erişimi",
@@ -531,6 +530,8 @@ export const messages = {
   "connector.whatsapp.senderReadOnly": "Salt okunur",
   "connector.whatsapp.senderMentions": "Yalnızca bahsetmeler",
   "connector.whatsapp.senderEveryMessage": "Her mesaj",
+  "connector.whatsapp.everyMessageDetail":
+    "Ajan her mesajı okur ve istekleri yanıtlar. Selamlaşmalar, teşekkürler ve kişiler arasındaki sohbetler yanıtlanmaz. Her zaman yanıt almak için numarayı etiketleyin.",
   "connector.whatsapp.addContact": "Kişi ekle",
   "connector.whatsapp.addGroup": "Grup ekle",
   "connector.whatsapp.contactTitle": "Bir kişi ekleyin",

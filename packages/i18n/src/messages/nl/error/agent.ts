@@ -12,7 +12,7 @@ export const messages = {
   "error.agent.toolRequestInvalid":
     "Ongeldige argumenten voor het zoeken naar tools. Gebruik het opgegeven schema en een oorspronkelijke, volledige toolnaam.",
   "error.agent.mcpTaskToolsOff":
-    "De tool is niet uitgevoerd. OpenBot-tools staan uit in een taak die een andere server of een app heeft gestuurd. Alleen delegatie werkt, als de toegang van de afzender dat toestaat. Probeer geen andere OpenBot-tools in deze taak. Geef je antwoord als tekst.",
+    "De tool is niet uitgevoerd. Openbot Infinite-tools staan uit in een taak die een andere server of een app heeft gestuurd. Alleen delegatie werkt, als de toegang van de afzender dat toestaat. Probeer geen andere Openbot Infinite-tools in deze taak. Geef je antwoord als tekst.",
   "error.agent.toolCallArgumentsNotObject":
     "De tool is niet uitgevoerd. In tool_call moet arguments een JSON-object zijn, geen tekst. Stuur de aanroep opnieuw met arguments als object.",
   "error.agent.toolCallDiscoveryTool":
@@ -28,7 +28,7 @@ export const messages = {
   "error.agent.toolCallNullValue":
     "De tool is niet uitgevoerd. {name} heeft bij {paths} een object of een lijst nodig, maar elk van deze lijstitems kwam aan als null. Stuur de aanroep opnieuw en geef elk van deze items als tekenreeks met de JSON ervan.",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe heeft geen OpenBot-tool met de naam {names} gevonden. Het beschrijft alleen de OpenBot- en browsertools die openbot.tool_search toont, geen MCP-tools.",
+    "tool_describe heeft geen Openbot Infinite-tool met de naam {names} gevonden. Het beschrijft alleen de Openbot Infinite- en browsertools die openbot.tool_search toont, geen MCP-tools.",
   "error.agent.toolDescribeDiscoveryNames":
     "Roep {names} rechtstreeks aan. tool_describe beschrijft de zoektools niet.",
   "error.agent.routineScheduleArgumentsInvalid":
@@ -53,12 +53,12 @@ export const messages = {
   "error.agent.instructionsTooLarge":
     "Het instructiebestand is te groot om hier te openen. Kort het in met een teksteditor.",
   "error.agent.instructionsOutside":
-    "Het instructiebestand verwijst naar een plek buiten de werkruimte van de agent, dus OpenBot opent het niet.",
+    "Het instructiebestand verwijst naar een plek buiten de werkruimte van de agent, dus Openbot Infinite opent het niet.",
   "error.agent.instructionsReadFailed": "Kan het instructiebestand niet lezen.",
   "error.agent.instructionsSaveFailed": "Kan het instructiebestand niet opslaan.",
   "error.agent.profileGenerationBusy": "Er wordt al een profiel gemaakt. Probeer het zo opnieuw.",
   "error.agent.routineHiddenText":
-    "Deze routine heeft delen die scripts niet kunnen zien, zoals e-mailadressen of sleutels, en de wijziging zou ze wissen. Stuur de tekst met de echte waarden of wijzig de routine in OpenBot.",
+    "Deze routine heeft delen die scripts niet kunnen zien, zoals e-mailadressen of sleutels, en de wijziging zou ze wissen. Stuur de tekst met de echte waarden of wijzig de routine in Openbot Infinite.",
   "error.agent.instructionsChanged":
     "De agent heeft het instructiebestand gewijzigd. Je laatste wijziging is niet opgeslagen. Breng deze opnieuw aan.",
   "error.agent.initialMessageRequired": "Een eerste bericht is verplicht.",
@@ -88,6 +88,8 @@ export const messages = {
     "Het gekozen model “{model}” van de agent is niet beschikbaar: {provider} biedt het niet aan. Gebruik een van deze waarden die {provider} voor dit model aanbiedt: {models}.",
   "error.agent.modelProviderMismatch": "Het gekozen model hoort niet bij die aanbieder.",
   "error.agent.modelNotListed": "Model “{model}” is niet beschikbaar. Beschikbare modellen: {models}.",
+  "error.agent.modelOnOtherAccounts":
+    "{reason} Verbonden accounts die het kunnen uitvoeren: {accounts}. Roep start_task opnieuw aan met de provider en providerAccountId van een account om het te gebruiken.",
   "error.agent.modelEndpointLoading": "Model “{model}” is nog niet beschikbaar. {reason} Probeer het daarna opnieuw.",
   "error.agent.endpointLoading": "{runner} leest de laatste wijziging van dit endpoint wanneer de huidige taak stopt.",
   "error.agent.endpointWaitsForAgents":
@@ -105,7 +107,7 @@ export const messages = {
   "error.agent.reasoningEffortNotConfigurable":
     "Model “{model}” heeft geen instelling voor het redeneerniveau, dus je kunt het niveau niet wijzigen.",
   "error.agent.reasoningEffortsPending":
-    "OpenBot heeft de redeneerniveaus van model “{model}” nog niet gelezen. Stel nu het model in zonder niveau, en stel het niveau over een paar minuten opnieuw in.",
+    "Openbot Infinite heeft de redeneerniveaus van model “{model}” nog niet gelezen. Stel nu het model in zonder niveau, en stel het niveau over een paar minuten opnieuw in.",
   "error.agent.providerNotConnected": "{provider} is niet verbonden. Verbind het in Serverinstellingen → Aanbieders.",
   "error.agent.noStartingModelInSettings":
     "{provider} heeft geen model beschikbaar, en geen andere aanbieder waarbij je bent ingelogd heeft er een. Log in bij een aanbieder, of wijzig de standaardaanbieder in Serverinstellingen → Aanbieders.",
@@ -119,11 +121,19 @@ export const messages = {
     "Wacht tot de actieve beurt en de wachtrij klaar zijn voordat je een nieuwe chat start.",
   "error.agent.stopBeforeClearContext":
     "De agent is bezig, of er wachten berichten in de wachtrij. Stop de agent en verwijder de wachtende berichten, of wacht tot hij klaar is. Start daarna een nieuwe chat.",
+  "error.agent.compactWhileWorking":
+    "De agent is bezig. Wacht tot hij klaar is of stop hem om de context te comprimeren.",
+  "error.agent.stopBeforeCompactContext":
+    "De agent is bezig of comprimeert zijn context, of er wachten berichten in de wachtrij. Stop de agent en verwijder de wachtende berichten, of wacht tot hij klaar is. Comprimeer daarna de context.",
   "error.agent.waitBeforeCompactContext":
     "Wacht tot de actieve beurt en de wachtrij klaar zijn voordat je de context comprimeert.",
   "error.agent.waitBeforeDeleteHistory":
     "Wacht tot de actieve beurt en de wachtrij klaar zijn voordat je de geschiedenis wist.",
   "error.agent.compactContextUnavailable": "Deze agent kan de context nu niet comprimeren.",
+  "error.agent.endpointReloadWaits":
+    "{provider} herstart wanneer de lopende taken klaar zijn. Probeer het daarna opnieuw.",
+  "error.agent.compactProviderUnavailable":
+    "De aanbieder van deze agent werkt nu niet. Vernieuw de aanbieders en comprimeer de context daarna opnieuw.",
   "error.agent.unknown": "Onbekende agent: {id}",
   "error.agent.onlyUserWidensSettings":
     "Alleen de gebruiker kan een agent Volledige toegang geven of Computerbesturing aanzetten. Vraag de gebruiker om dit te wijzigen in de instellingen van de agent.",
@@ -133,43 +143,46 @@ export const messages = {
   "error.agent.changedWhileDuplicating": "De agent is gewijzigd terwijl hij werd gedupliceerd. Probeer het opnieuw.",
   "error.agent.duplicatedAgentGone": "De gedupliceerde agent bestaat niet meer.",
   "error.agent.stateCorrupt":
-    "De status van de agent is beschadigd of komt van een nieuwere versie van OpenBot; OpenBot overschrijft deze niet.",
+    "De status van de agent is beschadigd of komt van een nieuwere versie van Openbot Infinite; Openbot Infinite overschrijft deze niet.",
   "error.agent.oldRoleField":
-    "Opgeslagen agentprofielen gebruiken het oude rolveld; werk de gegevens bij voordat je OpenBot start.",
-  "error.agent.duplicateIds": "De status van de agents bevat dubbele agent-id’s; OpenBot overschrijft deze niet.",
-  "error.agent.copyNameFailed": "OpenBot kon geen unieke naam voor de kopie van de agent maken.",
+    "Opgeslagen agentprofielen gebruiken het oude rolveld; werk de gegevens bij voordat je Openbot Infinite start.",
+  "error.agent.duplicateIds":
+    "De status van de agents bevat dubbele agent-id’s; Openbot Infinite overschrijft deze niet.",
+  "error.agent.copyNameFailed": "Openbot Infinite kon geen unieke naam voor de kopie van de agent maken.",
   "error.agent.endpointRemoved":
     "Het endpoint dat deze agent gebruikte, is verwijderd. Kies een ander model voor de agent.",
   "error.agent.turnStalled":
-    "{provider} reageerde niet meer, dus OpenBot heeft deze beurt beëindigd. Stuur het bericht opnieuw, of kies een ander model.",
+    "{provider} reageerde niet meer, dus Openbot Infinite heeft deze beurt beëindigd. Stuur het bericht opnieuw, of kies een ander model.",
   "error.agent.endpointUnreachable":
-    "De computer waarop deze agent draait, kan geen verbinding maken met {provider}, dus OpenBot heeft deze beurt beëindigd. Controleer of {provider} draait en of deze computer het kan bereiken, of kies een ander model.",
+    "De computer waarop deze agent draait, kan geen verbinding maken met {provider}, dus Openbot Infinite heeft deze beurt beëindigd. Controleer of {provider} draait en of deze computer het kan bereiken, of kies een ander model.",
   "error.agent.stepStalled":
-    "De stap “{detail}” kwam lange tijd niet verder, dus OpenBot heeft deze beurt beëindigd. Stuur het bericht opnieuw.",
+    "De stap “{detail}” kwam lange tijd niet verder, dus Openbot Infinite heeft deze beurt beëindigd. Stuur het bericht opnieuw.",
   "error.agent.promptCancelled":
     "{provider} heeft dit bericht geannuleerd voordat het begon. Stuur het bericht opnieuw.",
   "error.agent.toolLoopStopped":
-    "{provider} herhaalde een mislukte stap vele keren, dus OpenBot heeft deze beurt gestopt. Stuur het bericht opnieuw of kies een ander model.",
+    "{provider} herhaalde een mislukte stap vele keren, dus Openbot Infinite heeft deze beurt gestopt. Stuur het bericht opnieuw of kies een ander model.",
   "error.agent.repeatedStepStopped":
-    "{provider} herhaalde dezelfde stap vele keren, dus OpenBot heeft deze beurt gestopt. Stuur het bericht opnieuw of kies een ander model.",
+    "{provider} herhaalde dezelfde stap vele keren, dus Openbot Infinite heeft deze beurt gestopt. Stuur het bericht opnieuw of kies een ander model.",
   "error.agent.repetitionStopped":
-    "{provider} schreef steeds opnieuw dezelfde tekst, dus OpenBot heeft deze beurt gestopt. Stuur het bericht opnieuw of kies een ander model.",
+    "{provider} schreef steeds opnieuw dezelfde tekst, dus Openbot Infinite heeft deze beurt gestopt. Stuur het bericht opnieuw of kies een ander model.",
   "error.agent.answerCutOff":
     "De agent stopte voordat het antwoord klaar was, dus het antwoord is niet volledig. Stuur het bericht opnieuw.",
   "error.agent.routineProviderStopped":
     "Deze routine is gestopt omdat {provider} onverwacht stopte. Het werk is misschien niet klaar. Vraag de agent om het af te maken, of voer de routine opnieuw uit.",
   "error.agent.routineRestarted":
-    "Deze routine is gestopt omdat OpenBot opnieuw is gestart. Het werk is misschien niet klaar. Vraag de agent om het af te maken, of voer de routine opnieuw uit.",
+    "Deze routine is gestopt omdat Openbot Infinite opnieuw is gestart. Het werk is misschien niet klaar. Vraag de agent om het af te maken, of voer de routine opnieuw uit.",
   "error.agent.compactionConnectionLost":
     "De verbinding viel weg terwijl de agent zijn context comprimeerde, dus de taak is gestopt. Controleer je internetverbinding en stuur dan een bericht om verder te gaan.",
   "error.agent.compactionConnectionLostAddress":
     "De verbinding viel weg terwijl de agent zijn context comprimeerde, dus de taak is gestopt. Controleer je internetverbinding. Controleer ook of {variable} onder Variabelen in de instellingen van {provider} het API-adres van je modeldienst is (vaak eindigend op /v1). Stuur daarna een bericht.",
+  "error.agent.offlineRunsAgain":
+    "{provider} kon niet antwoorden omdat deze computer geen internetverbinding heeft. Het bericht wordt opnieuw uitgevoerd zodra de verbinding terug is.",
   "error.agent.compactionLoopStopped":
-    "{provider} heeft de context steeds opnieuw gecomprimeerd, en elke keer bleef die te vol om door te gaan. Daarom heeft OpenBot deze beurt gestopt. Kies een model met een groter contextvenster. Als jij of de agent hebt gewijzigd wanneer {provider} comprimeert, maak die wijziging dan ongedaan.",
+    "{provider} heeft de context steeds opnieuw gecomprimeerd, en elke keer bleef die te vol om door te gaan. Daarom heeft Openbot Infinite deze beurt gestopt. Kies een model met een groter contextvenster. Als jij of de agent hebt gewijzigd wanneer {provider} comprimeert, maak die wijziging dan ongedaan.",
   "error.agent.compactionLoopFreshSession":
-    "{provider} heeft de context steeds opnieuw gecomprimeerd, en elke keer bleef die te vol om door te gaan. Daarom heeft OpenBot deze beurt gestopt. Je volgende bericht start een nieuwe {provider}-sessie in deze chat. De agent kan details van zijn eerdere werk vergeten, dus herhaal wat belangrijk is.",
+    "{provider} heeft de context steeds opnieuw gecomprimeerd, en elke keer bleef die te vol om door te gaan. Daarom heeft Openbot Infinite deze beurt gestopt. Je volgende bericht start een nieuwe {provider}-sessie in deze chat. De agent kan details van zijn eerdere werk vergeten, dus herhaal wat belangrijk is.",
   "error.agent.compactionRepeatStopped":
-    "{provider} moest deze chat in één beurt steeds opnieuw inkorten, omdat een bestand of een toolresultaat niet in het contextvenster van het model past. OpenBot heeft deze beurt gestopt. Vraag de agent een kleiner deel van het bestand te lezen, of kies een model met een groter contextvenster.",
+    "{provider} moest deze chat in één beurt steeds opnieuw inkorten, omdat een bestand of een toolresultaat niet in het contextvenster van het model past. Openbot Infinite heeft deze beurt gestopt. Vraag de agent een kleiner deel van het bestand te lezen, of kies een model met een groter contextvenster.",
   "error.agent.selectedGone": "De gekozen agent bestaat niet meer.",
   "error.agent.profileEndpointsChanged":
     "De aangepaste endpoints zijn gewijzigd tijdens het maken. Probeer het opnieuw.",
@@ -185,33 +198,35 @@ export const messages = {
   "error.agent.deletionBusy": "De agent wordt al verwijderd.",
   "error.agent.stopBeforeDelete": "Stop de agent en annuleer de berichten in de wachtrij voordat je hem verwijdert.",
   "error.agent.setupGuideProtected":
-    "Je kunt de OpenBot-agent verbergen of verplaatsen. Je kunt deze niet verwijderen.",
+    "Je kunt de Openbot Infinite-agent verbergen of verplaatsen. Je kunt deze niet verwijderen.",
   "error.agent.deleteIncomplete":
     "De gegevens van de agent konden niet volledig worden verwijderd. Probeer de agent opnieuw te verwijderen.",
   "error.agent.deleteDataDamaged":
-    "De OpenBot-gegevens op de computer waarop deze agent draait zijn beschadigd, dus de agent kon niet worden verwijderd. Opnieuw proberen helpt niet. Sommige bestanden van deze agent zijn misschien al verwijderd. Bewaar een kopie van de OpenBot-gegevensmap op die computer.",
+    "De Openbot Infinite-gegevens op de computer waarop deze agent draait zijn beschadigd, dus de agent kon niet worden verwijderd. Opnieuw proberen helpt niet. Sommige bestanden van deze agent zijn misschien al verwijderd. Bewaar een kopie van de Openbot Infinite-gegevensmap op die computer.",
   "error.agent.deleteRepairLater":
-    "De OpenBot-gegevens op de computer waarop deze agent draait zijn beschadigd en OpenBot kon ze nu niet repareren. De agent is niet verwijderd, maar sommige bestanden ervan zijn misschien al weg. Zorg dat de computer vrije schijfruimte heeft en niet druk bezig is, en verwijder de agent later opnieuw.",
+    "De Openbot Infinite-gegevens op de computer waarop deze agent draait zijn beschadigd en Openbot Infinite kon ze nu niet repareren. De agent is niet verwijderd, maar sommige bestanden ervan zijn misschien al weg. Zorg dat de computer vrije schijfruimte heeft en niet druk bezig is, en verwijder de agent later opnieuw.",
   "error.agent.deleteFolderInUse":
-    "Werk van een andere agent gebruikt de map van deze agent nog. Verwijder deze agent opnieuw als dat werk klaar is, of nadat je OpenBot opnieuw start.",
+    "Werk van een andere agent gebruikt de map van deze agent nog. Verwijder deze agent opnieuw als dat werk klaar is, of nadat je Openbot Infinite opnieuw start.",
   "error.agent.deleteFolderLocked":
     "Een ander programma gebruikt de map van deze agent nog, bijvoorbeeld een programma dat de agent heeft gestart. Sluit dat programma of start de computer waarop deze agent draait opnieuw op en verwijder de agent daarna opnieuw.",
   "error.agent.deleteFolderNoPermission":
-    "OpenBot heeft geen toestemming om enkele bestanden in de map van deze agent te verwijderen. Vraag de beheerder van de computer waarop deze agent draait om ze te verwijderen en verwijder de agent daarna opnieuw.",
+    "Openbot Infinite heeft geen toestemming om enkele bestanden in de map van deze agent te verwijderen. Vraag de beheerder van de computer waarop deze agent draait om ze te verwijderen en verwijder de agent daarna opnieuw.",
+  "error.agent.deleteFolderPartlyRefused":
+    "Openbot Infinite heeft geen toestemming om enkele bestanden in de map van deze agent te verwijderen. De agent is niet verwijderd, maar sommige bestanden ervan zijn misschien al weg. Vraag de beheerder van de computer waarop deze agent draait om de rest te verwijderen en verwijder de agent daarna opnieuw.",
   "error.agent.deletedFolderHeld":
-    "Een ander programma gebruikt nog de map van een verwijderde agent. Sluit dat programma, dan verwijdert OpenBot de map vanzelf.",
+    "Een ander programma gebruikt nog de map van een verwijderde agent. Sluit dat programma, dan verwijdert Openbot Infinite de map vanzelf.",
   "error.agent.deletedFolderRefused":
-    "Windows weigerde enkele bestanden van een verwijderde agent te verwijderen. Sluit programma's die de agent heeft gestart, of start zijn computer opnieuw op, dan verwijdert OpenBot de bestanden vanzelf. Blijven er bestanden in de OpenBot-map Agents, vraag dan de beheerder ze te verwijderen.",
+    "Windows weigerde enkele bestanden van een verwijderde agent te verwijderen. Sluit programma's die de agent heeft gestart, of start zijn computer opnieuw op, dan verwijdert Openbot Infinite de bestanden vanzelf. Blijven er bestanden in de Openbot Infinite-map Agents, vraag dan de beheerder ze te verwijderen.",
   "error.agent.deleteWhenFolderFree":
-    "Ander werk in OpenBot gebruikt de map van deze agent nog. OpenBot verwijdert deze agent als dat werk klaar is. Als OpenBot eerder sluit of opnieuw start, verwijder deze agent dan opnieuw.",
+    "Ander werk in Openbot Infinite gebruikt de map van deze agent nog. Openbot Infinite verwijdert deze agent als dat werk klaar is. Als Openbot Infinite eerder sluit of opnieuw start, verwijder deze agent dan opnieuw.",
   "error.agent.duplicationBusy": "Deze agent wordt al gedupliceerd.",
   "error.agent.waitBeforeDuplicate": "Wacht tot de agent klaar is en de wachtrij leeg is voordat je hem dupliceert.",
   "error.agent.saveOtherAgent": "Deze opslag hoort bij een andere agent.",
   "error.agent.savedGone": "De opgeslagen agent bestaat niet meer.",
   "error.agent.storedProfileUnreadable":
-    "Een opgeslagen agentprofiel heeft een onleesbare waarde voor “{field}”; werk de gegevens bij voordat je OpenBot start.",
+    "Een opgeslagen agentprofiel heeft een onleesbare waarde voor “{field}”; werk de gegevens bij voordat je Openbot Infinite start.",
   "error.agent.storedProfileUnreadableId":
-    "Opgeslagen agentprofiel {id} heeft een onleesbare waarde voor “{field}”; werk de gegevens bij voordat je OpenBot start.",
+    "Opgeslagen agentprofiel {id} heeft een onleesbare waarde voor “{field}”; werk de gegevens bij voordat je Openbot Infinite start.",
   "error.agent.queueEditRejected": "Wijziging van de wachtrij geweigerd: {reason}",
   "error.agent.computerUseLocalOnly": "Computerbesturing kun je alleen wijzigen op de computer waarop de agent draait.",
   "error.agent.automationLocalOnly": "Lokale scripts kun je alleen toestaan op de computer waarop de agent draait.",
@@ -229,7 +244,7 @@ export const messages = {
     "{provider} heeft de webzoekopdracht geweigerd. Misschien blokkeert de dienst dit netwerk: sommige diensten blokkeren vpn's, proxy's of bepaalde landen. Misschien mag het account ook niet zoeken. Zet de vpn uit of gebruik een ander netwerk en zoek dan opnieuw. Mislukt het weer, controleer dan het {provider}-account.",
   "error.agent.webSearchProviderBusy": "{provider} is bezet. Wacht een paar minuten en zoek dan opnieuw.",
   "error.agent.webSearchOffline":
-    "OpenBot kon voor de webzoekopdracht geen verbinding maken met {provider}. Controleer de internetverbinding en zoek dan opnieuw.",
+    "Openbot Infinite kon voor de webzoekopdracht geen verbinding maken met {provider}. Controleer de internetverbinding en zoek dan opnieuw.",
   "error.agent.webSearchUnavailable": "{provider} kon de webzoekopdracht niet uitvoeren.",
   "error.agent.busyMessageModeLocalOnly":
     "Wat berichten doen terwijl de agent werkt, kun je alleen instellen op de computer waarop de agent draait.",
@@ -239,13 +254,13 @@ export const messages = {
   "error.agent.backupModelsWorkspaceOnly":
     "Geen reservemodel kan het nu overnemen: op Windows en Linux werken de reservemodellen van deze agent niet met Alleen werkruimte. Zet Machtigingen op Volledige toegang in de agentinstellingen, voeg een reservemodel van Claude of ChatGPT toe om nu verder te gaan, of wacht tot de limiet wordt hersteld.",
   "error.agent.backupModelsProviderPaused":
-    "Geen reservemodel kan het nu overnemen: de provider van een reservemodel is meerdere keren achter elkaar niet gestart. OpenBot probeert hem opnieuw te starten. Zodra hij start, stuur je bericht opnieuw. Start hij niet, vernieuw dan de providers of wacht op de reset.",
+    "Geen reservemodel kan het nu overnemen: de provider van een reservemodel is meerdere keren achter elkaar niet gestart. Openbot Infinite probeert hem opnieuw te starten. Zodra hij start, stuur je bericht opnieuw. Start hij niet, vernieuw dan de providers of wacht op de reset.",
   "error.agent.backupNoteAtLimit":
     "{detail}\n\nGeen reservemodel heeft het overgenomen: elk model zit aan zijn limiet of is kort geleden mislukt. Voeg er in de agentinstellingen een van een andere provider toe.",
   "error.agent.backupNoteWorkspaceOnly":
     "{detail}\n\nGeen reservemodel heeft het overgenomen: een reservemodel werkt hier niet met Alleen werkruimte. Voeg in de agentinstellingen een reservemodel van Claude of ChatGPT toe.",
   "error.agent.backupNoteProviderPaused":
-    "{detail}\n\nGeen reservemodel heeft het overgenomen: de provider van een reservemodel is meerdere keren achter elkaar niet gestart. OpenBot probeert hem opnieuw te starten.",
+    "{detail}\n\nGeen reservemodel heeft het overgenomen: de provider van een reservemodel is meerdere keren achter elkaar niet gestart. Openbot Infinite probeert hem opnieuw te starten.",
   "error.agent.backupNoteStarting":
     "{detail}\n\nGeen reservemodel heeft het overgenomen: de provider van een reservemodel was nog aan het starten. Probeer het zo opnieuw.",
   "error.agent.backupNoteSignIn":
@@ -255,12 +270,16 @@ export const messages = {
     "{detail}\n\nGeen reservemodel heeft het overgenomen: er is er nu geen beschikbaar. Controleer Reservemodellen in de agentinstellingen.",
   "error.agent.taskLimitLocalOnly": "De takenlimiet kun je alleen instellen op de computer waarop de agent draait.",
   "error.agent.localScriptsOff": "Deze agent staat geen lokale scripts toe.",
+  "error.agent.localScriptsViewOnly":
+    "Deze agent staat lokale scripts alleen toe om naam, avatar en status te bekijken.",
   "error.agent.localScriptsRateLimited":
     "Lokale scripts hebben deze agent het afgelopen uur {limit} verzoeken voor berichten of routines gestuurd. Probeer het later opnieuw.",
   "error.agent.automationOff": "Deze agent staat niet toe dat lokale scripts de routines uitvoeren.",
   "error.agent.automationPayloadTooLong": "De payload is langer dan {limit} tekens.",
   "error.agent.automationRateLimited":
     "Lokale scripts hebben de routines van deze agent het afgelopen uur {limit} keer uitgevoerd. Probeer het later opnieuw.",
+  "error.agent.workspaceOnlyNeedsMac":
+    "Bij deze aanbieder werkt Alleen werkruimte alleen op macOS. Kies Eerst vragen of Volledige toegang in de instellingen van de agent.",
   "error.agent.workspaceOnlyMacOnly":
     "Alleen werkruimte is voor deze aanbieder alleen beschikbaar op macOS. Kies Volledige toegang in de instellingen van de agent.",
   "error.agent.lowMemory":
@@ -270,11 +289,11 @@ export const messages = {
   "error.agent.lowMemoryComputer":
     "Deze computer heeft weinig geheugen. Je bericht wacht in de wachtrij en start zodra er geheugen vrij is. Sluit apps die je niet gebruikt om geheugen vrij te maken.",
   "error.agent.workspaceOnlyToolMissing":
-    "Alleen werkruimte heeft {tool} nodig, maar OpenBot heeft dit niet gevonden. Installeer het, of kies Volledige toegang in de instellingen van de agent.",
+    "Alleen werkruimte heeft {tool} nodig, maar Openbot Infinite heeft dit niet gevonden. Installeer het, of kies Volledige toegang in de instellingen van de agent.",
   "error.agent.codexSandboxUnavailable":
     "Alleen werkruimte heeft de Codex-sandbox nodig, maar Codex kan die op deze computer niet starten, dus de opdrachten van de agent mislukken. Kies Eerst vragen of Volledige toegang in de instellingen van de agent.",
   "error.agent.codexSandboxFolderRefused":
-    "‘Alleen werkruimte’ kan de map ‘{folder}’ niet gebruiken: Windows liet Codex die niet beveiligen. OpenBot heeft de map weggelaten, dus stuur je bericht opnieuw. Mag de agent daar bestanden wijzigen? Kies dan ‘Eerst vragen’ of ‘Volledige toegang’ in de agentinstellingen.",
+    "‘Alleen werkruimte’ kan de map ‘{folder}’ niet gebruiken: Windows liet Codex die niet beveiligen. Openbot Infinite heeft de map weggelaten, dus stuur je bericht opnieuw. Mag de agent daar bestanden wijzigen? Kies dan ‘Eerst vragen’ of ‘Volledige toegang’ in de agentinstellingen.",
   "error.agent.codexSandboxFoldersFailed":
     "‘Alleen werkruimte’ kon de mappen van deze agent niet voorbereiden, dus de opdrachten mislukken. Verwijder in de agentinstellingen mappen die niet op de schijf van deze computer staan, of kies ‘Eerst vragen’ of ‘Volledige toegang’.",
   "error.agent.codexSandboxLinkRefused":
@@ -298,7 +317,7 @@ export const messages = {
   "error.agent.screenCaptureDeclined": "De gebruiker heeft deze schermopname niet toegestaan. Er is niets opgenomen.",
   "error.agent.creditMediaDeclined":
     "De gebruiker heeft deze generatie niet toegestaan. Er zijn geen credits gebruikt.",
-  "error.agent.creditMediaNotSaved": "Het bestand is gemaakt, maar OpenBot kon het niet in de chat opslaan.",
+  "error.agent.creditMediaNotSaved": "Het bestand is gemaakt, maar Openbot Infinite kon het niet in de chat opslaan.",
   "error.agent.mcpServerDeclined":
     "De gebruiker heeft deze wijziging van de MCP-server niet toegestaan. Er is niets gewijzigd.",
   "error.agent.mcpToolDeclined": "De gebruiker heeft deze MCP-toolaanroep niet toegestaan. De tool is niet uitgevoerd.",
@@ -310,9 +329,9 @@ export const messages = {
   "error.agent.mcpServerHeadersNeedHttp":
     "De MCP-server {name} voert een lokale opdracht uit en neemt dus geen headers aan. Vraag de gebruiker de sleutels in te voeren in Marktplaats, Apps, {name}.",
   "error.agent.mcpServerHeadersNeedPerson":
-    "Alleen de gebruiker van deze OpenBot kan in een chat met jou de sleutels van de MCP-server {name} geven. Vraag de gebruiker ze in te voeren in Marktplaats, Apps, {name}.",
+    "Alleen de gebruiker van deze Openbot Infinite kan in een chat met jou de sleutels van de MCP-server {name} geven. Vraag de gebruiker ze in te voeren in Marktplaats, Apps, {name}.",
   "error.agent.mcpServerBuiltIn":
-    "{name} is een onderdeel van OpenBot, dus de MCP-tools kunnen deze niet testen, aan- of uitzetten of verwijderen. De gebruiker beheert deze op de computer waarop OpenBot draait: de GitHub-koppeling in Marktplaats, Apps, GitHub, en PC-besturing in Instellingen, PC-besturing.",
+    "{name} is een onderdeel van Openbot Infinite, dus de MCP-tools kunnen deze niet testen, aan- of uitzetten of verwijderen. De gebruiker beheert deze op de computer waarop Openbot Infinite draait: de GitHub-koppeling in Marktplaats, Apps, GitHub, en PC-besturing in Instellingen, PC-besturing.",
   "error.agent.mcpServerUnknown": "Er is geen MCP-server met de naam {name}. Roep list_mcp_servers aan voor de namen.",
   "error.agent.screenCaptureWindowMissing":
     "Dat venster is nu niet open. Roep list_capture_sources aan voor de huidige venster-id’s.",
@@ -321,19 +340,34 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "Het gebied valt niet binnen één beeldscherm. Gebruik bureaubladpunten binnen de grenzen van één beeldscherm uit list_capture_sources.",
   "error.agent.screenCapturePermissionMissing":
-    "OpenBot heeft geen toestemming voor schermopname. Vraag de gebruiker om Systeeminstellingen > Privacy en beveiliging > Scherm- en systeemaudio-opname te openen, OpenBot aan te zetten en OpenBot daarna te stoppen en opnieuw te openen.",
+    "Openbot Infinite heeft geen toestemming voor schermopname. Vraag de gebruiker om Systeeminstellingen > Privacy en beveiliging > Scherm- en systeemaudio-opname te openen, Openbot Infinite aan te zetten en Openbot Infinite daarna te stoppen en opnieuw te openen.",
+  "error.agent.screenPermissionForUser":
+    "Sta in Systeeminstellingen toe dat Openbot Infinite het scherm opneemt. Sluit Openbot Infinite af en open het opnieuw.",
   "error.agent.screenCaptureListPermission":
-    "OpenBot heeft nog geen toestemming voor schermopname en kan de vensters daarom niet tonen. Roep capture_screen aan met target screen om een scherm vast te leggen. De gebruiker keurt de opname eerst goed, daarna kan macOS de gebruiker om toestemming vragen.",
+    "Openbot Infinite heeft nog geen toestemming voor schermopname en kan de vensters daarom niet tonen. Roep capture_screen aan met target screen om een scherm vast te leggen. De gebruiker keurt de opname eerst goed, daarna kan macOS de gebruiker om toestemming vragen.",
   "error.agent.screenCaptureEmptyWindows":
     "Windows gaf een leeg beeld. Vraag de gebruiker om de computer te ontgrendelen en beschermde inhoud te sluiten. Ook een beleid van de organisatie kan schermopname blokkeren.",
   "error.agent.screenCaptureFailed": "De schermopname is mislukt. Probeer het opnieuw.",
   "error.agent.screenCaptureDenied":
-    "Je bureaublad heeft OpenBot geen schermafbeelding laten maken. Sta schermafbeeldingen voor OpenBot toe in de privacyinstellingen van je bureaublad en probeer het opnieuw.",
+    "Je bureaublad heeft Openbot Infinite geen schermafbeelding laten maken. Sta schermafbeeldingen voor Openbot Infinite toe in de privacyinstellingen van je bureaublad en probeer het opnieuw.",
   "error.agent.screenCaptureMonitorUnknown":
-    "OpenBot kan niet zien welk scherm het systeem heeft vastgelegd. Voeg in plaats daarvan een screenshot toe aan de chat.",
+    "Openbot Infinite kan niet zien welk scherm het systeem heeft vastgelegd. Voeg in plaats daarvan een screenshot toe aan de chat.",
   "error.agent.terminalNoAgent": "De map van deze agent staat niet op deze computer.",
   "error.agent.terminalFailed": "De terminal kon niet starten.",
   "error.agent.retryUnavailable": "Deze beurt kan nu niet opnieuw worden geprobeerd.",
+  "error.agent.retryAfterWork":
+    "De agent heeft in deze beurt al werk gedaan. Stop de agent en stuur het bericht daarna opnieuw.",
+  "error.agent.retryWorksAgain": "De agent werkt weer. Het bericht is niet opnieuw verzonden.",
   "error.agent.retryModelUnavailable": "Dit model is nu niet beschikbaar voor deze agent.",
   "error.agent.memorySourceAccount": "Log eerst in bij de geheugen-app voor deze agent.",
+  "error.agent.subagentTimedOut": "De subagent heeft een time-out gekregen.",
+  "error.agent.subagentStartFailed": "De subagent-thread kon niet worden gestart.",
+  "error.agent.subagentDisconnected": "De provider van de subagent is verbroken.",
+  "error.agent.subagentFailed": "De subagent is mislukt.",
+  "error.agent.subagentReadOnlyUnavailable":
+    "{provider} kan op deze computer geen alleen-lezen-taak met tools uitvoeren. Gebruik een ChatGPT- of Claude-model voor de subagent, start hem zonder tools of laat de agent de taak zelf doen.",
+  "error.agent.subagentReadOnlyToolsRequired":
+    "{provider} kan op deze computer geen alleen-lezen-taak met tools uitvoeren. Gebruik een ChatGPT- of Claude-model voor de subagent of laat de agent de taak zelf doen.",
+  "error.agent.subagentNoAnswer":
+    "De subagent is gestopt zonder antwoord. Een deel van het werk is misschien al gedaan.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -1,4 +1,4 @@
-import { Rpc } from "@opencode/plugin"
+import { Rpc } from "@opencode/plugin";
 
 // The Desktop GUI half has no filesystem access, so it never reads the control token or the local
 // session database itself: it asks here, over the server's own authenticated RPC channel. The
@@ -31,4 +31,4 @@ export const InfiniteRpc = Rpc.define({
     },
   },
   events: {},
-})
+});

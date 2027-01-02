@@ -25,8 +25,10 @@ export const messages = {
   "mcp.local.docs": "Einrichtungsanleitung",
   "mcp.signIn.description":
     "Melde dich bei deinem {name}-Konto an. Openbot Infinite erhält die Werkzeuge, auf die dieses Konto zugreifen kann, aber kein Passwort.",
+  "mcp.signIn.preparing": "Anmeldung wird vorbereitet…",
   "mcp.signIn.waiting": "Warten auf den Browser…",
   "mcp.signIn.continue": "Weiter zu {name}",
+  "mcp.signIn.connectAgain": "Neu verbinden",
   "mcp.signIn.pageDescription": "Diese Seite ist im Browser auf {host} geöffnet. Melde dich hier an.",
   "mcp.signIn.copyHint": "Wenn die Seite nicht lädt, kopiere den Link und öffne ihn in einem anderen Browser.",
   "mcp.signIn.copyLink": "Link kopieren",
@@ -118,13 +120,13 @@ export const messages = {
   "mcp.panel.signInAppNeeded":
     "Der Anmeldeserver kann Openbot Infinite nicht als Anwendung registrieren. Füge zum Anmelden im Bereich Anmelde-App eine Anmelde-App hinzu.",
   "mcp.panel.signInAppNeededTools": {
-    one: "Der Server antwortet und hat {count} Werkzeug. Sein Anmeldeserver kann OpenBot nicht als Anwendung registrieren. Füge zum Anmelden im Bereich Anmelde-App eine Anmelde-App hinzu.",
+    one: "Der Server antwortet und hat {count} Werkzeug. Sein Anmeldeserver kann Openbot Infinite nicht als Anwendung registrieren. Füge zum Anmelden im Bereich Anmelde-App eine Anmelde-App hinzu.",
     other:
-      "Der Server antwortet und hat {count} Werkzeuge. Sein Anmeldeserver kann OpenBot nicht als Anwendung registrieren. Füge zum Anmelden im Bereich Anmelde-App eine Anmelde-App hinzu.",
+      "Der Server antwortet und hat {count} Werkzeuge. Sein Anmeldeserver kann Openbot Infinite nicht als Anwendung registrieren. Füge zum Anmelden im Bereich Anmelde-App eine Anmelde-App hinzu.",
   },
   "mcp.panel.signInWaiting": {
-    one: "Schließe die Anmeldung im Browser ab. OpenBot wartet höchstens {count} Minute.",
-    other: "Schließe die Anmeldung im Browser ab. OpenBot wartet höchstens {count} Minuten.",
+    one: "Schließe die Anmeldung im Browser ab. Openbot Infinite wartet höchstens {count} Minute.",
+    other: "Schließe die Anmeldung im Browser ab. Openbot Infinite wartet höchstens {count} Minuten.",
   },
   "mcp.panel.addSignInApp": "Anmelde-App hinzufügen",
   "mcp.panel.appTitle": "Anmelde-App",
@@ -163,6 +165,10 @@ export const messages = {
     "Wenn der Browser nicht zu Openbot Infinite zurückkehrt, kopiere die angezeigte Adresse und füge sie hier ein.",
   "mcp.signIn.relayPasteRequired":
     "Openbot Infinite kann die Anmeldung nicht selbst aus dem Browser holen. Wenn du fertig bist, kopiere die angezeigte Adresse und füge sie hier ein.",
+  "mcp.signIn.relayStepAllow": "Melde dich an und erlaube den Zugriff.",
+  "mcp.signIn.relayStepNotLoaded": "Die letzte Seite lädt nicht. Das ist richtig.",
+  "mcp.signIn.relayStepCopy": "Klicke auf die Adressleiste und kopiere die ganze Adresse.",
+  "mcp.signIn.relayStepPaste": "Komm zurück zu Openbot Infinite und füge die Adresse unten ein.",
   "mcp.signIn.relayAddress": "Browser-Adresse",
   "mcp.signIn.relaySend": "Senden",
   "mcp.panel.callbackUrlRelayed":

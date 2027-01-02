@@ -6,6 +6,7 @@ export const messages = {
   "status.agent.followUpsFailedReason": "Eine GitHub-Prüfung für den letzten Commit ist fehlgeschlagen.",
   "status.agent.followUpsMeetingReason": "Mit {people}",
   "status.agent.mcpToolApproval": "App {app} verwenden: {tool}",
+  "status.agent.choiceLimit": { one: "Wähle nur {count} aus.", other: "Wähle höchstens {count} aus." },
   "status.agent.mcpConsentAllowOnce": "Einmal erlauben",
   "status.agent.mcpConsentAllowOnceDetail": "Diese Anfrage von {name} erlauben.",
   "status.agent.mcpConsentAllowAlways": "Immer erlauben",
@@ -14,6 +15,9 @@ export const messages = {
     "Für dieses Tool nicht mehr fragen. Andere Tools von {name} können weiterhin fragen.",
   "status.agent.mcpConsentDecline": "Nicht erlauben",
   "status.agent.mcpConsentDeclineDetail": "Der Zugriff bleibt gesperrt.",
+  "status.agent.appConsentQuestion": "{name} erlauben, die App {app} zu verwenden?",
+  "status.agent.appConsentAllowOnceDetail": "Nur dieses Mal.",
+  "status.agent.appConsentDeclineDetail": "Es passiert nicht.",
   "status.agent.claudeWriteOutside":
     "In {path} schreiben, außerhalb des Agentenarbeitsbereichs, des geteilten Ordners und der temporären Ordner.",
   "status.agent.contextCleared": "Kontext geleert. Hier beginnt ein neuer Chat.",
@@ -36,11 +40,38 @@ export const messages = {
   "status.agent.routineSkippedRunWaitsSignIn":
     "Übersprungen: Die letzte Ausführung wartet auf eine Anmeldung beim Anbieter",
   "status.agent.routineSkippedRunWaitsComputer":
-    "Übersprungen: Die letzte Ausführung wartet auf freie Kapazität auf dem Computer, auf dem OpenBot läuft",
+    "Übersprungen: Die letzte Ausführung wartet auf freie Kapazität auf dem Computer, auf dem Openbot Infinite läuft",
   "status.agent.routineSkippedRunWaitsProvider":
     "Übersprungen: Die letzte Ausführung wartet auf den Start des Anbieters",
   "status.agent.routineSkippedUsageLimit": "Übersprungen: Nutzungslimit erreicht",
-  "status.agent.routineSkippedNotRunning": "Übersprungen: OpenBot lief nicht",
+  "status.agent.routineSkippedTooLate": "Übersprungen: Der nächste Termin kam, bevor diese Ausführung starten konnte",
+  "status.agent.routineSkippedNotRunning": "Übersprungen: Openbot Infinite lief nicht",
+  "status.agent.routineSkippedFailures":
+    "Übersprungen: Die letzten Ausführungen sind fehlgeschlagen, daher führt Openbot Infinite diese Routine seltener aus",
+  "status.agent.routinePausedNotice":
+    "Openbot Infinite hat die Routine „{name}“ pausiert, weil ihre Ausführungen immer wieder fehlgeschlagen sind.",
+  "status.agent.routinePausedAlert":
+    "Openbot Infinite hat eine Routine pausiert, weil ihre Ausführungen immer wieder fehlgeschlagen sind.",
+  "status.agent.routinePausedHold":
+    "Openbot Infinite hat diese Routine pausiert, weil ihre Ausführungen immer wieder fehlgeschlagen sind.",
+  "status.agent.routineSlowedHold":
+    "Openbot Infinite führt diese Routine seltener aus, weil ihre letzten Ausführungen fehlgeschlagen sind.",
+  "status.agent.routineSlowedNext": "Nächste Ausführung: {time}.",
+  "status.agent.routineCauseSignIn": "Du musst dich beim KI-Anbieter erneut anmelden.",
+  "status.agent.routineCauseBilling": "Das Konto beim KI-Anbieter hat kein Guthaben oder keinen aktiven Tarif.",
+  "status.agent.routineCauseModel": "Das KI-Modell ist nicht verfügbar.",
+  "status.agent.routineCauseTemporary": "Der KI-Anbieter hat nicht geantwortet, oder sein Nutzungslimit war erreicht.",
+  "status.agent.routineCauseReported": "Der Agent hat gemeldet, dass er die Aufgabe nicht abschließen konnte.",
+  "status.agent.routineCauseOther": "Der Ausführungsverlauf zeigt den letzten Fehler.",
+  "status.agent.routineFixSignIn": "Melde dich an, dann startet Openbot Infinite die Routine wieder.",
+  "status.agent.routineFixModel":
+    "Wähle einen anderen Anbieter oder ein anderes Modell, dann startet Openbot Infinite die Routine wieder.",
+  "status.agent.routineFixOpen": "Öffne die Routine, behebe das Problem und schalte die Routine wieder ein.",
+  "status.agent.routineFixResume": "Schalte die Routine wieder ein, wenn der Anbieter funktioniert.",
+  "status.agent.routineActionSignIn": "Anmelden",
+  "status.agent.routineActionModel": "Modell ändern",
+  "status.agent.routineActionOpen": "Routine öffnen",
+  "status.agent.routineActionResume": "Wieder einschalten",
   "status.agent.modelSwitchedForError": "Anbieterfehler. Zu {model} gewechselt.",
   "status.agent.modelSwitchedForErrorReason": "Nach einem Anbieterfehler zu {model} gewechselt: {reason}",
   "status.agent.modelSwitchCauseOutputLimit": "Die Antwort des Modells war dreimal länger als sein Ausgabelimit.",
@@ -60,9 +91,13 @@ export const messages = {
     "Google hat die Gemini-Anmeldung für diese Anfrage nicht akzeptiert.",
   "status.agent.modelSwitchCauseGeminiKeyRefused": "Gemini hat den gespeicherten API-Schlüssel abgelehnt.",
   "status.agent.modelSwitchCauseGeminiVerification": "Google muss dein Konto bestätigen, bevor Gemini antworten kann.",
+  "status.agent.modelSwitchCauseGeminiLocation":
+    "Google lässt Gemini am Netzwerkstandort des Computers, auf dem dieser Agent läuft, nicht arbeiten.",
   "status.agent.modelSwitchedForNoAnswer": "{previous} hat den Durchlauf ohne Antwort beendet. Zu {model} gewechselt.",
   "status.agent.modelSwitchedForSpentBalance":
     "{previous} hat kein Guthaben mehr. Zu {model} gewechselt. Um es wieder zu nutzen, lade Guthaben auf und wähle es dann aus.",
+  "status.agent.modelSwitchedForSpentKey":
+    "Dein gespeicherter Gemini-API-Schlüssel hat kein Guthaben mehr. Zu {model} gewechselt. Der Schlüssel wird statt deines Google-Tarifs verwendet. Lade Guthaben für den Schlüssel auf oder entferne den Schlüssel in den Einstellungen, um deinen Google-Tarif zu verwenden. Wähle dann wieder {previous} aus.",
   "status.agent.modelSwitchedForDisabledAccount":
     "Google hat dieses Google-Konto für Gemini gesperrt. Zu {model} gewechselt. Hier kannst du Google bitten, das Konto wieder freizugeben: {link}",
   "status.agent.modelSwitchedForNoLicense":
@@ -89,9 +124,11 @@ export const messages = {
   "status.agent.creditMediaChannel":
     "Das Ergebnis erscheint im Kanal {channel}, und jedes Mitglied dieses Servers, das den Kanal liest, kann es sehen.",
   "status.agent.creditsHoldBalance": "Das kostet {credits} Credits, und das Guthaben beträgt {balance} Credits.",
+  "status.agent.creditsHoldPaidOnly":
+    "Das kostet {credits} Credits, und das Guthaben beträgt {balance} Credits. Kostenlose Credits ({free}) gelten nicht für {model}.",
   "status.agent.creditsHoldAgentsOff": "Agenten auf diesem Server können keine Credits verwenden.",
   "status.agent.screenCapturePermissionNext":
-    "macOS kann dich danach bitten, OpenBot die Bildschirmaufnahme zu erlauben.",
+    "macOS kann dich danach bitten, Openbot Infinite die Bildschirmaufnahme zu erlauben.",
   "status.agent.screenCaptureDisplay": "Den Bildschirm {name} aufnehmen und das Bild an das Modell des Agenten senden.",
   "status.agent.screenCaptureWindow": "Das Fenster {name} aufnehmen und das Bild an das Modell des Agenten senden.",
   "status.agent.screenCaptureRegion":
@@ -110,25 +147,26 @@ export const messages = {
   "status.agent.sendIdea": "Daraus wird ein öffentliches GitHub-Issue. Dein Name wird nicht angezeigt.",
   "status.agent.feedbackRecentErrors": "Letzte Fehler im Chat:",
   "status.agent.feedbackSameAs": "Wird zu Issue #{issue} hinzugefügt",
-  "status.agent.feedbackKnown": "An das OpenBot-Team gesendet: {title}\nSchon gemeldet",
-  "status.agent.feedbackKnownIssue": "An das OpenBot-Team gesendet: {title}\nSchon erfasst in Issue #{issue}",
-  "status.agent.feedbackDone": "An das OpenBot-Team gesendet: {title}\nErledigt",
-  "status.agent.feedbackDoneVersion": "An das OpenBot-Team gesendet: {title}\nErledigt in OpenBot {version}",
-  "status.agent.feedbackSent": "An das OpenBot-Team gesendet: {title}",
+  "status.agent.feedbackKnown": "An das Openbot Infinite-Team gesendet: {title}\nSchon gemeldet",
+  "status.agent.feedbackKnownIssue": "An das Openbot Infinite-Team gesendet: {title}\nSchon erfasst in Issue #{issue}",
+  "status.agent.feedbackDone": "An das Openbot Infinite-Team gesendet: {title}\nErledigt",
+  "status.agent.feedbackDoneVersion":
+    "An das Openbot Infinite-Team gesendet: {title}\nErledigt in Openbot Infinite {version}",
+  "status.agent.feedbackSent": "An das Openbot Infinite-Team gesendet: {title}",
   "status.agent.feedbackWithdrawn": "Von GitHub entfernt: {title}",
   "status.agent.feedbackWithdrawCommand": "Bericht #{issue} von GitHub entfernen",
   "status.agent.feedbackWithdrawReason":
     "Niemand kann diesen Bericht auf GitHub mehr sehen. Das kannst du nicht rückgängig machen. Zum Korrigieren kann der Agent einen korrigierten Bericht senden.",
   "status.agent.feedbackWithdrawing": "Dein Bericht wird von GitHub entfernt…",
   "status.agent.serverInstallCommand":
-    "Einen einmaligen Befehl erstellen, der OpenBot auf einem anderen Computer als Server {name} installiert und bei deinem Konto anmeldet. Der Agent führt ihn dort aus.",
+    "Einen einmaligen Befehl erstellen, der Openbot Infinite auf einem anderen Computer als Server {name} installiert und bei deinem Konto anmeldet. Der Agent führt ihn dort aus.",
   "status.agent.serverInstallCard": "Installationsbefehl für den Server {name}",
   "status.agent.browserProfileNamed":
     "{agents} in das Browser-Profil {profile} verschieben. Sie erhalten seine Anmeldungen und Cookies. Ihre offenen Tabs werden geschlossen.",
-  "status.agent.commitCoAuthorOff": "OpenBot nicht mehr als Mitautor in die Commits aller Agenten eintragen.",
-  "status.agent.commitCoAuthorOn": "OpenBot wieder als Mitautor in die Commits aller Agenten eintragen.",
+  "status.agent.commitCoAuthorOff": "Openbot Infinite nicht mehr als Mitautor in die Commits aller Agenten eintragen.",
+  "status.agent.commitCoAuthorOn": "Openbot Infinite wieder als Mitautor in die Commits aller Agenten eintragen.",
   "status.agent.whatsappReadOnly":
-    "{place} auf der WhatsApp-Nummer {number} auf Nur lesen stellen. OpenBot liest weiter mit, postet und antwortet dort aber nicht mehr.",
+    "{place} auf der WhatsApp-Nummer {number} auf Nur lesen stellen. Openbot Infinite liest weiter mit, postet und antwortet dort aber nicht mehr.",
   "status.agent.browserProfileNew":
     "Das neue Browser-Profil {profile} erstellen und {agents} dorthin verschieben. Es hat keine Anmeldungen. Ihre offenen Tabs werden geschlossen.",
   "status.agent.browserProfileShared":
@@ -137,7 +175,9 @@ export const messages = {
     "{agents} jeweils ein eigenes Browser-Profil geben. Ihre offenen Tabs werden geschlossen.",
   "status.agent.addFolders": "{agent} darf Dateien in {folders} ändern.",
   "status.agent.newAgentFolders": "Den Agenten {agent} erstellen und ihn Dateien in {folders} ändern lassen.",
-  "status.agent.feedbackSending": "Dein Feedback wird an das OpenBot-Team gesendet…",
+  "status.agent.feedbackSending": "Dein Feedback wird an das Openbot Infinite-Team gesendet…",
+  "status.agent.workflowCreate": "Den Workflow {title} mit den aufgeführten Schritten erstellen.",
+  "status.agent.workflowChange": "Den Workflow {title} wie aufgeführt ändern.",
   "status.agent.workflowDelete":
     "Den Workflow {title} mit seinen Ausführungen und Versionen löschen. Seine offenen Schritte werden beendet.",
   "status.agent.deleteAgents": "{agents} mit ihren Chats und Dateien löschen. Das lässt sich nicht rückgängig machen.",
@@ -146,22 +186,23 @@ export const messages = {
   "status.agent.skillReplaceEdits":
     "Fähigkeit {skill} durch v{version} ersetzen? Deine Änderungen in {files} gehen verloren.",
   "status.agent.skillRemoveEdits": "Fähigkeit {skill} entfernen? Deine Änderungen in {files} gehen verloren.",
-  "status.agent.nearSignatureReceived": "OpenBot hat die Signatur erhalten. Du kannst diesen Tab schließen.",
-  "status.agent.nearSignatureUnknown": "OpenBot wartet nicht auf diese Signatur. Starte sie in OpenBot erneut.",
+  "status.agent.nearSignatureReceived": "Openbot Infinite hat die Signatur erhalten. Du kannst diesen Tab schließen.",
+  "status.agent.nearSignatureUnknown":
+    "Openbot Infinite wartet nicht auf diese Signatur. Starte sie in Openbot Infinite erneut.",
   "status.agent.nearPayment": "{amount} {symbol} aus der Krypto-Wallet an {recipient} zahlen, für {domain}: {reason}",
   "status.agent.nearPaymentSending": "{amount} wird gezahlt für {domain}: {reason}",
   "status.agent.nearPaymentPaid": "{amount} gezahlt für {domain}: {reason}",
   "status.agent.nearPaymentNotPaid": "Nicht gezahlt: {amount} für {domain}: {reason}",
   "status.agent.nearPaymentUncertain": "Nicht bestätigt: {amount} für {domain}: {reason}",
   "status.agent.nearSummaryCreate":
-    "Alle Agenten können bis zu {amount} USD pro Tag zahlen. Du kannst das später in OpenBot ändern.",
+    "Alle Agenten können bis zu {amount} USD pro Tag zahlen. Du kannst das später in Openbot Infinite ändern.",
   "status.agent.nearSummaryGrant":
-    "Diese OpenBot-App {days} Tage lang im Rahmen deiner Regeln aus der Wallet zahlen lassen.",
+    "Diese Openbot Infinite-App {days} Tage lang im Rahmen deiner Regeln aus der Wallet zahlen lassen.",
   "status.agent.nearSummaryBudget": "Das Tagesbudget der Wallet auf {amount} USD ändern.",
   "status.agent.nearSummaryAutoPay":
-    "OpenBot ohne deine Signatur zahlen lassen, wenn eine Zahlungsregel es erlaubt. Bei anderen Zahlungen wirst du weiterhin im Chat gefragt.",
+    "Openbot Infinite ohne deine Signatur zahlen lassen, wenn eine Zahlungsregel es erlaubt. Bei anderen Zahlungen wirst du weiterhin im Chat gefragt.",
   "status.agent.nearSummaryManualPay":
-    "Es gibt keine Zahlungsregel mehr. OpenBot fragt dich wieder bei jeder Zahlung nach deiner Signatur.",
+    "Es gibt keine Zahlungsregel mehr. Openbot Infinite fragt dich wieder bei jeder Zahlung nach deiner Signatur.",
   "status.agent.nearSummaryPayment": "Die Zahlung von {amount} an {recipient} genehmigen.",
   "status.agent.nearSummaryFreeze": "Agenten können nicht aus dieser Wallet zahlen, bis du die Zahlungen fortsetzt.",
   "status.agent.nearSummaryUnfreeze": "Agenten können wieder im Rahmen deiner Regeln aus dieser Wallet zahlen.",
@@ -179,6 +220,10 @@ export const messages = {
   "status.agent.meetStepOpen": "Besprechung wird geöffnet.",
   "status.agent.meetStepName": "Gastname {guest} wird eingegeben.",
   "status.agent.meetStepRequest": "Zugang zu Google Meet als {guest} wird angefragt.",
+  "status.agent.meetRefused":
+    "Google Meet hat den Gast abgelehnt und keinen Grund genannt. Wähle „Reconnect“, um es erneut zu versuchen.",
+  "status.agent.meetRecorded":
+    "Google Meet zeichnet diesen Anruf auf oder transkribiert ihn, daher kann der Agent nicht beitreten. Bitte den Host, die Aufzeichnung oder Transkription zu beenden, und wähle dann „Reconnect“.",
   "status.agent.meetNotStarted": "Der Google-Meet-Anruf wurde nicht gestartet. Versuche es in ein paar Minuten erneut.",
   "status.agent.meetStoppedAt": "Google Meet wurde bei diesem Schritt beendet: {detail}",
   "status.agent.meetStoppedWaiting": "Google Meet wurde beendet, während {guest} auf den Beitritt wartete.",
@@ -191,6 +236,8 @@ export const messages = {
   "status.agent.browserReviewing": "Webseite wird geprüft…",
   "status.agent.sharedComputerWaiting":
     "Warte auf {computer}. Wenn dort eine Anfrage erscheint, erlaube die Aktion dort.",
+  "status.agent.nextStepWaiting": "Warte vor dem nächsten Schritt…",
+  "status.agent.thinkingAgain": "Wird durchdacht…",
   "status.agent.memoriesSearching": "Erinnerungen werden durchsucht…",
   "status.agent.chatsSearching": "Frühere Chats werden durchsucht…",
   "status.agent.memoriesSearched": {
@@ -247,6 +294,7 @@ export const messages = {
   "status.agent.teammateAnswered": "{name} hat diese Frage beantwortet.",
   "status.agent.uiBlockClosedByMessage": "Durch neue Nachricht geschlossen",
   "status.agent.emailClosedByMessage": "Die E-Mail wurde nicht gesendet. Durch neue Nachricht geschlossen.",
+  "status.agent.emailNotSent": "Openbot Infinite hat diese E-Mail nicht gesendet. {reason}",
   "status.agent.vaultPasswordNotSaved": "Passwort nicht im Vault gespeichert: {name}",
   "status.agent.apiKeyScope.label": "Speichern für",
   "status.agent.apiKeyScope.vault": "Alle Agenten (Vault)",
@@ -261,6 +309,9 @@ export const messages = {
   "status.agent.health.submit": "Senden",
   "status.agent.health.shared": "Gesundheitsdaten geteilt",
   "status.agent.health.saved": "In Apple Health gespeichert",
+  "status.agent.health.lateDenied": "In Apple Health nicht erlaubt: {entries}",
+  "status.agent.health.lateFailed": "Nicht in Apple Health gespeichert: {entries}",
+  "status.agent.health.lateTyped": "Ich habe eine Antwort in die Karte getippt. Frag mich in diesem Chat danach.",
   "status.agent.nextStepContinues":
     "Der Agent hat vor dem nächsten Schritt angehalten. Er macht weiter ({current} von {limit}).",
   "status.agent.planContinues": "Der Plan hat offene Schritte. Der Agent macht weiter ({current} von {limit}).",
@@ -276,11 +327,13 @@ export const messages = {
   "status.agent.turnStoppedMediaNotMade":
     "Der Agent hat aufgehört. Ein gestartetes Video oder Bild wurde nicht erstellt und hat keine Credits gekostet.",
   "status.agent.turnStoppedMediaMissing":
-    "Der Agent hat aufgehört. OpenBot konnte ein gestartetes Video oder Bild nicht abrufen. {reason}",
-  "status.agent.turnStoppedMediaPart": "{detail} Ein weiteres gestartetes Video oder Bild hat OpenBot nicht erhalten.",
+    "Der Agent hat aufgehört. Openbot Infinite konnte ein gestartetes Video oder Bild nicht abrufen. {reason}",
+  "status.agent.turnStoppedMediaPart":
+    "{detail} Ein weiteres gestartetes Video oder Bild hat Openbot Infinite nicht erhalten.",
   "status.agent.restartStopped":
-    "OpenBot wurde neu gestartet, bevor der Agent fertig war. Sende eine Nachricht, damit er weitermacht.",
-  "status.agent.restartContinues": "OpenBot wurde neu gestartet, bevor der Agent fertig war. Der Agent macht weiter.",
+    "Openbot Infinite wurde neu gestartet, bevor der Agent fertig war. Sende eine Nachricht, damit er weitermacht.",
+  "status.agent.restartContinues":
+    "Openbot Infinite wurde neu gestartet, bevor der Agent fertig war. Der Agent macht weiter.",
   "status.agent.continuationLimitReached":
     "Der Agent hat aufgehört, bevor die Anfrage fertig war. Er kann nicht noch einmal selbst weitermachen. Sende eine Nachricht, damit er weitermacht.",
   "status.agent.compactionContinues":
@@ -311,6 +364,13 @@ export const messages = {
   "status.agent.gmailSend.cancel": "Nicht senden",
   "status.agent.gmailSend.sendAlways": "Senden, nicht mehr fragen",
   "status.agent.gmailSend.automaticTitle": "Diese E-Mail wird gesendet",
+  "status.agent.emailSend.signature": "Signatur",
+  "status.agent.emailSend.noSignature": "Keine. Dieses Postfach hat keine Standardsignatur.",
+  "status.agent.emailSend.signatureUnread": "Keine. Openbot Infinite konnte die Signaturen nicht lesen.",
+  "status.agent.emailSend.original": "Ursprüngliche Nachricht",
+  "status.agent.emailSend.originalNewPeople":
+    "Nicht enthalten. Ein Empfänger kommt in der ursprünglichen E-Mail nicht vor.",
+  "status.agent.emailSend.originalTooLong": "Nicht enthalten. Dafür ist kein Platz.",
   "status.agent.questionLateSkipped": "Ich habe diese Frage übersprungen.",
   "status.agent.channelAssignedTo": "{name} zugewiesen.",
   "status.agent.channelContinuedWith": "{name} setzt die laufende Arbeit fort.",

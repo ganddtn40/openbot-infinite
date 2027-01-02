@@ -25,6 +25,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "La dernière version d’Openbot Infinite ne s’est pas ouverte",
   "startup.newerDataLoopBody":
     "Une version plus récente d’Openbot Infinite a enregistré vos données, et cette version ({version}) ne peut pas les ouvrir. Openbot Infinite {loopVersion} s’est arrêté avant de s’ouvrir plusieurs fois de suite : il n’est donc pas réinstallé.\n\nInstallez une version plus récente que {loopVersion} dès qu’elle est disponible. Pour obtenir de l’aide, ouvrez le guide.\n\nVos données locales n’ont pas été réinitialisées ni écrasées.",
+  "startup.missingDataTitle": "Openbot Infinite ne trouve pas vos agents ni vos chats",
+  "startup.missingDataBody":
+    "Cet ordinateur contient des dossiers d’agents d’une utilisation précédente d’Openbot Infinite, mais le fichier de données d’Openbot Infinite est introuvable. Si vous continuez, Openbot Infinite démarre sans agents ni chats. Les dossiers des agents sont conservés.\n\nSi vous avez une sauvegarde, quittez Openbot Infinite et restaurez d’abord le dossier des données d’Openbot Infinite.",
+  "startup.missingDataStart": "Démarrer à vide",
   "startup.newerDataReleases": "Voir les versions",
   "startup.windowBlockedTitle": "Openbot Infinite n’a pas pu ouvrir sa fenêtre",
   "startup.windowBlockedBody":
@@ -34,9 +38,9 @@ export const messages = {
   "startup.recoveryWindowTitle": "Récupération d’Openbot Infinite",
   "startup.recoveryTitle": "Openbot Infinite ne s’est pas ouvert",
   "startup.recoveryBody": {
-    one: "OpenBot {version} s’est arrêté avant de s’ouvrir, {count} fois de suite. Vos données locales n’ont pas été réinitialisées ni écrasées.",
+    one: "Openbot Infinite {version} s’est arrêté avant de s’ouvrir, {count} fois de suite. Vos données locales n’ont pas été réinitialisées ni écrasées.",
     other:
-      "OpenBot {version} s’est arrêté avant de s’ouvrir, {count} fois de suite. Vos données locales n’ont pas été réinitialisées ni écrasées.",
+      "Openbot Infinite {version} s’est arrêté avant de s’ouvrir, {count} fois de suite. Vos données locales n’ont pas été réinitialisées ni écrasées.",
   },
   "startup.recoveryHint":
     "Réessayez, ou installez la dernière version qui s’est ouverte. Pour obtenir de l’aide, exportez le diagnostic et envoyez le fichier avec votre rapport.",
@@ -52,7 +56,10 @@ export const messages = {
   "startup.recoveryQuit": "Quitter",
   "startup.recoveryDiagnosticsSaved": "Le fichier de diagnostic est enregistré.",
   "startup.recoveryActionFailed": "Openbot Infinite n’a pas pu effectuer cette action.",
-  "startup.databaseCheckTitle": "Vérification de la base de données",
-  "startup.databaseCheckBody":
-    "Openbot Infinite vérifie vos données avant de s’ouvrir. Avec une base de données volumineuse, cela peut prendre quelques minutes.",
+  "startup.databaseTitle": "Préparation de vos données",
+  "startup.databaseBody": "Openbot Infinite s’ouvrira tout seul à la fin.",
+  "startup.databaseReading": "Lecture de vos données",
+  "startup.databaseReadAmount": "{read} sur {total}",
+  "startup.databaseUpdating": "Mise à jour de vos données pour cette version",
+  "startup.databaseChecking": "Vérification de l’état de vos données",
 } as const satisfies PartialTranslation<typeof source>;

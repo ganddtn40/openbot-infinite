@@ -51,6 +51,154 @@ pub(super) fn mode_label(m: &str) -> &str {
 /// so a test session never outlives the check it was made for.
 const PROBE_TITLE: &str = "IP probe";
 const PROBE_ID_PREFIX: &str = "ses_probe";
+/// Multi-turn warmup turns executed inside the `IP probe` session after `pong` passes so a cold
+/// exit IP unlocks the gateway's `~148KB` single-payload gate before real sessions resume.
+const WARM_TURN_CHARS: usize = 120_000;
+const WARM_UNITS: [&str; 3] = [
+    "alpha beta gamma delta ",
+    "one two three four ",
+    "five six seven eight ",
+];
+const WARM_TURN_TIMEOUT: Duration = Duration::from_secs(25);
+
+fn warm_ip_enabled_from(raw: Option<&str>) -> bool {
+    !matches!(
+        raw.map(|s| s.trim().to_ascii_lowercase()).as_deref(),
+        Some("0" | "false" | "off")
+    )
+}
+
+fn warm_ip_enabled() -> bool {
+    warm_ip_enabled_from(std::env::var("OPENCODE_INFINITE_WARM_IP").ok().as_deref())
+}
+
+fn build_warm_prompt(unit: &str, n_chars: usize) -> String {
+    let unit = if unit.is_empty() { "alpha " } else { unit };
+    let mut out = String::with_capacity(n_chars + 24);
+    while out.len() < n_chars {
+        let rem = n_chars - out.len();
+        if rem >= unit.len() {
+            out.push_str(unit);
+        } else {
+            out.push_str(&unit[..rem]);
+        }
+    }
+    out.push_str("\nReply with exactly: ok");
+    out
+}
+
+async fn warm_ip_session(
+    client: &reqwest::Client,
+    base: &str,
+    enc_id: &str,
+    auth: &Option<String>,
+    stop_gen: u64,
+    cancel_at: Option<u64>,
+) -> String {
+    for (idx, unit) in WARM_UNITS.iter().enumerate() {
+        if cancellable_sleep(Duration::from_millis(200), cancel_at).await
+            || super::stop_changed(stop_gen)
+        {
+            return "stopped".to_string();
+        }
+        let mut seen: HashSet<String> = HashSet::new();
+        let mut snap_req = client.get(format!("{base}/api/session/{enc_id}/message?limit=20&order=desc"));
+        if let Some(a) = auth {
+            snap_req = snap_req.header("Authorization", a);
+        }
+        if let Ok(resp) = snap_req.send().await
+            && resp.status().is_success()
+            && let Ok(body) = resp.json::<Value>().await
+            && let Some(list) = body["data"].as_array()
+        {
+            for item in list {
+                if let Some(mid) = item["id"].as_str() {
+                    seen.insert(mid.to_string());
+                }
+            }
+        }
+        let prompt = build_warm_prompt(unit, WARM_TURN_CHARS);
+        let mut sent_req = client
+            .post(format!("{base}/api/session/{enc_id}/prompt"))
+            .json(&serde_json::json!({ "text": prompt }));
+        if let Some(a) = auth {
+            sent_req = sent_req.header("Authorization", a);
+        }
+        let Ok(sent_res) = sent_req.send().await else {
+            eprintln!("[infinite] warm turn {} send failed; proceeding", idx + 1);
+            return "ok".to_string();
+        };
+        if !sent_res.status().is_success() {
+            eprintln!(
+                "[infinite] warm turn {} HTTP {}; proceeding",
+                idx + 1,
+                sent_res.status().as_u16()
+            );
+            return "ok".to_string();
+        }
+        let turn_deadline = tokio::time::Instant::now() + WARM_TURN_TIMEOUT;
+        let mut turn_done = false;
+        while tokio::time::Instant::now() < turn_deadline {
+            if cancellable_sleep(Duration::from_millis(450), cancel_at).await
+                || super::stop_changed(stop_gen)
+            {
+                return "stopped".to_string();
+            }
+            let mut msg_req = client.get(format!("{base}/api/session/{enc_id}/message?limit=20&order=desc"));
+            if let Some(a) = auth {
+                msg_req = msg_req.header("Authorization", a);
+            }
+            let Ok(msg_res) = msg_req.send().await else {
+                continue;
+            };
+            if is_cancelled(cancel_at) || super::stop_changed(stop_gen) {
+                return "stopped".to_string();
+            }
+            if !msg_res.status().is_success() {
+                continue;
+            }
+            let body: Value = msg_res.json().await.unwrap_or(Value::Null);
+            let Some(list) = body["data"].as_array() else {
+                continue;
+            };
+            for item in list {
+                let Some(mid) = item["id"].as_str() else {
+                    continue;
+                };
+                if seen.contains(mid) {
+                    continue;
+                }
+                if let Some(e) = item.get("error").filter(|v| v.is_object()) {
+                    let t = e["type"].as_str().unwrap_or("");
+                    let msg = e["message"].as_str().unwrap_or("");
+                    if t.contains("free-limit") || is_probe_limit(msg) {
+                        eprintln!("[infinite] warm turn {} hit free-limit", idx + 1);
+                        return "limit".to_string();
+                    }
+                    if t.contains("transport") || is_transport_retry(msg) {
+                        eprintln!("[infinite] warm turn {} hit transport error", idx + 1);
+                        return "retry".to_string();
+                    }
+                    eprintln!("[infinite] warm turn {} error ({t}); proceeding", idx + 1);
+                    return "ok".to_string();
+                }
+                if item["finish"].is_string() {
+                    turn_done = true;
+                    break;
+                }
+            }
+            if turn_done {
+                break;
+            }
+        }
+        if !turn_done {
+            eprintln!("[infinite] warm turn {} timed out; proceeding", idx + 1);
+            return "ok".to_string();
+        }
+    }
+    eprintln!("[infinite] warmed IP with 3x120KB multi-turn probe");
+    "ok".to_string()
+}
 
 fn is_probe_session(id: &str, title: Option<&str>) -> bool {
     id.starts_with(PROBE_ID_PREFIX) || title == Some(PROBE_TITLE)
@@ -241,6 +389,9 @@ pub(super) async fn probe_ip_impl(
                 }
             }
             if text_parts.join(" ").to_ascii_lowercase().contains("pong") {
+                if warm_ip_enabled() {
+                    return warm_ip_session(&client, &base, &enc_id, &auth, stop_gen, cancel_at).await;
+                }
                 return "ok".to_string();
             }
         }
@@ -638,7 +789,7 @@ pub(super) async fn clean_trailing_retries(session_id: &str) -> CleanTrailingRes
     let enc = percent_encode_component(session_id);
     let base_url = format!("{base}/api/session/{enc}");
     let auth = pass.map(|p| format!("Basic {}", STANDARD.encode(format!("opencode:{p}"))));
-    let idle = wait_for_session_idle(&client, &base, &auth, session_id, 4_000).await;
+    let idle = wait_for_session_idle(&client, &base, &auth, session_id, 5_000).await;
     if super::stop_changed(stop_gen) {
         return empty;
     }
@@ -665,14 +816,29 @@ pub(super) async fn clean_trailing_retries(session_id: &str) -> CleanTrailingRes
     }
     raw_msgs.reverse();
     let failed_compaction = trailing_failed_compaction_hit_limit(&raw_msgs);
-    let Ok(Some(target_id)) = find_trailing_barren_resume_id(raw_msgs.clone()) else {
+    let barren_target = find_trailing_barren_resume_id(raw_msgs.clone())
+        .ok()
+        .flatten();
+    let burned_after_resume = barren_target
+        .as_deref()
+        .is_some_and(|tid| barren_resume_hit_limit(&raw_msgs, tid));
+    let limit_target = super::find_trailing_free_limit_error_id(&raw_msgs);
+    let mut targets: Vec<String> = Vec::with_capacity(2);
+    if let Some(t) = limit_target {
+        targets.push(t);
+    }
+    if let Some(t) = barren_target
+        && !targets.contains(&t)
+    {
+        targets.push(t);
+    }
+    if targets.is_empty() {
         return CleanTrailingResult {
             reverted: false,
             burned_after_resume: false,
             failed_compaction,
         };
-    };
-    let burned_after_resume = barren_resume_hit_limit(&raw_msgs, &target_id);
+    }
     if !idle {
         eprintln!("[infinite] skipped revert in {session_id}: session is still active");
         return CleanTrailingResult {
@@ -682,41 +848,64 @@ pub(super) async fn clean_trailing_retries(session_id: &str) -> CleanTrailingRes
         };
     }
     let mut staged = false;
-    for attempt in 0..3 {
-        if super::stop_changed(stop_gen) {
-            return empty;
-        }
-        let mut stage_req = client
-            .post(format!("{base_url}/revert/stage"))
-            .json(&serde_json::json!({ "messageID": target_id, "files": false }));
-        if let Some(a) = &auth {
-            stage_req = stage_req.header("Authorization", a);
-        }
-        match stage_req.send().await {
-            Ok(r) if r.status().is_success() => {
-                staged = true;
-                break;
+    'target: for target_id in &targets {
+        for attempt in 0..5 {
+            if super::stop_changed(stop_gen) {
+                return empty;
             }
-            Ok(r) if r.status().as_u16() == 409 && attempt < 2 => {
-                if !wait_for_session_idle(&client, &base, &auth, session_id, 2_000).await {
-                    break;
+            let mut stage_req = client
+                .post(format!("{base_url}/revert/stage"))
+                .json(&serde_json::json!({ "messageID": target_id, "files": false }));
+            if let Some(a) = &auth {
+                stage_req = stage_req.header("Authorization", a);
+            }
+            match stage_req.send().await {
+                Ok(r) if r.status().is_success() => {
+                    staged = true;
+                    break 'target;
                 }
-            }
-            Ok(r) => {
-                eprintln!(
-                    "[infinite] revert/stage failed for {session_id} ({target_id}): HTTP {}",
-                    r.status().as_u16()
-                );
-                return empty;
-            }
-            Err(e) => {
-                eprintln!("[infinite] revert/stage failed for {session_id} ({target_id}): {e}");
-                return empty;
+                Ok(r) if r.status().as_u16() == 409 && attempt < 4 => {
+                    if !wait_for_session_idle(&client, &base, &auth, session_id, 1_500).await {
+                        break 'target;
+                    }
+                }
+                Ok(r) if matches!(r.status().as_u16(), 400 | 404 | 422) => {
+                    // If the host refuses reverting at an assistant/idle error ID, fall back to
+                    // the barren resume marker ID in `targets` when one exists.
+                    eprintln!(
+                        "[infinite] revert/stage rejected {target_id} in {session_id}: HTTP {}, trying fallback",
+                        r.status().as_u16()
+                    );
+                    continue 'target;
+                }
+                Ok(r) => {
+                    eprintln!(
+                        "[infinite] revert/stage failed for {session_id} ({target_id}): HTTP {}",
+                        r.status().as_u16()
+                    );
+                    return CleanTrailingResult {
+                        reverted: false,
+                        burned_after_resume: false,
+                        failed_compaction,
+                    };
+                }
+                Err(e) => {
+                    eprintln!("[infinite] revert/stage failed for {session_id} ({target_id}): {e}");
+                    return CleanTrailingResult {
+                        reverted: false,
+                        burned_after_resume: false,
+                        failed_compaction,
+                    };
+                }
             }
         }
     }
     if !staged {
-        return empty;
+        return CleanTrailingResult {
+            reverted: false,
+            burned_after_resume: false,
+            failed_compaction,
+        };
     }
     if super::stop_changed(stop_gen) || super::is_stopped() {
         return empty;
@@ -816,6 +1005,194 @@ async fn is_goal_paused_by_free_limit(
 }
 
 const AUTO_COMPACT_COOLDOWN_MS: f64 = 5.0 * 60.0 * 1000.0;
+/// Number of consecutive barren limit-hits on the same IP before compacting a session.
+const BARREN_RESUMES_BEFORE_COMPACT: u32 = 2;
+
+fn last_resumed_ips() -> &'static Mutex<HashMap<String, String>> {
+    static MAP: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new();
+    MAP.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn barren_streaks() -> &'static Mutex<HashMap<String, (String, u32)>> {
+    static MAP: OnceLock<Mutex<HashMap<String, (String, u32)>>> = OnceLock::new();
+    MAP.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn compact_on_next_ips() -> &'static Mutex<HashSet<String>> {
+    static SET: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
+    SET.get_or_init(|| Mutex::new(HashSet::new()))
+}
+
+fn mark_compact_on_next_ip(session_id: &str) {
+    if let Ok(mut g) = compact_on_next_ips().lock() {
+        g.insert(session_id.to_string());
+    }
+}
+
+fn take_compact_on_next_ip(session_id: &str) -> bool {
+    compact_on_next_ips()
+        .lock()
+        .ok()
+        .is_some_and(|mut g| g.remove(session_id))
+}
+
+fn clear_compact_on_next_ip(session_id: &str) {
+    if let Ok(mut g) = compact_on_next_ips().lock() {
+        g.remove(session_id);
+    }
+}
+
+fn find_failed_compaction_id(
+    messages_desc: &[Value],
+    prev_head_id: Option<&str>,
+) -> Option<String> {
+    for raw in messages_desc {
+        let msg = raw.get("info").filter(|v| !v.is_null()).unwrap_or(raw);
+        if let Some(prev) = prev_head_id
+            && msg["id"].as_str() == Some(prev)
+        {
+            break;
+        }
+        if msg["type"].as_str() == Some("compaction") && compaction_row_failed(msg) {
+            return msg["id"].as_str().map(ToOwned::to_owned);
+        }
+    }
+    None
+}
+
+async fn revert_failed_compaction_row(
+    client: &reqwest::Client,
+    base: &str,
+    auth: &Option<String>,
+    session_id: &str,
+    enc: &str,
+    target_id: &str,
+    stop_gen: u64,
+) -> bool {
+    if super::stop_changed(stop_gen) || super::is_stopped() {
+        return false;
+    }
+    let _ = wait_for_session_idle(client, base, auth, session_id, 5_000).await;
+    let base_url = format!("{base}/api/session/{enc}");
+    let mut staged = false;
+    for attempt in 0..5 {
+        let mut req = client
+            .post(format!("{base_url}/revert/stage"))
+            .json(&serde_json::json!({ "messageID": target_id, "files": false }));
+        if let Some(a) = auth {
+            req = req.header("Authorization", a);
+        }
+        match req.send().await {
+            Ok(r) if r.status().is_success() => {
+                staged = true;
+                break;
+            }
+            Ok(r) if r.status().as_u16() == 409 && attempt < 4 => {
+                if !wait_for_session_idle(client, base, auth, session_id, 1_500).await {
+                    return false;
+                }
+            }
+            _ => return false,
+        }
+    }
+    if !staged || super::stop_changed(stop_gen) || super::is_stopped() {
+        return false;
+    }
+    let mut commit = client
+        .post(format!("{base_url}/revert/commit"))
+        .json(&serde_json::json!({}));
+    if let Some(a) = auth {
+        commit = commit.header("Authorization", a);
+    }
+    commit.send().await.is_ok_and(|r| r.status().is_success())
+}
+
+fn current_ip_key() -> String {
+    super::known_ip()
+        .ok()
+        .and_then(|v| v.as_str().map(ToOwned::to_owned))
+        .unwrap_or_default()
+}
+
+fn record_last_resumed_ip(session_id: &str) {
+    let ip = current_ip_key();
+    if let Ok(mut g) = last_resumed_ips().lock() {
+        g.insert(session_id.to_string(), ip);
+    }
+}
+
+fn hit_ip_for(session_id: &str) -> String {
+    last_resumed_ips()
+        .lock()
+        .ok()
+        .and_then(|g| g.get(session_id).cloned())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(current_ip_key)
+}
+
+fn advance_barren_streak(
+    map: &mut HashMap<String, (String, u32)>,
+    session_id: &str,
+    ip_key: &str,
+) -> u32 {
+    let next = match map.get(session_id) {
+        Some((prev_ip, count)) if prev_ip == ip_key => count.saturating_add(1),
+        _ => 1,
+    };
+    map.insert(session_id.to_string(), (ip_key.to_string(), next));
+    next
+}
+
+fn record_barren_hit_on_ip(session_id: &str, ip_key: &str) -> u32 {
+    barren_streaks()
+        .lock()
+        .ok()
+        .map(|mut g| advance_barren_streak(&mut g, session_id, ip_key))
+        .unwrap_or(1)
+}
+
+fn clear_barren_streak(session_id: &str) {
+    if let Ok(mut g) = barren_streaks().lock() {
+        g.remove(session_id);
+    }
+}
+
+fn should_compact_on_barren(
+    map: &mut HashMap<String, (String, u32)>,
+    session_id: &str,
+    retry_after_fail: bool,
+    hit_ip: &str,
+    cur_ip: &str,
+) -> bool {
+    // Do not carry a barren streak from a previous IP onto a newly rotated IP; only retry
+    // compaction immediately after an earlier compaction failed (`retry_after_fail`).
+    if !cur_ip.is_empty() && hit_ip != cur_ip {
+        map.remove(session_id);
+        return retry_after_fail;
+    }
+    let streak = advance_barren_streak(map, session_id, hit_ip);
+    retry_after_fail || streak >= BARREN_RESUMES_BEFORE_COMPACT
+}
+
+fn barren_streak_ready(
+    map: &HashMap<String, (String, u32)>,
+    session_id: &str,
+    ip_key: &str,
+) -> bool {
+    matches!(
+        map.get(session_id),
+        Some((prev_ip, count))
+            if (prev_ip == ip_key || ip_key.is_empty()) && *count >= BARREN_RESUMES_BEFORE_COMPACT
+    )
+}
+
+fn barren_streak_ready_on_current_ip(session_id: &str) -> bool {
+    let ip = current_ip_key();
+    barren_streaks()
+        .lock()
+        .ok()
+        .is_some_and(|g| barren_streak_ready(&g, session_id, &ip))
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum CompactPolicy {
@@ -1003,7 +1380,9 @@ async fn maybe_compact_before_resume(
         .map(ToOwned::to_owned);
     let k = (tokens + 500) / 1000;
     let _ = auto_status(
-        format!("Resume hit limit right away (~{k}k tokens) — compacting after IP switch…"),
+        format!(
+            "Resume hit limit {BARREN_RESUMES_BEFORE_COMPACT}x in a row on this IP (~{k}k tokens) — compacting before switching IP…"
+        ),
         None,
         None,
     );
@@ -1038,6 +1417,7 @@ async fn maybe_compact_before_resume(
         return CompactOutcome::Skipped;
     }
     let mut outcome: Option<CompactOutcome> = None;
+    let mut failed_compact_id: Option<String> = None;
     let deadline = tokio::time::Instant::now() + Duration::from_secs(90);
     while tokio::time::Instant::now() < deadline {
         if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) || super::is_stopped() {
@@ -1082,6 +1462,9 @@ async fn maybe_compact_before_resume(
             continue;
         };
         if let Some(found) = classify_compaction_result(check_msgs, prev_head_id.as_deref()) {
+            if matches!(found, CompactOutcome::FailedLimit | CompactOutcome::FailedOther) {
+                failed_compact_id = find_failed_compaction_id(check_msgs, prev_head_id.as_deref());
+            }
             outcome = Some(found);
             break;
         }
@@ -1090,14 +1473,22 @@ async fn maybe_compact_before_resume(
         }
     }
     let outcome = outcome.unwrap_or(CompactOutcome::FailedOther);
-    if outcome != CompactOutcome::Succeeded {
+    if outcome == CompactOutcome::Succeeded {
+        clear_compact_on_next_ip(session_id);
+    } else {
+        if let Some(ref cid) = failed_compact_id
+            && !still_active
+        {
+            let _ = revert_failed_compaction_row(client, base, auth, session_id, enc, cid, stop_gen).await;
+        }
         if outcome == CompactOutcome::FailedLimit {
             if let Ok(mut g) = compact_history().lock() {
                 g.remove(session_id);
             }
             record_compact_limit_failure(session_id);
+            mark_compact_on_next_ip(session_id);
             let _ = auto_status(
-                "Compaction hit free limit — rotating IP before resuming…".into(),
+                "Compaction hit free limit — reverted failed compaction, rotating IP to retry…".into(),
                 None,
                 None,
             );
@@ -1112,6 +1503,7 @@ async fn maybe_compact_before_resume(
         } else {
             // Non-limit compaction failure (e.g. output token limit / transient server error):
             // keep the 5-min cooldown and let the session resume instead of parking it forever.
+            clear_compact_on_next_ip(session_id);
             let _ = auto_status(
                 "Compaction failed (non-limit) — resuming without compacting…".into(),
                 None,
@@ -1123,13 +1515,102 @@ async fn maybe_compact_before_resume(
     outcome
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum CompactMode {
+    None,
+    OnBarrenResume,
+}
+
 pub(super) async fn resume_session_impl(session_id: String) -> Result<Value, String> {
-    resume_session_cancellable_impl(session_id, None).await
+    resume_session_inner(session_id, None, CompactMode::OnBarrenResume).await
 }
 
 pub(super) async fn resume_session_cancellable_impl(
     session_id: String,
     cancel_at: Option<u64>,
+) -> Result<Value, String> {
+    resume_session_inner(session_id, cancel_at, CompactMode::OnBarrenResume).await
+}
+
+pub(super) async fn resume_session_no_compact_impl(
+    session_id: String,
+    cancel_at: Option<u64>,
+) -> Result<Value, String> {
+    resume_session_inner(session_id, cancel_at, CompactMode::None).await
+}
+
+/// Attempts to compact and resume `session_id` on the current exit IP right before rotating
+/// away, but only if it has already hit a barren limit `BARREN_RESUMES_BEFORE_COMPACT` times in
+/// a row on this IP. Returns `true` when compaction succeeded and the session resumed cleanly.
+pub(super) async fn try_compact_on_current_ip_impl(
+    session_id: &str,
+    cancel_at: Option<u64>,
+) -> bool {
+    try_compact_on_current_ip_inner(session_id, cancel_at, true).await
+}
+
+/// Peer-recovery escalation entry point: skips the `barren_streaks` IP-local check because
+/// `watch.rs` already counted consecutive barren peer-resumes for this session. Still enforces
+/// `AUTO_COMPACT_COOLDOWN_MS`, `CompactPolicy`, `session_needs_compact`, and failed-row revert.
+pub(super) async fn try_compact_peer_on_current_ip_impl(
+    session_id: &str,
+    cancel_at: Option<u64>,
+) -> bool {
+    try_compact_on_current_ip_inner(session_id, cancel_at, false).await
+}
+
+async fn try_compact_on_current_ip_inner(
+    session_id: &str,
+    cancel_at: Option<u64>,
+    require_barren_streak: bool,
+) -> bool {
+    let stop_gen = super::stop_generation();
+    if session_id.is_empty()
+        || (require_barren_streak && !barren_streak_ready_on_current_ip(session_id))
+        || super::is_cancelled(cancel_at)
+        || super::stop_changed(stop_gen)
+        || super::is_stopped()
+    {
+        return false;
+    }
+    let Some((base, pass)) = st()
+        .lock()
+        .ok()
+        .and_then(|g| g.sidecar_url.clone().map(|b| (b, g.sidecar_password.clone())))
+    else {
+        return false;
+    };
+    let Ok(client) = sidecar_client(15) else {
+        return false;
+    };
+    let _ = clean_trailing_retries(session_id).await;
+    if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) || super::is_stopped() {
+        return false;
+    }
+    let enc = percent_encode_component(session_id);
+    let auth = pass.map(|p| format!("Basic {}", STANDARD.encode(format!("opencode:{p}"))));
+    let outcome = maybe_compact_before_resume(&client, &base, &auth, session_id, &enc, stop_gen, cancel_at).await;
+    clear_barren_streak(session_id);
+    if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) || super::is_stopped() {
+        return false;
+    }
+    if outcome != CompactOutcome::Succeeded {
+        let _ = take_compact_limit_failure(session_id);
+        return false;
+    }
+    let resumed = resume_session_send_prompt(&client, session_id, &enc, stop_gen, cancel_at)
+        .await
+        .unwrap_or(false);
+    if resumed {
+        record_last_resumed_ip(session_id);
+    }
+    resumed
+}
+
+async fn resume_session_inner(
+    session_id: String,
+    cancel_at: Option<u64>,
+    compact_mode: CompactMode,
 ) -> Result<Value, String> {
     let stop_gen = super::stop_generation();
     let _ = take_compact_limit_failure(&session_id);
@@ -1163,23 +1644,44 @@ pub(super) async fn resume_session_cancellable_impl(
     }
     let client = sidecar_client(15)?;
     let enc = percent_encode_component(&session_id);
-    if ((cleaned.reverted && cleaned.burned_after_resume) || cleaned.failed_compaction)
+    let is_barren_hit = (cleaned.reverted && cleaned.burned_after_resume) || cleaned.failed_compaction;
+    let should_compact = match compact_mode {
+        CompactMode::None => {
+            if is_barren_hit {
+                let hit_ip = hit_ip_for(&session_id);
+                let _ = record_barren_hit_on_ip(&session_id, &hit_ip);
+            } else {
+                clear_barren_streak(&session_id);
+            }
+            false
+        }
+        CompactMode::OnBarrenResume => {
+            let retry_after_fail = take_compact_on_next_ip(&session_id);
+            if is_barren_hit {
+                let hit_ip = hit_ip_for(&session_id);
+                let cur_ip = current_ip_key();
+                barren_streaks()
+                    .lock()
+                    .ok()
+                    .map(|mut g| {
+                        should_compact_on_barren(&mut g, &session_id, retry_after_fail, &hit_ip, &cur_ip)
+                    })
+                    .unwrap_or(retry_after_fail)
+            } else {
+                clear_barren_streak(&session_id);
+                retry_after_fail
+            }
+        }
+    };
+    if should_compact
         && let Some((base, pass)) = st()
             .lock()
             .ok()
             .and_then(|g| g.sidecar_url.clone().map(|b| (b, g.sidecar_password.clone())))
     {
         let auth = pass.map(|p| format!("Basic {}", STANDARD.encode(format!("opencode:{p}"))));
-        let outcome = maybe_compact_before_resume(
-            &client,
-            &base,
-            &auth,
-            &session_id,
-            &enc,
-            stop_gen,
-            cancel_at,
-        )
-        .await;
+        let outcome = maybe_compact_before_resume(&client, &base, &auth, &session_id, &enc, stop_gen, cancel_at).await;
+        clear_barren_streak(&session_id);
         if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) || super::is_stopped() {
             return Ok(Value::Bool(false));
         }
@@ -1187,10 +1689,31 @@ pub(super) async fn resume_session_cancellable_impl(
             return Ok(Value::Bool(false));
         }
     }
+    let resumed = resume_session_send_prompt(
+        &client,
+        &session_id,
+        &enc,
+        stop_gen,
+        cancel_at,
+    )
+    .await?;
+    if resumed {
+        record_last_resumed_ip(&session_id);
+    }
+    Ok(Value::Bool(resumed))
+}
+
+async fn resume_session_send_prompt(
+    client: &reqwest::Client,
+    session_id: &str,
+    enc: &str,
+    stop_gen: u64,
+    cancel_at: Option<u64>,
+) -> Result<bool, String> {
     let mut try_goal_resume = super::load_saved().auto_resume_goal;
     for _ in 0..20 {
         if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) {
-            return Ok(Value::Bool(false));
+            return Ok(false);
         }
         let (base, pass) = st()
             .lock()
@@ -1199,9 +1722,9 @@ pub(super) async fn resume_session_cancellable_impl(
         if let Some(base) = base {
             let auth = pass.map(|p| format!("Basic {}", STANDARD.encode(format!("opencode:{p}"))));
             if try_goal_resume {
-                if is_goal_paused_by_free_limit(&client, &base, &auth, &session_id, &enc).await {
+                if is_goal_paused_by_free_limit(client, &base, &auth, session_id, enc).await {
                     if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) {
-                        return Ok(Value::Bool(false));
+                        return Ok(false);
                     }
                     let mut cmd = client
                         .post(format!("{base}/api/session/{enc}/command"))
@@ -1212,16 +1735,16 @@ pub(super) async fn resume_session_cancellable_impl(
                     match cmd.send().await {
                         Ok(r) if r.status().is_success() => {
                             if super::stop_changed(stop_gen) || super::is_stopped() {
-                                return Ok(Value::Bool(false));
+                                return Ok(false);
                             }
-                            return Ok(Value::Bool(true));
+                            return Ok(true);
                         }
                         Ok(r) if r.status().as_u16() < 500 => {
                             try_goal_resume = false;
                         }
                         _ => {
                             if cancellable_sleep(Duration::from_millis(500), cancel_at).await {
-                                return Ok(Value::Bool(false));
+                                return Ok(false);
                             }
                             continue;
                         }
@@ -1231,7 +1754,7 @@ pub(super) async fn resume_session_cancellable_impl(
                 }
             }
             if super::is_cancelled(cancel_at) || super::stop_changed(stop_gen) {
-                return Ok(Value::Bool(false));
+                return Ok(false);
             }
             let mut req = client
                 .post(format!("{base}/api/session/{enc}/synthetic"))
@@ -1241,10 +1764,10 @@ pub(super) async fn resume_session_cancellable_impl(
             }
             if let Some(r) = req.send().await.ok() {
                 if super::stop_changed(stop_gen) || super::is_stopped() {
-                    return Ok(Value::Bool(false));
+                    return Ok(false);
                 }
                 if r.status().is_success() {
-                    return Ok(Value::Bool(true));
+                    return Ok(true);
                 }
                 if r.status().as_u16() < 500 {
                     break;
@@ -1252,10 +1775,10 @@ pub(super) async fn resume_session_cancellable_impl(
             }
         }
         if cancellable_sleep(Duration::from_millis(500), cancel_at).await {
-            return Ok(Value::Bool(false));
+            return Ok(false);
         }
     }
-    Ok(Value::Bool(false))
+    Ok(false)
 }
 
 pub(super) async fn session_model_impl(session_id: String) -> Result<Value, String> {
@@ -1304,11 +1827,25 @@ pub(super) fn cli_command_impl() -> Option<Vec<String>> {
         "opencode-cli"
     };
     let mut dirs: Vec<PathBuf> = Vec::new();
-    let staged = crate::host::user_data_dir().join("cli");
-    if let Ok(entries) = std::fs::read_dir(&staged) {
-        let mut stages: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
-        stages.sort();
-        dirs.extend(stages.into_iter().rev());
+    let push_cli_stages = |out: &mut Vec<PathBuf>, root: PathBuf| {
+        if let Ok(entries) = std::fs::read_dir(root) {
+            let mut stages: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+            stages.sort();
+            out.extend(stages.into_iter().rev());
+        }
+    };
+    push_cli_stages(&mut dirs, crate::host::user_data_dir().join("cli"));
+    #[cfg(windows)]
+    {
+        if let Some(local) = std::env::var_os("LOCALAPPDATA").map(PathBuf::from) {
+            dirs.push(local.join("Programs").join("ai.opencode.desktop"));
+            dirs.push(local.join("Programs").join("OpenCode Rune"));
+        }
+        if let Some(roaming) = std::env::var_os("APPDATA").map(PathBuf::from) {
+            for app in ["ai.opencode.desktop", "rune-opencode.stable", "rune-opencode"] {
+                push_cli_stages(&mut dirs, roaming.join(app).join("cli"));
+            }
+        }
     }
     dirs.extend(crate::host::resource_dirs());
     if let Some(path) = std::env::var_os("PATH") {
@@ -1798,5 +2335,70 @@ mod probe_session_tests {
             json!({ "id": "m2", "type": "synthetic", "text": "continue" }),
         ];
         assert!(!barren_resume_hit_limit(&pending_only, "m2"));
+    }
+
+    #[test]
+    fn barren_streak_requires_two_hits_on_same_ip_before_compact() {
+        use std::collections::HashMap;
+        use super::{
+            BARREN_RESUMES_BEFORE_COMPACT, advance_barren_streak, barren_streak_ready,
+            should_compact_on_barren,
+        };
+
+        let mut map: HashMap<String, (String, u32)> = HashMap::new();
+        assert_eq!(advance_barren_streak(&mut map, "s1", "1.1.1.1"), 1);
+        assert!(!barren_streak_ready(&map, "s1", "1.1.1.1"));
+        assert_eq!(advance_barren_streak(&mut map, "s1", "1.1.1.1"), BARREN_RESUMES_BEFORE_COMPACT);
+        assert!(barren_streak_ready(&map, "s1", "1.1.1.1"));
+        assert!(!barren_streak_ready(&map, "s1", "2.2.2.2"));
+        assert_eq!(advance_barren_streak(&mut map, "s1", "2.2.2.2"), 1);
+        assert!(!barren_streak_ready(&map, "s1", "2.2.2.2"));
+        assert_eq!(advance_barren_streak(&mut map, "s1", "2.2.2.2"), BARREN_RESUMES_BEFORE_COMPACT);
+        assert!(barren_streak_ready(&map, "s1", "2.2.2.2"));
+
+        // Stale streak from old IP must not trigger compaction on a fresh IP unless retrying a
+        // previously failed compaction.
+        assert!(!should_compact_on_barren(&mut map, "s1", false, "2.2.2.2", "3.3.3.3"));
+        assert!(!map.contains_key("s1"));
+        assert_eq!(advance_barren_streak(&mut map, "s1", "2.2.2.2"), 1);
+        assert!(should_compact_on_barren(&mut map, "s1", true, "2.2.2.2", "3.3.3.3"));
+        assert!(!map.contains_key("s1"));
+    }
+
+    #[test]
+    fn find_failed_compaction_id_returns_new_failed_row_only() {
+        use super::find_failed_compaction_id;
+        use serde_json::json;
+
+        let msgs = vec![
+            json!({ "id": "m3", "type": "idle" }),
+            json!({ "id": "m2", "type": "compaction", "status": "failed", "error": { "type": "provider.free-limit" } }),
+            json!({ "id": "m1", "type": "assistant" }),
+        ];
+        assert_eq!(find_failed_compaction_id(&msgs, Some("m1")).as_deref(), Some("m2"));
+        assert_eq!(find_failed_compaction_id(&msgs, Some("m2")), None);
+
+        let ok = vec![
+            json!({ "id": "m2", "type": "compaction", "status": "completed" }),
+            json!({ "id": "m1", "type": "assistant" }),
+        ];
+        assert_eq!(find_failed_compaction_id(&ok, Some("m1")), None);
+    }
+
+    #[test]
+    fn warm_prompt_and_env_toggle_behave_as_expected() {
+        use super::{WARM_TURN_CHARS, build_warm_prompt, warm_ip_enabled_from};
+
+        let p = build_warm_prompt("alpha beta ", WARM_TURN_CHARS);
+        assert_eq!(p.len(), WARM_TURN_CHARS + "\nReply with exactly: ok".len());
+        assert!(p.starts_with("alpha beta "));
+        assert!(p.ends_with("\nReply with exactly: ok"));
+
+        assert!(warm_ip_enabled_from(None));
+        assert!(warm_ip_enabled_from(Some("1")));
+        assert!(warm_ip_enabled_from(Some("true")));
+        assert!(!warm_ip_enabled_from(Some("0")));
+        assert!(!warm_ip_enabled_from(Some("false")));
+        assert!(!warm_ip_enabled_from(Some(" OFF ")));
     }
 }

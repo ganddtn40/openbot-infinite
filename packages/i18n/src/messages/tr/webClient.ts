@@ -12,6 +12,9 @@ export const messages = {
   "webClient.slowLoad.title": "Openbot Infinite her zamankinden uzun sürüyor",
   "webClient.slowLoad.body": "İnternet bağlantınızı kontrol edin, ardından sayfayı yeniden yükleyin.",
   "webClient.slowLoad.reload": "Yeniden yükle",
+  "webClient.oldBrowser.title": "Bu tarayıcı Openbot Infinite için çok eski",
+  "webClient.oldBrowser.body":
+    "Tarayıcınızı veya cihazınızı güncelleyin, ardından bu sayfayı yeniden açın. Güncelleme yoksa Openbot Infinite’u daha yeni bir cihazda kullanın.",
   "webClient.login.failed": "Oturum açılamadı.",
   "webClient.login.requestFailed": "Hesap isteği tamamlanamadı.",
   "webClient.login.sessionFailed": "Bu oturum kontrol edilemedi.",
@@ -35,7 +38,7 @@ export const messages = {
   "webClient.connect.stepInstall": "Openbot Infinite'u bilgisayarınıza kurun ve açın.",
   "webClient.connect.stepSignIn": "E-posta adresinizle oturum açın.",
   "webClient.connect.stepRemote":
-    "Openbot Infinite'ta Sunucu ayarları > Üyeler bölümünü açın ve Bu sunucuyu yayımla seçeneğini etkinleştirin.",
+    "Openbot Infinite'ta Sunucunun ayarları > Katılımcılar bölümünü açın ve “Bu sunucuyu yayınla” seçeneğini etkinleştirin.",
   "webClient.notice.download": "Openbot Infinite'u indir",
   "webClient.notice.createServer": "Barındırılan sunucu oluştur",
   "webClient.notice.join": "Davetle katıl",
@@ -59,7 +62,9 @@ export const messages = {
   "webClient.voice.notUnderstood":
     "Openbot Infinite bu kaydı anlayamadı. Yeniden konuşun. Bu tekrar olursa, bu sunucunun sahibi veya bir yönetici Sunucu ayarları → Ajanlar → Konuşma tanıma bölümünden başka bir model seçebilir.",
   "webClient.voice.liveTimedOut":
-    "Codex canlı ses zamanında başlamadı. İnternet bağlantısını kontrol edip tekrar deneyin.",
+    "GPT canlı ses zamanında başlamadı. İnternet bağlantısını kontrol edip tekrar deneyin.",
+  "webClient.voice.liveUnavailable":
+    "OpenAI canlı sesi başlatamadı. Nedeni bu sunucunun ChatGPT hesabı veya OpenAI tarafındaki bir sorun olabilir. Daha sonra yeniden deneyin veya bu sunucuda başka bir ChatGPT hesabı kullanın.",
   "webClient.settings.preferences.title": "Tercihler",
   "webClient.settings.preferences.description": "Openbot Infinite'un bu tarayıcıdaki dilini ve seslerini seçin.",
   "webClient.error.checkConversation": "Yeniden göndermeden önce konuşmayı denetleyin.",

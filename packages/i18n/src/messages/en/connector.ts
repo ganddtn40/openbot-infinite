@@ -84,7 +84,7 @@ export const messages = defineMessages("connector", {
 
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "People mention @Openbot Infinite in Slack or send it a direct message. The Slack Orchestrator asks the right agent and answers.",
+    "People mention @OpenBot in Slack or send it a direct message. The Slack Orchestrator asks the right agent and answers.",
   "connector.slack.statusConnected": "Connected",
   "connector.slack.statusAttention": "Needs attention",
   "connector.slack.summaryConnected": "{workspace} · Slack Orchestrator answers",
@@ -102,11 +102,11 @@ export const messages = defineMessages("connector", {
   "connector.slack.addAgent": "Add agent",
   "connector.slack.actionFailed": "Slack did not accept the change",
   "connector.slack.workspaceTitle": "Workspaces",
-  "connector.slack.workspaceDescription": "People mention @Openbot Infinite or send it a direct message.",
+  "connector.slack.workspaceDescription": "People mention @OpenBot or send it a direct message.",
   "connector.slack.disconnectWorkspace": "Disconnect",
   "connector.slack.disconnectAllTitle": "Disconnect Slack",
   "connector.slack.disconnectAllSummary":
-    "Every workspace disconnects. People can no longer reach your agents through @Openbot Infinite.",
+    "Every workspace disconnects. People can no longer reach your agents through @OpenBot.",
   "connector.slack.disconnectAllSummaryOrchestrator":
     "Every workspace disconnects. The Slack Orchestrator and its conversations are deleted from Openbot Infinite.",
   "connector.slack.missingScopes":
@@ -122,7 +122,7 @@ export const messages = defineMessages("connector", {
   "connector.slack.orchestratorNone": "No agent answers yet",
   "connector.slack.orchestratorNoneDescription": "Add the Slack Orchestrator, or Slack gets no answer.",
   "connector.slack.inviteNote":
-    "Openbot Infinite joins every public channel by itself, and each new one. For a private channel, invite it: /invite @Openbot Infinite.",
+    "Openbot Infinite joins every public channel by itself, and each new one. For a private channel, invite it: /invite @OpenBot.",
   "connector.slack.stepWorkspace": "Workspace",
   "connector.slack.stepAgent": "Agent",
   "connector.slack.connectTitle": "Connect a Slack workspace",
@@ -136,7 +136,7 @@ export const messages = defineMessages("connector", {
   "connector.slack.connectFailed": "Slack did not finish connecting. Select the button below to try again.",
   "connector.slack.agentStepTitle": "Add the Slack Orchestrator",
   "connector.slack.agentStepDescription":
-    "This new agent answers everything that people send to @Openbot Infinite in {workspace}.",
+    "This new agent answers everything that people send to @OpenBot in {workspace}.",
   "connector.slack.orchestratorName": "Slack Orchestrator",
   "connector.slack.orchestratorRole": "Answers in Slack and asks the team",
   "connector.slack.orchestratorDoesReceive": "Receives every Slack request first",
@@ -144,15 +144,14 @@ export const messages = defineMessages("connector", {
   "connector.slack.orchestratorDoesAnswer": "Posts the answer in the Slack thread",
   "connector.slack.orchestratorModel": "Model",
   "connector.slack.doneTitle": "Openbot Infinite is in {workspace}",
-  "connector.slack.doneDescription": "Mention @Openbot Infinite in any public channel, or send it a direct message.",
+  "connector.slack.doneDescription": "Mention @OpenBot in any public channel, or send it a direct message.",
   "connector.slack.done": "Done",
   "connector.slack.disconnectTitle": "Disconnect {workspace}?",
   "connector.slack.disconnectDescription":
     "Openbot Infinite stops answering in {workspace} and removes its Slack token from this computer.",
   "connector.slack.disconnectDescriptionHost":
     "Openbot Infinite stops answering in {workspace} and removes its Slack token from {host}.",
-  "connector.slack.disconnectEffect":
-    "People in {workspace} can no longer reach your agents through @Openbot Infinite.",
+  "connector.slack.disconnectEffect": "People in {workspace} can no longer reach your agents through @OpenBot.",
   "connector.slack.removeEffectKept": "The conversations and the Slack Orchestrator stay in Openbot Infinite.",
   "connector.slack.removeEffectDeleted":
     "The Slack Orchestrator and its conversations are deleted from Openbot Infinite.",
@@ -170,7 +169,7 @@ export const messages = defineMessages("connector", {
 
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "People mention @Openbot Infinite in a channel of a Discord server. The Discord Orchestrator asks the right agent and answers.",
+    "People mention @OpenBot in a channel of a Discord server. The Discord Orchestrator asks the right agent and answers.",
   "connector.discord.statusConnected": "Connected",
   "connector.discord.statusAttention": "Needs attention",
   "connector.discord.summaryConnected": "{workspace} · Discord Orchestrator answers",
@@ -188,12 +187,11 @@ export const messages = defineMessages("connector", {
   "connector.discord.addAgent": "Add agent",
   "connector.discord.actionFailed": "Discord did not accept the change",
   "connector.discord.workspaceTitle": "Discord servers",
-  "connector.discord.workspaceDescription":
-    "Mention @Openbot Infinite in a channel. Reply to Openbot Infinite to continue.",
+  "connector.discord.workspaceDescription": "Mention @OpenBot in a channel. Reply to Openbot Infinite to continue.",
   "connector.discord.disconnectWorkspace": "Disconnect",
   "connector.discord.disconnectAllTitle": "Disconnect Discord",
   "connector.discord.disconnectAllSummary":
-    "Every server disconnects. People can no longer reach your agents through @Openbot Infinite.",
+    "Every server disconnects. People can no longer reach your agents through @OpenBot.",
   "connector.discord.disconnectAllSummaryOrchestrator":
     "Every server disconnects. The Discord Orchestrator and its conversations are deleted from Openbot Infinite.",
   "connector.discord.missingScopes":
@@ -228,7 +226,7 @@ export const messages = defineMessages("connector", {
     "This link did not work. Copy the link again from the browser page, or close this window and connect again.",
   "connector.discord.agentStepTitle": "Add the Discord Orchestrator",
   "connector.discord.agentStepDescription":
-    "This new agent answers everything that people send to @Openbot Infinite in {workspace}.",
+    "This new agent answers everything that people send to @OpenBot in {workspace}.",
   "connector.discord.orchestratorName": "Discord Orchestrator",
   "connector.discord.orchestratorRole": "Answers in Discord and asks the team",
   "connector.discord.orchestratorDoesReceive": "Receives every Discord request first",
@@ -236,15 +234,14 @@ export const messages = defineMessages("connector", {
   "connector.discord.orchestratorDoesAnswer": "Replies with the answer in the Discord channel",
   "connector.discord.orchestratorModel": "Model",
   "connector.discord.doneTitle": "Openbot Infinite is in {workspace}",
-  "connector.discord.doneDescription": "Mention @Openbot Infinite in a channel. Reply to Openbot Infinite to continue.",
+  "connector.discord.doneDescription": "Mention @OpenBot in a channel. Reply to Openbot Infinite to continue.",
   "connector.discord.done": "Done",
   "connector.discord.disconnectTitle": "Disconnect {workspace}?",
   "connector.discord.disconnectDescription":
     "Openbot Infinite stops answering in {workspace} and removes the Discord connection from this computer.",
   "connector.discord.disconnectDescriptionHost":
     "Openbot Infinite stops answering in {workspace} and removes the Discord connection from {host}.",
-  "connector.discord.disconnectEffect":
-    "People in {workspace} can no longer reach your agents through @Openbot Infinite.",
+  "connector.discord.disconnectEffect": "People in {workspace} can no longer reach your agents through @OpenBot.",
   "connector.discord.removeEffectKept": "The conversations and the Discord Orchestrator stay in Openbot Infinite.",
   "connector.discord.removeEffectDeleted":
     "The Discord Orchestrator and its conversations are deleted from Openbot Infinite.",
@@ -505,9 +502,9 @@ export const messages = defineMessages("connector", {
   "connector.whatsapp.keep": "Keep linked",
   "connector.whatsapp.close": "Close",
   "connector.whatsappAgent.description":
-    "Talk to an Openbot Infinite agent in your own WhatsApp chat. It cannot post in groups. WhatsApp gives each agent a key in Settings > Agents.",
+    "Talk to an Openbot Infinite agent in your own WhatsApp chat. It cannot post in groups. The WhatsApp app on your phone gives each agent a key in Settings > Agents.",
   "connector.whatsappAgent.descriptionHost":
-    "Talk to an agent on this server in your own WhatsApp chat. It cannot post in groups. WhatsApp gives each agent a key in Settings > Agents.",
+    "Talk to an agent on this server in your own WhatsApp chat. It cannot post in groups. The WhatsApp app on your phone gives each agent a key in Settings > Agents.",
   "connector.whatsappAgent.summary": {
     one: "{count} agent in WhatsApp",
     other: "{count} agents in WhatsApp",
@@ -530,6 +527,7 @@ export const messages = defineMessages("connector", {
   "connector.whatsappAgent.dialogDescription":
     "Only you can write to this agent in WhatsApp, and it cannot post in groups. The messages go through the servers of WhatsApp and are not end-to-end encrypted.",
   "connector.whatsappAgent.stepSettings": "In WhatsApp on your phone, open Settings, then Agents",
+  "connector.whatsappAgent.stepNoAgents": "No Agents in WhatsApp?",
   "connector.whatsappAgent.stepAdd": "Tap Add an agent, type a name, and copy the API key",
   "connector.whatsappAgent.stepPaste": "Paste the key here and select the agent that answers",
   "connector.whatsappAgent.keyLabel": "API key",
@@ -538,7 +536,7 @@ export const messages = defineMessages("connector", {
   "connector.whatsappAgent.connectButton": "Connect",
   "connector.whatsappAgent.disconnectTitle": "Disconnect {name}?",
   "connector.whatsappAgent.disconnectDescription":
-    "Openbot Infinite deletes the key and stops reading this WhatsApp chat. To remove the agent from WhatsApp too, delete it in Settings > Agents.",
+    "Openbot Infinite deletes the key and stops reading this WhatsApp chat. To remove the agent from WhatsApp too, delete it in Settings > Agents in the WhatsApp app on your phone.",
   "connector.whatsappAgent.disconnectEffect": "You can no longer write to {name} in WhatsApp.",
   "connector.whatsappAgent.disconnectKept": "The agent and its conversations stay in Openbot Infinite.",
   "connector.whatsappAgent.legacyLabel": "Link a number as a device",
@@ -549,6 +547,7 @@ export const messages = defineMessages("connector", {
   "connector.whatsapp.sendersDescription": "These contacts and groups can give work to your agents.",
   "connector.whatsapp.sendersEmpty": "Only you can write. Add a contact or a group.",
   "connector.whatsapp.sendersLimit": "A number can allow up to {count} contacts and groups.",
+  "connector.whatsapp.sendersPaused": "This number is paused. To add a group, click “{action}” first.",
   "connector.whatsapp.senderGroup": "Group",
   "connector.whatsapp.removeSender": "Remove",
   "connector.whatsapp.senderAccess": "Access for {name}",
@@ -556,6 +555,8 @@ export const messages = defineMessages("connector", {
   "connector.whatsapp.senderReadOnly": "Read only",
   "connector.whatsapp.senderMentions": "Mentions only",
   "connector.whatsapp.senderEveryMessage": "Every message",
+  "connector.whatsapp.everyMessageDetail":
+    "The agent reads each message and answers requests. Greetings, thanks and chat between people get no answer. Mention the number to always get an answer.",
   "connector.whatsapp.addContact": "Add contact",
   "connector.whatsapp.addGroup": "Add group",
   "connector.whatsapp.contactTitle": "Add a contact",

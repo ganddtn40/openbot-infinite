@@ -12,6 +12,9 @@ export const messages = {
   "webClient.slowLoad.title": "Openbot Infinite загружается дольше обычного",
   "webClient.slowLoad.body": "Проверьте подключение к интернету, затем перезагрузите страницу.",
   "webClient.slowLoad.reload": "Перезагрузить",
+  "webClient.oldBrowser.title": "Этот браузер слишком старый для Openbot Infinite",
+  "webClient.oldBrowser.body":
+    "Обновите браузер или устройство, затем снова откройте эту страницу. Если обновления нет, используйте Openbot Infinite на более новом устройстве.",
   "webClient.login.failed": "Войти не удалось.",
   "webClient.login.requestFailed": "Запрос к аккаунту не выполнен.",
   "webClient.login.sessionFailed": "Не удалось проверить этот сеанс.",
@@ -35,7 +38,7 @@ export const messages = {
   "webClient.connect.stepInstall": "Установите Openbot Infinite на компьютер и откройте его.",
   "webClient.connect.stepSignIn": "Войдите по электронной почте.",
   "webClient.connect.stepRemote":
-    "В Openbot Infinite откройте Настройки сервера > Участники и включите Опубликовать этот сервер.",
+    "В Openbot Infinite откройте Параметры сервера > Участники и включите «Сделать этот сервер публичным».",
   "webClient.notice.download": "Загрузить Openbot Infinite",
   "webClient.notice.createServer": "Создать облачный сервер",
   "webClient.notice.join": "Присоединиться по приглашению",
@@ -60,7 +63,9 @@ export const messages = {
   "webClient.voice.notUnderstood":
     "Openbot Infinite не удалось разобрать эту запись. Скажите ещё раз. Если это повторяется, владелец или администратор этого сервера может выбрать другую модель в разделе Настройки сервера → Агенты → Распознавание речи.",
   "webClient.voice.liveTimedOut":
-    "Живой голос Codex не запустился вовремя. Проверьте подключение к интернету и попробуйте ещё раз.",
+    "Живой голос GPT не запустился вовремя. Проверьте подключение к интернету и попробуйте ещё раз.",
+  "webClient.voice.liveUnavailable":
+    "OpenAI не удалось запустить живой голос. Причиной может быть аккаунт ChatGPT этого сервера или проблема на стороне OpenAI. Повторите попытку позже или используйте на этом сервере другой аккаунт ChatGPT.",
   "webClient.settings.preferences.title": "Параметры",
   "webClient.settings.preferences.description": "Выберите язык и звуки Openbot Infinite для этого браузера.",
   "webClient.error.checkConversation": "Прежде чем отправлять снова, проверьте диалог.",

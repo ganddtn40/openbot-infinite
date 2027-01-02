@@ -297,7 +297,21 @@ fn write_config(file: &Path, config: &Map<String, Value>) -> Result<(), String> 
     }
     let json =
         serde_json::to_string_pretty(&Value::Object(config.clone())).map_err(|e| e.to_string())?;
-    std::fs::write(file, format!("{json}\n")).map_err(|e| e.to_string())?;
+    let ts = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let tmp = file.with_file_name(format!(
+        ".{}.tmp-{}-{ts}",
+        file.file_name().and_then(|n| n.to_str()).unwrap_or("opencode.json"),
+        std::process::id()
+    ));
+    std::fs::write(&tmp, format!("{json}\n")).map_err(|e| e.to_string())?;
+    restrict_file(&tmp);
+    if let Err(e) = std::fs::rename(&tmp, file) {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(e.to_string());
+    }
     restrict_file(file);
     Ok(())
 }
@@ -628,14 +642,30 @@ pub async fn save_providers(
         .and_then(Value::as_str)
         .map(ToOwned::to_owned)
         .unwrap_or_default();
-    // Vault writes must succeed before any metadata/config changes are persisted.
+    // Snapshot previous vault entries so a config write failure can roll them back.
+    let mut vault_rollback: Vec<(&'static str, Option<String>)> = Vec::new();
     if !deepai_trimmed.is_empty() {
+        let prev = secret_vault::get(ACCOUNT_PROVIDER_DEEPAI_KEY).ok().flatten();
         secret_vault::set(ACCOUNT_PROVIDER_DEEPAI_KEY, &deepai_trimmed)
             .map_err(|e| format!("Could not save DeepAI key to the credential vault: {e}"))?;
+        vault_rollback.push((ACCOUNT_PROVIDER_DEEPAI_KEY, prev));
     }
     if !omni_key_trimmed.is_empty() {
-        secret_vault::set(ACCOUNT_PROVIDER_OMNIROUTE_KEY, &omni_key_trimmed)
-            .map_err(|e| format!("Could not save OmniRoute key to the credential vault: {e}"))?;
+        let prev = secret_vault::get(ACCOUNT_PROVIDER_OMNIROUTE_KEY).ok().flatten();
+        if let Err(e) = secret_vault::set(ACCOUNT_PROVIDER_OMNIROUTE_KEY, &omni_key_trimmed) {
+            for (account, old_val) in vault_rollback.into_iter().rev() {
+                match old_val {
+                    Some(v) => {
+                        let _ = secret_vault::set(account, &v);
+                    }
+                    None => {
+                        let _ = secret_vault::delete(account);
+                    }
+                }
+            }
+            return Err(format!("Could not save OmniRoute key to the credential vault: {e}"));
+        }
+        vault_rollback.push((ACCOUNT_PROVIDER_OMNIROUTE_KEY, prev));
     }
     let deepai_key_value = if deepai_trimmed.is_empty() {
         existing.deepai
@@ -786,7 +816,19 @@ pub async fn save_providers(
 
     config.insert("providers".into(), Value::Object(providers.clone()));
     config.remove("provider");
-    write_config(&file, &config)?;
+    if let Err(e) = write_config(&file, &config) {
+        for (account, old_val) in vault_rollback.into_iter().rev() {
+            match old_val {
+                Some(v) => {
+                    let _ = secret_vault::set(account, &v);
+                }
+                None => {
+                    let _ = secret_vault::delete(account);
+                }
+            }
+        }
+        return Err(e);
+    }
     let notice = notices.join(" ");
     Ok(serde_json::json!({
         "ok": true,

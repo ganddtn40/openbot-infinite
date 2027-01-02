@@ -34,6 +34,13 @@ export const messages = {
   "update.scheduled.title": "{name} hat ein Openbot Infinite-Update geplant",
   "update.scheduled.automaticTitle": "Openbot Infinite installiert ein Update",
   "update.scheduled.whenIdle": "Openbot Infinite startet neu, wenn die Agenten inaktiv sind.",
+  "update.scheduled.whenAway": "Openbot Infinite startet neu, wenn du weg bist und die Agenten inaktiv sind.",
+  "update.automatic.onTitle": "Openbot Infinite installiert Updates jetzt, wenn du weg bist",
+  "update.automatic.onDescription":
+    "Openbot Infinite wartet, bis die Agenten inaktiv sind und nichts offen oder ungespeichert ist. Du kannst das ausschalten.",
+  "update.automatic.offerTitle": "Openbot Infinite kann Updates installieren, wenn du weg bist",
+  "update.automatic.offerDescription":
+    "Schalte automatische Updates ein, damit du immer die neuesten Korrekturen hast.",
   "update.scheduled.now": "Openbot Infinite startet neu, sobald das Update heruntergeladen wurde.",
   "update.scheduled.cancel": "Update abbrechen",
   "update.scheduled.cancelFailed": "Das Update konnte nicht abgebrochen werden.",

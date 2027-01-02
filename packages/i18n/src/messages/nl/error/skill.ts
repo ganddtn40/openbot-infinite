@@ -29,7 +29,7 @@ export const messages = {
   "error.skill.removeModified": "Deze vaardigheid heeft lokale wijzigingen. Bevestig het verwijderen om ze te wissen.",
   "error.skill.notFound": "Vaardigheid niet gevonden.",
   "error.skill.folderSkillToggle":
-    "OpenBot heeft deze vaardigheid niet geïnstalleerd en kan hem dus niet aan- of uitzetten. Bewerk of verwijder hem in {location}.",
+    "Openbot Infinite heeft deze vaardigheid niet geïnstalleerd en kan hem dus niet aan- of uitzetten. Bewerk of verwijder hem in {location}.",
   "error.skill.disableModified":
     "Deze vaardigheid heeft lokale wijzigingen. Sla beide kopieën bij de aanbieders op of breng ze in overeenstemming voordat je haar uitschakelt.",
   "error.skill.disableDifferentChanges":
@@ -44,6 +44,10 @@ export const messages = {
   "error.skill.recordDamaged":
     "Het installatierecord van deze vaardigheid is beschadigd. Herstel de vaardigheid of verwijder deze.",
   "error.skill.installPathSymlink": "Installatiepaden van vaardigheden kunnen geen symbolische links bevatten.",
+  "error.skill.installPathLinked":
+    "Openbot Infinite kan deze vaardigheid niet wijzigen, omdat {path} in de map van de agent een koppeling is. Als je de koppeling niet nodig hebt, vervang je die door een kopie van de bestanden waarnaar die verwijst. Probeer het daarna opnieuw.",
+  "error.skill.agentFolderLinkBroken":
+    "Openbot Infinite kan deze vaardigheid niet wijzigen, omdat de map van de agent een koppeling is die geen map opent. Herstel de map waarnaar die verwijst en probeer het daarna opnieuw.",
   "error.skill.duplicateSlug": "Twee vaardigheden heten “{slug}”. Geef er een een andere naam voordat je publiceert.",
   "error.skill.publishNeedsRepair": "{name} heeft lokale wijzigingen of moet worden hersteld voordat je publiceert.",
   "error.skill.publishUntracked":
@@ -54,12 +58,16 @@ export const messages = {
   "error.skill.ownCopyOlder":
     "De eigen vaardigheid {slug} van deze agent is een oudere revisie van deze vaardigheid. Vervang de bestanden ervan door deze revisie en voeg de vaardigheid daarna opnieuw toe.",
   "error.skill.managedSlug":
-    "OpenBot geeft elke agent een eigen vaardigheid {slug}. Geef deze vaardigheid een andere naam.",
+    "Openbot Infinite geeft elke agent een eigen vaardigheid {slug}. Geef deze vaardigheid een andere naam.",
+  "error.skill.managedReadOnly":
+    "De ingebouwde vaardigheid {slug} is alleen-lezen. Open Instructies in de instellingen van de agent om persoonlijke regels toe te voegen.",
   "error.skill.templateMarkdownTooLarge":
     "{name}: SKILL.md is groter dan 64 KB. Maak het korter voordat je publiceert.",
   "error.skill.localNoRevisions": "De lokale vaardigheid heeft geen gepubliceerde revisies.",
   "error.skill.localNotFound":
     "Deze lokale vaardigheid bestaat niet. Controleer de ID in de lijst met lokale vaardigheden.",
+  "error.skill.localIdNear":
+    "Geen lokale vaardigheid heeft de ID {id}. De vaardigheid {name} heeft de ID {nearId}, die bijna gelijk is. Bedoel je die vaardigheid, probeer het dan opnieuw met die ID.",
   "error.skill.localRevisionNotFound":
     "Deze lokale vaardigheid heeft geen revisie {revision}. De nieuwste revisie is {latest}.",
   "error.skill.localRevisionDamaged":
@@ -79,12 +87,14 @@ export const messages = {
   "error.skill.pathSymlink": "Paden van vaardigheden kunnen geen symbolische links bevatten.",
   "error.skill.folderNotRead": "{provider} leest {folder} niet. Kopieer deze map naar {target}.",
   "error.skill.githubLinkInvalid": "Plak een link naar een GitHub-repository of -map.",
-  "error.skill.githubNotFound": "OpenBot kan {repository} niet openen. De repository is privé of bestaat niet.",
+  "error.skill.githubNotFound":
+    "Openbot Infinite kan {repository} niet openen. De repository is privé of bestaat niet.",
   "error.skill.githubNoSkills": "Er staat geen SKILL.md in {folder}.",
-  "error.skill.githubUnavailable": "OpenBot kan GitHub nu niet lezen. Probeer het later opnieuw.",
+  "error.skill.githubUnavailable": "Openbot Infinite kan GitHub nu niet lezen. Probeer het later opnieuw.",
   "error.skill.githubRateLimited":
-    "GitHub beperkt hoe vaak OpenBot het zonder account kan lezen. Probeer het over een uur opnieuw.",
-  "error.skill.githubTooLarge": "OpenBot kan niet alle bestanden van {repository} lezen. De repository is te groot.",
+    "GitHub beperkt hoe vaak Openbot Infinite het zonder account kan lezen. Probeer het over een uur opnieuw.",
+  "error.skill.githubTooLarge":
+    "Openbot Infinite kan niet alle bestanden van {repository} lezen. De repository is te groot.",
   "error.skill.githubHostTooOld": "Werk deze server bij om vaardigheden van GitHub toe te voegen.",
   "error.skill.publishGithub":
     "{name} komt van GitHub. Je kunt alleen vaardigheden publiceren die je zelf hebt gemaakt.",

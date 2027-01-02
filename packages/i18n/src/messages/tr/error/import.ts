@@ -3,9 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} içeriği geçerli JSON değil.",
-  "error.import.notAgentExport": "{manifest} bir OpenBot ajanı dışa aktarım dosyası değil.",
+  "error.import.notAgentExport": "{manifest} bir Openbot Infinite ajanı dışa aktarım dosyası değil.",
   "error.import.newerExportSkill":
-    "Bu dışa aktarım daha yeni bir dışa aktarma becerisiyle yapılmış. OpenBot'u güncelleyip tekrar deneyin.",
+    "Bu dışa aktarım daha yeni bir dışa aktarma becerisiyle yapılmış. Openbot Infinite'u güncelleyip tekrar deneyin.",
   "error.import.noAgents": "Dışa aktarımda hiç ajan yok.",
   "error.import.tooManyAgents": "Dışa aktarım {limit} üzerinde ajan içeriyor.",
   "error.import.tooManyChannels": "Dışa aktarım {limit} üzerinde kanal içeriyor.",
@@ -21,7 +21,7 @@ export const messages = {
   },
   "error.import.memoryLimit": "{name}: yalnızca ilk {limit} anı içe aktarılır.",
   "error.import.memoryInclusionReset":
-    "{name}: OpenBot her sohbette kullanılan anıları geri yükleyemedi, bu yüzden onları yeniden seçti.",
+    "{name}: Openbot Infinite her sohbette kullanılan anıları geri yükleyemedi, bu yüzden onları yeniden seçti.",
   "error.import.manifestMissing": "Dışa aktarım {manifest} içermeli.",
   "error.import.skillFolderMissing": "{name}: {skill} beceri klasörü SKILL.md içermiyor.",
   "error.import.avatarSkipped": "{name}: avatar, 512 KB altında bir PNG, JPEG veya WebP olmadığı için atlandı.",
@@ -57,8 +57,18 @@ export const messages = {
     one: "{name}: klasör adı tam bir bilgisayar yolu olduğu için {count} beceri dışarıda bırakıldı.",
     other: "{name}: klasör adları tam bilgisayar yolları olduğu için {count} beceri dışarıda bırakıldı.",
   },
+  "error.import.agentsWithoutItems": {
+    one: "Dışa aktarmada {count} ajanın becerisi ve rutini yok ({names}). Önceden varsa yeni bir dışa aktarma yapın ve onun yerine o dosyayı içe aktarın. Her içe aktarma, ajanın yeni bir kopyasını ekler.",
+    other:
+      "Dışa aktarmada {count} ajanın becerisi ve rutini yok ({names}). Önceden varsa yeni bir dışa aktarma yapın ve onun yerine o dosyayı içe aktarın. Her içe aktarma, ajanın yeni bir kopyasını ekler.",
+  },
+  "error.import.unlistedSkillsSkipped": {
+    one: "Dışa aktarma listesinde olmadığı için {count} beceri dışarıda bırakıldı (ajanlar: {names}). Eklemek için yeni bir dışa aktarma yapın ve onun yerine o dosyayı içe aktarın.",
+    other:
+      "Dışa aktarma listesinde olmadıkları için {count} beceri dışarıda bırakıldı (ajanlar: {names}). Eklemek için yeni bir dışa aktarma yapın ve onun yerine o dosyayı içe aktarın.",
+  },
   "error.import.onlyFullPaths":
-    "Dışa aktarmadaki tüm dosya adları tam bilgisayar yolları olduğu için hiçbir şey içe aktarılamaz. Dışa aktarmayı OpenBot dışa aktarma ajanıyla yeniden yapın.",
+    "Dışa aktarmadaki tüm dosya adları tam bilgisayar yolları olduğu için hiçbir şey içe aktarılamaz. Dışa aktarmayı Openbot Infinite dışa aktarma ajanıyla yeniden yapın.",
   "error.import.transferChannelThreadsLeftOut":
     "{name} kanalının mesaj dizileri taşınmaz, yalnızca ana sohbeti taşınır.",
   "error.import.transferFoldersLeftOut":
@@ -70,16 +80,17 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "Dışa aktarım sunucuda {size} GB boş disk alanı gerektiriyor ve {free} GB boş. Sunucuda yer açın, ardından dışa aktarımı yeniden seçin.",
   "error.import.remoteZipTooLargeOldHost":
-    "Bu sunucu en fazla 100 MB'lık bir dışa aktarım kabul ediyor. Daha büyük bir dışa aktarımı içe aktarmak için sunucudaki OpenBot'u güncelleyin.",
+    "Bu sunucu en fazla 100 MB'lık bir dışa aktarım kabul ediyor. Daha büyük bir dışa aktarımı içe aktarmak için sunucudaki Openbot Infinite'u güncelleyin.",
   "error.import.skillKept":
     "{name}: sunucuda “{skill}” becerisi zaten var, bu yüzden ajan o beceriyi kullanır. Bir yöneticiden onu güncellemesini isteyin.",
   "error.import.skillRenamed":
     '{name}: "{skill}" becerisinin adı başka bir becerinin adına çok benziyor, bu yüzden "{renamed}" olarak kaydedildi.',
+  "error.import.hermesSkillSkipped": '{name}: "{skill}" becerisi atlandı. {reason}',
   "error.import.transferRemoteTooLarge":
     "Katılınan bir sunucu için aktarım dosyası 100 MB'tan küçük olmalıdır. Çalışma alanı dosyalarını kapatın veya daha az ajan dışa aktarın.",
-  "error.import.transferNotFile": "Bu dosya bir OpenBot aktarım dosyası değil.",
+  "error.import.transferNotFile": "Bu dosya bir Openbot Infinite aktarım dosyası değil.",
   "error.import.transferNewer":
-    "Bu dosyayı OpenBot'un daha yeni bir sürümü oluşturdu. OpenBot'u güncelleyin ve tekrar deneyin.",
+    "Bu dosyayı Openbot Infinite'un daha yeni bir sürümü oluşturdu. Openbot Infinite'u güncelleyin ve tekrar deneyin.",
   "error.import.transferEmpty": "Dosyada hiç ajan ve ayar yok.",
   "error.import.transferTooLarge":
     "Bir aktarım dosyası 2 GB'tan ve 50.000 dosyadan küçük olmalıdır. Çalışma alanı dosyalarını kapatın veya daha az ajan dışa aktarın.",
@@ -87,6 +98,10 @@ export const messages = {
     "Bir aktarım dosyası 64 GB'tan ve 500.000 dosyadan küçük olmalıdır. Çalışma alanı dosyalarını kapatın veya daha az ajan dışa aktarın.",
   "error.import.transferHostUpdate":
     "Bu sunucu 2 GB'tan ve 50.000 dosyadan küçük aktarım dosyalarını kabul eder. Daha büyük bir dosya göndermek için sunucuyu güncelleyin.",
+  "error.import.transferCopyHistoryUnavailable":
+    "Bu sunuculardan biri sohbet geçmişini kopyalayamıyor. O sunucuda Openbot Infinite'u güncelleyin veya “Sohbet geçmişi” seçeneğini kapatın.",
+  "error.import.transferMessagesHostUpdate":
+    "Bu sunucuda sohbet ve kanal mesajlarını içe aktaramayan daha eski bir Openbot Infinite sürümü çalışıyor. Mesajları korumak için bu dosyayı içe aktarmadan önce sunucuyu güncelleyin.",
   "error.import.transferAgentInvalid": "Dosyadaki {number}. ajan geçersiz, bu yüzden atlanıyor.",
   "error.import.transferSettingsInvalid": "Dosyadaki uygulama ayarları geçersiz, bu yüzden içe aktarılmıyor.",
   "error.import.transferModelMissing":
@@ -115,7 +130,7 @@ export const messages = {
   "error.import.transferCustomAgentCommand":
     '{name}: özel ajanlar bir komut çalıştırdıkları için içe aktarılmaz. "{command}" komutunu kontrol edin ve ajanı Ayarlar\'da yeniden ekleyin.',
   "error.import.transferOlderSkillLimit":
-    "Daha eski bir OpenBot sürümü her ajanın yalnızca ilk {limit} becerisini içe aktarır.",
+    "Daha eski bir Openbot Infinite sürümü her ajanın yalnızca ilk {limit} becerisini içe aktarır.",
   "error.import.transferSkillLimit":
     "{name}: bir ajan en fazla {limit} beceriye sahip olabildiği için {total} becerisinden yalnızca ilk {limit} tanesi dosyada.",
   "error.import.transferFilesGone": {
@@ -125,7 +140,7 @@ export const messages = {
   "error.import.transferFileBusy":
     "Başka bir program “{item}” öğesini kullanıyor, bu yüzden dışa aktarma onu okuyamıyor. O programı kapatın ve yeniden deneyin.",
   "error.import.transferFileNoAccess":
-    "OpenBot'un “{item}” öğesini okuma izni yok. İzinleri değiştirin ve yeniden deneyin.",
+    "Openbot Infinite'un “{item}” öğesini okuma izni yok. İzinleri değiştirin ve yeniden deneyin.",
   "error.import.transferFilePathLong":
     "“{item}” yolu çok uzun, bu yüzden dışa aktarma onu okuyamıyor. Yolu kısaltmak için taşıyın veya yeniden adlandırın, sonra yeniden deneyin.",
   "error.import.transferFileUnreadable":
@@ -144,6 +159,9 @@ export const messages = {
   },
   "error.import.transferPartSkipped":
     "Dosyanın bazı bölümleri içe aktarılamadı. Diğer bölümler bu sunucuda, bu yüzden dosyayı yeniden içe aktarmayın.",
+  "error.import.transferMessagesMissing":
+    "{name}: bazı mesajlar dosyada yok veya okunamıyor. Diğer mesajlar içe aktarılır. Orijinali henüz silmeyin.",
+  "error.import.transferMessagesTooLarge": "{name}: bazı mesajlar taşınamayacak kadar büyük, bu yüzden dosyada değil.",
   "error.import.transferStalled":
     "Sunucu yanıt vermediği için yükleme durdu. Bağlantıyı kontrol edin, sonra tekrar deneyin.",
   "error.import.transferDiskFull":

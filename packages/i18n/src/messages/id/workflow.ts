@@ -396,8 +396,8 @@ export const messages = {
   "workflow.github.event.pr.checksFailed": "Pemeriksaan gagal",
   "workflow.github.event.pr.merged": "Pull request digabungkan",
   "workflow.github.event.comment": "Komentar baru",
-  "workflow.github.event.mention": "@Openbot Infinitegit disebut",
-  "workflow.github.event.assigned": "Ditugaskan kepada @Openbot Infinitegit",
+  "workflow.github.event.mention": "@openbotgit disebut",
+  "workflow.github.event.assigned": "Ditugaskan kepada @openbotgit",
   "workflow.github.trigger.event": "Peristiwa",
   "workflow.github.trigger.labelAdded": "Label ditambahkan",
   "workflow.github.trigger.hasLabel": "Memiliki label",
@@ -416,6 +416,10 @@ export const messages = {
   "workflow.github.alert.missing": "Openbot Infinite tidak dapat melihat {repository} di GitHub.",
   "workflow.github.alert.readOnly": "Openbot Infinite tidak dapat mengubah isu dan pull request di {repository}.",
   "workflow.github.alert.eventsOff": "GitHub belum mengirim peristiwa dari {repository}.",
+  "workflow.github.alert.hostRemoved":
+    "Openbot Infinite ini telah dihapus dari akun Anda sehingga tidak menerima peristiwa GitHub.",
+  "workflow.github.alert.reconnecting":
+    "Tidak ada peristiwa dari {repository} sekarang. Openbot Infinite mencoba terhubung lagi.",
   "workflow.github.alert.notReceiving":
     "Openbot Infinite saat ini tidak menerima peristiwa dari {repository}. Peristiwa baru tidak memulai pelaksanaan sampai Openbot Infinite terhubung lagi.",
   "workflow.github.alert.noEvent": "Pemicu bukan peristiwa GitHub. Pilih repositori dan ambil nomor dari masukan.",
@@ -522,6 +526,8 @@ export const messages = {
   "workflow.canvas.label": "Kanvas alur kerja: {name}",
   "workflow.canvas.untitled": "Alur kerja tanpa judul",
   "workflow.canvas.opening": "Membuka alur kerja…",
+  "workflow.canvas.failed.title": "Alur kerja ini tidak dapat dibuka",
+  "workflow.canvas.failed.open": "Buka {name}",
   "workflow.canvas.updating": "Memperbarui…",
   "workflow.canvas.copyOf": "Salinan {name}",
   "workflow.canvas.step": "Langkah",
@@ -754,11 +760,6 @@ export const messages = {
   "workflow.canvas.deleteUndo.action": "Urungkan",
   "workflow.canvas.deleteConfirm.title": "Hapus {name}?",
   "workflow.canvas.deleteConfirm.body": "Alur kerja dan riwayat pelaksanaannya dihapus untuk semua anggota server.",
-  "workflow.canvas.none.lead": "Atur langkahnya sekali saja.",
-  "workflow.canvas.none.title": "Biarkan alur {run}.",
-  "workflow.canvas.none.run": "berjalan",
-  "workflow.canvas.none.trigger": "Pemicu memulai alur kerja.",
-  "workflow.canvas.none.handoff": "Setiap langkah mengirim hasilnya ke langkah berikutnya.",
   "workflow.builder.minimize": "Minimalkan obrolan alur kerja",
   "workflow.builder.expand": "Perluas obrolan alur kerja",
   "workflow.builder.title": "Obrolan alur kerja",
@@ -780,7 +781,7 @@ export const messages = {
   "workflow.builder.change.linked": "Terhubung",
   "workflow.page.failed": "Openbot Infinite gagal melakukan tindakan ini. Coba lagi.",
   "workflow.page.needsNewerApp":
-    "Alur kerja ini berisi langkah dari versi Openbot Infinite yang lebih baru. Perbarui Openbot Infinite untuk mengubahnya.",
+    "Alur kerja ini berisi langkah dari versi Openbot Infinite yang lebih baru. Perbarui aplikasi Openbot Infinite di komputer ini untuk mengubahnya.",
   "workflow.page.needsReload":
     "Alur kerja ini berisi langkah dari versi Openbot Infinite yang lebih baru. Muat ulang halaman ini untuk mengubahnya.",
   "workflow.page.manageOnly":

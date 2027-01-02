@@ -3,9 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} nie jest prawidłowym plikiem JSON.",
-  "error.import.notAgentExport": "{manifest} nie jest eksportem agenta OpenBot.",
+  "error.import.notAgentExport": "{manifest} nie jest eksportem agenta Openbot Infinite.",
   "error.import.newerExportSkill":
-    "Ten eksport utworzyła nowsza umiejętność eksportu. Zaktualizuj OpenBot i spróbuj ponownie.",
+    "Ten eksport utworzyła nowsza umiejętność eksportu. Zaktualizuj Openbot Infinite i spróbuj ponownie.",
   "error.import.noAgents": "Eksport nie zawiera agentów.",
   "error.import.tooManyAgents": "Eksport zawiera więcej niż {limit} agentów.",
   "error.import.tooManyChannels": "Eksport zawiera więcej niż {limit} kanałów.",
@@ -21,7 +21,7 @@ export const messages = {
   },
   "error.import.memoryLimit": "{name}: zaimportowano tylko pierwsze wspomnienia (limit: {limit}).",
   "error.import.memoryInclusionReset":
-    "{name}: OpenBot nie mógł przywrócić wspomnień używanych w każdym czacie, więc wybrał je ponownie.",
+    "{name}: Openbot Infinite nie mógł przywrócić wspomnień używanych w każdym czacie, więc wybrał je ponownie.",
   "error.import.manifestMissing": "Eksport musi zawierać {manifest}.",
   "error.import.skillFolderMissing": "{name}: folder umiejętności {skill} nie zawiera SKILL.md.",
   "error.import.avatarSkipped":
@@ -63,8 +63,22 @@ export const messages = {
     many: "{name}: pominięto {count} umiejętności, ponieważ nazwy ich folderów to pełne ścieżki komputera.",
     other: "{name}: pominięto {count} umiejętności, ponieważ nazwy ich folderów to pełne ścieżki komputera.",
   },
+  "error.import.agentsWithoutItems": {
+    one: "{count} agent nie ma w eksporcie umiejętności ani rutyn ({names}). Jeśli jakieś miał, utwórz nowy eksport i zaimportuj zamiast tego nowy plik. Każdy import dodaje nową kopię agenta.",
+    few: "{count} agentów nie ma w eksporcie umiejętności ani rutyn ({names}). Jeśli jakieś mieli, utwórz nowy eksport i zaimportuj zamiast tego nowy plik. Każdy import dodaje nową kopię agenta.",
+    many: "{count} agentów nie ma w eksporcie umiejętności ani rutyn ({names}). Jeśli jakieś mieli, utwórz nowy eksport i zaimportuj zamiast tego nowy plik. Każdy import dodaje nową kopię agenta.",
+    other:
+      "{count} agenta nie ma w eksporcie umiejętności ani rutyn ({names}). Jeśli jakieś mieli, utwórz nowy eksport i zaimportuj zamiast tego nowy plik. Każdy import dodaje nową kopię agenta.",
+  },
+  "error.import.unlistedSkillsSkipped": {
+    one: "Pominięto {count} umiejętność, ponieważ nie ma jej na liście w eksporcie (agenci: {names}). Aby ją dodać, utwórz nowy eksport i zaimportuj zamiast tego nowy plik.",
+    few: "Pominięto {count} umiejętności, ponieważ nie ma ich na liście w eksporcie (agenci: {names}). Aby je dodać, utwórz nowy eksport i zaimportuj zamiast tego nowy plik.",
+    many: "Pominięto {count} umiejętności, ponieważ nie ma ich na liście w eksporcie (agenci: {names}). Aby je dodać, utwórz nowy eksport i zaimportuj zamiast tego nowy plik.",
+    other:
+      "Pominięto {count} umiejętności, ponieważ nie ma ich na liście w eksporcie (agenci: {names}). Aby je dodać, utwórz nowy eksport i zaimportuj zamiast tego nowy plik.",
+  },
   "error.import.onlyFullPaths":
-    "Wszystkie nazwy plików w eksporcie to pełne ścieżki komputera, więc nie można nic zaimportować. Utwórz eksport ponownie za pomocą agenta eksportu OpenBot.",
+    "Wszystkie nazwy plików w eksporcie to pełne ścieżki komputera, więc nie można nic zaimportować. Utwórz eksport ponownie za pomocą agenta eksportu Openbot Infinite.",
   "error.import.transferChannelThreadsLeftOut": "Wątki kanału {name} nie są przenoszone, tylko jego główny czat.",
   "error.import.transferFoldersLeftOut":
     "Foldery takie jak node_modules, .venv i .git są pomijane w plikach obszaru roboczego.",
@@ -75,15 +89,17 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "Eksport potrzebuje {size} GB wolnego miejsca na serwerze, a wolne jest {free} GB. Zwolnij miejsce na serwerze, a potem wybierz eksport ponownie.",
   "error.import.remoteZipTooLargeOldHost":
-    "Ten serwer przyjmuje eksport do 100 MB. Zaktualizuj OpenBot na serwerze, aby zaimportować większy eksport.",
+    "Ten serwer przyjmuje eksport do 100 MB. Zaktualizuj Openbot Infinite na serwerze, aby zaimportować większy eksport.",
   "error.import.skillKept":
     "{name}: serwer ma już umiejętność „{skill}”, więc agent używa tej umiejętności. Poproś administratora o jej aktualizację.",
   "error.import.skillRenamed":
     "{name}: nazwa umiejętności „{skill}” jest zbyt podobna do nazwy innej umiejętności, więc jest zapisana jako „{renamed}”.",
+  "error.import.hermesSkillSkipped": "{name}: umiejętność „{skill}” jest pominięta. {reason}",
   "error.import.transferRemoteTooLarge":
     "Plik przeniesienia dla dołączonego serwera musi mieć mniej niż 100 MB. Wyłącz pliki obszaru roboczego albo wyeksportuj mniej agentów.",
-  "error.import.transferNotFile": "To nie jest plik przeniesienia OpenBot.",
-  "error.import.transferNewer": "Ten plik utworzyła nowsza wersja OpenBot. Zaktualizuj OpenBot i spróbuj ponownie.",
+  "error.import.transferNotFile": "To nie jest plik przeniesienia Openbot Infinite.",
+  "error.import.transferNewer":
+    "Ten plik utworzyła nowsza wersja Openbot Infinite. Zaktualizuj Openbot Infinite i spróbuj ponownie.",
   "error.import.transferEmpty": "Plik nie zawiera agentów ani ustawień.",
   "error.import.transferTooLarge":
     "Plik przeniesienia musi mieć mniej niż 2 GB i 50 000 plików. Wyłącz pliki obszaru roboczego albo wyeksportuj mniej agentów.",
@@ -91,6 +107,10 @@ export const messages = {
     "Plik przeniesienia musi mieć mniej niż 64 GB i 500 000 plików. Wyłącz pliki obszaru roboczego albo wyeksportuj mniej agentów.",
   "error.import.transferHostUpdate":
     "Ten serwer przyjmuje pliki przeniesienia mniejsze niż 2 GB i z mniej niż 50 000 plików. Zaktualizuj serwer, aby wysłać większy plik.",
+  "error.import.transferCopyHistoryUnavailable":
+    "Jeden z tych serwerów nie może skopiować historii czatów. Zaktualizuj na nim Openbot Infinite albo wyłącz „Historia czatów”.",
+  "error.import.transferMessagesHostUpdate":
+    "Na tym serwerze działa starsza wersja Openbot Infinite, która nie może zaimportować wiadomości z czatów i kanałów. Aby je zachować, zaktualizuj serwer przed zaimportowaniem tego pliku.",
   "error.import.transferAgentInvalid": "Agent nr {number} w pliku jest nieprawidłowy, więc zostaje pominięty.",
   "error.import.transferSettingsInvalid":
     "Ustawienia aplikacji w pliku są nieprawidłowe, więc nie zostaną zaimportowane.",
@@ -123,7 +143,7 @@ export const messages = {
   "error.import.transferCustomAgentCommand":
     "{name}: własni agenci nie są importowani, ponieważ uruchamiają polecenie. Sprawdź polecenie „{command}” i dodaj agenta ponownie w Ustawieniach.",
   "error.import.transferOlderSkillLimit":
-    "Starsza wersja OpenBot importuje tylko początkowe umiejętności każdego agenta (maksymalnie {limit}).",
+    "Starsza wersja Openbot Infinite importuje tylko początkowe umiejętności każdego agenta (maksymalnie {limit}).",
   "error.import.transferSkillLimit":
     "{name}: plik zawiera tylko początkowe umiejętności tego agenta ({limit} z {total}), ponieważ agent może mieć maksymalnie {limit} umiejętności.",
   "error.import.transferFilesGone": {
@@ -133,7 +153,7 @@ export const messages = {
   "error.import.transferFileBusy":
     "Inny program używa „{item}”, więc eksport nie może tego odczytać. Zamknij ten program i spróbuj ponownie.",
   "error.import.transferFileNoAccess":
-    "OpenBot nie ma uprawnień do odczytu „{item}”. Zmień uprawnienia i spróbuj ponownie.",
+    "Openbot Infinite nie ma uprawnień do odczytu „{item}”. Zmień uprawnienia i spróbuj ponownie.",
   "error.import.transferFilePathLong":
     "Ścieżka do „{item}” jest za długa, więc eksport nie może tego odczytać. Przenieś to lub zmień nazwę, aby skrócić ścieżkę, i spróbuj ponownie.",
   "error.import.transferFileUnreadable":
@@ -152,6 +172,10 @@ export const messages = {
   },
   "error.import.transferPartSkipped":
     "Nie udało się zaimportować części pliku. Pozostałe części są na tym serwerze, więc nie importuj pliku ponownie.",
+  "error.import.transferMessagesMissing":
+    "{name}: w pliku brakuje niektórych wiadomości lub nie można ich odczytać. Pozostałe wiadomości są importowane. Nie usuwaj jeszcze oryginału.",
+  "error.import.transferMessagesTooLarge":
+    "{name}: niektóre wiadomości są zbyt duże, aby je przenieść, więc nie ma ich w pliku.",
   "error.import.transferStalled":
     "Przesyłanie zatrzymało się, bo serwer nie odpowiedział. Sprawdź połączenie i spróbuj ponownie.",
   "error.import.transferDiskFull":

@@ -411,8 +411,8 @@ export const messages = {
   "workflow.github.event.pr.checksFailed": "Checks en échec",
   "workflow.github.event.pr.merged": "Pull request fusionnée",
   "workflow.github.event.comment": "Nouveau commentaire",
-  "workflow.github.event.mention": "@Openbot Infinitegit mentionné",
-  "workflow.github.event.assigned": "Assigné à @Openbot Infinitegit",
+  "workflow.github.event.mention": "@openbotgit mentionné",
+  "workflow.github.event.assigned": "Assigné à @openbotgit",
   "workflow.github.trigger.event": "Événement",
   "workflow.github.trigger.labelAdded": "Étiquette ajoutée",
   "workflow.github.trigger.hasLabel": "Avec étiquette",
@@ -432,6 +432,10 @@ export const messages = {
   "workflow.github.alert.readOnly":
     "Openbot Infinite ne peut pas modifier les issues et pull requests de {repository}.",
   "workflow.github.alert.eventsOff": "GitHub n’envoie pas encore d’événements de {repository}.",
+  "workflow.github.alert.hostRemoved":
+    "Cet Openbot Infinite a été retiré de votre compte et ne reçoit plus d’événements GitHub.",
+  "workflow.github.alert.reconnecting":
+    "Aucun événement n’arrive de {repository}. Openbot Infinite essaie de se reconnecter tout seul.",
   "workflow.github.alert.notReceiving":
     "Openbot Infinite ne reçoit pas d’événements de {repository} pour le moment. Les nouveaux événements ne lancent aucune exécution tant qu’il n’est pas reconnecté.",
   "workflow.github.alert.noEvent":
@@ -546,6 +550,8 @@ export const messages = {
   "workflow.canvas.label": "Canevas du workflow : {name}",
   "workflow.canvas.untitled": "Workflow sans titre",
   "workflow.canvas.opening": "Ouverture du workflow…",
+  "workflow.canvas.failed.title": "Impossible d’ouvrir ce workflow",
+  "workflow.canvas.failed.open": "Ouvrir {name}",
   "workflow.canvas.updating": "Mise à jour…",
   "workflow.canvas.copyOf": "Copie de {name}",
   "workflow.canvas.step": "Étape",
@@ -779,11 +785,6 @@ export const messages = {
   "workflow.canvas.deleteUndo.action": "Annuler",
   "workflow.canvas.deleteConfirm.title": "Supprimer {name} ?",
   "workflow.canvas.deleteConfirm.body": "Le workflow et ses exécutions sont supprimés pour chaque membre du serveur.",
-  "workflow.canvas.none.lead": "Configurez les étapes une fois.",
-  "workflow.canvas.none.title": "Laissez-le {run}.",
-  "workflow.canvas.none.run": "tourner",
-  "workflow.canvas.none.trigger": "Un déclencheur lance le workflow.",
-  "workflow.canvas.none.handoff": "Chaque étape transmet son résultat à la suivante.",
   "workflow.builder.minimize": "Réduire le chat du workflow",
   "workflow.builder.expand": "Développer le chat du workflow",
   "workflow.builder.title": "Discussion du workflow",
@@ -805,7 +806,7 @@ export const messages = {
   "workflow.builder.change.linked": "Relié",
   "workflow.page.failed": "Openbot Infinite n’a pas pu effectuer cette action. Réessayez.",
   "workflow.page.needsNewerApp":
-    "Ce workflow contient des étapes d’une version plus récente d’Openbot Infinite. Mettez Openbot Infinite à jour pour le modifier.",
+    "Ce workflow contient des étapes d’une version plus récente d’Openbot Infinite. Mettez à jour l’app Openbot Infinite sur cet ordinateur pour le modifier.",
   "workflow.page.needsReload":
     "Ce workflow contient des étapes d’une version plus récente d’Openbot Infinite. Rechargez cette page pour le modifier.",
   "workflow.page.manageOnly": "Pour modifier ce workflow, il vous faut l’accès Gérer sur chacun de ses agents.",

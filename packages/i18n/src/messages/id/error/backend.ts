@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "Peristiwa tidak tersedia di host ini.",
-  "error.backend.databaseIntegrity": "Database OpenBot gagal dalam pemeriksaan integritas.",
+  "error.backend.databaseIntegrity": "Database Openbot Infinite gagal dalam pemeriksaan integritas.",
   "error.backend.creditsHoldAdminOnly":
     "Hanya pemilik atau admin server ini yang dapat mengizinkan agen menggunakan kredit.",
   "error.backend.creditsHoldShort": "Kredit belum cukup.",
@@ -22,8 +22,8 @@ export const messages = {
   "error.backend.browserViewLimit": "Terlalu banyak tampilan browser yang terbuka di host ini.",
   "error.backend.browserViewEnded": "Tampilan langsung halaman ini telah berakhir.",
   "error.backend.browserViewFailed": "Tampilan langsung halaman ini gagal.",
-  "error.backend.windowTemporarilyUnavailable": "Jendela OpenBot untuk sementara tidak tersedia.",
-  "error.backend.windowUnavailable": "Jendela OpenBot tidak tersedia.",
+  "error.backend.windowTemporarilyUnavailable": "Jendela Openbot Infinite untuk sementara tidak tersedia.",
+  "error.backend.windowUnavailable": "Jendela Openbot Infinite tidak tersedia.",
   "error.backend.sunshineApiHttp": "API Sunshine gagal dengan status HTTP {status}.",
   "error.backend.sunshinePortsUnavailable":
     "Gagal mencadangkan kelompok port Sunshine yang kosong untuk Desktop jarak jauh.",
@@ -40,7 +40,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight menolak pemasangan dengan Sunshine.",
   "error.backend.moonlightNoPin": "Moonlight tidak memberikan PIN pemasangan.",
   "error.backend.moonlightPairingIncomplete": "Pemasangan Moonlight tidak selesai.",
-  "error.backend.moonlightWebNotEmbedded": "Versi Moonlight Web ini bukan versi yang disematkan di OpenBot.",
+  "error.backend.moonlightWebNotEmbedded": "Versi Moonlight Web ini bukan versi yang disematkan di Openbot Infinite.",
   "error.backend.moonlightEmptyResponse": "Moonlight memberikan respons kosong.",
   "error.backend.remoteDesktopTimeout": "Waktu permintaan desktop jarak jauh habis.",
   "error.backend.moonlightApiHttp": "API Moonlight gagal dengan status HTTP {status}.",
@@ -60,12 +60,12 @@ export const messages = {
   "error.backend.browserUserControlUnsupported":
     "Host jarak jauh ini tidak mendukung pengambilalihan kendali tab browser.",
   "error.backend.browserSignInUnsupported": "Host jarak jauh ini tidak dapat menerima data masuk dari komputer ini.",
-  "error.backend.browserSignInOpenFailed": "OpenBot gagal membuka jendela masuk.",
+  "error.backend.browserSignInOpenFailed": "Openbot Infinite gagal membuka jendela masuk.",
   "error.backend.browserSignInLoadFailed":
-    "OpenBot gagal memuat halaman di jendela masuk. Periksa koneksi internet, lalu buka kembali jendela masuk.",
-  "error.backend.browserSignInReadFailed": "OpenBot gagal membaca data masuk dari jendela.",
+    "Openbot Infinite gagal memuat halaman di jendela masuk. Periksa koneksi internet, lalu buka kembali jendela masuk.",
+  "error.backend.browserSignInReadFailed": "Openbot Infinite gagal membaca data masuk dari jendela.",
   "error.backend.browserSignInSitePrompt":
-    "Situs ini meminta nama pengguna dan kata sandi tersendiri. OpenBot tidak dapat mengirim data masuk jenis ini dari komputer ini.",
+    "Situs ini meminta nama pengguna dan kata sandi tersendiri. Openbot Infinite tidak dapat mengirim data masuk jenis ini dari komputer ini.",
   "error.backend.browserStopUnsupported": "Host jarak jauh ini tidak dapat menghentikan pemuatan halaman.",
   "error.backend.browserSiteDataUnsupported": "Host jarak jauh ini tidak dapat menghapus data situs.",
   "error.backend.browserSiteDataUnavailable":
@@ -87,19 +87,23 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine gagal disiapkan. {reason}",
   "error.backend.channelLeadModelUnavailable": "Model pemimpin saluran tidak tersedia.",
   "error.backend.contextCompactionIneffective":
-    "Pemadatan tidak memperkecil obrolan ini. Setelah dua kali dipadatkan, obrolan masih menggunakan {percent}% jendela konteks model sehingga OpenBot menghentikan pemadatan. Alat dan instruksi menggunakan sebagian besar jendela konteks. Nonaktifkan server MCP atau Kendali Komputer yang tidak dibutuhkan agen ini, atau pilih model dengan jendela konteks lebih besar. Lalu mulai obrolan baru.",
+    "Pemadatan tidak memperkecil obrolan ini. Setelah dua kali dipadatkan, obrolan masih menggunakan {percent}% jendela konteks model sehingga Openbot Infinite menghentikan pemadatan. Alat dan instruksi menggunakan sebagian besar jendela konteks. Nonaktifkan server MCP atau Kendali Komputer yang tidak dibutuhkan agen ini, atau pilih model dengan jendela konteks lebih besar. Lalu mulai obrolan baru.",
   "error.backend.contextCompactionStopped":
-    "Pemadatan obrolan ini gagal dua kali berturut-turut sehingga OpenBot menghentikan pemadatan otomatis. Setiap percobaan mengirim seluruh obrolan ke model dan mengurangi kuota paket Anda. Pilih Padatkan sekarang untuk mencoba lagi, atau mulai obrolan baru.",
+    "Pemadatan obrolan ini gagal dua kali berturut-turut sehingga Openbot Infinite menghentikan pemadatan otomatis. Setiap percobaan mengirim seluruh obrolan ke model dan mengurangi kuota paket Anda. Pilih Padatkan sekarang untuk mencoba lagi, atau mulai obrolan baru.",
+  "error.backend.contextCompactionStoppedLocal":
+    "Pemadatan obrolan ini gagal dua kali berturut-turut sehingga Openbot Infinite menghentikan pemadatan otomatis. Pilih Padatkan sekarang untuk mencoba lagi, atau mulai obrolan baru.",
   "error.backend.contextCompactionRetrying":
-    "Penyedia gagal memadatkan obrolan ini dan sedang mencoba lagi. Pesan baru di obrolan ini menunggu hingga pemadatan selesai. Jika tidak segera selesai, OpenBot akan menghentikan pemadatan dan mengirim pesan Anda.",
+    "Penyedia gagal memadatkan obrolan ini dan sedang mencoba lagi. Pesan baru di obrolan ini menunggu hingga pemadatan selesai. Jika tidak segera selesai, Openbot Infinite akan menghentikan pemadatan dan mengirim pesan Anda.",
   "error.backend.contextCompactionFailed":
     "Gagal memadatkan obrolan ini. Obrolan tidak berubah. Pesan yang menunggu kini dikirim ke agen.",
   "error.backend.contextCompactionRefused":
     "{provider} menolak memadatkan obrolan ini. Obrolan tidak berubah. Pesan yang menunggu kini dikirim ke agen. Pilih Padatkan sekarang untuk mencoba lagi, atau mulai obrolan baru.",
   "error.backend.contextCompactionRefusedStopped":
-    "{provider} menolak memadatkan obrolan ini. Pemadatan obrolan ini gagal dua kali berturut-turut sehingga OpenBot menghentikan pemadatan otomatis. Pilih Padatkan sekarang untuk mencoba lagi, atau mulai obrolan baru.",
+    "{provider} menolak memadatkan obrolan ini. Pemadatan obrolan ini gagal dua kali berturut-turut sehingga Openbot Infinite menghentikan pemadatan otomatis. Pilih Padatkan sekarang untuk mencoba lagi, atau mulai obrolan baru.",
+  "error.backend.contextCompactionCancelled":
+    "Ekstensi Pi membatalkan pemadatan ini, jadi obrolan tidak berubah. Ekstensi itu dapat memperkecil obrolan sendiri. Agar Openbot Infinite dapat memadatkannya, ubah pengaturan ekstensi atau nonaktifkan.",
   "error.backend.contextCompactionTimedOut":
-    "Waktu pemadatan obrolan ini habis sehingga OpenBot menghentikannya. Obrolan tidak berubah. Pesan yang menunggu kini dikirim ke agen.",
+    "Waktu pemadatan obrolan ini habis sehingga Openbot Infinite menghentikannya. Obrolan tidak berubah. Pesan yang menunggu kini dikirim ke agen.",
   "error.backend.providerModelAtCapacity":
     "Kapasitas model sudah penuh. Penyedia akan mencoba lagi dalam beberapa menit. Untuk langsung melanjutkan, hentikan giliran dan pilih model lain.",
   "error.backend.providerModelRerouted":
@@ -119,13 +123,15 @@ export const messages = {
   "error.backend.providerRetryingSignIn":
     "Penyedia sudah {attempts} kali gagal memproses permintaan ini dan sedang mencoba lagi. Terakhir kali, penyedia tidak menerima proses masuk. Jika agen tidak melanjutkan, hentikan giliran.",
   "error.backend.providerRetryingLargeContext":
-    "Penyedia sudah {attempts} kali gagal memproses permintaan ini dan sedang mencoba lagi. Obrolan ini menggunakan {percent}% jendela konteks model. Jika agen tidak melanjutkan, hentikan giliran. OpenBot akan memadatkan obrolan sebelum pesan berikutnya.",
+    "Penyedia sudah {attempts} kali gagal memproses permintaan ini dan sedang mencoba lagi. Obrolan ini menggunakan {percent}% jendela konteks model. Jika agen tidak melanjutkan, hentikan giliran. Openbot Infinite akan memadatkan obrolan sebelum pesan berikutnya.",
   "error.backend.sharedDataUnavailable": "Data bersama tidak tersedia.",
   "error.backend.sharedTableMissing": "Tabel ini sudah tidak ada.",
-  "error.backend.shuttingDown": "OpenBot sedang ditutup.",
+  "error.backend.shuttingDown": "Openbot Infinite sedang ditutup.",
   "error.backend.channelUnconfirmedStart":
     "Awal penugasan di saluran ini belum dikonfirmasi. Periksa hasilnya sebelum menghapus saluran.",
   "error.backend.channelNotFound": "Saluran tidak ditemukan.",
+  "error.backend.channelIdNear":
+    "Tidak ada saluran dengan ID {id}. Saluran {name} memiliki ID {nearId} yang hampir sama. Jika itu saluran yang Anda maksud, coba lagi dengan ID saluran tersebut.",
   "error.backend.channelMemberUnavailable": "Salah satu anggota saluran tidak tersedia.",
   "error.backend.channelInstructionsTooLong":
     "Persingkat instruksi menjadi maksimal 2.000 karakter. Instruksi yang lebih panjang tidak disimpan.",
@@ -215,13 +221,17 @@ export const messages = {
   "error.backend.routineRunGone": "Pelaksanaan rutinitas ini sudah tidak ada.",
   "error.backend.routineProviderFailures":
     "Permintaan ke penyedia gagal dalam tiga pelaksanaan terjadwal terakhir “{name}”. Jadwal masih aktif. Periksa riwayat pelaksanaan dan model agen.",
+  "error.backend.routineProviderFailuresSlowed":
+    "Permintaan ke penyedia gagal dalam tiga pelaksanaan terjadwal terakhir “{name}”. Openbot Infinite lebih jarang menjalankannya sampai ada pelaksanaan yang berhasil. Periksa riwayat pelaksanaan dan model agen.",
   "error.backend.routineRunFailedNoReason":
     "Pelaksanaan terhenti karena kesalahan tanpa keterangan penyebab. Buka pelaksanaan untuk melihat tindakan agen.",
   "error.backend.routineRunNotStarted":
-    "OpenBot tidak dapat membuka folder agen, sehingga pelaksanaan ini tidak dimulai.",
+    "Openbot Infinite tidak dapat membuka folder agen, sehingga pelaksanaan ini tidak dimulai.",
+  "error.backend.scheduledRunFolderUnavailable":
+    "Openbot Infinite tidak dapat membuka folder agen, sehingga pelaksanaan ini tidak dimulai. Saat folder tersedia lagi, buka rutinitas dan pilih Uji coba.",
   "error.backend.turnNotStarted": "Penyedia tidak memulai giliran ini.",
   "error.backend.turnStartUnconfirmed":
-    "{provider} tidak mengonfirmasi tepat waktu bahwa pesan ini mulai diproses. OpenBot tidak mengirim ulang pesan agar pekerjaan tidak dijalankan dua kali. OpenBot menunggu hingga 5 menit agar agen mulai bekerja.",
+    "{provider} tidak mengonfirmasi tepat waktu bahwa pesan ini mulai diproses. Openbot Infinite tidak mengirim ulang pesan agar pekerjaan tidak dijalankan dua kali. Openbot Infinite menunggu hingga 5 menit agar agen mulai bekerja.",
   "error.backend.turnStartAbandoned": "Agen tidak mulai memproses pesan ini dalam 5 menit. Kirim ulang pesan.",
   "error.backend.routineResultConnectionOff": "Koneksi perpesanan ini dinonaktifkan atau dihapus. Pilih tempat lain.",
   "error.backend.routineResultNoDelivery": "Pelaksanaan ini tidak memiliki jawaban yang dapat dikirim ulang.",
@@ -263,7 +273,7 @@ export const messages = {
   "error.backend.fileGone": "File tidak ada atau sudah dihapus.",
   "error.backend.managedAttachmentChanged": "Lampiran terkelola hilang atau telah berubah: {name}",
   "error.backend.mailboxStateCorrupt":
-    "Data status kotak surat rusak atau berasal dari versi OpenBot yang lebih baru. OpenBot tidak akan menimpanya.",
+    "Data status kotak surat rusak atau berasal dari versi Openbot Infinite yang lebih baru. Openbot Infinite tidak akan menimpanya.",
   "error.backend.recipientDeleting": "Penerima sedang dihapus. Coba lagi setelah penghapusan selesai.",
   "error.backend.recipientHidden": "Agen ini disembunyikan. Pulihkan agen untuk mengirim pesan.",
   "error.backend.agentIdUnknown":
@@ -285,7 +295,7 @@ export const messages = {
   "error.backend.imageGenerationInterrupted": "Pembuatan gambar terputus.",
   "error.backend.grokVideoNoQuota": "Akun Grok Anda tidak dapat membuat video. Gunakan kredit untuk membuat video.",
   "error.backend.attachmentNotRegularFile": "Hanya file biasa yang dapat dilampirkan: {name}",
-  "error.backend.attachmentCopyFailed": "OpenBot gagal menyalin {name}.",
+  "error.backend.attachmentCopyFailed": "Openbot Infinite gagal menyalin {name}.",
   "error.backend.routineNameRequired": "Masukkan nama rutinitas.",
   "error.backend.routineNameTooLong": "Nama rutinitas terlalu panjang.",
   "error.backend.routineInstructionRequired": "Masukkan instruksi rutinitas.",
@@ -308,7 +318,7 @@ export const messages = {
   "error.backend.routineWaitForAgent": "Tunggu hingga operasi agen selesai sebelum menjalankan rutinitas.",
   "error.backend.routineRunStarting": "Rutinitas ini masih dalam proses mulai. Coba lagi setelah gilirannya dimulai.",
   "error.backend.routineRunNoSession":
-    "OpenBot tidak dapat menghentikan rutinitas yang sedang berjalan karena sesi penyedianya tidak tersedia.",
+    "Openbot Infinite tidak dapat menghentikan rutinitas yang sedang berjalan karena sesi penyedianya tidak tersedia.",
   "error.backend.interruptSelf": "Agen tidak dapat menghentikan dirinya sendiri.",
   "error.backend.interruptOtherWork":
     "Agen ini mengerjakan tugas yang tidak dimulai oleh pesan Anda. Hanya pengguna atau pengirim tugas itu yang dapat menghentikannya.",
@@ -318,7 +328,7 @@ export const messages = {
   "error.backend.interruptStartingCancelled":
     "Permintaan Anda dalam antrean telah dibatalkan. Giliran masih dimulai. Untuk menghentikannya, coba lagi setelah giliran dimulai.",
   "error.backend.interruptNoSession":
-    "OpenBot tidak dapat menghentikan agen ini karena sesi penyedianya tidak tersedia.",
+    "Openbot Infinite tidak dapat menghentikan agen ini karena sesi penyedianya tidak tersedia.",
   "error.backend.memoryTextRequired": "Masukkan teks memori.",
   "error.backend.memoryTextTooLong": "Teks memori terlalu panjang.",
   "error.backend.mcpServerGone": "Server MCP ini sudah tidak ada.",
@@ -334,12 +344,16 @@ export const messages = {
   "error.backend.agentWaitLimit":
     "Agen ini sudah memiliki {count} penantian aktif. Tutup satu penantian dengan openbot.close_wait sebelum membuka yang baru.",
   "error.backend.agentWaitGone": "Penantian ini tidak aktif. Agen telah menutupnya atau seseorang membatalkannya.",
+  "error.backend.agentWaitOtherAgent":
+    "Penantian ini aktif, tetapi milik agen lain. Untuk menutupnya, panggil lagi openbot.close_wait dengan agentId {agentId}.",
+  "error.backend.agentWaitUnknown":
+    "Tidak ada penantian aktif dengan ID ini. Penantian sudah ditutup, atau ID-nya salah. Hasilnya memuat penantian yang aktif.",
   "error.backend.agentWaitNoRequest": "Penantian memerlukan pesan untuk melanjutkan. Giliran ini tidak memiliki pesan.",
   "error.backend.agentWaitOwnChatOnly":
     "Buka penantian di obrolan Anda sendiri atau di utas samping. Saluran atau percakapan di aplikasi perpesanan tidak dapat menunggu.",
   "error.backend.agentWaitNoteRequired": "Berikan catatan singkat tentang hal yang ditunggu.",
   "error.backend.agentWaitUnknownFields":
-    "{fields}: bukan kolom openbot.await_event. Berikan hanya note, dan routineId jika perlu. OpenBot membuat waitId dan memberikannya di hasil.",
+    "{fields}: bukan kolom openbot.await_event. Berikan hanya note, dan routineId jika perlu. Openbot Infinite membuat waitId dan memberikannya di hasil.",
   "error.backend.agentWaitRoutineGone": "Agen ini tidak memiliki rutinitas dengan ID ini.",
   "error.backend.agentWaitNoRoutine":
     "Hanya pelaksanaan salah satu rutinitas Anda yang dapat mengaktifkan kembali tugas yang menunggu. Anda belum memiliki rutinitas. Buat rutinitas dengan openbot.create_routine, lalu buka penantian.",
@@ -357,9 +371,9 @@ export const messages = {
   "error.backend.routineFlowNoReport": "Agen sebelumnya selesai tanpa laporan, jadi agen ini tidak dimulai.",
   "error.backend.routineFlowEarlierAgentEnded":
     "Agen sebelumnya tidak menyelesaikan pekerjaannya, jadi agen ini tidak dimulai.",
-  "error.backend.mcpServerLimit": "OpenBot menyimpan hingga {limit} server MCP.",
+  "error.backend.mcpServerLimit": "Openbot Infinite menyimpan hingga {limit} server MCP.",
   "error.backend.mcpServerNameTaken": "Server MCP bernama {name} sudah ada.",
-  "error.backend.mcpServerInvalid": "OpenBot tidak dapat menyimpan konfigurasi server MCP ini.",
+  "error.backend.mcpServerInvalid": "Openbot Infinite tidak dapat menyimpan konfigurasi server MCP ini.",
   "error.backend.mcpHeaderNameInvalid":
     "Nama header tidak boleh berisi spasi atau simbol seperti : ( ) /. Gunakan nama seperti Authorization, lalu masukkan kunci atau token di Nilai.",
   "error.backend.mcpServerNoAnswer": "Server tidak merespons dalam {seconds} detik.",
@@ -372,12 +386,19 @@ export const messages = {
   "error.backend.mcpSignInUnsavedAccountRefused":
     "Server menolak akun ini. Periksa apakah akun ini memiliki akses, atau ganti akun di browser Anda, lalu coba lagi.",
   "error.backend.mcpSignInClientRefused":
-    "Server masuk menolak OpenBot saat menyelesaikan proses masuk. Masuk lagi agar OpenBot mendaftar ulang ke server.",
+    "Server masuk menolak Openbot Infinite saat menyelesaikan proses masuk. Masuk lagi agar Openbot Infinite mendaftar ulang ke server.",
   "error.backend.googleSignInNeedsAccount":
-    "Masuk ke akun OpenBot terlebih dahulu. OpenBot memerlukan akun ini untuk menyelesaikan proses masuk dengan Google.",
-  "error.backend.googleSignInUnavailable": "OpenBot gagal menyelesaikan proses masuk dengan Google. Coba lagi nanti.",
+    "Masuk ke akun Openbot Infinite terlebih dahulu. Openbot Infinite memerlukan akun ini untuk menyelesaikan proses masuk dengan Google.",
+  "error.backend.googleSignInUnavailable":
+    "Openbot Infinite gagal menyelesaikan proses masuk dengan Google. Coba lagi nanti.",
+  "error.backend.googleSignInHostRemoved":
+    "Openbot Infinite ini telah dihapus dari akun Anda sehingga tidak dapat menyelesaikan proses masuk dengan Google. Hubungkan kembali untuk melanjutkan.",
+  "error.backend.googleSignInOtherAccount":
+    "Openbot Infinite ini milik akun Openbot Infinite lain. Masuk dengan akun tersebut untuk menghubungkan aplikasi Google.",
+  "error.backend.googleSignInServerDeleted":
+    "Server lokal di komputer ini telah dihapus sehingga tidak dapat menyelesaikan proses masuk dengan Google. Pulihkan server untuk melanjutkan.",
   "error.backend.googleMcpDailyLimit":
-    "{service} telah mencapai batas harian OpenBot untuk akun Google ini. Layanan dapat digunakan lagi besok.",
+    "{service} telah mencapai batas harian Openbot Infinite untuk akun Google ini. Layanan dapat digunakan lagi besok.",
   "error.backend.googleMcpLimited": "Google membatasi penggunaan {service} untuk sementara. Coba lagi nanti.",
   "error.backend.googleAppsLimitReached":
     "{service} berhenti karena server ini mencapai batas kredit bulanan untuk aplikasi Google. Pemilik atau admin dapat mengubah batas di Pengaturan server > Aplikasi Google.",
@@ -386,28 +407,28 @@ export const messages = {
   "error.backend.googleAppsBuyOnComputer":
     "{service} berhenti karena server ini sudah memakai panggilan gratis aplikasi Google untuk bulan ini dan kreditnya tidak cukup untuk panggilan berikutnya. Panggilan gratis baru tersedia bulan depan. Di komputer, pemilik atau admin dapat membeli kredit di Pengaturan server > Aplikasi Google.",
   "error.backend.googleAppsCreditsUnavailable":
-    "OpenBot belum dapat memperoleh kredit untuk panggilan {service}. Coba lagi nanti.",
+    "Openbot Infinite belum dapat memperoleh kredit untuk panggilan {service}. Coba lagi nanti.",
   "error.backend.googleAppsMonthlyLimit":
     "Jatah panggilan aplikasi Google berbayar server ini sudah habis bulan ini. Tambahkan kredit, lalu coba lagi.",
   "error.backend.googleCalendarWithheld":
-    "Google menolak permintaan ini: aturan perlindungan data Google melindungi satu atau beberapa kalender atau acara di dalamnya. OpenBot tidak dapat mengubah aturan ini. Untuk membaca acara, coba lagi hanya dengan kalender utama atau rentang waktu yang lebih pendek.",
+    "Google menolak permintaan ini: aturan perlindungan data Google melindungi satu atau beberapa kalender atau acara di dalamnya. Openbot Infinite tidak dapat mengubah aturan ini. Untuk membaca acara, coba lagi hanya dengan kalender utama atau rentang waktu yang lebih pendek.",
   "error.backend.mcpSignInAppRefused":
     "Server masuk tidak menerima aplikasi masuk server ini. Periksa ID klien dan rahasia klien aplikasi masuk, lalu masuk lagi.",
   "error.backend.mcpSignInAppSecretMissing":
     "Server masuk memerlukan rahasia klien. Masukkan rahasia klien di aplikasi masuk server ini, lalu masuk lagi.",
   "error.backend.mcpCommandNotFound": "Perintah tidak ditemukan: {command}",
   "error.backend.mcpPaperDesktopMissing":
-    "OpenBot tidak dapat menemukan Paper. Instal Paper Desktop di komputer yang menjalankan OpenBot. Jalankan Paper Desktop, buka file, lalu hubungkan lagi. Atau hubungkan aplikasi Paper Cloud, yang berfungsi tanpa Paper Desktop.",
+    "Openbot Infinite tidak dapat menemukan Paper. Instal Paper Desktop di komputer yang menjalankan Openbot Infinite. Jalankan Paper Desktop, buka file, lalu hubungkan lagi. Atau hubungkan aplikasi Paper Cloud, yang berfungsi tanpa Paper Desktop.",
   "error.backend.mcpProviderLimit":
     "Jumlah server MCP yang dapat digunakan agen ini terbatas. Untuk menggunakan server ini, nonaktifkan server MCP yang tidak dibutuhkan agen.",
   "error.backend.mcpWorkingDirectoryConfined":
     "Agen dengan izin Hanya ruang kerja tidak dapat memulai server MCP di direktori kerja. Kosongkan direktori kerja server, atau pilih Akses penuh di pengaturan agen.",
   "error.backend.mcpRegistrationRefused":
-    "Server masuk belum menerima OpenBot sebagai aplikasi. Penyebabnya bukan akun Anda. Gunakan cara lain untuk terhubung, misalnya server MCP lokal.",
+    "Server masuk belum menerima Openbot Infinite sebagai aplikasi. Penyebabnya bukan akun Anda. Gunakan cara lain untuk terhubung, misalnya server MCP lokal.",
   "error.backend.mcpRegistrationUnavailable":
-    "Server masuk tidak dapat mendaftarkan OpenBot sebagai aplikasi. Penyebabnya bukan akun Anda. Untuk terhubung, simpan server ini di Marketplace > Aplikasi, lalu tambahkan aplikasi masuk ke server.",
+    "Server masuk tidak dapat mendaftarkan Openbot Infinite sebagai aplikasi. Penyebabnya bukan akun Anda. Untuk terhubung, simpan server ini di Marketplace > Aplikasi, lalu tambahkan aplikasi masuk ke server.",
   "error.backend.mcpSignInAppNeeded":
-    "Server masuk tidak dapat mendaftarkan OpenBot sebagai aplikasi. Penyebabnya bukan akun Anda. Untuk terhubung, buka server ini di Marketplace > Aplikasi, klik Uji koneksi, lalu tambahkan aplikasi masuk.",
+    "Server masuk tidak dapat mendaftarkan Openbot Infinite sebagai aplikasi. Penyebabnya bukan akun Anda. Untuk terhubung, buka server ini di Marketplace > Aplikasi, klik Uji koneksi, lalu tambahkan aplikasi masuk.",
   "error.backend.mcpSignInAbandonedGeneric": "Proses masuk ditinggalkan.",
   "error.backend.mcpSignInForgotten": "Data masuk MCP dilupakan saat proses masuk masih berlangsung.",
   "error.backend.mcpSignInAbandoned": "Proses masuk MCP ditinggalkan.",
@@ -415,45 +436,49 @@ export const messages = {
   "error.backend.mcpSignInNotWebPage": "Alamat masuk bukan halaman web.",
   "error.backend.mcpSignInRequired": "Server ini meminta Anda masuk. Pilih Masuk untuk melanjutkan di browser.",
   "error.backend.mcpSignInOnHost":
-    "Server ini meminta Anda masuk. Masuk ke server ini melalui OpenBot di komputer host.",
+    "Server ini meminta Anda masuk. Masuk ke server ini melalui Openbot Infinite di komputer host.",
   "error.backend.mcpSignInRenewalUnreached":
-    "OpenBot tidak dapat memperbarui sesi masuk ke server ini sekarang karena layanan masuknya tidak menjawab. Anda masih masuk. Coba lagi dalam beberapa menit.",
+    "Openbot Infinite tidak dapat memperbarui sesi masuk ke server ini sekarang karena layanan masuknya tidak menjawab. Anda masih masuk. Coba lagi dalam beberapa menit.",
   "error.backend.mcpSignInNeedsHttps":
-    "Server ini meminta Anda masuk dan OpenBot hanya dapat masuk melalui https. Ubah URL menjadi {url}.",
+    "Server ini meminta Anda masuk dan Openbot Infinite hanya dapat masuk melalui https. Ubah URL menjadi {url}.",
   "error.backend.mcpSignInOtherAddress":
     "Server ini hanya menerima proses masuk di {url}. Ubah URL ke alamat ini, lalu masuk lagi.",
   "error.backend.mcpSignInCancelled": "Proses masuk dibatalkan.",
   "error.backend.mcpSignInTimedOut": "Proses masuk di browser belum selesai.",
   "error.backend.mcpSignInReturnTaken":
-    "Program lain di komputer ini memblokir jalan kembali dari halaman masuk. Tutup salinan OpenBot lainnya, mulai ulang OpenBot, lalu masuk lagi. Anda juga dapat masuk dari aplikasi ponsel OpenBot atau openbot.run/app.",
+    "Program lain di komputer ini memblokir jalan kembali dari halaman masuk. Tutup salinan Openbot Infinite lainnya, mulai ulang Openbot Infinite, lalu masuk lagi. Anda juga dapat masuk dari aplikasi ponsel Openbot Infinite atau openbot.run/app.",
   "error.backend.mcpSignInRefused": "Halaman masuk menolak akses. Masuk lagi.",
   "error.backend.mcpSignInResponseTimedOut": "Respons masuk tidak tiba tepat waktu.",
   "error.backend.mcpSignInMetadataUnreadable":
-    "OpenBot gagal membaca informasi masuk server ini. Periksa alamat server dan coba lagi.",
+    "Openbot Infinite gagal membaca informasi masuk server ini. Periksa alamat server dan coba lagi.",
   "error.backend.mcpSignInAnswerUnreadable":
-    "Server masuk mengirim respons yang tidak dapat dibaca OpenBot. Jika layanan menyediakan kunci API atau token, tambahkan ke pengaturan server ini, lalu uji koneksi lagi.",
+    "Server masuk mengirim respons yang tidak dapat dibaca Openbot Infinite. Jika layanan menyediakan kunci API atau token, tambahkan ke pengaturan server ini, lalu uji koneksi lagi.",
   "error.backend.mcpSignInMetadataInvalid":
-    "Server ini mengirim informasi masuk yang tidak dapat digunakan OpenBot. Mungkin server tidak mengetahui alamatnya sendiri: di aplikasi yang menjalankan server, atur URL-nya, lalu masuk lagi. Atau, jika layanan menyediakan kunci API atau token, tambahkan di bagian Header, lalu uji koneksi lagi.",
+    "Server ini mengirim informasi masuk yang tidak dapat digunakan Openbot Infinite. Mungkin server tidak mengetahui alamatnya sendiri: di aplikasi yang menjalankan server, atur URL-nya, lalu masuk lagi. Atau, jika layanan menyediakan kunci API atau token, tambahkan di bagian Header, lalu uji koneksi lagi.",
   "error.backend.mcpServerExited":
     "Server berhenti sebelum merespons. Jalankan perintah di terminal untuk melihat kesalahannya.",
   "error.backend.mcpServerExitedWithOutput": "Server berhenti sebelum merespons. Pesan server: {detail}",
   "error.backend.mcpServerExitedWithCode":
     "Server berhenti dengan kode keluar {code} sebelum merespons. Pesan server: {detail}",
   "error.backend.mcpServerExitedSilentlyWithCode":
-    "Server berhenti dengan kode keluar {code} sebelum merespons dan tidak menulis teks kesalahan. OpenBot menjalankannya dengan lebih sedikit variabel lingkungan daripada terminal, dan tidak di folder terminal. Jika server memerlukan variabel, seperti kunci API, tambahkan nama variabel di Variabel lingkungan yang diteruskan: server lalu mendapat nilainya dari komputer yang menjalankan OpenBot. Jika server membaca file dari sebuah folder, atur Direktori kerja ke folder tersebut: maka hanya agen Claude dan Codex yang mendapat server ini.",
+    "Server berhenti dengan kode keluar {code} sebelum merespons dan tidak menulis teks kesalahan. Openbot Infinite menjalankannya dengan lebih sedikit variabel lingkungan daripada terminal, dan tidak di folder terminal. Jika server memerlukan variabel, seperti kunci API, tambahkan nama variabel di Variabel lingkungan yang diteruskan: server lalu mendapat nilainya dari komputer yang menjalankan Openbot Infinite. Jika server membaca file dari sebuah folder, atur Direktori kerja ke folder tersebut: maka hanya agen Claude dan Codex yang mendapat server ini.",
   "error.backend.mcpServerDownloadFailed":
     "Server gagal dimulai karena unduhan gagal. Periksa koneksi internet, lalu coba lagi.",
+  "error.backend.mcpServerDownloadUnfinished":
+    "Server tidak dimulai karena unduhannya belum selesai dalam {seconds} detik. Belum ada kunci yang diperiksa. Coba lagi: bagian yang sudah diunduh tetap disimpan.",
   "error.backend.mcpServerCaFileUnusable":
-    "Server gagal dimulai karena file sertifikat {path} tidak ada atau tidak valid. Perbaiki atau hapus baris cafile di file .npmrc atau .bunfig.toml dalam folder utama komputer yang menjalankan OpenBot, lalu coba lagi.",
+    "Server gagal dimulai karena file sertifikat {path} tidak ada atau tidak valid. Perbaiki atau hapus baris cafile di file .npmrc atau .bunfig.toml dalam folder utama komputer yang menjalankan Openbot Infinite, lalu coba lagi.",
   "error.backend.mcpServerFailedToStart": "Server gagal dimulai: {reason}",
   "error.backend.mcpServerProgramMissing":
-    "OpenBot gagal memulai server MCP {name} karena programnya belum terinstal di komputer yang menjalankan OpenBot. Instal aplikasi yang menyediakan {name} di komputer itu, atau nonaktifkan {name} di Marketplace > Aplikasi.",
+    "Openbot Infinite gagal memulai server MCP {name} karena programnya belum terinstal di komputer yang menjalankan Openbot Infinite. Instal aplikasi yang menyediakan {name} di komputer itu, atau nonaktifkan {name} di Marketplace > Aplikasi.",
   "error.backend.mcpServerToolNameUnsupported":
     "{provider} tidak dapat menggunakan server MCP {name} karena tidak menerima nama alat {tool}. Penyedia lain tetap dapat menggunakan {name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} tidak dapat menggunakan server MCP {name} karena format masukan alat {tool} tidak didukung oleh {provider}. Agen {provider} bekerja tanpa {name}. Agen dengan penyedia lain tetap dapat menggunakannya.",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider} tidak menerima alat berikut dari server MCP {name}: {tools}. Alat lain dari {name} berfungsi. Agen dengan penyedia lain dapat menggunakan semua alatnya.",
   "error.backend.mcpServerToolCheckPending":
-    "Agen {provider} tidak menggunakan server MCP {name} di obrolan ini karena {name} tidak mengirim daftar alatnya tepat waktu. Obrolan berikutnya dapat menggunakan {name} setelah OpenBot memeriksa alatnya.",
+    "Agen {provider} tidak menggunakan server MCP {name} di obrolan ini karena {name} tidak mengirim daftar alatnya tepat waktu. Obrolan berikutnya dapat menggunakan {name} setelah Openbot Infinite memeriksa alatnya.",
   "error.backend.mcpServerStartAbandoned":
     "{provider} berhenti menunggu sebelum server dimulai sehingga agennya tidak mendapatkan alat server ini.",
   "error.backend.mcpServerStoppedDuringCall": "Server MCP berhenti sebelum menjawab panggilan ini.",
@@ -468,7 +493,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider} gagal memulai server MCP {name}. Buka {name} di Marketplace > Aplikasi, lalu pilih Uji koneksi untuk melihat penyebabnya.",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} gagal memulai server MCP {name}. Alatnya tidak tersedia bagi {provider}. Karena {provider} memulai server sendiri, uji koneksi di OpenBot bisa saja berhasil. Mulai obrolan baru untuk mencoba lagi.",
+    "{provider} gagal memulai server MCP {name}. Alatnya tidak tersedia bagi {provider}. Karena {provider} memulai server sendiri, uji koneksi di Openbot Infinite bisa saja berhasil. Mulai obrolan baru untuk mencoba lagi.",
   "error.backend.mcpServerRateLimitedInProvider":
     "{provider} gagal memulai server MCP {name} karena server menerima terlalu banyak permintaan. Tunggu beberapa menit, lalu mulai obrolan baru untuk mencoba lagi.",
   "error.backend.mcpServerTimedOutInProvider":
@@ -477,8 +502,26 @@ export const messages = {
     "{provider} gagal memulai server MCP {name} karena server sedang tidak tersedia. Tunggu beberapa menit, lalu mulai obrolan baru untuk mencoba lagi.",
   "error.backend.mcpServerUnreachableInProvider":
     "{provider} gagal menghubungi server MCP {name}. Buka {name} di Marketplace > Aplikasi, lalu pastikan alamatnya benar dan server berjalan. Mulai obrolan baru untuk mencoba lagi.",
+  "error.backend.mcpServerNoToolListInProvider":
+    "{provider} terhubung ke server MCP {name}, tetapi tidak mendapat daftar alat yang bisa digunakan. Pastikan aplikasi yang menjalankan server terbuka, siap, dan versi terbaru. Tunggu satu menit, lalu kirim pesan baru.",
+  "error.backend.mcpServerAccessRefusedInProvider":
+    "{provider} gagal memulai server MCP {name} karena server menolak akses. Buka server itu di Marketplace > Aplikasi, lalu masuk lagi atau periksa kuncinya. Akun Anda mungkin tidak dapat memakai server ini.",
+  "error.backend.mcpServerSignInNotRenewedInProvider":
+    "{provider} gagal memulai server MCP {name} karena Openbot Infinite gagal memperbarui sesi masuk. Jika peringatan ini muncul lagi, buka server di Marketplace > Aplikasi, pilih Keluar, lalu masuk lagi.",
+  "error.backend.mcpServerAddressUnusableInProvider":
+    "{provider} gagal memulai server MCP {name} karena alamatnya tidak memberi jawaban yang dapat dipakai. Buka server di Marketplace > Aplikasi, lalu periksa alamatnya.",
+  "error.backend.mcpServerNotStartedInProvider":
+    "{provider} gagal memulai server MCP {name}, jadi alatnya tidak tersedia. {provider} mencoba lagi pada pesan berikutnya. Jika peringatan ini muncul lagi, agen dengan penyedia lain mungkin dapat memakainya.",
+  "error.backend.mcpServerLastStartFailed":
+    "Tes berhasil, tetapi upaya mulai terakhir oleh {provider} gagal. Kirim pesan baru untuk mencoba lagi. Alasannya: {reason}",
+  "error.backend.mcpServerAnswerRefusedByProvider":
+    "{provider} tidak dapat memakai server MCP {name}, karena tidak menerima jawaban server itu. Chat baru tidak membantu. Agen dengan penyedia lain mungkin dapat memakainya.",
+  "error.backend.mcpServerAnswerRefusedAtLastStart":
+    "Terakhir kali {provider} memulai server MCP {name}, jawaban server itu tidak diterima. Agen dengan penyedia lain mungkin dapat memakainya.",
+  "error.backend.mcpServerToolRefusedByProvider":
+    "{provider} tidak dapat memakai server MCP {name}, karena tidak menerima format alat {tool}. Chat baru tidak membantu. Agen dengan penyedia lain mungkin dapat memakainya.",
   "error.backend.mcpServerProgramNotFoundForProvider":
-    "{provider} gagal memulai server MCP {name} karena OpenBot tidak menemukan programnya. Mulai obrolan baru untuk mencoba lagi. Jika server masih gagal dimulai, buka {name} di Marketplace > Aplikasi, pilih Edit, lalu periksa perintahnya.",
+    "{provider} gagal memulai server MCP {name} karena Openbot Infinite tidak menemukan programnya. Mulai obrolan baru untuk mencoba lagi. Jika server masih gagal dimulai, buka {name} di Marketplace > Aplikasi, pilih Edit, lalu periksa perintahnya.",
   "error.backend.mcpServerNameConflictForProvider":
     "{provider} tidak dapat menggunakan server MCP {name} karena server MCP lain memiliki nama yang sama untuk {provider}. Buka {name} di Marketplace > Aplikasi, pilih Edit, lalu beri nama lain.",
   "error.backend.mcpServerWorkingDirectoryForProvider":
@@ -488,55 +531,65 @@ export const messages = {
   "error.backend.mcpServerOverLimitForProvider":
     "Agen {provider} tidak mendapatkan server MCP {name} karena jumlah server MCP yang dapat digunakannya terbatas. Untuk menggunakan {name}, nonaktifkan server MCP yang tidak dibutuhkan agen.",
   "error.backend.mcpServerConnectionForProvider":
-    "{provider} gagal menggunakan server MCP {name} karena OpenBot gagal menyiapkan koneksinya. Mulai ulang OpenBot, lalu coba lagi.",
+    "{provider} gagal menggunakan server MCP {name} karena Openbot Infinite gagal menyiapkan koneksinya. Mulai ulang Openbot Infinite, lalu coba lagi.",
   "error.backend.githubToolsNotStarted":
     "{provider} gagal mendapatkan alat GitHub karena GitHub tidak merespons. Buka GitHub di Marketplace > Aplikasi dan hubungkan kembali jika diminta. Lalu mulai obrolan baru untuk mencoba lagi.",
   "error.backend.computerUseNotStarted":
-    "{provider} gagal memulai Kendali Komputer sehingga agen belum dapat menggunakan aplikasi lain. Mulai obrolan baru untuk mencoba lagi. Jika gagal lagi, mulai ulang OpenBot dan periksa konfigurasi di Pengaturan > Kendali Komputer.",
+    "{provider} gagal memulai Kendali Komputer sehingga agen belum dapat menggunakan aplikasi lain. Mulai obrolan baru untuk mencoba lagi. Jika gagal lagi, mulai ulang Openbot Infinite dan periksa konfigurasi di Pengaturan > Kendali Komputer.",
+  "error.backend.computerUseNotStartedInMainChat":
+    "Kendali Komputer tidak berjalan untuk {agent} di obrolan utama, jadi agen ini tidak dapat menggunakan aplikasi lain di sana. Mulai obrolan baru dengan agen ini untuk mencoba lagi. Jika gagal lagi, mulai ulang Openbot Infinite dan periksa Pengaturan > Kendali Komputer.",
+  "error.backend.computerUseNotStartedInThread":
+    "Kendali Komputer tidak berjalan untuk {agent} di “{thread}”, jadi agen ini tidak dapat menggunakan aplikasi lain di sana. Mulai obrolan atau utas baru untuk mencoba lagi. Jika gagal lagi, mulai ulang Openbot Infinite dan periksa Pengaturan > Kendali Komputer.",
   "error.backend.mcpAppReconnect":
     "{name} di ChatGPT meminta Anda masuk lagi. Hubungkan kembali {name} di ChatGPT, lalu tanya agen lagi.",
   "error.backend.mcpAppAutoReview":
-    "Aplikasi ChatGPT ini tidak berjalan jika agen menggunakan izin Tanya dulu atau Akses penuh. Aplikasi memerlukan peninjauan persetujuan otomatis Codex yang belum didukung OpenBot. Coba pilih Hanya ruang kerja untuk Akses di pengaturan agen, lalu tanya agen lagi.",
+    "Aplikasi ChatGPT ini tidak berjalan jika agen menggunakan izin Tanya dulu atau Akses penuh. Aplikasi memerlukan peninjauan persetujuan otomatis Codex yang belum didukung Openbot Infinite. Coba pilih Hanya ruang kerja untuk Akses di pengaturan agen, lalu tanya agen lagi.",
+  "error.backend.codexAutoReviewRequired":
+    "Kebijakan Codex organisasi Anda mewajibkan peninjauan otomatis. Codex menyetujui atau menolak tindakan agen ini, jadi Openbot Infinite tidak bertanya kepada Anda lebih dulu.",
   "error.backend.mcpServerSignInPage":
-    "Server MCP {name} meminta Anda masuk di halaman web. OpenBot tidak membuka halaman ini atas permintaan server sehingga permintaan ditolak. Buka {name} di Marketplace > Aplikasi dan masuk, lalu tanya agen lagi.",
+    "Server MCP {name} meminta Anda masuk di halaman web. Openbot Infinite tidak membuka halaman ini atas permintaan server sehingga permintaan ditolak. Buka {name} di Marketplace > Aplikasi dan masuk, lalu tanya agen lagi.",
   "error.backend.mcpServerRequestDeclined":
-    "Server MCP {name} meminta sesuatu yang tidak dapat ditampilkan OpenBot sehingga OpenBot menolaknya.",
+    "Server MCP {name} meminta sesuatu yang tidak dapat ditampilkan Openbot Infinite sehingga Openbot Infinite menolaknya.",
   "error.backend.mcpRequestDeclined":
-    "Salah satu server MCP meminta sesuatu yang tidak dapat ditampilkan OpenBot sehingga OpenBot menolaknya.",
+    "Salah satu server MCP meminta sesuatu yang tidak dapat ditampilkan Openbot Infinite sehingga Openbot Infinite menolaknya.",
   "error.backend.mcpOAuthProxyUnavailable":
-    "OpenBot gagal memulai koneksi masuk lokal untuk server ini. Mulai ulang OpenBot, lalu coba lagi.",
+    "Openbot Infinite gagal memulai koneksi masuk lokal untuk server ini. Mulai ulang Openbot Infinite, lalu coba lagi.",
   "error.backend.mcpOAuthSignInNeeded":
-    "Sesi masuk ke server MCP ini telah berakhir. Pengguna harus masuk lagi ke server melalui OpenBot.",
+    "Sesi masuk ke server MCP ini telah berakhir. Pengguna harus masuk lagi ke server melalui Openbot Infinite.",
   "error.backend.mcpOAuthRenewalFailed":
-    "OpenBot tidak dapat memperbarui sesi masuk ke server MCP ini sekarang. Sesi masuk tetap disimpan, dan permintaan berikutnya akan mencoba lagi. Jika kesalahan ini terus terjadi, pengguna dapat keluar dari server di OpenBot lalu masuk lagi.",
+    "Openbot Infinite tidak dapat memperbarui sesi masuk ke server MCP ini sekarang. Sesi masuk tetap disimpan, dan permintaan berikutnya akan mencoba lagi. Jika kesalahan ini terus terjadi, pengguna dapat keluar dari server di Openbot Infinite lalu masuk lagi.",
   "error.backend.mcpOAuthRequestRefused":
-    "Server MCP menolak permintaan ini, tetapi sesi masuknya masih aktif. Akun mungkin tidak dapat menggunakan alat ini atau izin yang diberikan saat masuk belum lengkap. Pengguna dapat memeriksa paket dan akses akun di layanan tersebut atau masuk lagi ke server melalui OpenBot dan mengizinkan semua akses yang diminta.",
+    "Server MCP menolak permintaan ini, tetapi sesi masuknya masih aktif. Akun mungkin tidak dapat menggunakan alat ini atau izin yang diberikan saat masuk belum lengkap. Pengguna dapat memeriksa paket dan akses akun di layanan tersebut atau masuk lagi ke server melalui Openbot Infinite dan mengizinkan semua akses yang diminta.",
   "error.backend.mcpOAuthScopeNeeded":
-    "Server MCP memerlukan akses lebih dari yang diberikan saat masuk untuk memproses permintaan ini. Sesi masuk tetap disimpan untuk alat lain. Pengguna harus masuk lagi ke server melalui OpenBot dan mengizinkan akses yang diminta.",
+    "Server MCP memerlukan akses lebih dari yang diberikan saat masuk untuk memproses permintaan ini. Sesi masuk tetap disimpan untuk alat lain. Pengguna harus masuk lagi ke server melalui Openbot Infinite dan mengizinkan akses yang diminta.",
   "error.backend.mcpApprovalDeclined":
-    "Pengguna tidak menyetujui tindakan ini di OpenBot sehingga aplikasi tidak menjalankannya. Jangan coba lagi kecuali jika pengguna memintanya.",
+    "Pengguna tidak menyetujui tindakan ini di Openbot Infinite sehingga aplikasi tidak menjalankannya. Jangan coba lagi kecuali jika pengguna memintanya.",
   "error.backend.mcpApprovalClosed":
     "Permintaan persetujuan tindakan ini ditutup sebelum pengguna menjawab sehingga aplikasi tidak menjalankannya. Tanyakan kepada pengguna sebelum mencoba lagi.",
   "error.backend.mcpApprovalNobodyAnswers":
-    "Aplikasi ini meminta persetujuan pengguna untuk tindakan ini, tetapi tidak ada yang dapat menjawab permintaan persetujuan di percakapan ini. Ini dapat terjadi di percakapan aplikasi obrolan atau jika OpenBot tidak mengetahui asal panggilan. Aplikasi tidak menjalankan tindakan ini. Minta pengguna melakukannya di obrolan OpenBot atau langsung di aplikasi tersebut.",
+    "Aplikasi ini meminta persetujuan pengguna untuk tindakan ini, tetapi tidak ada yang dapat menjawab permintaan persetujuan di percakapan ini. Ini dapat terjadi di percakapan aplikasi obrolan atau jika Openbot Infinite tidak mengetahui asal panggilan. Aplikasi tidak menjalankan tindakan ini. Minta pengguna melakukannya di obrolan Openbot Infinite atau langsung di aplikasi tersebut.",
   "error.backend.mcpOAuthScopeUnavailable":
-    "Server MCP memerlukan akses lebih untuk permintaan ini daripada yang dapat diberikan oleh proses masuk Google OpenBot. Sesi masuk tetap disimpan untuk alat lain, dan masuk lagi tidak dapat memberikan akses ini. Pengguna dapat melakukan tindakan ini di aplikasi itu sendiri, misalnya di halaman webnya, atau menyimpan aplikasi masuk sendiri untuk server ini di OpenBot.",
+    "Server MCP memerlukan akses lebih untuk permintaan ini daripada yang dapat diberikan oleh proses masuk Openbot Infinite. Sesi masuk tetap disimpan untuk alat lain, dan masuk lagi tidak dapat memberikan akses ini. Pengguna dapat melakukan tindakan ini di aplikasi itu sendiri, misalnya di halaman webnya, atau menyimpan aplikasi masuk sendiri untuk server ini di Openbot Infinite.",
   "error.backend.mcpApprovalUnavailable":
     "Aplikasi ini meminta persetujuan pengguna untuk tindakan ini, tetapi agen belum dapat menampilkan permintaan persetujuan. Tidak ada perubahan. Pengguna dapat melakukan tindakan ini langsung di aplikasi, misalnya di halaman webnya.",
-  "error.backend.mcpServerUnreachable": "OpenBot gagal menghubungi server. Periksa URL dan jaringan Anda.",
+  "error.backend.mcpServerUnreachable": "Openbot Infinite gagal menghubungi server. Periksa URL dan jaringan Anda.",
+  "error.backend.mcpServerUnreachableAt":
+    "Komputer yang menjalankan Openbot Infinite tidak dapat terhubung ke {host}. Pastikan firewall, VPN, proksi, atau filter DNS di komputer itu tidak memblokir alamat ini.",
   "error.backend.mcpServerCertificateUntrusted":
-    "OpenBot tidak memercayai sertifikat keamanan server ini. Pastikan komputer yang menjalankan OpenBot memercayainya. Jika Anda baru memercayai sertifikat setelah OpenBot dimulai, tutup OpenBot di komputer itu dan buka kembali.",
+    "Openbot Infinite tidak memercayai sertifikat keamanan server ini. Pastikan komputer yang menjalankan Openbot Infinite memercayainya. Jika Anda baru memercayai sertifikat setelah Openbot Infinite dimulai, tutup Openbot Infinite di komputer itu dan buka kembali.",
   "error.backend.mcpLocalServerOff":
     "Tidak ada server yang merespons di {address} pada komputer ini. Mulai server atau aktifkan di aplikasi yang menjalankannya, lalu coba lagi.",
   "error.backend.mcpServerBlocked":
     "Komputer ini memblokir koneksi ke server. Periksa firewall atau perangkat lunak keamanan, lalu coba lagi.",
   "error.backend.mcpServerCookieCheck":
-    "Server ini meminta pemeriksaan browser yang menyetel cookie. OpenBot tidak dapat menyimpan cookie ini, jadi tidak dapat terhubung. Minta pemilik server menghapus pemeriksaan ini untuk alamat ini, atau gunakan alamat lain.",
+    "Server ini meminta pemeriksaan browser yang menyetel cookie. Openbot Infinite tidak dapat menyimpan cookie ini, jadi tidak dapat terhubung. Minta pemilik server menghapus pemeriksaan ini untuk alamat ini, atau gunakan alamat lain.",
   "error.backend.mcpServerIncompatible":
     "Ada respons dari alamat ini, tetapi bukan dari server MCP melalui Streamable HTTP. Periksa URL dan perbarui aplikasi yang menjalankan server.",
+  "error.backend.mcpServerNoToolList":
+    "Server merespons, tetapi tidak memberikan daftar alat yang bisa digunakan Openbot Infinite. Pastikan aplikasi yang menjalankan server terbuka, siap, dan versi terbaru, lalu uji lagi.",
   "error.backend.mcpServerKeyNotAccepted": "Server tidak menerima kunci API. Periksa kunci, lalu coba lagi.",
   "error.backend.mcpRemoteBridge":
-    "{reason} Perintah ini menjalankan penghubung mcp-remote. Pilih Streamable HTTP dengan URL {url} agar OpenBot menangani proses masuk Anda.",
+    "{reason} Perintah ini menjalankan penghubung mcp-remote. Pilih Streamable HTTP dengan URL {url} agar Openbot Infinite menangani proses masuk Anda.",
   "error.backend.oauthNotHttps": "Endpoint OAuth {origin} tidak menggunakan https sehingga kredensial tidak dikirim.",
   "error.backend.oauthTooManyRedirects": "Endpoint OAuth terlalu sering mengalihkan permintaan.",
   "error.backend.oauthRedirectOrigin":
@@ -567,13 +620,17 @@ export const messages = {
   "error.backend.dashboardChart": "Bagan pada kartu tidak valid.",
   "error.backend.dashboardContent": "Judul atau isi kartu kosong atau terlalu panjang.",
   "error.backend.dashboardRefresh": "Pembaruan otomatis memerlukan perintah dan interval antara 10 detik dan 1 hari.",
+  "error.backend.dashboardTabLimit": "Dasbor hanya dapat memuat {limit} tab.",
+  "error.backend.dashboardTabGone": "Tab tidak ada atau sudah dihapus.",
+  "error.backend.dashboardTabAccess":
+    "Tab ini berisi kartu dari agen yang tidak dapat Anda gunakan. Minta admin untuk mengubahnya.",
   "error.backend.dashboardPageLimit": "Dasbor hanya dapat memuat {limit} halaman.",
   "error.backend.dashboardPageGone": "Halaman tidak ada atau sudah dihapus.",
-  "error.backend.dashboardPagePublishUnavailable": "Masuk ke OpenBot untuk memublikasikan halaman.",
+  "error.backend.dashboardPagePublishUnavailable": "Masuk ke Openbot Infinite untuk memublikasikan halaman.",
   "error.backend.dashboardPageContent":
     "Judul atau teks halaman kosong atau terlalu panjang, atau sumber atau rutinitasnya tidak valid.",
   "error.backend.dashboardPageMasked":
-    "OpenBot menyembunyikan rahasia saat menampilkan halaman. Sebagian teks {field} di baris {line}, karakter {column} akan disembunyikan. Kata sandi, PIN, atau kunci tersimpan mungkin merupakan bagian dari kata atau warna di sana. Mungkin juga ada kolom dengan nama rahasia seperti key. Ubah bagian itu, lalu tulis ulang halaman.",
+    "Openbot Infinite menyembunyikan rahasia saat menampilkan halaman. Sebagian teks {field} di baris {line}, karakter {column} akan disembunyikan. Kata sandi, PIN, atau kunci tersimpan mungkin merupakan bagian dari kata atau warna di sana. Mungkin juga ada kolom dengan nama rahasia seperti key. Ubah bagian itu, lalu tulis ulang halaman.",
   "error.backend.workflowFolderLimit": "Satu server dapat memiliki hingga {limit} folder alur kerja.",
   "error.backend.workflowFolderPlacementLimit": "Terlalu banyak alur kerja di dalam folder.",
   "error.backend.sectionNameDuplicate": "Nama bagian harus unik.",
@@ -587,7 +644,7 @@ export const messages = {
     "Tautan ini mengarah ke folder, bukan file. Minta agen memberikan tautan ke file di dalam folder.",
   "error.backend.spreadsheetTooLarge": "Buku kerja ini terlalu besar untuk diedit di sini. Buka di aplikasi lain.",
   "error.backend.spreadsheetSheetMissing": "Lembar ini sudah tidak ada di buku kerja. Buka kembali file.",
-  "error.backend.spreadsheetEditFailed": "OpenBot gagal mengubah buku kerja ini.",
+  "error.backend.spreadsheetEditFailed": "Openbot Infinite gagal mengubah buku kerja ini.",
   "error.backend.sharedPathNotFile": "Jalur bersama tidak mengarah ke file.",
   "error.backend.workspaceFileOutside": "File ruang kerja harus berada di dalam ruang kerja agen.",
   "error.backend.workspacePathNotFile": "Jalur ruang kerja tidak mengarah ke file.",
@@ -610,19 +667,22 @@ export const messages = {
   "error.backend.promptInactive": "Prompt ini sudah tidak aktif.",
   "error.backend.promptAnswerMismatch": "Salah satu jawaban tidak sesuai dengan pertanyaan yang aktif.",
   "error.backend.promptChoiceOnly": "Pertanyaan ini hanya menerima pilihan yang tercantum. Jawab dengan salah satunya.",
+  "error.backend.promptTooManyChoices": {
+    other: "Pertanyaan ini menerima maksimal {count} pilihan. Hapus sebagian, lalu kirim lagi jawabanmu.",
+  },
   "error.backend.uiBlockAnswerInvalid": "Jawaban ini tidak sesuai dengan blok agen.",
   "error.backend.uiBlockActionNotAllowed": "Hanya pemilik server atau admin yang dapat memilih tindakan ini.",
   "error.backend.approvalInactive": "Permintaan persetujuan ini sudah tidak aktif.",
   "error.backend.approvalOwnerOnly": "Hanya pemilik server yang dapat menyetujui tindakan ini.",
   "error.backend.feedbackNeedsPhone":
-    "Hanya aplikasi OpenBot di ponsel yang dapat mengirim laporan ini karena aplikasi menambahkan versi dan log dukungan ponsel. Buka obrolan ini di ponsel. Jika Anda melihat pesan ini di sana, perbarui aplikasi ponsel.",
+    "Hanya aplikasi Openbot Infinite di ponsel yang dapat mengirim laporan ini karena aplikasi menambahkan versi dan log dukungan ponsel. Buka obrolan ini di ponsel. Jika Anda melihat pesan ini di sana, perbarui aplikasi ponsel.",
   "error.backend.takeoverInactive": "Pengambilalihan browser ini sudah tidak aktif.",
   "error.backend.authSubmitting": "Pengiriman data autentikasi sedang berlangsung.",
-  "error.backend.apiKeyListFailed": "OpenBot gagal membaca kunci API yang tersimpan.",
-  "error.backend.apiKeySaveFailed": "OpenBot gagal menyimpan kunci API. Coba lagi.",
+  "error.backend.apiKeyListFailed": "Openbot Infinite gagal membaca kunci API yang tersimpan.",
+  "error.backend.apiKeySaveFailed": "Openbot Infinite gagal menyimpan kunci API. Coba lagi.",
   "error.backend.apiKeySaving": "Kunci API sedang disimpan.",
   "error.backend.apiKeyAnswerUnreadable":
-    "OpenBot gagal membaca kunci API. Masukkan kunci dengan panjang maksimal 8.000 karakter dan pilih siapa yang dapat menggunakannya.",
+    "Openbot Infinite gagal membaca kunci API. Masukkan kunci dengan panjang maksimal 8.000 karakter dan pilih siapa yang dapat menggunakannya.",
   "error.backend.vaultItemSaving": "Item Brankas sedang disimpan.",
   "error.backend.authRequestInactive": "Permintaan autentikasi aman ini sudah tidak aktif.",
   "error.backend.secureAuthUnavailable": "Autentikasi aman tidak tersedia.",
@@ -644,17 +704,17 @@ export const messages = {
   "error.backend.browserProxyUnreachable": "Proksi {name} tidak merespons sehingga halaman tidak terbuka.",
   "error.backend.browserProxySignInRefused": "Proksi {name} menolak data masuk sehingga halaman tidak terbuka.",
   "error.backend.browserSystemProxyFailed":
-    "Proksi di pengaturan komputer yang menjalankan OpenBot tidak merespons atau menolak koneksi sehingga halaman tidak terbuka. Periksa pengaturan proksi komputer itu.",
+    "Proksi di pengaturan komputer yang menjalankan Openbot Infinite tidak merespons atau menolak koneksi sehingga halaman tidak terbuka. Periksa pengaturan proksi komputer itu.",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "Situs atau proksi di pengaturan komputer yang menjalankan OpenBot menutup koneksi tanpa merespons sehingga halaman tidak terbuka. Jika tidak ada situs yang dapat dibuka, periksa pengaturan proksi komputer itu.",
+    "Situs atau proksi di pengaturan komputer yang menjalankan Openbot Infinite menutup koneksi tanpa merespons sehingga halaman tidak terbuka. Jika tidak ada situs yang dapat dibuka, periksa pengaturan proksi komputer itu.",
   "error.backend.browserProfileProxyOrSiteClosed":
     "Situs atau proksi profil browser ini menutup koneksi tanpa merespons sehingga halaman tidak terbuka. Jika tidak ada situs yang dapat dibuka, periksa proksi profil.",
   "error.backend.browserProxyComputerUnreachable":
     "Komputer yang digunakan profil ini tidak merespons sehingga halaman tidak terbuka.",
   "error.backend.browserProxyMemberComputerOffline":
-    "Komputer milik {name} sedang offline sehingga halaman tidak terbuka. Buka OpenBot di komputer itu. Pemilik atau admin juga dapat mengubah proksi profil browser ini menjadi Otomatis.",
+    "Komputer milik {name} sedang offline sehingga halaman tidak terbuka. Buka Openbot Infinite di komputer itu. Pemilik atau admin juga dapat mengubah proksi profil browser ini menjadi Otomatis.",
   "error.backend.browserProxyComputerOffline":
-    "Komputer yang digunakan profil ini sedang offline sehingga halaman tidak terbuka. Buka OpenBot di komputer itu. Pemilik atau admin juga dapat mengubah proksi profil browser ini menjadi Otomatis.",
+    "Komputer yang digunakan profil ini sedang offline sehingga halaman tidak terbuka. Buka Openbot Infinite di komputer itu. Pemilik atau admin juga dapat mengubah proksi profil browser ini menjadi Otomatis.",
   "error.backend.browserProxyComputerSiteNotFound":
     "Komputer yang digunakan profil ini tidak dapat menemukan situs ini sehingga halaman tidak terbuka. Periksa alamatnya. Jika tidak ada situs yang dapat dibuka, periksa koneksi internet komputer itu.",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -667,10 +727,14 @@ export const messages = {
     "Halaman tetap terbuka: ada perubahan yang belum disimpan. Simpan, atau tutup tab untuk membuangnya.",
   "error.backend.browserLowMemory":
     "Memori server ini hampir habis sehingga browser tidak dapat membuka tab lain. Tutup satu tab atau tunggu hingga agen lain selesai.",
+  "error.backend.browserLowMemoryComputer":
+    "Memori komputer ini hampir habis sehingga browser tidak dapat membuka tab lain. Tutup satu tab atau tunggu hingga agen lain selesai.",
   "error.backend.browserNoMemory":
     "Memori server ini hampir habis sehingga browser belum dapat membuka tab. Tunggu hingga agen lain selesai, lalu coba lagi.",
+  "error.backend.browserNoMemoryComputer":
+    "Memori komputer ini hampir habis sehingga browser belum dapat membuka tab. Tunggu hingga agen lain selesai, lalu coba lagi.",
   "error.backend.browserProcessLimit":
-    "Browser tidak dapat menjalankan halaman ini, kemungkinan karena server ini mencapai batas {limit} proses dan thread. Minta pemilik server untuk menaikkan batas itu, misalnya batas proses kontainernya, lalu mulai ulang OpenBot. {detail}",
+    "Browser tidak dapat menjalankan halaman ini, kemungkinan karena server ini mencapai batas {limit} proses dan thread. Minta pemilik server untuk menaikkan batas itu, misalnya batas proses kontainernya, lalu mulai ulang Openbot Infinite. {detail}",
   "error.backend.browserOpenFailed": "Gagal membuka {url}: {reason}",
   "error.backend.popupSecureInput":
     "Pop-up diblokir selama proses input aman. Selesaikan atau batalkan input aman, lalu coba lagi dari halaman.",
@@ -686,6 +750,7 @@ export const messages = {
   "error.backend.authDigitsRange": "Kode autentikasi harus terdiri dari 4–12 digit.",
   "error.backend.authExpired": "Permintaan autentikasi kedaluwarsa.",
   "error.backend.authDigitsRequired": "Masukkan jumlah digit yang diminta.",
+  "error.backend.authCodeRequired": "Masukkan kode lengkap.",
   "error.backend.browserViewProtected": "Tampilan browser dilindungi selama autentikasi.",
   "error.backend.browserPreviewPageChanged": "Halaman browser berubah selama pratinjau. Coba lagi.",
   "error.backend.browserInputProtected": "Input browser dilindungi selama autentikasi.",
@@ -697,6 +762,8 @@ export const messages = {
     "Halaman memindahkan fokus sebelum seluruh teks selesai diketik. Hanya bagian awal teks yang masuk ke kolom. Ambil snapshot baru dan periksa kolom sebelum mengetik lagi.",
   "error.backend.browserScreenshotViewportCut":
     "Tangkapan layar tidak dapat menampilkan seluruh viewport yang diemulasikan, karena ukuran tampilan browser berubah selama pengambilan. Ambil tangkapan layar lagi.",
+  "error.backend.browserAppNotDrawing":
+    "Openbot Infinite berhenti menggambar jendelanya, sehingga browser tidak dapat mengambil tangkapan layar. Openbot Infinite mencoba memperbaikinya saat komputer tidak terkunci dan sedang digunakan. Coba lagi dalam satu menit. Jika jendela Openbot Infinite masih macet, keluar dari Openbot Infinite lalu buka lagi.",
   "error.backend.browserTypingSubmitSkipped":
     "Teks sudah ada di kolom, tetapi halaman memindahkan fokus sehingga Enter tidak dikirim. Jangan ketik ulang teks. Ambil snapshot baru.",
   "error.backend.browserTypingTargetHidden":
@@ -716,13 +783,13 @@ export const messages = {
     "Server merespons dengan status {status}. Periksa URL. Tautan mungkin salah, kedaluwarsa, atau sudah dihapus.",
   "error.backend.mcpServerTemporaryFailure": "{host} sedang mengalami masalah. Coba lagi dalam beberapa menit.",
   "error.backend.mcpServerBlocksNetwork":
-    "{host} memblokir koneksi dari jaringan komputer yang menjalankan OpenBot. Masuk lagi tidak akan membantu. Coba lagi nanti atau gunakan jaringan lain.",
+    "{host} memblokir koneksi dari jaringan komputer yang menjalankan Openbot Infinite. Masuk lagi tidak akan membantu. Coba lagi nanti atau gunakan jaringan lain.",
   "error.backend.mcpServerBearerKey":
     "Server ini menggunakan kunci API dan tidak memerlukan proses masuk. Di bagian Header, isi kunci dengan Authorization dan nilai dengan Bearer, satu spasi, lalu kunci API Anda.",
   "error.backend.mcpSignInAppUrl": "Aplikasi masuk memerlukan URL server yang valid.",
   "error.backend.mcpSignInAppClientId": "Masukkan ID klien aplikasi masuk.",
   "error.backend.mcpSignInAppIssuerChanged":
-    "Server masuk untuk server MCP ini berubah sehingga OpenBot tidak mengirimkan aplikasi masuk kepadanya. Jika perubahan itu benar, hapus aplikasi masuk dan tambahkan kembali.",
+    "Server masuk untuk server MCP ini berubah sehingga Openbot Infinite tidak mengirimkan aplikasi masuk kepadanya. Jika perubahan itu benar, hapus aplikasi masuk dan tambahkan kembali.",
   "error.backend.mcpSignInAppNoServer": "Simpan server MCP ini sebagai server URL sebelum menambahkan aplikasi masuk.",
   "error.backend.mcpSignInAppUnavailable": "Komputer ini tidak dapat menyimpan aplikasi masuk.",
   "error.backend.taskMoveRefused":
@@ -755,11 +822,12 @@ export const messages = {
   "error.backend.taskOpenLimitReached":
     "Agen ini memiliki {count} tugas terbuka. Tutup satu tugas, lalu mulai atau buka tugas lain.",
   "error.backend.taskRemoteUnsupported": "Tugas hanya tersedia untuk agen di komputer ini.",
-  "error.backend.taskMessageFailed": "OpenBot gagal mengirim pesan ke tugas. Coba lagi nanti.",
-  "error.backend.taskStartFailed": "OpenBot gagal memulai tugas. Kerjakan tugasnya dalam giliran ini.",
-  "error.backend.uiBlockActionRunning": "OpenBot masih mengerjakannya. Tunggu hingga selesai.",
+  "error.backend.taskFollowUpFailed": "Tindak lanjut pukul {time} UTC di “{title}” gagal. {reason}",
+  "error.backend.taskMessageFailed": "Openbot Infinite gagal mengirim pesan ke tugas. Coba lagi nanti.",
+  "error.backend.taskStartFailed": "Openbot Infinite gagal memulai tugas. Kerjakan tugasnya dalam giliran ini.",
+  "error.backend.uiBlockActionRunning": "Openbot Infinite masih mengerjakannya. Tunggu hingga selesai.",
   "error.backend.gmailDraftChanged":
-    "Draf berubah setelah ditampilkan OpenBot sehingga tidak dikirim. Minta agen menampilkannya kembali.",
+    "Draf berubah setelah ditampilkan Openbot Infinite sehingga tidak dikirim. Minta agen menampilkannya kembali.",
   "error.backend.gmailSendFailed": "Gmail tidak mengirim draf: {reason}",
   "error.backend.outlookSendFailed": "Outlook tidak mengirim draf: {reason}",
   "error.backend.memorySourceSignedOut":
@@ -768,7 +836,7 @@ export const messages = {
     "{name} tidak tersedia untuk agen ini. Minta pengguna menghubungkannya kembali di pengaturan Anda.",
   "error.backend.webhookDomainInvalid": "Masukkan nama domain, misalnya hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
-    "OpenBot gagal menghubungi https://{domain}. Periksa catatan DNS dan sertifikat TLS, lalu coba lagi.",
+    "Openbot Infinite gagal menghubungi https://{domain}. Periksa catatan DNS dan sertifikat TLS, lalu coba lagi.",
   "error.backend.webhookDomainNotForwarded":
     "{domain} tidak meneruskan permintaan webhook secara utuh ke hooks.openbot.run. Periksa proksi, lalu coba lagi.",
   "error.backend.dashboardPageChanged": "Halaman Dasbor berubah. Tinjau dan coba lagi.",

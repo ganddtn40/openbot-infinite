@@ -25,6 +25,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "Openbot Infinite terbaru gagal dibuka",
   "startup.newerDataLoopBody":
     "Versi Openbot Infinite yang lebih baru menyimpan data Anda dan versi ini ({version}) tidak dapat membukanya. Openbot Infinite {loopVersion} berhenti sebelum terbuka beberapa kali berturut-turut sehingga tidak dipasang ulang.\n\nPasang versi yang lebih baru dari {loopVersion} saat tersedia. Untuk mendapatkan bantuan, buka panduan.\n\nData lokal Anda tidak direset atau ditimpa.",
+  "startup.missingDataTitle": "Openbot Infinite tidak menemukan agen dan chat Anda",
+  "startup.missingDataBody":
+    "Komputer ini memiliki folder agen dari penggunaan Openbot Infinite sebelumnya, tetapi file data Openbot Infinite tidak ada. Jika Anda melanjutkan, Openbot Infinite dimulai tanpa agen dan tanpa chat. Folder agen tetap ada.\n\nJika Anda memiliki cadangan, keluar dari Openbot Infinite dan pulihkan folder data Openbot Infinite terlebih dahulu.",
+  "startup.missingDataStart": "Mulai kosong",
   "startup.newerDataReleases": "Tampilkan rilis",
   "startup.windowBlockedTitle": "Openbot Infinite gagal membuka jendelanya",
   "startup.windowBlockedBody":
@@ -35,7 +39,7 @@ export const messages = {
   "startup.recoveryTitle": "Openbot Infinite gagal dibuka",
   "startup.recoveryBody": {
     other:
-      "OpenBot {version} berhenti sebelum terbuka sebanyak {count} kali berturut-turut. Data lokal Anda tidak direset atau ditimpa.",
+      "Openbot Infinite {version} berhenti sebelum terbuka sebanyak {count} kali berturut-turut. Data lokal Anda tidak direset atau ditimpa.",
   },
   "startup.recoveryHint":
     "Coba lagi atau pasang versi terakhir yang berhasil dibuka. Untuk mendapatkan bantuan, ekspor data diagnostik dan kirim filenya bersama laporan Anda.",
@@ -51,7 +55,10 @@ export const messages = {
   "startup.recoveryQuit": "Keluar",
   "startup.recoveryDiagnosticsSaved": "File diagnostik disimpan.",
   "startup.recoveryActionFailed": "Openbot Infinite gagal melakukan tindakan ini.",
-  "startup.databaseCheckTitle": "Memeriksa basis data",
-  "startup.databaseCheckBody":
-    "Openbot Infinite memeriksa data Anda sebelum dibuka. Untuk basis data besar, proses ini dapat memakan waktu beberapa menit.",
+  "startup.databaseTitle": "Menyiapkan data Anda",
+  "startup.databaseBody": "Openbot Infinite akan terbuka sendiri setelah selesai.",
+  "startup.databaseReading": "Membaca data Anda",
+  "startup.databaseReadAmount": "{read} dari {total}",
+  "startup.databaseUpdating": "Memperbarui data Anda untuk versi ini",
+  "startup.databaseChecking": "Memeriksa kerusakan pada data Anda",
 } as const satisfies PartialTranslation<typeof source>;

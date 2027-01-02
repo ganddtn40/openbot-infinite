@@ -558,14 +558,19 @@ async fn status(state: &State) -> Value {
         .and_then(|v| v.as_str().map(ToOwned::to_owned))
         .unwrap_or_default();
     let proxy = eng::upstream_url();
+    let stopped = eng::is_stopped();
     let last = state.last.lock().ok().and_then(|g| g.clone());
-    let message = status_message(last.as_ref(), &eng::status_note());
+    let message = if stopped {
+        "Stopped.".to_string()
+    } else {
+        status_message(last.as_ref(), &eng::status_note())
+    };
     let blocked = eng::auto_blocked();
     let burned = options["burned"].as_u64().unwrap_or(0);
     // NONE has no exit route to rotate, so a recovery flag still winding down from the left mode
     // must not be reported as active.
-    let recovering = route != "NONE" && eng::is_recovering();
-    let rotating = eng::is_rotating();
+    let recovering = !stopped && route != "NONE" && eng::is_recovering();
+    let rotating = !stopped && eng::is_rotating();
     // The slot keeps the last attempt number after a rotation ends. Report it only while something
     // is running or waiting, or the pill freezes on a stale "1/?".
     let busy = rotating || recovering;
@@ -597,7 +602,7 @@ async fn status(state: &State) -> Value {
         "budget": if busy { last.as_ref().and_then(|e| e.budget) } else { None },
         "forever": last.as_ref().map(|e| e.forever).unwrap_or(false),
         "statusIp": last.as_ref().and_then(|e| e.ip.clone()),
-        "stopped": eng::is_stopped(),
+        "stopped": stopped,
         "stopGeneration": eng::stop_generation(),
         "instanceId": instance_id(),
         // The server plugin requires this marker to recognise its own sidecar. A legacy
@@ -759,6 +764,7 @@ pub async fn dispatch(
                 obj.insert("auto".into(), Value::Bool(true));
                 obj.insert("rotateForever".into(), Value::Bool(false));
                 obj.insert("autoResumeGoal".into(), Value::Bool(false));
+                obj.insert("sessionIdentityRewrite".into(), Value::Bool(true));
                 obj.insert("country".into(), Value::String(String::new()));
                 obj.insert("custom".into(), Value::String(String::new()));
             }

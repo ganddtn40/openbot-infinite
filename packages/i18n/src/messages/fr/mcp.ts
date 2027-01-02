@@ -25,8 +25,10 @@ export const messages = {
   "mcp.local.docs": "Guide d’installation",
   "mcp.signIn.description":
     "Connectez-vous à votre compte {name}. Openbot Infinite obtient les outils accessibles à ce compte, sans mot de passe.",
+  "mcp.signIn.preparing": "Préparation de la connexion…",
   "mcp.signIn.waiting": "En attente du navigateur…",
   "mcp.signIn.continue": "Continuer vers {name}",
+  "mcp.signIn.connectAgain": "Reconnecter",
   "mcp.signIn.pageDescription": "Cette page est ouverte dans le navigateur de {host}. Connectez-vous ici.",
   "mcp.signIn.copyHint": "Si la page ne se charge pas, copiez le lien et ouvrez-le dans un autre navigateur.",
   "mcp.signIn.copyLink": "Copier le lien",
@@ -115,13 +117,13 @@ export const messages = {
   "mcp.panel.signInAppNeeded":
     "Le serveur de connexion ne peut pas enregistrer Openbot Infinite comme application. Pour vous connecter, ajoutez une app de connexion dans la section App de connexion.",
   "mcp.panel.signInAppNeededTools": {
-    one: "Le serveur répond et a {count} outil. Son serveur de connexion ne peut pas enregistrer OpenBot comme application. Pour vous connecter, ajoutez une app de connexion dans la section App de connexion.",
+    one: "Le serveur répond et a {count} outil. Son serveur de connexion ne peut pas enregistrer Openbot Infinite comme application. Pour vous connecter, ajoutez une app de connexion dans la section App de connexion.",
     other:
-      "Le serveur répond et a {count} outils. Son serveur de connexion ne peut pas enregistrer OpenBot comme application. Pour vous connecter, ajoutez une app de connexion dans la section App de connexion.",
+      "Le serveur répond et a {count} outils. Son serveur de connexion ne peut pas enregistrer Openbot Infinite comme application. Pour vous connecter, ajoutez une app de connexion dans la section App de connexion.",
   },
   "mcp.panel.signInWaiting": {
-    one: "Terminez la connexion dans votre navigateur. OpenBot cesse d’attendre après {count} minute.",
-    other: "Terminez la connexion dans votre navigateur. OpenBot cesse d’attendre après {count} minutes.",
+    one: "Terminez la connexion dans votre navigateur. Openbot Infinite cesse d’attendre après {count} minute.",
+    other: "Terminez la connexion dans votre navigateur. Openbot Infinite cesse d’attendre après {count} minutes.",
   },
   "mcp.panel.addSignInApp": "Ajouter une app de connexion",
   "mcp.panel.appTitle": "App de connexion",
@@ -161,6 +163,10 @@ export const messages = {
     "Si le navigateur ne revient pas vers Openbot Infinite, copiez l’adresse qu’il affiche et collez-la ici.",
   "mcp.signIn.relayPasteRequired":
     "Openbot Infinite ne peut pas récupérer seul la connexion depuis le navigateur. Quand vous avez terminé, copiez l’adresse affichée et collez-la ici.",
+  "mcp.signIn.relayStepAllow": "Connectez-vous et autorisez l’accès.",
+  "mcp.signIn.relayStepNotLoaded": "La dernière page ne se charge pas. C'est normal.",
+  "mcp.signIn.relayStepCopy": "Cliquez sur la barre d’adresse et copiez l’adresse complète.",
+  "mcp.signIn.relayStepPaste": "Revenez dans Openbot Infinite et collez l'adresse ci-dessous.",
   "mcp.signIn.relayAddress": "Adresse du navigateur",
   "mcp.signIn.relaySend": "Envoyer",
   "mcp.panel.callbackUrlRelayed":

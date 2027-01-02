@@ -15,7 +15,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.meet.thread": "Open work thread",
   "mobile.chat.meet.transcript": "Google Meet transcript",
   "mobile.chat.meet.unknownSpeaker": "Unknown speaker",
-  "mobile.chat.meet.openbot": "OpenBot",
+  "mobile.chat.meet.openbot": "Openbot Infinite",
   "mobile.chat.meet.partial": "Partial",
   "mobile.chat.meet.joining": "Joining",
   "mobile.chat.meet.live": "Live",
@@ -31,11 +31,13 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.meet.controlFailed": "Could not change the call. Check the call status and try again.",
   "mobile.chat.dictation.microphoneOffTitle": "Microphone access is off",
   "mobile.chat.dictation.microphoneOffMessage":
-    "To dictate a message, allow OpenBot to use the microphone and speech recognition in Settings.",
+    "To dictate a message, allow Openbot Infinite to use the microphone and speech recognition in Settings.",
   "mobile.chat.dictation.stopped": "Dictation stopped",
   "mobile.chat.dictation.tryAgain": "Try again.",
   "mobile.chat.dictation.microphoneUnavailable":
     "The microphone could not start. A call or another app may be using it. End it, then try again.",
+  "mobile.chat.dictation.microphoneDidNotStart":
+    "The microphone did not start. Close other apps that use the microphone or change the sound of this phone, then try again. If this does not help, restart the phone.",
   "mobile.chat.dictation.unavailable": "Dictation is not available",
   "mobile.chat.dictation.languageUnsupported": "Speech recognition does not support your language.",
   "mobile.chat.dictation.serviceUnavailable": "Speech recognition is off or not available on this device.",
@@ -43,6 +45,12 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.dictation.busy": "Another app is using speech recognition. Try again.",
   "mobile.chat.dictation.failed": "Speech recognition failed. Try again.",
   "mobile.chat.dictation.noWords": "No words were recognized. Try again.",
+  "mobile.chat.dictation.cancel": "Cancel dictation",
+  "mobile.chat.dictation.phase.sending": "Sending",
+  "mobile.chat.dictation.phase.waiting": "Waiting to send",
+  "mobile.chat.dictation.phase.failed": "Not sent",
+  "mobile.chat.dictation.phase.kept": "Kept as a draft",
+  "mobile.chat.dictation.phase.empty": "No words recognized",
   "mobile.chat.dictation.modelLoadFailed":
     "The speech model could not load. Remove it and download it again in Settings > Voice.",
   "mobile.chat.dictation.elevenLabsPermission":
@@ -216,6 +224,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.backdrop.undo": "Undo",
   "mobile.chat.backdrop.dismiss": "Close",
   "mobile.chat.attachment.sharingUnavailable": "File sharing is unavailable on this device.",
+  "mobile.chat.attachment.missing": "No longer available. Attach it again.",
   "mobile.chat.attachment.unavailable": "The attachment is unavailable. Try again.",
   "mobile.chat.attachment.downloadStopped": "The download stopped. It starts again when the server is connected.",
   "mobile.chat.attachment.openFailed": "Could not open attachment",
@@ -252,12 +261,14 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.attachment.unsupported":
     "{name}: choose images, MP3 audio, MOV or MP4 video, ZIP archives, PDF, Office documents, EML, text, Markdown, data, or source files.",
   "mobile.chat.attachment.hostRejectsType":
-    "{name}: the host computer does not accept {type} files. Update OpenBot there to attach them.",
+    "{name}: the host computer does not accept {type} files. Update Openbot Infinite there to attach them.",
   "mobile.chat.attachment.hostRejects":
-    "{name}: the host computer does not accept these files. Update OpenBot there to attach them.",
+    "{name}: the host computer does not accept these files. Update Openbot Infinite there to attach them.",
   "mobile.chat.attachment.nameTooLong": "Choose a file with a shorter name.",
   "mobile.chat.attachment.damaged": "The attachment is damaged. Select it again.",
   "mobile.chat.attachment.tooLarge": "{name} is larger than {limit}.",
+  "mobile.chat.attachment.totalTooLarge":
+    "The files in one message can have {limit} in total on this phone. Send the other files in a new message.",
   "mobile.chat.attachment.cameraPermission": "Allow camera access in Settings to take a photo.",
   "mobile.chat.attachment.cameraUnavailable": "This device has no camera.",
   "mobile.chat.attachment.photoNotLoaded":
@@ -302,8 +313,14 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.liveVoice.notSent": "The message was not sent. Speak again.",
   "mobile.chat.liveVoice.offline": "The server is not connected. The conversation continues when it connects again.",
   "mobile.chat.liveVoice.speakFailed": "The reply could not be read aloud.",
+  "mobile.chat.liveVoice.speakerDidNotStart":
+    "The speaker did not start. Close other apps that play or change the sound of this phone, then try again. If this does not help, restart the phone.",
   "mobile.chat.liveVoice.voiceNotReady": "Choose a reply voice in Settings > Voice.",
   "mobile.chat.liveVoice.voiceMissingTitle": "The reply voice is not ready",
+  "mobile.chat.liveVoice.languageTitle": "Wrong language?",
+  "mobile.chat.liveVoice.languageBody":
+    "If live voice wrote your words in the wrong language, select the language that you speak. Your next call then expects it.",
+  "mobile.chat.liveVoice.languageAction": "Choose language",
   "mobile.chat.liveVoice.voiceModelMissing":
     "To start a voice conversation, download the voice model in Settings > Voice.",
   "mobile.chat.liveVoice.languageUnsupported":
@@ -312,17 +329,18 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.liveVoice.elevenLabsPermission":
     "The ElevenLabs key is missing a permission. Check it in Settings > Voice.",
   "mobile.chat.liveVoice.networkNeeded": "ElevenLabs needs a network connection.",
+  "mobile.chat.liveVoice.elevenLabsTimeout": "ElevenLabs did not answer. Check your connection, then try again.",
   "mobile.chat.liveVoice.voiceServerFailed":
     "Your voice server could not read the reply. Check it in Settings > Voice.",
   "mobile.chat.liveVoice.gptUnsupported":
-    "This server does not support GPT live voice. Update OpenBot on the computer that runs it.",
+    "This server does not support GPT live voice. Update Openbot Infinite on the computer that runs it.",
   "mobile.chat.liveVoice.gptFailed": "GPT live voice could not start. Unmute to try again.",
   "mobile.chat.liveVoice.gptEnded": "GPT live voice stopped. Unmute to start it again.",
   "mobile.chat.liveVoice.wordsKept": "The agent did not get your last words. They are in the message box of its chat.",
   "mobile.chat.liveVoice.gptFailedTitle": "GPT live voice could not start",
   "mobile.chat.liveVoice.gptEndedTitle": "GPT live voice stopped",
   "mobile.chat.liveVoice.gptMicrophoneOff":
-    "Allow OpenBot to use the microphone in Settings. Then unmute to try again.",
+    "Allow Openbot Infinite to use the microphone in Settings. Then unmute to try again.",
   "mobile.chat.liveVoice.gptCodexMissingTitle": "GPT live voice is not on this server",
   "mobile.chat.liveVoice.gptCodexMissing":
     "ChatGPT is not downloaded on the computer that runs this server, so GPT live voice cannot start. This chat uses the voice of this phone.",
@@ -378,13 +396,14 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.sideQuestion.send": "Ask side question",
   "mobile.chat.sideQuestion.emptyTitle": "Ask about this chat",
   "mobile.chat.sideQuestion.emptyBody":
-    "{name} reads this chat to answer. Nothing here goes back into it. These questions and answers are temporary, and OpenBot does not save them.",
+    "{name} reads this chat to answer. Nothing here goes back into it. These questions and answers are temporary, and Openbot Infinite does not save them.",
   "mobile.chat.sideQuestion.error": "The agent did not reply. Your question is back in the box below.",
   "mobile.chat.sideQuestion.delete": "Delete side question",
   "mobile.chat.sideQuestion.deleteTitle": "Delete this side question?",
   "mobile.chat.sideQuestion.deleteBody": "Its questions and answers are only on this phone. You cannot get them back.",
   "mobile.chat.sideQuestion.notFound": "This agent is no longer on the server.",
-  "mobile.chat.sideQuestion.unsupported": "This host cannot answer side questions. Update OpenBot on the host.",
+  "mobile.chat.sideQuestion.unsupported":
+    "This host cannot answer side questions. Update Openbot Infinite on the host.",
   "mobile.chat.pins.title": "Pinned messages",
   "mobile.chat.pins.emptyTitle": "No pinned messages",
   "mobile.chat.pins.emptyBody": "Touch and hold a message and tap Pin to keep it here.",
@@ -393,7 +412,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.pins.unpin": "Unpin",
   "mobile.chat.pins.failed": "The pin did not change.",
   "mobile.chat.pins.loadFailed": "Could not load the pinned messages.",
-  "mobile.chat.pins.unsupported": "This host cannot pin messages. Update OpenBot on the host.",
+  "mobile.chat.pins.unsupported": "This host cannot pin messages. Update Openbot Infinite on the host.",
   "mobile.chat.pins.mainChat": "Main chat",
   "mobile.chat.pins.thread": "Side thread",
   "mobile.chat.pins.pinnedBy": "Pinned by {name}",
@@ -451,6 +470,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.message.saveImagesToPhotos": { one: "Save image to Photos", other: "Save {count} images to Photos" },
   "mobile.chat.message.oneFile": "One file",
   "mobile.chat.message.text": "Message text",
+  "mobile.chat.message.showFull": "Show full message",
   "mobile.chat.message.addReaction": "Add reaction",
   "mobile.chat.message.react": "React with {emoji}",
   "mobile.chat.message.moreEmoji": "More emoji",
@@ -488,7 +508,6 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.imageGallery.shareFailed": "Could not share images",
   "mobile.chat.imageGallery.shareNeedsUpdate": "Sharing many images needs the latest version of the app.",
   "mobile.chat.fileGallery.count": { one: "{count} file", other: "{count} files" },
-  "mobile.chat.fileGallery.seeAll": { one: "See all {count} file", other: "See all {count} files" },
   "mobile.chat.fileGallery.position": "{current} of {total}",
   "mobile.chat.fileGallery.options": "File options",
   "mobile.chat.fileGallery.downloadAll": "Download all",
@@ -527,28 +546,29 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.browserSecret.ended": "This sign-in request has ended. Ask the agent to try again.",
   "mobile.chat.browserSecret.oneTimeCode": "One-time code",
   "mobile.chat.browserSecret.takeoverTitle": "Browser takeover",
-  "mobile.chat.browserSecret.takeoverBody": "Complete this step in the browser on the computer running OpenBot.",
+  "mobile.chat.browserSecret.takeoverBody":
+    "Complete this step in the browser on the computer running Openbot Infinite.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Sign in on your computer",
   "mobile.chat.browserSecret.signInBlockedBody":
-    "This site does not accept a sign-in from the server. Open this chat in the OpenBot desktop app on your computer, and sign in there.",
+    "This site does not accept a sign-in from the server. Open this chat in the Openbot Infinite desktop app on your computer, and sign in there.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot could not finish entering the password or code. The fields can be empty again. Type all values again, complete any check on the page, and sign in. Then reload the page before choosing I’m done.",
+    "Openbot Infinite could not finish entering the password or code. The fields can be empty again. Type all values again, complete any check on the page, and sign in. Then reload the page before choosing I’m done.",
   "mobile.chat.browserSecret.takeoverFailed": "The request could not be completed.",
   "mobile.chat.browserSecret.done": "I'm done",
   "mobile.chat.browserSecret.submitOnce": "Submit once to {origin}. This value is not added to chat.",
   "mobile.chat.browserSecret.submitFailed": "The request could not be completed. Check the connection and try again.",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
-    "OpenBot did not use your saved login because the agent ran a script on this page. To use it, ask the agent to reload the page and try again.",
+    "Openbot Infinite did not use your saved login because the agent ran a script on this page. To use it, ask the agent to reload the page and try again.",
   "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "OpenBot did not use your saved login because the agent selected the wrong field on the page.",
+    "Openbot Infinite did not use your saved login because the agent selected the wrong field on the page.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
-    "OpenBot did not use a saved login because the agent did not choose one of the saved logins for this site. Tell the agent which account to use.",
+    "Openbot Infinite did not use a saved login because the agent did not choose one of the saved logins for this site. Tell the agent which account to use.",
   "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "OpenBot did not use your saved login because it has no password for this site.",
+    "Openbot Infinite did not use your saved login because it has no password for this site.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
-    "OpenBot did not use your saved login because it has no authenticator key.",
+    "Openbot Infinite did not use your saved login because it has no authenticator key.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "OpenBot did not use a saved login because it could not read your password manager.",
+    "Openbot Infinite did not use a saved login because it could not read your password manager.",
   "mobile.chat.browserSecret.submit": "Submit",
   "mobile.chat.browserSecret.takeOver": "Take over",
   "mobile.chat.starter.title": "What should we work on first?",
@@ -588,7 +608,14 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.outbox.waitingForFailed": "Waits for the message that was not sent",
   "mobile.chat.outbox.retryHeld": "Retry the message that was not sent",
   "mobile.chat.outbox.failed": "Not sent",
+  "mobile.chat.outbox.expired": "This message waited for more than 24 hours. Send it now?",
+  "mobile.chat.outbox.sendNow": "Send now",
   "mobile.chat.outbox.cancelSend": "Don't send",
+  "mobile.chat.outbox.cancelTitle": "Don't send this message?",
+  "mobile.chat.outbox.cancelBody":
+    "This deletes the message and its files from this phone. Messages that wait for it can then be sent.",
+  "mobile.chat.outbox.cancelUnconfirmedBody":
+    "The server may already have this message. This only removes it from this phone. Messages that wait for it can then be sent.",
   "mobile.chat.outbox.menuHint": "Shows the options for this message.",
   "mobile.chat.outbox.unconfirmed":
     "Not confirmed. Check the chat, then touch and hold the message to edit or cancel it.",
@@ -603,6 +630,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.reply.to": "Reply to: {text}",
   "mobile.chat.reply.attachment": "Attachment",
   "mobile.chat.reply.unavailable": "Message unavailable",
+  "mobile.chat.reply.showOriginal": "Show the original message",
   "mobile.chat.reply.stillWorking": "Still working on this",
   "mobile.chat.question.inputRequired": "Input required. {question}",
   "mobile.chat.activity.waitingForAnswer": "Waiting for your answer",
@@ -625,7 +653,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.approval.effect.permissions":
     "Allow gives {name} these permissions on {server}. Deny keeps the current permissions.",
   "mobile.chat.approval.partial":
-    "{server} sends only the start of this request to the phone. To allow it, update OpenBot on {server}, or open this chat in the OpenBot desktop app. You can deny it here.",
+    "{server} sends only the start of this request to the phone. To allow it, update Openbot Infinite on {server}, or open this chat in the Openbot Infinite desktop app. You can deny it here.",
   "mobile.chat.approval.loading": "Loading the full request…",
   "mobile.chat.approval.loadFailed": "Could not load the full request. You can deny it here.",
   "mobile.chat.approval.skill.replaceTitle": "Replace the {skill} skill with v{version}?",
@@ -633,11 +661,28 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.approval.skill.editsLost": "Your edits in {files} will be lost.",
   "mobile.chat.approval.skill.keepEdits": "Keep my edits",
   "mobile.chat.approval.skill.remove": "Remove",
+  "mobile.chat.approval.workflow.createTitle": "Create {title}?",
+  "mobile.chat.approval.workflow.changeTitle": "Change {title}?",
+  "mobile.chat.approval.workflow.create": "Create workflow",
+  "mobile.chat.approval.workflow.approve": { one: "Approve {count} change", other: "Approve {count} changes" },
+  "mobile.chat.approval.workflow.added": "Added",
+  "mobile.chat.approval.workflow.changed": "Changed",
+  "mobile.chat.approval.workflow.removed": "Removed",
+  "mobile.chat.approval.workflow.before": "Before:",
+  "mobile.chat.approval.workflow.after": "After:",
+  "mobile.chat.approval.workflow.name": "Name",
+  "mobile.chat.approval.workflow.connections": "Connections",
+  "mobile.chat.approval.workflow.layout": "Step positions",
+  "mobile.chat.approval.workflow.showAll": "Show all changes",
+  "mobile.chat.approval.workflow.showLess": "Show less",
+  "mobile.chat.approval.workflow.schedule.hourly": "Every hour at :{minute}",
+  "mobile.chat.approval.workflow.schedule.monthly": "Day {day} of every month at {time}",
+  "mobile.chat.approval.workflow.schedule.cron": "Cron {expression}",
   "mobile.chat.approval.retry": "Try again",
   "mobile.chat.approval.report.bugHeadline": "Found a bug? Let's get it fixed.",
   "mobile.chat.approval.report.ideaHeadline": "Have an idea? Let's make it real.",
   "mobile.chat.approval.report.dontSend": "Not now",
-  "mobile.chat.approval.report.send": "Send to the OpenBot team",
+  "mobile.chat.approval.report.send": "Send to the Openbot Infinite team",
   "mobile.chat.approval.report.phoneAdds": "This phone adds to the report:",
   "mobile.chat.approval.allow": "Allow",
   "mobile.chat.approval.allowForRequest": "Allow for this request",
@@ -651,10 +696,17 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.activity.thinking": "Thinking…",
   "mobile.chat.activity.starting": "Starting {provider}…",
   "mobile.chat.activity.waitingForProvider": "Waiting for {provider}…",
+  "mobile.chat.activity.backgroundWork": "Waiting for background work…",
   "mobile.chat.providerSilent": {
     one: "{provider} has sent no update for {count} minute.",
     other: "{provider} has sent no update for {count} minutes.",
   },
+  "mobile.chat.noAnswerTitle": "No answer yet",
+  "mobile.chat.noAnswerRetry":
+    "{provider} sent nothing for some minutes. Retry stops this turn and sends your message again.",
+  "mobile.chat.noAnswerWorked":
+    "{provider} sent nothing for some minutes. Retry is not possible because the agent may have already done some work. Wait, or stop it.",
+  "mobile.chat.noAnswerStop": "Stop",
   "mobile.chat.thinking.titleLive": "Thinking",
   "mobile.chat.thinking.titleDone": "Thought for {duration}",
   "mobile.chat.thinking.summary": "Thought for {duration} · {steps}",
@@ -704,6 +756,10 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.queue.repliesEnded": "Requests ended",
   "mobile.chat.queue.providerRestart": "Waiting for {provider} to restart",
   "mobile.chat.queue.signIn": "Waiting for {provider} sign-in",
+  "mobile.chat.queue.serverBusy": "Waiting for free memory on the host",
+  "mobile.chat.queue.turnLimit": "Waiting for a free thread on the host",
+  "mobile.chat.queue.agentBusy": "Waiting for other work of this agent",
+  "mobile.chat.queue.oneTurn": "Waiting for the agent's other turn",
   "mobile.chat.queue.usageLimit": "Usage limit reached",
   "mobile.chat.queue.usageLimitResets": "Usage limit reached · Resets {time}",
   "mobile.chat.providerSignIn.title": "{provider} is not signed in",
@@ -712,6 +768,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.queue.replyState.working": "Working",
   "mobile.chat.queue.replyState.replied": "Replied",
   "mobile.chat.queue.replyState.failed": "Failed",
+  "mobile.chat.queue.replyState.interrupted": "Interrupted",
   "mobile.chat.queue.repliesReadNext": "{name} reads the replies next.",
   "mobile.chat.queue.repliesWaitForAll": "{name} reads the replies when every teammate is done.",
   "mobile.chat.queue.repliesHide": "Hide this list",
@@ -741,6 +798,8 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.queue.keep": "Keep",
   "mobile.chat.queue.editedElsewhere": "Another device is editing this message.",
   "mobile.chat.queue.waitsForAgent": "Waiting for another agent",
+  "mobile.chat.queue.waitsForReport": "After the current report",
+  "mobile.chat.queue.waitsForReportReason": "The agent is reading a report now, so the message waits in the queue.",
   "mobile.chat.queue.waitsForRoutine": "Waiting for a routine",
   "mobile.chat.queue.waitsForRoutineReason": "A routine is running now, so the message waits in the queue.",
   "mobile.chat.queue.waitsForAgentReason": "Another agent's request is running now, so the message waits in the queue.",
@@ -748,7 +807,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.queue.sendNowNeedsTurn": "Send now needs a running turn.",
   "mobile.chat.queue.stillHoldingTitle": "Still holding the message",
   "mobile.chat.queue.stillHoldingMessage":
-    "OpenBot could not release this message, so the agent keeps waiting for it. Try again after the phone reconnects.",
+    "Openbot Infinite could not release this message, so the agent keeps waiting for it. Try again after the phone reconnects.",
   "mobile.chat.queue.keepEditing": "Keep editing",
   "mobile.chat.queue.leaveAnyway": "Leave anyway",
   "mobile.chat.queue.discardTitle": "Discard changes?",
@@ -758,7 +817,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.queue.alreadyReceivedKept":
     "The agent already received this message, so it cannot be changed. When you close this screen, your text goes to the message box.",
   "mobile.chat.queue.holding": "Holding the message for you…",
-  "mobile.chat.queue.holdFailed": "OpenBot could not hold this message for editing.",
+  "mobile.chat.queue.holdFailed": "Openbot Infinite could not hold this message for editing.",
   "mobile.chat.queue.messageLabel": "Message",
   "mobile.chat.queue.messagePlaceholder": "Message text",
   "mobile.chat.queue.save": "Save queued message",
@@ -793,13 +852,14 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.threads.renameSave": "Save",
   "mobile.chat.threads.name": "Thread name",
   "mobile.chat.threads.renameUnavailable":
-    "You cannot rename this thread now. Connect to the server, or update OpenBot on the host.",
+    "You cannot rename this thread now. Connect to the server, or update Openbot Infinite on the host.",
   "mobile.chat.threads.delete.action": "Delete",
   "mobile.chat.threads.delete.title": "Delete this thread?",
   "mobile.chat.threads.delete.body":
-    "OpenBot deletes the thread, its messages and its files for good. The main chat does not change.",
-  "mobile.chat.threads.filesUnsupported": "This host cannot take files in a thread. Update OpenBot on the host.",
-  "mobile.chat.threads.unsupported": "This host cannot rename or delete threads. Update OpenBot on the host.",
+    "Openbot Infinite deletes the thread, its messages and its files for good. The main chat does not change.",
+  "mobile.chat.threads.filesUnsupported":
+    "This host cannot take files in a thread. Update Openbot Infinite on the host.",
+  "mobile.chat.threads.unsupported": "This host cannot rename or delete threads. Update Openbot Infinite on the host.",
   "mobile.chat.threads.error.rename": "Could not rename the thread.",
   "mobile.chat.threads.error.delete": "Could not delete the thread.",
   "mobile.chat.channelWork.working": "Working in {channel}",
@@ -825,24 +885,29 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.locationRequest.shared": "Location shared",
   "mobile.chat.locationRequest.declined": "Not shared",
   "mobile.chat.locationRequest.unavailable": "Your phone could not find your location. Try again.",
-  "mobile.chat.locationRequest.denied": "To share your location, allow OpenBot to use it in Settings.",
+  "mobile.chat.locationRequest.denied": "To share your location, allow Openbot Infinite to use it in Settings.",
   "mobile.chat.healthRequest.appName": "Apple Health",
   "mobile.chat.healthRequest.share": "Share once",
   "mobile.chat.healthRequest.save": "Save once",
   "mobile.chat.healthRequest.alwaysAllow": "Always allow",
+  "mobile.chat.healthRequest.alwaysAllowRoutine": "Always allow this routine",
   "mobile.chat.healthRequest.decline": "Don't share",
   "mobile.chat.healthRequest.declineSave": "Don't save",
   "mobile.chat.healthRequest.alwaysAllowedRead":
     "This agent reads your Apple Health data without asking while you use the app.",
   "mobile.chat.healthRequest.alwaysAllowedWrite":
     "This agent saves to Apple Health without asking while you use the app.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineRead":
+    "This routine reads your Apple Health data without asking while this chat is open.",
+  "mobile.chat.healthRequest.alwaysAllowedRoutineWrite":
+    "This routine saves to Apple Health without asking while this chat is open.",
   "mobile.chat.healthRequest.askEveryTime": "Ask every time",
   "mobile.chat.healthRequest.reading": "Reading Apple Health…",
   "mobile.chat.healthRequest.loading": "Loading the Apple Health request…",
   "mobile.chat.healthRequest.notLoaded": "The Apple Health request did not load. Try again.",
   "mobile.chat.healthRequest.saving": "Saving to Apple Health…",
   "mobile.chat.healthRequest.readPrivate": "Your phone adds up this data and sends the result to this agent once.",
-  "mobile.chat.healthRequest.writePrivate": "OpenBot saves these entries in Apple Health on this phone.",
+  "mobile.chat.healthRequest.writePrivate": "Openbot Infinite saves these entries in Apple Health on this phone.",
   "mobile.chat.healthRequest.shared": "Health data shared",
   "mobile.chat.healthRequest.saved": "Saved to Apple Health",
   "mobile.chat.healthRequest.declined": "Not shared",
@@ -851,7 +916,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.healthRequest.failed": "Apple Health did not answer. Try again.",
   "mobile.chat.healthRequest.deniedTitle": "Apple Health access is off",
   "mobile.chat.healthRequest.denied":
-    "Some entries were not saved. To save them, allow OpenBot in the Health settings.",
+    "Some entries were not saved. To save them, allow Openbot Infinite in the Health settings.",
   "mobile.chat.healthRequest.openSettings": "Open Settings",
   "mobile.chat.healthRequest.readSummary": "{types} · {range}",
   "mobile.chat.healthRequest.range": "{start} – {end}",
@@ -913,7 +978,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.appSuggestion.undo": "Undo",
   "mobile.chat.appSuggestion.notAllowed": "Only the server owner or an admin can connect {name}.",
   "mobile.chat.appSuggestion.unavailable": "This server cannot connect {name}.",
-  "mobile.chat.appSuggestion.needsMac": "{name} works only on a Mac that runs OpenBot.",
+  "mobile.chat.appSuggestion.needsMac": "{name} works only on a Mac that runs Openbot Infinite.",
   "mobile.chat.mcpSignIn.signInNamed": "Sign in to {name}",
   "mobile.chat.mcpSignIn.signedIn": "Signed in",
   "mobile.chat.skillSuggestion.saveNamed": "Save {name} as a skill",

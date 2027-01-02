@@ -400,8 +400,8 @@ export const messages = {
   "workflow.github.event.pr.checksFailed": "Checks mislukt",
   "workflow.github.event.pr.merged": "Pull request samengevoegd",
   "workflow.github.event.comment": "Nieuwe reactie",
-  "workflow.github.event.mention": "@Openbot Infinitegit genoemd",
-  "workflow.github.event.assigned": "Toegewezen aan @Openbot Infinitegit",
+  "workflow.github.event.mention": "@openbotgit genoemd",
+  "workflow.github.event.assigned": "Toegewezen aan @openbotgit",
   "workflow.github.trigger.event": "Event",
   "workflow.github.trigger.labelAdded": "Label toegevoegd",
   "workflow.github.trigger.hasLabel": "Heeft label",
@@ -420,6 +420,10 @@ export const messages = {
   "workflow.github.alert.missing": "Openbot Infinite kan {repository} niet zien op GitHub.",
   "workflow.github.alert.readOnly": "Openbot Infinite kan issues en pull requests in {repository} niet wijzigen.",
   "workflow.github.alert.eventsOff": "GitHub stuurt nog geen events van {repository}.",
+  "workflow.github.alert.hostRemoved":
+    "Deze Openbot Infinite is uit je account verwijderd en ontvangt geen GitHub-events.",
+  "workflow.github.alert.reconnecting":
+    "Er komen nu geen events van {repository}. Openbot Infinite probeert opnieuw te verbinden.",
   "workflow.github.alert.notReceiving":
     "Openbot Infinite ontvangt nu geen events van {repository}. Nieuwe events starten geen runs tot de verbinding terug is.",
   "workflow.github.alert.noEvent":
@@ -527,6 +531,8 @@ export const messages = {
   "workflow.canvas.label": "Workflowcanvas: {name}",
   "workflow.canvas.untitled": "Naamloze workflow",
   "workflow.canvas.opening": "Workflow openen…",
+  "workflow.canvas.failed.title": "Deze workflow kon niet worden geopend",
+  "workflow.canvas.failed.open": "{name} openen",
   "workflow.canvas.updating": "Bijwerken…",
   "workflow.canvas.copyOf": "{name} kopie",
   "workflow.canvas.step": "Stap",
@@ -758,11 +764,6 @@ export const messages = {
   "workflow.canvas.deleteUndo.action": "Ongedaan maken",
   "workflow.canvas.deleteConfirm.title": "{name} verwijderen?",
   "workflow.canvas.deleteConfirm.body": "De workflow en zijn runs worden verwijderd voor elk lid van de server.",
-  "workflow.canvas.none.lead": "Stel de stappen één keer in.",
-  "workflow.canvas.none.title": "Laat hem {run}.",
-  "workflow.canvas.none.run": "draaien",
-  "workflow.canvas.none.trigger": "Een trigger start de workflow.",
-  "workflow.canvas.none.handoff": "Elke stap geeft zijn resultaat door aan de volgende.",
   "workflow.builder.minimize": "Workflowchat minimaliseren",
   "workflow.builder.expand": "Workflowchat uitvouwen",
   "workflow.builder.title": "Workflowchat",
@@ -784,7 +785,7 @@ export const messages = {
   "workflow.builder.change.linked": "Verbonden",
   "workflow.page.failed": "Openbot Infinite kan dit niet doen. Probeer het opnieuw.",
   "workflow.page.needsNewerApp":
-    "Deze workflow heeft stappen uit een nieuwere Openbot Infinite. Werk Openbot Infinite bij om hem te wijzigen.",
+    "Deze workflow heeft stappen uit een nieuwere Openbot Infinite. Werk de Openbot Infinite-app op deze computer bij om hem te wijzigen.",
   "workflow.page.needsReload":
     "Deze workflow heeft stappen uit een nieuwere Openbot Infinite. Laad deze pagina opnieuw om hem te wijzigen.",
   "workflow.page.manageOnly": "Om deze workflow te wijzigen, heb je “Kan beheren” nodig voor elk van de agents ervan.",

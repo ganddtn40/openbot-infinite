@@ -51,7 +51,7 @@ export const messages = {
   "import.guide.commandNote":
     "พิมพ์คำสั่งนี้ในแชท Hermes หรือในเทอร์มินัลให้เรียกใช้ hermes skills install ด้วยชื่อเดียวกัน Hermes จะสแกนสกิลก่อนติดตั้ง",
   "import.guide.hermesSkillNote":
-    "บันทึกเป็น ~/.hermes/skills/Openbot Infinite-export/SKILL.md Hermes จะพบสกิลนี้ในแชทถัดไป การส่งออกจะไม่รวมสกิลนี้",
+    "บันทึกเป็น ~/.hermes/skills/openbot-export/SKILL.md Hermes จะพบสกิลนี้ในแชทถัดไป การส่งออกจะไม่รวมสกิลนี้",
   "import.guide.hermesMessageNote":
     "เอเจนต์จะถามว่าจะส่งออกโปรไฟล์ใด แล้วบันทึกไฟล์ .zip ไว้ใน Downloads คีย์และเซิร์ฟเวอร์ MCP จะยังอยู่ใน Hermes",
   "import.review.title": "ไฟล์ส่งออกจาก {source}",

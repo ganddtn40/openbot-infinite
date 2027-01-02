@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "このホストではイベントを利用できません。",
-  "error.backend.databaseIntegrity": "OpenBot のデータベースが整合性チェックに失敗しました。",
+  "error.backend.databaseIntegrity": "Openbot Infinite のデータベースが整合性チェックに失敗しました。",
   "error.backend.creditsHoldAdminOnly":
     "エージェントのクレジット使用を許可できるのは、このサーバーのオーナーまたは管理者のみです。",
   "error.backend.creditsHoldShort": "クレジットがまだ足りません。",
@@ -20,8 +20,8 @@ export const messages = {
   "error.backend.browserViewLimit": "このホストで開いているブラウザービューが多すぎます。",
   "error.backend.browserViewEnded": "このページのライブビューは終了しました。",
   "error.backend.browserViewFailed": "このページのライブビューは失敗しました。",
-  "error.backend.windowTemporarilyUnavailable": "OpenBot ウィンドウは一時的に使用できません。",
-  "error.backend.windowUnavailable": "OpenBot ウィンドウを使用できません。",
+  "error.backend.windowTemporarilyUnavailable": "Openbot Infinite ウィンドウは一時的に使用できません。",
+  "error.backend.windowUnavailable": "Openbot Infinite ウィンドウを使用できません。",
   "error.backend.sunshineApiHttp": "Sunshine API が HTTP {status} で失敗しました。",
   "error.backend.sunshinePortsUnavailable":
     "リモートデスクトップ用に空いている Sunshine のポート群を確保できませんでした。",
@@ -38,7 +38,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight が Sunshine とのペアリングを拒否しました。",
   "error.backend.moonlightNoPin": "Moonlight がペアリング PIN を返しませんでした。",
   "error.backend.moonlightPairingIncomplete": "Moonlight のペアリングが完了しませんでした。",
-  "error.backend.moonlightWebNotEmbedded": "Moonlight Web は OpenBot 組み込みビルドではありません。",
+  "error.backend.moonlightWebNotEmbedded": "Moonlight Web は Openbot Infinite 組み込みビルドではありません。",
   "error.backend.moonlightEmptyResponse": "Moonlight が空の応答を返しました。",
   "error.backend.remoteDesktopTimeout": "リモートデスクトップの要求がタイムアウトしました。",
   "error.backend.moonlightApiHttp": "Moonlight API が HTTP {status} で失敗しました。",
@@ -59,12 +59,12 @@ export const messages = {
   "error.backend.browserUserControlUnsupported":
     "このリモートホストは、ブラウザーのタブの操作の引き継ぎに対応していません。",
   "error.backend.browserSignInUnsupported": "このリモートホストはこのコンピューターからのサインインを受け取れません。",
-  "error.backend.browserSignInOpenFailed": "OpenBot はサインインウィンドウを開けませんでした。",
+  "error.backend.browserSignInOpenFailed": "Openbot Infinite はサインインウィンドウを開けませんでした。",
   "error.backend.browserSignInLoadFailed":
-    "OpenBot はサインインウィンドウでページを読み込めませんでした。インターネット接続を確認してから、サインインウィンドウをもう一度開いてください。",
-  "error.backend.browserSignInReadFailed": "OpenBot はウィンドウからサインインを読み取れませんでした。",
+    "Openbot Infinite はサインインウィンドウでページを読み込めませんでした。インターネット接続を確認してから、サインインウィンドウをもう一度開いてください。",
+  "error.backend.browserSignInReadFailed": "Openbot Infinite はウィンドウからサインインを読み取れませんでした。",
   "error.backend.browserSignInSitePrompt":
-    "このサイトは独自のユーザー名とパスワードを求めています。OpenBot はこの種類のサインインをこのコンピューターから送信できません。",
+    "このサイトは独自のユーザー名とパスワードを求めています。Openbot Infinite はこの種類のサインインをこのコンピューターから送信できません。",
   "error.backend.browserStopUnsupported": "このリモートホストはページの読み込みを停止できません。",
   "error.backend.browserSiteDataUnsupported": "このリモートホストはサイトデータを消去できません。",
   "error.backend.browserSiteDataUnavailable":
@@ -86,19 +86,23 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine の準備ができませんでした。{reason}",
   "error.backend.channelLeadModelUnavailable": "チャンネルリードのモデルを使用できません。",
   "error.backend.contextCompactionIneffective":
-    "圧縮してもこのチャットは小さくなりません。2回圧縮しても、モデルのコンテキストウィンドウの{percent}%を使っているため、OpenBotは自動圧縮を止めます。ウィンドウの大部分はツールと指示が使っています。このエージェントに不要なMCPサーバーやコンピューター操作をオフにするか、より大きなウィンドウのモデルを選んでください。その後、新しいチャットを開始してください。",
+    "圧縮してもこのチャットは小さくなりません。2回圧縮しても、モデルのコンテキストウィンドウの{percent}%を使っているため、Openbot Infiniteは自動圧縮を止めます。ウィンドウの大部分はツールと指示が使っています。このエージェントに不要なMCPサーバーやコンピューター操作をオフにするか、より大きなウィンドウのモデルを選んでください。その後、新しいチャットを開始してください。",
   "error.backend.contextCompactionStopped":
-    "このチャットの圧縮が2回続けて失敗したため、OpenBot は自動圧縮を停止します。試行のたびにチャット全体がモデルに送信され、プランの上限を消費します。もう一度試すには「今すぐ圧縮」を選択するか、新しいチャットを開始してください。",
+    "このチャットの圧縮が2回続けて失敗したため、Openbot Infinite は自動圧縮を停止します。試行のたびにチャット全体がモデルに送信され、プランの上限を消費します。もう一度試すには「今すぐ圧縮」を選択するか、新しいチャットを開始してください。",
+  "error.backend.contextCompactionStoppedLocal":
+    "このチャットの圧縮が2回続けて失敗したため、Openbot Infinite は自動圧縮を停止します。もう一度試すには「今すぐ圧縮」を選択するか、新しいチャットを開始してください。",
   "error.backend.contextCompactionRetrying":
-    "プロバイダーはこのチャットを圧縮できず、再試行しています。圧縮が終わるまで、このチャットの新しいメッセージは待機します。すぐに終わらない場合、OpenBot は圧縮を停止してメッセージを送信します。",
+    "プロバイダーはこのチャットを圧縮できず、再試行しています。圧縮が終わるまで、このチャットの新しいメッセージは待機します。すぐに終わらない場合、Openbot Infinite は圧縮を停止してメッセージを送信します。",
   "error.backend.contextCompactionFailed":
     "このチャットの圧縮に失敗しました。チャットは変更されていません。待機中のメッセージは今エージェントに送られます。",
   "error.backend.contextCompactionRefused":
     "{provider} がこのチャットの圧縮を拒否しました。チャットは変更されていません。待機中のメッセージは今エージェントに送られます。もう一度試すには「今すぐ圧縮」を選択するか、新しいチャットを開始してください。",
   "error.backend.contextCompactionRefusedStopped":
-    "{provider} がこのチャットの圧縮を拒否しました。このチャットの圧縮が2回続けて失敗したため、OpenBot は自動圧縮を停止します。もう一度試すには「今すぐ圧縮」を選択するか、新しいチャットを開始してください。",
+    "{provider} がこのチャットの圧縮を拒否しました。このチャットの圧縮が2回続けて失敗したため、Openbot Infinite は自動圧縮を停止します。もう一度試すには「今すぐ圧縮」を選択するか、新しいチャットを開始してください。",
+  "error.backend.contextCompactionCancelled":
+    "Pi の拡張機能がこの圧縮をキャンセルしたため、チャットは変わっていません。この拡張機能はチャットを自分で小さくできます。Openbot Infinite で圧縮するには、拡張機能の設定を変更するか、オフにしてください。",
   "error.backend.contextCompactionTimedOut":
-    "このチャットの圧縮に時間がかかりすぎたため、OpenBot が停止しました。チャットは変更されていません。待機中のメッセージは今エージェントに送られます。",
+    "このチャットの圧縮に時間がかかりすぎたため、Openbot Infinite が停止しました。チャットは変更されていません。待機中のメッセージは今エージェントに送られます。",
   "error.backend.providerModelAtCapacity":
     "モデルが混雑しています。プロバイダーは数分後に再試行します。今すぐ続けるには、ターンを停止して別のモデルを選んでください。",
   "error.backend.providerModelRerouted":
@@ -118,13 +122,15 @@ export const messages = {
   "error.backend.providerRetryingSignIn":
     "プロバイダーでこのリクエストが{attempts}回失敗し、再試行しています。前回は、プロバイダーがサインインを受け付けませんでした。エージェントが続かない場合は、ターンを停止してください。",
   "error.backend.providerRetryingLargeContext":
-    "プロバイダーでこのリクエストが{attempts}回失敗し、再試行しています。このチャットはモデルのコンテキストウィンドウの{percent}%を使っています。エージェントが続かない場合は、ターンを停止してください。OpenBotは次のメッセージの前にチャットを圧縮します。",
+    "プロバイダーでこのリクエストが{attempts}回失敗し、再試行しています。このチャットはモデルのコンテキストウィンドウの{percent}%を使っています。エージェントが続かない場合は、ターンを停止してください。Openbot Infiniteは次のメッセージの前にチャットを圧縮します。",
   "error.backend.sharedDataUnavailable": "共有データを使用できません。",
   "error.backend.sharedTableMissing": "このテーブルはもう存在しません。",
-  "error.backend.shuttingDown": "OpenBot を終了しています。",
+  "error.backend.shuttingDown": "Openbot Infinite を終了しています。",
   "error.backend.channelUnconfirmedStart":
     "チャンネルに開始が未確認の割り当てがあります。削除する前に結果を確認してください。",
   "error.backend.channelNotFound": "チャンネルが見つかりません。",
+  "error.backend.channelIdNear":
+    "ID {id} のチャンネルはありません。チャンネル {name} の ID {nearId} がほぼ同じです。このチャンネルのことなら、その ID でもう一度お試しください。",
   "error.backend.channelMemberUnavailable": "チャンネルのメンバーを使用できません。",
   "error.backend.channelInstructionsTooLong":
     "指示を2,000文字以内に短くしてください。これより長い指示は保存されません。",
@@ -225,13 +231,17 @@ export const messages = {
   "error.backend.routineRunGone": "このルーティンの実行はもう存在しません。",
   "error.backend.routineProviderFailures":
     "「{name}」の直近 3 回の定期実行でプロバイダーへのリクエストが失敗しました。スケジュールは有効なままです。実行履歴とエージェントのモデルを確認してください。",
+  "error.backend.routineProviderFailuresSlowed":
+    "「{name}」の直近 3 回の定期実行でプロバイダーへのリクエストが失敗しました。実行が成功するまで、Openbot Infinite は実行頻度を下げます。実行履歴とエージェントのモデルを確認してください。",
   "error.backend.routineRunFailedNoReason":
     "実行はエラーで停止しましたが、理由は届いていません。実行を開いて、エージェントが何をしたかを確認してください。",
   "error.backend.routineRunNotStarted":
-    "OpenBot はエージェントのフォルダーを開けなかったため、この実行は開始されませんでした。",
+    "Openbot Infinite はエージェントのフォルダーを開けなかったため、この実行は開始されませんでした。",
+  "error.backend.scheduledRunFolderUnavailable":
+    "Openbot Infinite はエージェントのフォルダーを開けなかったため、この実行は開始されませんでした。フォルダーが再び使えるようになったら、ルーティンを開いて「テスト実行」を選択してください。",
   "error.backend.turnNotStarted": "プロバイダーはこのターンを開始しませんでした。",
   "error.backend.turnStartUnconfirmed":
-    "{provider} はこのメッセージを開始したことを時間内に確認しませんでした。作業が二重に実行されないように、OpenBot はメッセージを再送信しません。OpenBot はエージェントが開始するまで最大 5 分待ちます。",
+    "{provider} はこのメッセージを開始したことを時間内に確認しませんでした。作業が二重に実行されないように、Openbot Infinite はメッセージを再送信しません。Openbot Infinite はエージェントが開始するまで最大 5 分待ちます。",
   "error.backend.turnStartAbandoned":
     "エージェントは 5 分以内にこのメッセージを開始しませんでした。メッセージをもう一度送信してください。",
   "error.backend.routineResultConnectionOff":
@@ -275,7 +285,7 @@ export const messages = {
   "error.backend.fileGone": "ファイルが存在しないか、すでに削除されています。",
   "error.backend.managedAttachmentChanged": "管理対象の添付ファイルが見つからないか、変更されています: {name}",
   "error.backend.mailboxStateCorrupt":
-    "メールボックスの状態が破損しているか、新しいバージョンの OpenBot のものです。上書きしません。",
+    "メールボックスの状態が破損しているか、新しいバージョンの Openbot Infinite のものです。上書きしません。",
   "error.backend.recipientDeleting": "受信者を削除中です。削除が終わってから再試行してください。",
   "error.backend.recipientHidden": "このエージェントは非表示です。メッセージを送るには元に戻してください。",
   "error.backend.agentIdUnknown":
@@ -296,7 +306,7 @@ export const messages = {
   "error.backend.grokVideoNoQuota":
     "この Grok アカウントでは動画を作成できません。代わりにクレジットで動画を生成してください。",
   "error.backend.attachmentNotRegularFile": "添付できるのは通常のファイルだけです: {name}",
-  "error.backend.attachmentCopyFailed": "OpenBot は {name} をコピーできませんでした。",
+  "error.backend.attachmentCopyFailed": "Openbot Infinite は {name} をコピーできませんでした。",
   "error.backend.routineNameRequired": "ルーティン名が必要です。",
   "error.backend.routineNameTooLong": "ルーティン名が長すぎます。",
   "error.backend.routineInstructionRequired": "ルーティンの指示が必要です。",
@@ -320,7 +330,7 @@ export const messages = {
   "error.backend.routineRunStarting":
     "このルーティンの実行はまだ開始中です。ターンが始まってからもう一度お試しください。",
   "error.backend.routineRunNoSession":
-    "プロバイダーのセッションを使用できないため、OpenBot は実行中のルーティンを中断できません。",
+    "プロバイダーのセッションを使用できないため、Openbot Infinite は実行中のルーティンを中断できません。",
   "error.backend.interruptSelf": "エージェントは自分自身を中断できません。",
   "error.backend.interruptOtherWork":
     "このエージェントは、あなたのメッセージで開始されていないタスクを実行中です。そのタスクを停止できるのは、ユーザーまたはそのタスクの送信者だけです。",
@@ -331,7 +341,7 @@ export const messages = {
   "error.backend.interruptStartingCancelled":
     "待機中のリクエストをキャンセルしました。ターンはまだ開始処理中です。停止するには、ターンの開始後にもう一度お試しください。",
   "error.backend.interruptNoSession":
-    "プロバイダーのセッションを使用できないため、OpenBot はこのエージェントを中断できません。",
+    "プロバイダーのセッションを使用できないため、Openbot Infinite はこのエージェントを中断できません。",
   "error.backend.memoryTextRequired": "メモリーのテキストが必要です。",
   "error.backend.memoryTextTooLong": "メモリーのテキストが長すぎます。",
   "error.backend.mcpServerGone": "この MCP サーバーはもう存在しません。",
@@ -347,12 +357,16 @@ export const messages = {
   "error.backend.agentWaitLimit":
     "このエージェントにはすでに開いている待機が {count} 件あります。別の待機を開く前に、openbot.close_wait で待機を閉じてください。",
   "error.backend.agentWaitGone": "この待機は開いていません。エージェントが閉じたか、誰かがキャンセルしました。",
+  "error.backend.agentWaitOtherAgent":
+    "この待機は開いていますが、別のエージェントのものです。閉じるには、agentId {agentId} を指定して openbot.close_wait をもう一度呼び出してください。",
+  "error.backend.agentWaitUnknown":
+    "この ID の開いている待機はありません。待機がすでに閉じられているか、ID が間違っています。結果に開いている待機の一覧があります。",
   "error.backend.agentWaitNoRequest": "待機を続行するにはメッセージが必要です。このターンにはメッセージがありません。",
   "error.backend.agentWaitOwnChatOnly":
     "待機は自分のチャットかサイドスレッドで開いてください。チャンネルやメッセージングの会話は待機できません。",
   "error.backend.agentWaitNoteRequired": "待機の目的を示す短いメモを入力してください。",
   "error.backend.agentWaitUnknownFields":
-    "{fields} は openbot.await_event のフィールドではありません。note と、必要なら routineId だけを指定してください。waitId は OpenBot が作成し、結果で返します。",
+    "{fields} は openbot.await_event のフィールドではありません。note と、必要なら routineId だけを指定してください。waitId は Openbot Infinite が作成し、結果で返します。",
   "error.backend.agentWaitRoutineGone": "このエージェントにはこの ID のルーティンがありません。",
   "error.backend.agentWaitNoRoutine":
     "待機を再開できるのは自分のルーティンの実行だけですが、ルーティンがありません。openbot.create_routine でルーティンを作成してから、待機を開いてください。",
@@ -370,9 +384,9 @@ export const messages = {
     "前のエージェントが報告を書かずに終了したため、このエージェントは開始しませんでした。",
   "error.backend.routineFlowEarlierAgentEnded":
     "前のエージェントが作業を終えなかったため、このエージェントは開始しませんでした。",
-  "error.backend.mcpServerLimit": "OpenBot に保存できる MCP サーバーは {limit} 個までです。",
+  "error.backend.mcpServerLimit": "Openbot Infinite に保存できる MCP サーバーは {limit} 個までです。",
   "error.backend.mcpServerNameTaken": "{name} という名前の MCP サーバーはすでに存在します。",
-  "error.backend.mcpServerInvalid": "OpenBot はこの MCP サーバーの設定を保存できません。",
+  "error.backend.mcpServerInvalid": "Openbot Infinite はこの MCP サーバーの設定を保存できません。",
   "error.backend.mcpHeaderNameInvalid":
     "ヘッダー名にはスペースや : ( ) / などの記号を使えません。Authorization のような名前を使い、キーまたはトークンは「値」に入力してください。",
   "error.backend.mcpServerNoAnswer": "サーバーは {seconds} 秒以内に応答しませんでした。",
@@ -385,13 +399,19 @@ export const messages = {
   "error.backend.mcpSignInUnsavedAccountRefused":
     "サーバーがこのアカウントを拒否しました。アクセス権を確認するか、ブラウザーでアカウントを切り替えてから、もう一度お試しください。",
   "error.backend.mcpSignInClientRefused":
-    "サインインの完了時に、サインインサーバーが OpenBot を受け付けませんでした。もう一度サインインしてください。OpenBot はサーバーに再登録します。",
+    "サインインの完了時に、サインインサーバーが Openbot Infinite を受け付けませんでした。もう一度サインインしてください。Openbot Infinite はサーバーに再登録します。",
   "error.backend.googleSignInNeedsAccount":
-    "先に OpenBot アカウントにサインインしてください。Google へのサインインを完了するために必要です。",
+    "先に Openbot Infinite アカウントにサインインしてください。Google へのサインインを完了するために必要です。",
   "error.backend.googleSignInUnavailable":
-    "OpenBot は Google へのサインインを完了できませんでした。後でもう一度お試しください。",
+    "Openbot Infinite は Google へのサインインを完了できませんでした。後でもう一度お試しください。",
+  "error.backend.googleSignInHostRemoved":
+    "この Openbot Infinite はアカウントから削除されたため、Google へのサインインを完了できません。続けるには、もう一度接続してください。",
+  "error.backend.googleSignInOtherAccount":
+    "この Openbot Infinite は別の Openbot Infinite アカウントのものです。Google アプリを接続するには、そのアカウントでサインインしてください。",
+  "error.backend.googleSignInServerDeleted":
+    "このコンピューターのローカルサーバーは削除されたため、Google へのサインインを完了できません。続けるには、サーバーを復元してください。",
   "error.backend.googleMcpDailyLimit":
-    "{service} はこの Google アカウントの今日の OpenBot 上限に達しました。明日また使えます。",
+    "{service} はこの Google アカウントの今日の Openbot Infinite 上限に達しました。明日また使えます。",
   "error.backend.googleMcpLimited": "Google が {service} の利用を一時的に制限しています。後でもう一度お試しください。",
   "error.backend.googleAppsLimitReached":
     "{service} を停止しました: このサーバーは Google アプリの月間クレジット上限に達しました。オーナーまたは管理者が「サーバー設定 > Google アプリ」で上限を変更できます。",
@@ -400,28 +420,28 @@ export const messages = {
   "error.backend.googleAppsBuyOnComputer":
     "{service} を停止しました: このサーバーは今月の Google アプリの無料呼び出しを使い切り、さらに呼び出すためのクレジットが足りません。新しい無料呼び出しは来月から使えます。パソコンでは、オーナーまたは管理者が「サーバー設定 > Google アプリ」でクレジットを購入できます。",
   "error.backend.googleAppsCreditsUnavailable":
-    "OpenBot は現在 {service} の呼び出しに使うクレジットを取得できません。後でもう一度お試しください。",
+    "Openbot Infinite は現在 {service} の呼び出しに使うクレジットを取得できません。後でもう一度お試しください。",
   "error.backend.googleAppsMonthlyLimit":
     "このサーバーには今月の有料の Google アプリ呼び出しが残っていません。クレジットを追加してから、もう一度お試しください。",
   "error.backend.googleCalendarWithheld":
-    "Google がこのリクエストを拒否しました。Google のデータ保護ルールが、含まれるカレンダーまたは予定の一部を保護しています。OpenBot はこのルールを変更できません。予定を読むには、メインのカレンダーだけ、または短い期間でもう一度お試しください。",
+    "Google がこのリクエストを拒否しました。Google のデータ保護ルールが、含まれるカレンダーまたは予定の一部を保護しています。Openbot Infinite はこのルールを変更できません。予定を読むには、メインのカレンダーだけ、または短い期間でもう一度お試しください。",
   "error.backend.mcpSignInAppRefused":
     "サインインサーバーがこのサーバーのサインインアプリを受け付けませんでした。サインインアプリのクライアント ID とクライアントシークレットを確認してから、もう一度サインインしてください。",
   "error.backend.mcpSignInAppSecretMissing":
     "サインインサーバーにはクライアントシークレットが必要です。このサーバーのサインインアプリにクライアントシークレットを入力してから、もう一度サインインしてください。",
   "error.backend.mcpCommandNotFound": "コマンドが見つかりません: {command}",
   "error.backend.mcpPaperDesktopMissing":
-    "OpenBot が Paper を見つけられませんでした。OpenBot を実行しているコンピューターに Paper Desktop をインストールしてください。Paper Desktop を起動してファイルを開き、もう一度接続してください。または、Paper Desktop なしで使える Paper Cloud アプリを接続してください。",
+    "Openbot Infinite が Paper を見つけられませんでした。Openbot Infinite を実行しているコンピューターに Paper Desktop をインストールしてください。Paper Desktop を起動してファイルを開き、もう一度接続してください。または、Paper Desktop なしで使える Paper Cloud アプリを接続してください。",
   "error.backend.mcpProviderLimit":
     "このエージェントが使える MCP サーバーの数には上限があります。このサーバーを使うには、エージェントに不要な MCP サーバーをオフにしてください。",
   "error.backend.mcpWorkingDirectoryConfined":
     "「ワークスペースのみ」のエージェントは、作業ディレクトリで MCP サーバーを起動できません。サーバーの作業ディレクトリを空にするか、エージェントの設定で「フルアクセス」を選んでください。",
   "error.backend.mcpRegistrationRefused":
-    "サインインサーバーはまだ OpenBot をアプリとして受け付けていません。原因はお使いのアカウントではありません。ローカル MCP サーバーなど、別の方法で接続してください。",
+    "サインインサーバーはまだ Openbot Infinite をアプリとして受け付けていません。原因はお使いのアカウントではありません。ローカル MCP サーバーなど、別の方法で接続してください。",
   "error.backend.mcpRegistrationUnavailable":
-    "サインインサーバーは OpenBot をアプリとして登録できません。原因はお使いのアカウントではありません。接続するには、マーケットプレイス、アプリでこのサーバーを保存してから、サインインアプリを追加してください。",
+    "サインインサーバーは Openbot Infinite をアプリとして登録できません。原因はお使いのアカウントではありません。接続するには、マーケットプレイス、アプリでこのサーバーを保存してから、サインインアプリを追加してください。",
   "error.backend.mcpSignInAppNeeded":
-    "サインインサーバーは OpenBot をアプリとして登録できません。原因はお使いのアカウントではありません。接続するには、マーケットプレイス、アプリでこのサーバーを開き、接続をテストをクリックしてから、サインインアプリを追加してください。",
+    "サインインサーバーは Openbot Infinite をアプリとして登録できません。原因はお使いのアカウントではありません。接続するには、マーケットプレイス、アプリでこのサーバーを開き、接続をテストをクリックしてから、サインインアプリを追加してください。",
   "error.backend.mcpSignInAbandonedGeneric": "サインインは中止されました。",
   "error.backend.mcpSignInForgotten": "MCP のサインインは実行中に破棄されました。",
   "error.backend.mcpSignInAbandoned": "MCP のサインインは中止されました。",
@@ -430,44 +450,48 @@ export const messages = {
   "error.backend.mcpSignInRequired":
     "このサーバーはサインインを求めています。「サインイン」を選んでブラウザーで続けてください。",
   "error.backend.mcpSignInOnHost":
-    "このサーバーはサインインを求めています。ホストコンピューターの OpenBot でサインインしてください。",
+    "このサーバーはサインインを求めています。ホストコンピューターの Openbot Infinite でサインインしてください。",
   "error.backend.mcpSignInRenewalUnreached":
-    "このサーバーのサインインサービスが応答しなかったため、OpenBot は今サインインを更新できませんでした。サインインは引き続き有効です。数分後にもう一度お試しください。",
+    "このサーバーのサインインサービスが応答しなかったため、Openbot Infinite は今サインインを更新できませんでした。サインインは引き続き有効です。数分後にもう一度お試しください。",
   "error.backend.mcpSignInNeedsHttps":
-    "このサーバーはサインインを求めていますが、OpenBot は https でのみサインインします。URL を {url} に変更してください。",
+    "このサーバーはサインインを求めていますが、Openbot Infinite は https でのみサインインします。URL を {url} に変更してください。",
   "error.backend.mcpSignInOtherAddress":
     "このサーバーは {url} でのみサインインできます。URL をこのアドレスに変更してから、もう一度サインインしてください。",
   "error.backend.mcpSignInCancelled": "サインインはキャンセルされました。",
   "error.backend.mcpSignInTimedOut": "ブラウザーでサインインが完了しませんでした。",
   "error.backend.mcpSignInReturnTaken":
-    "このコンピューターの別のプログラムが、サインインページからの戻りをブロックしています。ほかの OpenBot を閉じ、OpenBot を再起動してから、もう一度サインインしてください。OpenBot のスマートフォンアプリまたは openbot.run/app からもサインインできます。",
+    "このコンピューターの別のプログラムが、サインインページからの戻りをブロックしています。ほかの Openbot Infinite を閉じ、Openbot Infinite を再起動してから、もう一度サインインしてください。Openbot Infinite のスマートフォンアプリまたは openbot.run/app からもサインインできます。",
   "error.backend.mcpSignInRefused": "サインインページでアクセスが拒否されました。もう一度サインインしてください。",
   "error.backend.mcpSignInResponseTimedOut": "サインインの応答が時間内に届きませんでした。",
   "error.backend.mcpSignInMetadataUnreadable":
-    "OpenBot はこのサーバーのサインイン情報を読み取れませんでした。サーバーのアドレスを確認して、もう一度お試しください。",
+    "Openbot Infinite はこのサーバーのサインイン情報を読み取れませんでした。サーバーのアドレスを確認して、もう一度お試しください。",
   "error.backend.mcpSignInAnswerUnreadable":
-    "サインインサーバーから OpenBot が読み取れない応答が返されました。サービスから API キーまたはトークンが提供されている場合は、このサーバーの設定に追加してから、もう一度接続をテストしてください。",
+    "サインインサーバーから Openbot Infinite が読み取れない応答が返されました。サービスから API キーまたはトークンが提供されている場合は、このサーバーの設定に追加してから、もう一度接続をテストしてください。",
   "error.backend.mcpSignInMetadataInvalid":
-    "このサーバーから OpenBot が使用できないサインイン情報が返されました。サーバーが自身のアドレスを認識していない可能性があります。サーバーを実行しているアプリでその URL を設定してから、もう一度サインインしてください。または、サービスから API キーまたはトークンが提供されている場合は、ヘッダーに追加してから、もう一度接続をテストしてください。",
+    "このサーバーから Openbot Infinite が使用できないサインイン情報が返されました。サーバーが自身のアドレスを認識していない可能性があります。サーバーを実行しているアプリでその URL を設定してから、もう一度サインインしてください。または、サービスから API キーまたはトークンが提供されている場合は、ヘッダーに追加してから、もう一度接続をテストしてください。",
   "error.backend.mcpServerExited":
     "サーバーは応答する前に停止しました。ターミナルでコマンドを実行してエラーを確認してください。",
   "error.backend.mcpServerExitedWithOutput": "サーバーは応答する前に停止しました。出力: {detail}",
   "error.backend.mcpServerExitedWithCode": "サーバーは終了コード {code} で、応答する前に停止しました。出力: {detail}",
   "error.backend.mcpServerExitedSilentlyWithCode":
-    "サーバーは終了コード {code} で、応答する前に停止し、エラーテキストを出力しませんでした。OpenBot はターミナルより少ない環境変数でサーバーを起動し、ターミナルのフォルダーでは起動しません。API キーなどの変数が必要な場合は、「引き継ぐ環境変数」にその名前を追加してください。サーバーは OpenBot を実行しているコンピューターから値を受け取ります。フォルダーのファイルを読む場合は、「作業ディレクトリ」をそのフォルダーに設定してください。その場合、このサーバーを使えるのは Claude と Codex のエージェントだけです。",
+    "サーバーは終了コード {code} で、応答する前に停止し、エラーテキストを出力しませんでした。Openbot Infinite はターミナルより少ない環境変数でサーバーを起動し、ターミナルのフォルダーでは起動しません。API キーなどの変数が必要な場合は、「引き継ぐ環境変数」にその名前を追加してください。サーバーは Openbot Infinite を実行しているコンピューターから値を受け取ります。フォルダーのファイルを読む場合は、「作業ディレクトリ」をそのフォルダーに設定してください。その場合、このサーバーを使えるのは Claude と Codex のエージェントだけです。",
   "error.backend.mcpServerDownloadFailed":
     "ダウンロードに失敗したため、サーバーが起動しませんでした。インターネット接続を確認してから、もう一度お試しください。",
+  "error.backend.mcpServerDownloadUnfinished":
+    "ダウンロードが {seconds} 秒以内に終わらなかったため、サーバーが起動しませんでした。キーはまだ確認されていません。もう一度お試しください。ダウンロード済みの部分は保持されます。",
   "error.backend.mcpServerCaFileUnusable":
-    "証明書ファイル {path} が見つからないか無効なため、サーバーが起動しませんでした。OpenBot を実行しているコンピューターのホームフォルダーにある .npmrc または .bunfig.toml ファイルの cafile 行を修正するか削除してから、もう一度お試しください。",
+    "証明書ファイル {path} が見つからないか無効なため、サーバーが起動しませんでした。Openbot Infinite を実行しているコンピューターのホームフォルダーにある .npmrc または .bunfig.toml ファイルの cafile 行を修正するか削除してから、もう一度お試しください。",
   "error.backend.mcpServerFailedToStart": "サーバーが起動しませんでした: {reason}",
   "error.backend.mcpServerProgramMissing":
-    "MCP サーバー {name} のプログラムが OpenBot を実行しているコンピューターにインストールされていないため、OpenBot は起動できませんでした。そのコンピューターに {name} を提供するアプリをインストールするか、マーケットプレイス、アプリで {name} をオフにしてください。",
+    "MCP サーバー {name} のプログラムが Openbot Infinite を実行しているコンピューターにインストールされていないため、Openbot Infinite は起動できませんでした。そのコンピューターに {name} を提供するアプリをインストールするか、マーケットプレイス、アプリで {name} をオフにしてください。",
   "error.backend.mcpServerToolNameUnsupported":
     "{provider} はツール名 {tool} を受け付けないため、MCP サーバー {name} を使用できません。他のプロバイダーは引き続き {name} を使用できます。",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} は MCP サーバー {name} を使えません。ツール {tool} の入力形式に {provider} が対応していないためです。{provider} のエージェントは {name} なしで動作します。ほかのプロバイダーのエージェントは引き続き使えます。",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider} は MCP サーバー {name} の次のツールに対応していません: {tools}。{name} のほかのツールは使えます。ほかのプロバイダーのエージェントはすべてのツールを使えます。",
   "error.backend.mcpServerToolCheckPending":
-    "{name} がツール一覧を時間内に送らなかったため、{provider} のエージェントはこのチャットで MCP サーバー {name} を使いません。OpenBot がツールを確認した後のチャットでは {name} を使えます。",
+    "{name} がツール一覧を時間内に送らなかったため、{provider} のエージェントはこのチャットで MCP サーバー {name} を使いません。Openbot Infinite がツールを確認した後のチャットでは {name} を使えます。",
   "error.backend.mcpServerStartAbandoned":
     "サーバーが起動する前に {provider} が待つのをやめたため、{provider} のエージェントはこのサーバーのツールを使えません。",
   "error.backend.mcpServerStoppedDuringCall": "MCP サーバーがこの呼び出しに応答する前に停止しました。",
@@ -482,7 +506,7 @@ export const messages = {
   "error.backend.mcpServerFailedForProvider":
     "{provider} は MCP サーバー {name} を起動できませんでした。マーケットプレイス、アプリで {name} を開いて「接続をテスト」を選択すると、原因を確認できます。",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} は MCP サーバー {name} を起動できませんでした。{provider} はこのサーバーのツールを使えません。{provider} はサーバーを自分で起動するため、OpenBot の接続テストは成功することがあります。新しいチャットを開始して、もう一度お試しください。",
+    "{provider} は MCP サーバー {name} を起動できませんでした。{provider} はこのサーバーのツールを使えません。{provider} はサーバーを自分で起動するため、Openbot Infinite の接続テストは成功することがあります。新しいチャットを開始して、もう一度お試しください。",
   "error.backend.mcpServerRateLimitedInProvider":
     "サーバーへのリクエストが多すぎるため、{provider} は MCP サーバー {name} を起動できませんでした。数分待ってから新しいチャットを開始して、もう一度お試しください。",
   "error.backend.mcpServerTimedOutInProvider":
@@ -491,8 +515,26 @@ export const messages = {
     "サーバーが現在利用できないため、{provider} は MCP サーバー {name} を起動できませんでした。数分待ってから新しいチャットを開始して、もう一度お試しください。",
   "error.backend.mcpServerUnreachableInProvider":
     "{provider} は MCP サーバー {name} に接続できませんでした。マーケットプレイス、アプリで {name} を開き、アドレスが正しいことと、サーバーが動作していることを確認してください。その後、新しいチャットを開始して、もう一度お試しください。",
+  "error.backend.mcpServerNoToolListInProvider":
+    "{provider} は MCP サーバー {name} に接続しましたが、使用できるツールの一覧を取得できませんでした。サーバーを実行するアプリが開いていて、準備ができており、最新であることを確認してください。1 分待ってから、新しいメッセージを送信してください。",
+  "error.backend.mcpServerAccessRefusedInProvider":
+    "サーバーがアクセスを拒否したため、{provider} は MCP サーバー {name} を起動できませんでした。マーケットプレイス、アプリで開き、もう一度サインインするか、キーを確認してください。お使いのアカウントでは使えない可能性があります。",
+  "error.backend.mcpServerSignInNotRenewedInProvider":
+    "Openbot Infinite がサインインを更新できなかったため、{provider} は MCP サーバー {name} を起動できませんでした。この警告がまた出る場合は、マーケットプレイス、アプリでサーバーを開き、「サインアウト」を選んでから、もう一度サインインしてください。",
+  "error.backend.mcpServerAddressUnusableInProvider":
+    "アドレスから使える応答がなかったため、{provider} は MCP サーバー {name} を起動できませんでした。マーケットプレイス、アプリでサーバーを開き、アドレスを確認してください。",
+  "error.backend.mcpServerNotStartedInProvider":
+    "{provider} は MCP サーバー {name} を起動できなかったため、そのツールは使えません。{provider} は後のメッセージで再試行します。この警告がまた出る場合、他のプロバイダーのエージェントなら使える可能性があります。",
+  "error.backend.mcpServerLastStartFailed":
+    "テストは成功しましたが、{provider} による前回の起動は失敗しました。もう一度試すには、新しいメッセージを送信してください。理由: {reason}",
+  "error.backend.mcpServerAnswerRefusedByProvider":
+    "{provider} はサーバーの応答を受け付けないため、MCP サーバー {name} を使えません。新しいチャットを始めても解決しません。他のプロバイダーのエージェントなら使える可能性があります。",
+  "error.backend.mcpServerAnswerRefusedAtLastStart":
+    "{provider} が前回 MCP サーバー {name} を起動したとき、サーバーの応答を受け付けませんでした。他のプロバイダーのエージェントなら使える可能性があります。",
+  "error.backend.mcpServerToolRefusedByProvider":
+    "{provider} はツール {tool} の形式を受け付けないため、MCP サーバー {name} を使えません。新しいチャットを始めても解決しません。他のプロバイダーのエージェントなら使える可能性があります。",
   "error.backend.mcpServerProgramNotFoundForProvider":
-    "OpenBot がプログラムを見つけられなかったため、{provider} は MCP サーバー {name} を起動できませんでした。新しいチャットを開始して、もう一度お試しください。それでも起動しない場合は、マーケットプレイス、アプリで {name} を開き、「編集」を選択してコマンドを確認してください。",
+    "Openbot Infinite がプログラムを見つけられなかったため、{provider} は MCP サーバー {name} を起動できませんでした。新しいチャットを開始して、もう一度お試しください。それでも起動しない場合は、マーケットプレイス、アプリで {name} を開き、「編集」を選択してコマンドを確認してください。",
   "error.backend.mcpServerNameConflictForProvider":
     "別の MCP サーバーが {provider} で同じ名前を使っているため、{provider} は MCP サーバー {name} を使えません。マーケットプレイス、アプリで {name} を開き、「編集」を選択して別の名前を付けてください。",
   "error.backend.mcpServerWorkingDirectoryForProvider":
@@ -502,35 +544,45 @@ export const messages = {
   "error.backend.mcpServerOverLimitForProvider":
     "{provider} のエージェントが使える MCP サーバーの数には上限があるため、MCP サーバー {name} は渡されません。{name} を使うには、エージェントに不要な MCP サーバーをオフにしてください。",
   "error.backend.mcpServerConnectionForProvider":
-    "OpenBot が接続を準備できなかったため、{provider} は MCP サーバー {name} を使用できませんでした。OpenBot を再起動してから、もう一度お試しください。",
+    "Openbot Infinite が接続を準備できなかったため、{provider} は MCP サーバー {name} を使用できませんでした。Openbot Infinite を再起動してから、もう一度お試しください。",
   "error.backend.githubToolsNotStarted":
     "GitHub が応答しなかったため、{provider} は GitHub のツールを取得できませんでした。マーケットプレイス、アプリで GitHub を開き、求められた場合はもう一度接続してください。その後、新しいチャットを開始して、もう一度お試しください。",
   "error.backend.computerUseNotStarted":
-    "{provider} が Computer Use を開始できなかったため、エージェントは今ほかのアプリを使えません。新しいチャットを開始してもう一度試してください。再び失敗した場合は、OpenBot を再起動し、設定、Computer Use でセットアップを確認してください。",
+    "{provider} が Computer Use を開始できなかったため、エージェントは今ほかのアプリを使えません。新しいチャットを開始してもう一度試してください。再び失敗した場合は、Openbot Infinite を再起動し、設定、Computer Use でセットアップを確認してください。",
+  "error.backend.computerUseNotStartedInMainChat":
+    "{agent} のメインチャットで Computer Use を開始できなかったため、このエージェントはそこでほかのアプリを使えません。このエージェントと新しいチャットを開始して、もう一度試してください。再び失敗した場合は、Openbot Infinite を再起動し、設定、Computer Use を確認してください。",
+  "error.backend.computerUseNotStartedInThread":
+    "「{thread}」で {agent} の Computer Use を開始できなかったため、このエージェントはそこでほかのアプリを使えません。新しいチャットまたはスレッドを開始して、もう一度試してください。再び失敗した場合は、Openbot Infinite を再起動し、設定、Computer Use を確認してください。",
+  "error.backend.codexAutoReviewRequired":
+    "組織の Codex ポリシーでは、自動レビューが必須です。このエージェントの操作は Codex が承認または拒否するため、Openbot Infinite は事前に確認しません。",
   "error.backend.mcpOAuthProxyUnavailable":
-    "OpenBot はこのサーバーのローカルサインイン接続を開始できませんでした。OpenBot を再起動してから、もう一度お試しください。",
+    "Openbot Infinite はこのサーバーのローカルサインイン接続を開始できませんでした。Openbot Infinite を再起動してから、もう一度お試しください。",
   "error.backend.mcpOAuthSignInNeeded":
-    "この MCP サーバーへのサインインは終了しました。ユーザーは OpenBot でもう一度サインインする必要があります。",
+    "この MCP サーバーへのサインインは終了しました。ユーザーは Openbot Infinite でもう一度サインインする必要があります。",
   "error.backend.mcpOAuthRenewalFailed":
-    "OpenBot は今この MCP サーバーのサインインを更新できませんでした。サインインは保持され、次のリクエストで再試行します。このエラーが続く場合、ユーザーは OpenBot でこのサーバーからサインアウトし、もう一度サインインできます。",
+    "Openbot Infinite は今この MCP サーバーのサインインを更新できませんでした。サインインは保持され、次のリクエストで再試行します。このエラーが続く場合、ユーザーは Openbot Infinite でこのサーバーからサインアウトし、もう一度サインインできます。",
   "error.backend.mcpOAuthScopeUnavailable":
-    "このリクエストには、OpenBot の Google サインインで付与できる範囲を超えるアクセスが MCP サーバーに必要です。サインインはほかのツールのために維持されます。新しくサインインしても、このアクセスは付与できません。ユーザーはこの操作をアプリ自体（たとえばその Web ページ）で行うか、OpenBot でこのサーバー用の独自のサインインアプリを保存できます。",
+    "このリクエストには、Openbot Infinite のサインインで付与できる範囲を超えるアクセスが MCP サーバーに必要です。サインインはほかのツールのために維持されます。新しくサインインしても、このアクセスは付与できません。ユーザーはこの操作をアプリ自体（たとえばその Web ページ）で行うか、Openbot Infinite でこのサーバー用の独自のサインインアプリを保存できます。",
   "error.backend.mcpServerUnreachable":
-    "OpenBot はサーバーに接続できませんでした。URL とネットワークを確認してください。",
+    "Openbot Infinite はサーバーに接続できませんでした。URL とネットワークを確認してください。",
+  "error.backend.mcpServerUnreachableAt":
+    "Openbot Infinite を実行しているコンピューターが {host} に接続できませんでした。そのコンピューターのファイアウォール、VPN、プロキシ、DNS フィルターがこのアドレスをブロックしていないか確認してください。",
   "error.backend.mcpServerCertificateUntrusted":
-    "OpenBot はこのサーバーのセキュリティ証明書を信頼していません。OpenBot を実行しているコンピューターがこの証明書を信頼していることを確認してください。OpenBot の起動後に信頼した場合は、そのコンピューターで OpenBot を終了してから、もう一度開いてください。",
+    "Openbot Infinite はこのサーバーのセキュリティ証明書を信頼していません。Openbot Infinite を実行しているコンピューターがこの証明書を信頼していることを確認してください。Openbot Infinite の起動後に信頼した場合は、そのコンピューターで Openbot Infinite を終了してから、もう一度開いてください。",
   "error.backend.mcpLocalServerOff":
     "このコンピューターの {address} で応答するサーバーがありません。サーバーを起動するか、サーバーを実行するアプリでオンにしてから、もう一度お試しください。",
   "error.backend.mcpServerBlocked":
     "このコンピューターがサーバーへの接続をブロックしました。ファイアウォールまたはセキュリティソフトを確認してから、もう一度お試しください。",
   "error.backend.mcpServerCookieCheck":
-    "このサーバーは Cookie を設定するブラウザーチェックを求めています。OpenBot はこの Cookie を保持できないため、接続できません。サーバーの所有者にこのアドレスのチェックを外すよう依頼するか、別のアドレスを使ってください。",
+    "このサーバーは Cookie を設定するブラウザーチェックを求めています。Openbot Infinite はこの Cookie を保持できないため、接続できません。サーバーの所有者にこのアドレスのチェックを外すよう依頼するか、別のアドレスを使ってください。",
   "error.backend.mcpServerIncompatible":
     "このアドレスで応答がありましたが、Streamable HTTP の MCP サーバーではありません。URL を確認し、サーバーを実行するアプリを更新してください。",
+  "error.backend.mcpServerNoToolList":
+    "サーバーは応答しましたが、Openbot Infinite が使用できるツールの一覧を返しませんでした。サーバーを実行するアプリが開いていて、準備ができており、最新であることを確認してから、もう一度テストしてください。",
   "error.backend.mcpServerKeyNotAccepted":
     "サーバーが API キーを受け付けませんでした。キーを確認してから、もう一度お試しください。",
   "error.backend.mcpRemoteBridge":
-    "{reason} このコマンドは mcp-remote ブリッジを実行します。代わりに URL {url} で Streamable HTTP を選ぶと、OpenBot がサインインします。",
+    "{reason} このコマンドは mcp-remote ブリッジを実行します。代わりに URL {url} で Streamable HTTP を選ぶと、Openbot Infinite がサインインします。",
   "error.backend.oauthNotHttps": "OAuth エンドポイント {origin} は https ではないため、認証情報を送信しませんでした。",
   "error.backend.oauthTooManyRedirects": "OAuth エンドポイントのリダイレクトが多すぎます。",
   "error.backend.oauthRedirectOrigin":
@@ -561,13 +613,17 @@ export const messages = {
   "error.backend.dashboardChart": "カードのグラフが無効です。",
   "error.backend.dashboardContent": "カードのタイトルまたは内容が空か、長すぎます。",
   "error.backend.dashboardRefresh": "自動更新には、コマンドと 10 秒から 1 日までの間隔が必要です。",
+  "error.backend.dashboardTabLimit": "ダッシュボードに置けるタブは {limit} 個までです。",
+  "error.backend.dashboardTabGone": "タブが存在しないか、すでに削除されています。",
+  "error.backend.dashboardTabAccess":
+    "このタブには、あなたが使用できないエージェントのカードがあります。管理者に変更を依頼してください。",
   "error.backend.dashboardPageLimit": "ダッシュボードに置けるページは {limit} 件までです。",
   "error.backend.dashboardPageGone": "ページが存在しないか、すでに削除されています。",
-  "error.backend.dashboardPagePublishUnavailable": "ページを公開するには OpenBot にサインインしてください。",
+  "error.backend.dashboardPagePublishUnavailable": "ページを公開するには Openbot Infinite にサインインしてください。",
   "error.backend.dashboardPageContent":
     "ページのタイトルまたは本文が空か長すぎます。または、ソースかルーティンが無効です。",
   "error.backend.dashboardPageMasked":
-    "OpenBot はページを表示するときにシークレットを隠すため、{field} のテキストの {line} 行目 {column} 文字目からの部分が隠されます。そこでは、保存したパスワード、PIN、またはキーが単語や色の一部になっているか、フィールドに key などのシークレット名が付いている可能性があります。その部分を変更してから、ページをもう一度書き込んでください。",
+    "Openbot Infinite はページを表示するときにシークレットを隠すため、{field} のテキストの {line} 行目 {column} 文字目からの部分が隠されます。そこでは、保存したパスワード、PIN、またはキーが単語や色の一部になっているか、フィールドに key などのシークレット名が付いている可能性があります。その部分を変更してから、ページをもう一度書き込んでください。",
   "error.backend.workflowFolderLimit": "1 つのサーバーに置けるワークフローのフォルダーは {limit} 個までです。",
   "error.backend.workflowFolderPlacementLimit": "フォルダー内のワークフローが多すぎます。",
   "error.backend.sectionNameDuplicate": "セクション名は重複しないようにしてください。",
@@ -582,7 +638,7 @@ export const messages = {
   "error.backend.spreadsheetTooLarge":
     "このブックは大きすぎるため、ここでは編集できません。別のアプリで開いてください。",
   "error.backend.spreadsheetSheetMissing": "このシートはブックにありません。ファイルを開き直してください。",
-  "error.backend.spreadsheetEditFailed": "OpenBot はこのブックを変更できませんでした。",
+  "error.backend.spreadsheetEditFailed": "Openbot Infinite はこのブックを変更できませんでした。",
   "error.backend.sharedPathNotFile": "共有パスがファイルではありません。",
   "error.backend.workspaceFileOutside":
     "ワークスペースのファイルはエージェントのワークスペース内にある必要があります。",
@@ -605,16 +661,19 @@ export const messages = {
   "error.backend.promptAnswerMismatch": "回答が有効な質問と一致しません。",
   "error.backend.promptChoiceOnly":
     "この質問には、表示されている選択肢でのみ回答できます。いずれか1つで回答してください。",
+  "error.backend.promptTooManyChoices": {
+    other: "この質問で選択できるのは {count} 個までです。選択を減らしてから、もう一度送信してください。",
+  },
   "error.backend.approvalInactive": "この承認はもう有効ではありません。",
   "error.backend.feedbackNeedsPhone":
-    "このレポートを送信できるのは OpenBot のスマートフォンアプリだけです。スマートフォンのバージョンとサポートログを追加するためです。スマートフォンでこのチャットを開いてください。そこでもこのメッセージが表示される場合は、スマートフォンアプリを更新してください。",
+    "このレポートを送信できるのは Openbot Infinite のスマートフォンアプリだけです。スマートフォンのバージョンとサポートログを追加するためです。スマートフォンでこのチャットを開いてください。そこでもこのメッセージが表示される場合は、スマートフォンアプリを更新してください。",
   "error.backend.takeoverInactive": "このブラウザーの操作引き継ぎはもう有効ではありません。",
   "error.backend.authSubmitting": "認証の送信はすでに実行中です。",
   "error.backend.apiKeyListFailed": "保存された API キーを読み込めませんでした。",
   "error.backend.apiKeySaveFailed": "API キーを保存できませんでした。もう一度お試しください。",
   "error.backend.apiKeySaving": "API キーはすでに保存中です。",
   "error.backend.apiKeyAnswerUnreadable":
-    "OpenBot は API キーを読み取れませんでした。8,000 文字以内のキーを入力し、使用できる対象を選択してください。",
+    "Openbot Infinite は API キーを読み取れませんでした。8,000 文字以内のキーを入力し、使用できる対象を選択してください。",
   "error.backend.authRequestInactive": "この安全な認証要求はもう有効ではありません。",
   "error.backend.secureAuthUnavailable": "安全な認証を使用できません。",
   "error.backend.browserUrlRequired": "ブラウザーの URL が必要です。",
@@ -636,17 +695,17 @@ export const messages = {
   "error.backend.browserProxyUnreachable": "プロキシ {name} が応答しないため、ページを開けませんでした。",
   "error.backend.browserProxySignInRefused": "プロキシ {name} がサインインを拒否したため、ページを開けませんでした。",
   "error.backend.browserSystemProxyFailed":
-    "OpenBot を実行しているコンピューターの設定にあるプロキシが応答しないか接続を拒否したため、ページを開けませんでした。そのコンピューターのプロキシ設定を確認してください。",
+    "Openbot Infinite を実行しているコンピューターの設定にあるプロキシが応答しないか接続を拒否したため、ページを開けませんでした。そのコンピューターのプロキシ設定を確認してください。",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "サイト、または OpenBot を実行しているコンピューターの設定にあるプロキシが応答なしで接続を閉じたため、ページを開けませんでした。どのサイトも開けない場合は、そのコンピューターのプロキシ設定を確認してください。",
+    "サイト、または Openbot Infinite を実行しているコンピューターの設定にあるプロキシが応答なしで接続を閉じたため、ページを開けませんでした。どのサイトも開けない場合は、そのコンピューターのプロキシ設定を確認してください。",
   "error.backend.browserProfileProxyOrSiteClosed":
     "サイト、またはこのブラウザープロファイルのプロキシが応答なしで接続を閉じたため、ページを開けませんでした。どのサイトも開けない場合は、プロファイルのプロキシを確認してください。",
   "error.backend.browserProxyComputerUnreachable":
     "このプロファイルが使うコンピューターが応答しないため、ページを開けませんでした。",
   "error.backend.browserProxyMemberComputerOffline":
-    "{name} のコンピューターがオフラインのため、ページを開けませんでした。そのコンピューターで OpenBot を開いてください。オーナーまたは管理者は、このブラウザープロファイルのプロキシを「自動」に変更することもできます。",
+    "{name} のコンピューターがオフラインのため、ページを開けませんでした。そのコンピューターで Openbot Infinite を開いてください。オーナーまたは管理者は、このブラウザープロファイルのプロキシを「自動」に変更することもできます。",
   "error.backend.browserProxyComputerOffline":
-    "このプロファイルが使うコンピューターがオフラインのため、ページを開けませんでした。そのコンピューターで OpenBot を開いてください。オーナーまたは管理者は、このブラウザープロファイルのプロキシを「自動」に変更することもできます。",
+    "このプロファイルが使うコンピューターがオフラインのため、ページを開けませんでした。そのコンピューターで Openbot Infinite を開いてください。オーナーまたは管理者は、このブラウザープロファイルのプロキシを「自動」に変更することもできます。",
   "error.backend.browserProxyComputerSiteNotFound":
     "このプロファイルが使うコンピューターがこのサイトを見つけられないため、ページを開けませんでした。アドレスを確認してください。どのサイトも開かない場合は、そのコンピューターのインターネット接続を確認してください。",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -659,10 +718,14 @@ export const messages = {
     "保存されていない変更があるため、このページは開いたままです。保存するか、タブを閉じて破棄してください。",
   "error.backend.browserLowMemory":
     "このサーバーはメモリーが不足しているため、ブラウザーで新しいタブを開けません。タブを閉じるか、ほかのエージェントの作業が終わるまでお待ちください。",
+  "error.backend.browserLowMemoryComputer":
+    "このコンピューターはメモリーが不足しているため、ブラウザーで新しいタブを開けません。タブを閉じるか、ほかのエージェントの作業が終わるまでお待ちください。",
   "error.backend.browserNoMemory":
     "このサーバーはメモリーがほぼなくなっているため、今はブラウザーでタブを開けません。ほかのエージェントの作業が終わってから、もう一度お試しください。",
+  "error.backend.browserNoMemoryComputer":
+    "このコンピューターはメモリーがほぼなくなっているため、今はブラウザーでタブを開けません。ほかのエージェントの作業が終わってから、もう一度お試しください。",
   "error.backend.browserProcessLimit":
-    "ブラウザーはこのページを実行できませんでした。このサーバーがプロセスとスレッドの上限 ({limit}) に達したことが原因と考えられます。サーバーの所有者に、コンテナーのプロセス上限などのこの上限を引き上げるよう依頼し、その後 OpenBot を再起動してください。{detail}",
+    "ブラウザーはこのページを実行できませんでした。このサーバーがプロセスとスレッドの上限 ({limit}) に達したことが原因と考えられます。サーバーの所有者に、コンテナーのプロセス上限などのこの上限を引き上げるよう依頼し、その後 Openbot Infinite を再起動してください。{detail}",
   "error.backend.browserOpenFailed": "{url} を開けません: {reason}",
   "error.backend.popupSecureInput":
     "セキュア入力中はポップアップがブロックされます。セキュア入力を完了またはキャンセルしてから、ページからもう一度お試しください。",
@@ -679,11 +742,14 @@ export const messages = {
   "error.backend.authDigitsRange": "認証コードは 4〜12 桁である必要があります。",
   "error.backend.authExpired": "認証要求の有効期限が切れました。",
   "error.backend.authDigitsRequired": "指定された桁数の数字を入力してください。",
+  "error.backend.authCodeRequired": "コード全体を入力してください。",
   "error.backend.browserViewProtected": "認証中はブラウザービューが保護されています。",
   "error.backend.browserPreviewPageChanged": "プレビュー中にブラウザーのページが変わりました。もう一度お試しください。",
   "error.backend.browserInputProtected": "認証中はブラウザーへの入力が保護されています。",
   "error.backend.browserScreenshotViewportCut":
     "キャプチャ中にブラウザービューのサイズが変わったため、スクリーンショットにエミュレートしたビューポート全体を表示できませんでした。もう一度スクリーンショットを撮ってください。",
+  "error.backend.browserAppNotDrawing":
+    "Openbot Infinite がウィンドウを描画しなくなったため、ブラウザーでスクリーンショットを撮れません。コンピューターのロックが解除され、使用中のときに、Openbot Infinite が修復を試みます。1 分後にもう一度試してください。それでも Openbot Infinite のウィンドウが固まったままの場合は、Openbot Infinite を終了して開き直してください。",
   "error.backend.browserTypingValueRefused":
     "フィールドはテキストを受け付けず、値は変わっていません。{format} の形式を使ってください。",
   "error.backend.browserTypingReadOnly": "フィールドは読み取り専用で、値は変わっていません。",
@@ -695,13 +761,13 @@ export const messages = {
     "サーバーは {status} を返しました。URL を確認してください。リンクが間違っているか、期限切れか、削除されている可能性があります。",
   "error.backend.mcpServerTemporaryFailure": "{host} で現在問題が発生しています。数分後にもう一度お試しください。",
   "error.backend.mcpServerBlocksNetwork":
-    "{host} は、OpenBot を実行しているコンピューターのネットワークからの接続をブロックしています。もう一度サインインしても解決しません。後でもう一度試すか、別のネットワークを使用してください。",
+    "{host} は、Openbot Infinite を実行しているコンピューターのネットワークからの接続をブロックしています。もう一度サインインしても解決しません。後でもう一度試すか、別のネットワークを使用してください。",
   "error.backend.mcpServerBearerKey":
     "このサーバーはサインインではなく API キーを使います。ヘッダーで、キーに Authorization、値に Bearer とスペースのあとに API キーを入力してください。",
   "error.backend.mcpSignInAppUrl": "サインインアプリには有効なサーバー URL が必要です。",
   "error.backend.mcpSignInAppClientId": "サインインアプリのクライアント ID を入力してください。",
   "error.backend.mcpSignInAppIssuerChanged":
-    "この MCP サーバーのサインインサーバーが変わったため、OpenBot はサインインアプリを送信しませんでした。この変更が正しい場合は、サインインアプリを削除してからもう一度追加してください。",
+    "この MCP サーバーのサインインサーバーが変わったため、Openbot Infinite はサインインアプリを送信しませんでした。この変更が正しい場合は、サインインアプリを削除してからもう一度追加してください。",
   "error.backend.mcpSignInAppNoServer":
     "サインインアプリを追加する前に、この MCP サーバーを URL サーバーとして保存してください。",
   "error.backend.mcpSignInAppUnavailable": "このコンピューターではサインインアプリを保存できません。",
@@ -734,11 +800,14 @@ export const messages = {
   "error.backend.taskOpenLimitReached":
     "このエージェントには {count} 件の開いているタスクがあります。タスクを閉じてから、別のタスクを開始するか開いてください。",
   "error.backend.taskRemoteUnsupported": "タスクは、このコンピューター上のエージェントでのみ利用できます。",
-  "error.backend.taskMessageFailed": "OpenBot はタスクにメッセージを送信できませんでした。後でもう一度お試しください。",
-  "error.backend.taskStartFailed": "OpenBot はタスクを開始できませんでした。代わりにこのターンで作業してください。",
-  "error.backend.uiBlockActionRunning": "OpenBot はまだ処理中です。完了するまでお待ちください。",
+  "error.backend.taskFollowUpFailed": "「{title}」の {time} UTC の追加メッセージの処理に失敗しました。{reason}",
+  "error.backend.taskMessageFailed":
+    "Openbot Infinite はタスクにメッセージを送信できませんでした。後でもう一度お試しください。",
+  "error.backend.taskStartFailed":
+    "Openbot Infinite はタスクを開始できませんでした。代わりにこのターンで作業してください。",
+  "error.backend.uiBlockActionRunning": "Openbot Infinite はまだ処理中です。完了するまでお待ちください。",
   "error.backend.gmailDraftChanged":
-    "OpenBot が表示した後に下書きが変更されたため、送信されませんでした。もう一度表示するようエージェントに依頼してください。",
+    "Openbot Infinite が表示した後に下書きが変更されたため、送信されませんでした。もう一度表示するようエージェントに依頼してください。",
   "error.backend.gmailSendFailed": "Gmail は下書きを送信しませんでした: {reason}",
   "error.backend.outlookSendFailed": "Outlook は下書きを送信しませんでした: {reason}",
   "error.backend.memorySourceSignedOut":
@@ -747,7 +816,7 @@ export const messages = {
     "このエージェントでは {name} を利用できません。あなたの設定で再接続するようユーザーに依頼してください。",
   "error.backend.webhookDomainInvalid": "ドメイン名を入力してください。例: hooks.example.com。",
   "error.backend.webhookDomainUnreachable":
-    "OpenBot は https://{domain} に接続できませんでした。DNS レコードと TLS 証明書を確認して、もう一度お試しください。",
+    "Openbot Infinite は https://{domain} に接続できませんでした。DNS レコードと TLS 証明書を確認して、もう一度お試しください。",
   "error.backend.webhookDomainNotForwarded":
     "{domain} は Webhook リクエストを変更せずに hooks.openbot.run へ送っていません。プロキシを確認して、もう一度お試しください。",
   "error.backend.dashboardPageChanged":

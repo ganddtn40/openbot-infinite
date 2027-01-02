@@ -16,15 +16,19 @@ export const messages = {
   "error.billing.planPaymentFailed":
     "Le paiement de la nouvelle offre a échoué. Mettez à jour le moyen de paiement et réessayez.",
   "error.billing.planQuoteExpired": "Le prix a changé. Vérifiez le nouveau prix et réessayez.",
-  "error.billing.licenseExists": "Ce compte a déjà une licence. Modifiez plutôt son nombre d'utilisateurs.",
+  "error.billing.licenseExists": "Ce compte a déjà une licence. Modifiez plutôt le nombre de licences.",
   "error.billing.licenseCurrency": "La licence doit utiliser la devise de vos autres forfaits.",
   "error.billing.planCurrency": "Un nouveau forfait doit utiliser la devise de vos autres forfaits.",
   "error.billing.licenseUsersInUse":
-    "La licence ne peut pas avoir moins d'utilisateurs que les personnes qui l'utilisent maintenant.",
+    "Vous ne pouvez pas avoir moins de licences que de personnes qui en ont une. Retirez d’abord une personne.",
+  "error.billing.licenseSeatsFull": "Toutes les licences sont utilisées. Ajoutez une licence ou retirez une personne.",
+  "error.billing.licenseRemovalIncomplete": "Impossible de retirer la personne de tous les serveurs. Réessayez.",
+  "error.billing.organizationManagersOnly": "Seul un admin de cette organisation peut faire cela.",
+  "error.billing.organizationOwnerOnly": "Seul le propriétaire de cette organisation peut faire cela.",
   "error.billing.licensePaymentFailed":
     "Le paiement des utilisateurs ajoutés a échoué. Mettez à jour le moyen de paiement et réessayez.",
   "error.billing.licenseUnavailable": "Les licences ne sont pas disponibles pour le moment.",
-  "error.billing.googleAppsHostRequired": "Seul un serveur OpenBot peut acheter des appels aux applis Google.",
+  "error.billing.googleAppsHostRequired": "Seul un serveur Openbot Infinite peut acheter des appels aux applis Google.",
   "error.billing.googleAppsRequestInvalid": "La demande d'appels aux applis Google n'est pas valide.",
   "error.billing.googleAppsMonthInvalid":
     "Vous ne pouvez acheter des appels aux applis Google que pour ce mois-ci ou le mois dernier.",
@@ -34,13 +38,12 @@ export const messages = {
     "Le contrôle de sécurité du modèle a refusé le prompt ou les images. Il refuse souvent les personnes réelles, les personnages célèbres, les marques, la violence et le contenu pour adultes. Modifie-les et réessaie. Aucun crédit n'a été utilisé.",
   "error.billing.mediaResultInvalid":
     "Le modèle a renvoyé un fichier qui n’est ni une image ni une vidéo. Essayez un autre modèle.",
-  "error.billing.licenseOneUser":
-    "Cette licence est prévue pour 1 utilisateur. Passez à Team pour ajouter des utilisateurs.",
+  "error.billing.licenseOneUser": "Vous avez 1 licence. Passez à Team pour ajouter des licences.",
   "error.billing.licensePlanChange":
     "Cette licence ne peut pas passer à cette offre. Résiliez-la et achetez la nouvelle offre.",
   "error.billing.noLicense": "Ce compte n'a pas de licence.",
   "error.billing.countryRequired":
-    "Indiquez votre pays de facturation avant de payer. Mettez à jour OpenBot pour le faire, puis réessayez.",
+    "Indiquez votre pays de facturation avant de payer. Mettez à jour Openbot Infinite pour le faire, puis réessayez.",
   "error.billing.detailsInvalid":
     "Vérifiez le pays et le numéro de TVA. Le numéro de TVA doit être celui du pays choisi.",
   "error.billing.vatIdInvalid":

@@ -29,7 +29,7 @@ export const messages = {
   "error.skill.removeModified": "이 스킬에 로컬 변경 사항이 있어요. 삭제하려면 제거를 확인해 주세요.",
   "error.skill.notFound": "스킬을 찾을 수 없어요.",
   "error.skill.folderSkillToggle":
-    "OpenBot이 설치한 스킬이 아니라서 켜거나 끌 수 없어요. {location}에서 편집하거나 제거해 주세요.",
+    "Openbot Infinite이 설치한 스킬이 아니라서 켜거나 끌 수 없어요. {location}에서 편집하거나 제거해 주세요.",
   "error.skill.disableModified":
     "이 스킬에 로컬 변경 사항이 있어요. 비활성화하기 전에 두 제공자 사본을 저장하거나 조정해 주세요.",
   "error.skill.disableDifferentChanges":
@@ -43,6 +43,10 @@ export const messages = {
   "error.skill.lockInvalid": "설치된 스킬 기록이 올바르지 않아요. 변경하지 않고 그대로 두었어요.",
   "error.skill.recordDamaged": "이 스킬의 설치 기록이 손상되었어요. 스킬을 복구하거나 제거하세요.",
   "error.skill.installPathSymlink": "스킬 설치 경로에는 심볼릭 링크를 포함할 수 없어요.",
+  "error.skill.installPathLinked":
+    "에이전트 폴더의 {path}이(가) 링크라서 Openbot Infinite이 이 스킬을 변경할 수 없어요. 링크가 필요하지 않다면 링크가 가리키는 파일의 사본으로 바꾼 다음 다시 시도해 주세요.",
+  "error.skill.agentFolderLinkBroken":
+    "에이전트 폴더가 폴더를 열지 못하는 링크라서 Openbot Infinite이 이 스킬을 변경할 수 없어요. 링크가 가리키는 폴더를 복원한 다음 다시 시도해 주세요.",
   "error.skill.duplicateSlug": '"{slug}"라는 이름의 스킬이 두 개 있어요. 게시하기 전에 하나의 이름을 바꿔 주세요.',
   "error.skill.publishNeedsRepair": "{name}에 로컬 변경 사항이 있거나 게시하기 전에 복구가 필요해요.",
   "error.skill.publishUntracked":
@@ -53,10 +57,14 @@ export const messages = {
   "error.skill.ownCopyOlder":
     "이 에이전트의 자체 {slug} 스킬은 이 스킬의 이전 수정본이에요. 그 파일을 이 수정본으로 바꾼 다음 스킬을 다시 추가해 주세요.",
   "error.skill.managedSlug":
-    "OpenBot은 모든 에이전트에 자체 {slug} 스킬을 제공해요. 이 스킬에는 다른 이름을 지정해 주세요.",
+    "Openbot Infinite은 모든 에이전트에 자체 {slug} 스킬을 제공해요. 이 스킬에는 다른 이름을 지정해 주세요.",
+  "error.skill.managedReadOnly":
+    "기본 제공 스킬 {slug}은(는) 읽기 전용이에요. 개인 규칙을 추가하려면 에이전트 설정에서 지침을 여세요.",
   "error.skill.templateMarkdownTooLarge": "{name}: SKILL.md가 64KB보다 커요. 게시하기 전에 줄여 주세요.",
   "error.skill.localNoRevisions": "로컬 스킬에 게시된 수정본이 없어요.",
   "error.skill.localNotFound": "이 로컬 스킬은 없어요. 로컬 스킬 목록에서 ID를 확인해 주세요.",
+  "error.skill.localIdNear":
+    "ID가 {id}인 로컬 스킬이 없어요. 스킬 {name}의 ID {nearId}가 거의 같아요. 이 스킬을 말한 거라면 해당 ID로 다시 시도해 주세요.",
   "error.skill.localRevisionNotFound": "이 로컬 스킬에는 수정본 {revision}이(가) 없어요. 최신 수정본은 {latest}이에요.",
   "error.skill.localRevisionDamaged":
     "이 스킬의 수정본 {revision}이(가) 손상됐어요. 스킬 폴더에서 다시 저장해 주세요. 저장되지 않으면 폴더를 복사하고 스킬을 제거한 다음 복사본으로 다시 만들어 주세요.",
@@ -75,12 +83,13 @@ export const messages = {
   "error.skill.pathSymlink": "스킬 경로에는 심볼릭 링크를 포함할 수 없어요.",
   "error.skill.folderNotRead": "{provider}은(는) {folder}을(를) 읽지 않아요. 이 폴더를 {target}(으)로 복사해 주세요.",
   "error.skill.githubLinkInvalid": "GitHub 저장소나 폴더 링크를 붙여 넣어 주세요.",
-  "error.skill.githubNotFound": "OpenBot이 {repository}을(를) 열 수 없어요. 비공개 저장소이거나 존재하지 않아요.",
+  "error.skill.githubNotFound":
+    "Openbot Infinite이 {repository}을(를) 열 수 없어요. 비공개 저장소이거나 존재하지 않아요.",
   "error.skill.githubNoSkills": "{folder}에 SKILL.md가 없어요.",
-  "error.skill.githubUnavailable": "지금은 OpenBot이 GitHub를 읽을 수 없어요. 나중에 다시 시도해 주세요.",
+  "error.skill.githubUnavailable": "지금은 Openbot Infinite이 GitHub를 읽을 수 없어요. 나중에 다시 시도해 주세요.",
   "error.skill.githubRateLimited":
-    "GitHub는 계정 없이 OpenBot이 읽을 수 있는 횟수를 제한해요. 1시간 후에 다시 시도해 주세요.",
-  "error.skill.githubTooLarge": "OpenBot이 {repository}의 모든 파일을 읽을 수 없습니다. 저장소가 너무 큽니다.",
+    "GitHub는 계정 없이 Openbot Infinite이 읽을 수 있는 횟수를 제한해요. 1시간 후에 다시 시도해 주세요.",
+  "error.skill.githubTooLarge": "Openbot Infinite이 {repository}의 모든 파일을 읽을 수 없습니다. 저장소가 너무 큽니다.",
   "error.skill.githubHostTooOld": "GitHub에서 스킬을 추가하려면 이 서버를 업데이트해 주세요.",
   "error.skill.publishGithub": "{name}은(는) GitHub에서 가져온 스킬이에요. 직접 만든 스킬만 게시할 수 있어요.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -19,6 +19,7 @@ import { messages as errorMessaging } from "./error/messaging";
 import { messages as errorProvider } from "./error/provider";
 import { messages as errorReference } from "./error/reference";
 import { messages as errorRemote } from "./error/remote";
+import { messages as errorRunner } from "./error/runner";
 import { messages as errorSite } from "./error/site";
 import { messages as errorSkill } from "./error/skill";
 import { messages as errorStorage } from "./error/storage";
@@ -53,11 +54,11 @@ export const source = {
   ...errorBackend,
   ...errorSkill,
   ...errorMarketplace,
+  ...errorRunner,
   ...errorSite,
   ...errorBilling,
   ...errorAttachment,
   ...errorImport,
-  ...errorInfinite,
   ...errorUpdate,
   ...errorVault,
   ...errorMcp,
@@ -71,4 +72,5 @@ export const source = {
   ...statusProvider,
   ...statusComputerUse,
   ...statusSite,
+  ...errorInfinite,
 } as const;

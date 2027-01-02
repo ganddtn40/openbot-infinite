@@ -4,13 +4,13 @@
 
 export interface CallbackPageOptions {
   /** Friendly integration name shown as a subtitle, e.g. "DeepAI". */
-  provider?: string
+  provider?: string;
   /** Attempt to close the window shortly after success. Defaults to true. */
-  autoClose?: boolean
+  autoClose?: boolean;
 }
 
 export function success(options?: CallbackPageOptions): string {
-  const provider = options?.provider
+  const provider = options?.provider;
   return renderDocument({
     title: "Authorization successful",
     body: renderCard({
@@ -20,11 +20,11 @@ export function success(options?: CallbackPageOptions): string {
       footnote: "You can close this window.",
     }),
     script: options?.autoClose === false ? undefined : AUTO_CLOSE_SCRIPT,
-  })
+  });
 }
 
 export function error(detail: string, options?: CallbackPageOptions): string {
-  const provider = options?.provider
+  const provider = options?.provider;
   return renderDocument({
     title: "Authorization failed",
     body: renderCard({
@@ -36,19 +36,19 @@ export function error(detail: string, options?: CallbackPageOptions): string {
       detail,
       footnote: "Close this window and try again from OpenCode.",
     }),
-  })
+  });
 }
 
-type Status = "pending" | "success" | "error" | "cancelled"
+type Status = "pending" | "success" | "error" | "cancelled";
 
 function renderCard(input: {
-  status: Status
-  headline: string
-  message: string
-  detail?: string
-  footnote: string
+  status: Status;
+  headline: string;
+  message: string;
+  detail?: string;
+  footnote: string;
 }): string {
-  const detail = input.detail?.trim()
+  const detail = input.detail?.trim();
   return `<main class="card" id="oc-card" data-status="${input.status}" role="status" aria-live="polite">
       <div class="brand">${WORDMARK}</div>
       <div class="status" aria-hidden="true">
@@ -61,7 +61,7 @@ function renderCard(input: {
       <p class="message" id="oc-message">${input.message}</p>
       <pre class="detail" id="oc-detail"${detail ? "" : " hidden"}>${detail ? escapeHtml(detail) : ""}</pre>
       <p class="footnote" id="oc-footnote">${escapeHtml(input.footnote)}</p>
-    </main>`
+    </main>`;
 }
 
 function renderDocument(input: { title: string; body: string; script?: string }): string {
@@ -77,10 +77,10 @@ function renderDocument(input: { title: string; body: string; script?: string })
   <body>
     ${input.body}${input.script ? `\n    <script>${input.script}</script>` : ""}
   </body>
-</html>`
+</html>`;
 }
 
-const AUTO_CLOSE_SCRIPT = `setTimeout(function(){try{window.close()}catch(e){}},2500)`
+const AUTO_CLOSE_SCRIPT = `setTimeout(function(){try{window.close()}catch(e){}},2500)`;
 
 function escapeHtml(value: string): string {
   return value
@@ -88,7 +88,7 @@ function escapeHtml(value: string): string {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;")
+    .replaceAll("'", "&#39;");
 }
 
 const LIGHT_VARS = `
@@ -105,7 +105,7 @@ const LIGHT_VARS = `
     --oc-error: #ed4831;
     --oc-detail-bg: #fff8f6;
     --oc-detail-border: #fdc3b7;
-    --oc-shadow: 0 16px 48px -6px rgba(0,0,0,.10), 0 6px 12px -2px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.06);`
+    --oc-shadow: 0 16px 48px -6px rgba(0,0,0,.10), 0 6px 12px -2px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.06);`;
 
 const DARK_VARS = `
     --oc-bg: #101010;
@@ -121,7 +121,7 @@ const DARK_VARS = `
     --oc-error: #fc533a;
     --oc-detail-bg: #28110c;
     --oc-detail-border: #6a1206;
-    --oc-shadow: 0 16px 48px -6px rgba(0,0,0,.55), 0 6px 12px -2px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.4);`
+    --oc-shadow: 0 16px 48px -6px rgba(0,0,0,.55), 0 6px 12px -2px rgba(0,0,0,.35), 0 1px 2px rgba(0,0,0,.4);`;
 
 const STYLES = `
   :root { color-scheme: light dark;${LIGHT_VARS}
@@ -190,7 +190,7 @@ const STYLES = `
   .footnote { margin: 1.5rem 0 0; font-size: 0.8125rem; color: var(--oc-text-weak); }
   .spinner { animation: oc-spin 0.8s linear infinite; transform-origin: center; }
   @keyframes oc-spin { to { transform: rotate(360deg); } }
-`
+`;
 
 const WORDMARK = `<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234 42" fill="none" aria-label="OpenCode" role="img">
         <path d="M18 30H6V18H18V30Z" fill="var(--oc-icon-weak)" />
@@ -209,12 +209,12 @@ const WORDMARK = `<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewB
         <path d="M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z" fill="var(--oc-icon-strong)" />
         <path d="M234 24V30H216V24H234Z" fill="var(--oc-icon-weak)" />
         <path d="M216 12V18H228V12H216ZM234 24H216V30H234V36H210V6H234V24Z" fill="var(--oc-icon-strong)" />
-      </svg>`
+      </svg>`;
 
-const ICON_CHECK = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.4 2.4 4.6-5.4" /></svg>`
+const ICON_CHECK = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.4 2.4 4.6-5.4" /></svg>`;
 
-const ICON_CROSS = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m9 9 6 6m0-6-6 6" /></svg>`
+const ICON_CROSS = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m9 9 6 6m0-6-6 6" /></svg>`;
 
-const ICON_DASH = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M8.5 12h7" /></svg>`
+const ICON_DASH = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M8.5 12h7" /></svg>`;
 
-const ICON_SPINNER = `<svg class="spinner" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" opacity="0.2" /><path d="M21 12a9 9 0 0 0-9-9" /></svg>`
+const ICON_SPINNER = `<svg class="spinner" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" opacity="0.2" /><path d="M21 12a9 9 0 0 0-9-9" /></svg>`;

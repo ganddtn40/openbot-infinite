@@ -90,7 +90,7 @@ export const messages = {
 
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "Slack で @Openbot Infinite をメンションするか、ダイレクトメッセージを送ります。Slack Orchestrator が適切なエージェントに依頼して回答します。",
+    "Slack で @OpenBot をメンションするか、ダイレクトメッセージを送ります。Slack Orchestrator が適切なエージェントに依頼して回答します。",
   "connector.slack.statusConnected": "接続済み",
   "connector.slack.statusAttention": "対応が必要",
   "connector.slack.summaryConnected": "{workspace} · Slack Orchestrator が回答します",
@@ -106,11 +106,11 @@ export const messages = {
   "connector.slack.addAgent": "エージェントを追加",
   "connector.slack.actionFailed": "Slack は変更を受け付けませんでした",
   "connector.slack.workspaceTitle": "ワークスペース",
-  "connector.slack.workspaceDescription": "@Openbot Infinite をメンションするか、ダイレクトメッセージを送ります。",
+  "connector.slack.workspaceDescription": "@OpenBot をメンションするか、ダイレクトメッセージを送ります。",
   "connector.slack.disconnectWorkspace": "切断",
   "connector.slack.disconnectAllTitle": "Slack を切断",
   "connector.slack.disconnectAllSummary":
-    "すべてのワークスペースが切断されます。@Openbot Infinite からエージェントに連絡できなくなります。",
+    "すべてのワークスペースが切断されます。@OpenBot からエージェントに連絡できなくなります。",
   "connector.slack.disconnectAllSummaryOrchestrator":
     "すべてのワークスペースが切断されます。Slack Orchestrator とその会話は Openbot Infinite から削除されます。",
   "connector.slack.missingScopes":
@@ -127,7 +127,7 @@ export const messages = {
   "connector.slack.orchestratorNoneDescription":
     "Slack Orchestrator を追加してください。追加しないと、Slack に回答が届きません。",
   "connector.slack.inviteNote":
-    "Openbot Infinite はすべての公開チャンネルと新しいチャンネルに自動で参加します。非公開チャンネルには招待してください: /invite @Openbot Infinite",
+    "Openbot Infinite はすべての公開チャンネルと新しいチャンネルに自動で参加します。非公開チャンネルには招待してください: /invite @OpenBot",
   "connector.slack.stepWorkspace": "ワークスペース",
   "connector.slack.stepAgent": "エージェント",
   "connector.slack.connectTitle": "Slack ワークスペースを接続",
@@ -141,7 +141,7 @@ export const messages = {
   "connector.slack.connectFailed": "Slack との接続が完了しませんでした。下のボタンを選んでもう一度お試しください。",
   "connector.slack.agentStepTitle": "Slack Orchestrator を追加",
   "connector.slack.agentStepDescription":
-    "この新しいエージェントは、{workspace} で @Openbot Infinite に送られたすべてのメッセージに回答します。",
+    "この新しいエージェントは、{workspace} で @OpenBot に送られたすべてのメッセージに回答します。",
   "connector.slack.orchestratorName": "Slack Orchestrator",
   "connector.slack.orchestratorRole": "Slack で回答し、チームに依頼します",
   "connector.slack.orchestratorDoesReceive": "Slack のすべてのリクエストを最初に受け取ります",
@@ -150,7 +150,7 @@ export const messages = {
   "connector.slack.orchestratorModel": "モデル",
   "connector.slack.doneTitle": "Openbot Infinite が {workspace} に参加しました",
   "connector.slack.doneDescription":
-    "公開チャンネルで @Openbot Infinite をメンションするか、ダイレクトメッセージを送ってください。",
+    "公開チャンネルで @OpenBot をメンションするか、ダイレクトメッセージを送ってください。",
   "connector.slack.done": "完了",
   "connector.slack.disconnectTitle": "{workspace} を切断しますか？",
   "connector.slack.disconnectDescription":
@@ -158,7 +158,7 @@ export const messages = {
   "connector.slack.disconnectDescriptionHost":
     "Openbot Infinite は {workspace} での回答を停止し、Slack のトークンを {host} から削除します。",
   "connector.slack.disconnectEffect":
-    "{workspace} のメンバーは、@Openbot Infinite からあなたのエージェントに連絡できなくなります。",
+    "{workspace} のメンバーは、@OpenBot からあなたのエージェントに連絡できなくなります。",
   "connector.slack.removeEffectKept": "会話と Slack Orchestrator は Openbot Infinite に残ります。",
   "connector.slack.removeEffectDeleted": "Slack Orchestrator とその会話は Openbot Infinite から削除されます。",
   "connector.slack.keep": "接続を維持",
@@ -173,7 +173,7 @@ export const messages = {
 
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "Discord サーバーのチャンネルで @Openbot Infinite をメンションします。Discord Orchestrator が適切なエージェントに依頼して回答します。",
+    "Discord サーバーのチャンネルで @OpenBot をメンションします。Discord Orchestrator が適切なエージェントに依頼して回答します。",
   "connector.discord.statusConnected": "接続済み",
   "connector.discord.statusAttention": "対応が必要",
   "connector.discord.summaryConnected": "{workspace} · Discord Orchestrator が回答します",
@@ -190,11 +190,11 @@ export const messages = {
   "connector.discord.actionFailed": "Discord は変更を受け付けませんでした",
   "connector.discord.workspaceTitle": "Discord サーバー",
   "connector.discord.workspaceDescription":
-    "チャンネルで @Openbot Infinite をメンションします。続けるには Openbot Infinite に返信します。",
+    "チャンネルで @OpenBot をメンションします。続けるには Openbot Infinite に返信します。",
   "connector.discord.disconnectWorkspace": "切断",
   "connector.discord.disconnectAllTitle": "Discord を切断",
   "connector.discord.disconnectAllSummary":
-    "すべてのサーバーが切断されます。@Openbot Infinite からエージェントに連絡できなくなります。",
+    "すべてのサーバーが切断されます。@OpenBot からエージェントに連絡できなくなります。",
   "connector.discord.disconnectAllSummaryOrchestrator":
     "すべてのサーバーが切断されます。Discord Orchestrator とその会話は Openbot Infinite から削除されます。",
   "connector.discord.missingScopes":
@@ -230,7 +230,7 @@ export const messages = {
     "このリンクは使えませんでした。ブラウザーのページからもう一度リンクをコピーするか、このウィンドウを閉じて接続し直してください。",
   "connector.discord.agentStepTitle": "Discord Orchestrator を追加",
   "connector.discord.agentStepDescription":
-    "この新しいエージェントは、{workspace} で @Openbot Infinite に送られたすべてのメッセージに回答します。",
+    "この新しいエージェントは、{workspace} で @OpenBot に送られたすべてのメッセージに回答します。",
   "connector.discord.orchestratorName": "Discord Orchestrator",
   "connector.discord.orchestratorRole": "Discord で回答し、チームに依頼します",
   "connector.discord.orchestratorDoesReceive": "Discord のすべてのリクエストを最初に受け取ります",
@@ -239,7 +239,7 @@ export const messages = {
   "connector.discord.orchestratorModel": "モデル",
   "connector.discord.doneTitle": "Openbot Infinite が {workspace} に参加しました",
   "connector.discord.doneDescription":
-    "チャンネルで @Openbot Infinite をメンションしてください。続けるには Openbot Infinite に返信してください。",
+    "チャンネルで @OpenBot をメンションしてください。続けるには Openbot Infinite に返信してください。",
   "connector.discord.done": "完了",
   "connector.discord.disconnectTitle": "{workspace} を切断しますか？",
   "connector.discord.disconnectDescription":
@@ -247,7 +247,7 @@ export const messages = {
   "connector.discord.disconnectDescriptionHost":
     "Openbot Infinite は {workspace} での回答を停止し、Discord の接続を {host} から削除します。",
   "connector.discord.disconnectEffect":
-    "{workspace} のメンバーは、@Openbot Infinite からあなたのエージェントに連絡できなくなります。",
+    "{workspace} のメンバーは、@OpenBot からあなたのエージェントに連絡できなくなります。",
   "connector.discord.removeEffectKept": "会話と Discord Orchestrator は Openbot Infinite に残ります。",
   "connector.discord.removeEffectDeleted": "Discord Orchestrator とその会話は Openbot Infinite から削除されます。",
   "connector.discord.keep": "接続を維持",
@@ -514,6 +514,8 @@ export const messages = {
   "connector.whatsapp.sendersDescription": "これらの連絡先とグループは、エージェントに作業を依頼できます。",
   "connector.whatsapp.sendersEmpty": "書き込めるのはあなただけです。連絡先かグループを追加してください。",
   "connector.whatsapp.sendersLimit": "1 つの番号で許可できる連絡先とグループは最大 {count} 件です。",
+  "connector.whatsapp.sendersPaused":
+    "この番号は一時停止中です。グループを追加するには、先に「{action}」をクリックしてください。",
   "connector.whatsapp.senderGroup": "グループ",
   "connector.whatsapp.removeSender": "削除",
   "connector.whatsapp.senderAccess": "{name} のアクセス",
@@ -521,6 +523,8 @@ export const messages = {
   "connector.whatsapp.senderReadOnly": "読み取り専用",
   "connector.whatsapp.senderMentions": "メンションのみ",
   "connector.whatsapp.senderEveryMessage": "すべてのメッセージ",
+  "connector.whatsapp.everyMessageDetail":
+    "エージェントはすべてのメッセージを読み、依頼に応答します。あいさつ、お礼、メンバー同士の会話には応答しません。必ず応答がほしいときは、この番号をメンションしてください。",
   "connector.whatsapp.addContact": "連絡先を追加",
   "connector.whatsapp.addGroup": "グループを追加",
   "connector.whatsapp.contactTitle": "連絡先を追加",

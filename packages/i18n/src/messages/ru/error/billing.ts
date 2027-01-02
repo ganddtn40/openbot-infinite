@@ -13,15 +13,19 @@ export const messages = {
   "error.billing.planChangeUnavailable": "Эта смена тарифа недоступна для этого сервера.",
   "error.billing.planPaymentFailed": "Оплата нового тарифа не прошла. Обновите способ оплаты и попробуйте снова.",
   "error.billing.planQuoteExpired": "Цена изменилась. Проверьте новую цену и попробуйте снова.",
-  "error.billing.licenseExists": "У этого аккаунта уже есть лицензия. Вместо этого измените число пользователей.",
+  "error.billing.licenseExists": "У этого аккаунта уже есть лицензия. Вместо этого измените число лицензий.",
   "error.billing.licenseCurrency": "Лицензия должна использовать валюту ваших других планов.",
   "error.billing.planCurrency": "Новый план должен использовать валюту ваших других планов.",
   "error.billing.licenseUsersInUse":
-    "В лицензии не может быть меньше пользователей, чем людей, которые сейчас ею пользуются.",
+    "Лицензий не может быть меньше, чем людей, которым они назначены. Сначала удалите человека.",
+  "error.billing.licenseSeatsFull": "Все лицензии заняты. Добавьте лицензию или удалите человека.",
+  "error.billing.licenseRemovalIncomplete": "Не удалось удалить человека со всех серверов. Повторите попытку.",
+  "error.billing.organizationManagersOnly": "Это может сделать только админ этой организации.",
+  "error.billing.organizationOwnerOnly": "Это может сделать только владелец этой организации.",
   "error.billing.licensePaymentFailed":
     "Оплата за добавленных пользователей не прошла. Обновите способ оплаты и попробуйте снова.",
   "error.billing.licenseUnavailable": "Лицензии сейчас недоступны.",
-  "error.billing.googleAppsHostRequired": "Покупать вызовы приложений Google может только сервер OpenBot.",
+  "error.billing.googleAppsHostRequired": "Покупать вызовы приложений Google может только сервер Openbot Infinite.",
   "error.billing.googleAppsRequestInvalid": "Запрос на вызовы приложений Google недействителен.",
   "error.billing.googleAppsMonthInvalid": "Вызовы приложений Google можно купить только на этот или прошлый месяц.",
   "error.billing.googleAppsBlockReleased":
@@ -30,12 +34,11 @@ export const messages = {
     "Проверка безопасности модели отклонила запрос или изображения. Она часто отклоняет реальных людей, известных персонажей, бренды, насилие и контент для взрослых. Измените их и попробуйте снова. Кредиты не списаны.",
   "error.billing.mediaResultInvalid":
     "Модель вернула файл, который не является изображением или видео. Попробуйте другую модель.",
-  "error.billing.licenseOneUser":
-    "Эта лицензия рассчитана на 1 пользователя. Перейдите на Team, чтобы добавить пользователей.",
+  "error.billing.licenseOneUser": "У вас 1 лицензия. Перейдите на Team, чтобы добавить лицензии.",
   "error.billing.licensePlanChange": "Эту лицензию нельзя перевести на этот тариф. Отмените её и купите новый тариф.",
   "error.billing.noLicense": "У этого аккаунта нет лицензии.",
   "error.billing.countryRequired":
-    "Укажите страну для счёта перед оплатой. Обновите OpenBot, чтобы это сделать, и повторите попытку.",
+    "Укажите страну для счёта перед оплатой. Обновите Openbot Infinite, чтобы это сделать, и повторите попытку.",
   "error.billing.detailsInvalid": "Проверьте страну и номер НДС. Номер НДС должен относиться к выбранной стране.",
   "error.billing.vatIdInvalid":
     "Система НДС ЕС не знает этот номер НДС. Проверьте номер или продолжите без номера НДС.",

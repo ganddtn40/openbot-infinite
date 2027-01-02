@@ -3,7 +3,7 @@ import type { messages as source } from "../../en/error/backend";
 
 export const messages = {
   "error.backend.eventsUnavailable": "אירועים אינם זמינים במארח הזה.",
-  "error.backend.databaseIntegrity": "מסד הנתונים של OpenBot נכשל בבדיקת השלמות.",
+  "error.backend.databaseIntegrity": "מסד הנתונים של Openbot Infinite נכשל בבדיקת השלמות.",
   "error.backend.creditsHoldAdminOnly": "רק בעלים או מנהל של השרת הזה יכולים לאפשר לסוכנים להשתמש בקרדיטים.",
   "error.backend.creditsHoldShort": "עדיין אין מספיק קרדיטים.",
   "error.backend.creditsHoldAgentsOff":
@@ -20,8 +20,8 @@ export const messages = {
   "error.backend.browserViewLimit": "יותר מדי תצוגות דפדפן פתוחות במארח הזה.",
   "error.backend.browserViewEnded": "התצוגה החיה של הדף הזה הסתיימה.",
   "error.backend.browserViewFailed": "התצוגה החיה של הדף הזה נכשלה.",
-  "error.backend.windowTemporarilyUnavailable": "חלון OpenBot אינו זמין זמנית.",
-  "error.backend.windowUnavailable": "חלון OpenBot אינו זמין.",
+  "error.backend.windowTemporarilyUnavailable": "חלון Openbot Infinite אינו זמין זמנית.",
+  "error.backend.windowUnavailable": "חלון Openbot Infinite אינו זמין.",
   "error.backend.sunshineApiHttp": "ה-API של Sunshine נכשל עם HTTP {status}.",
   "error.backend.sunshinePortsUnavailable": "לא ניתן היה לשמור קבוצת יציאות פנויה של Sunshine עבור Remote Desktop.",
   "error.backend.moonlightPortsUnavailable":
@@ -37,7 +37,7 @@ export const messages = {
   "error.backend.moonlightRejectedPairing": "Moonlight דחה את הזיווג של Sunshine.",
   "error.backend.moonlightNoPin": "Moonlight לא החזיר PIN לזיווג.",
   "error.backend.moonlightPairingIncomplete": "הזיווג של Moonlight לא הושלם.",
-  "error.backend.moonlightWebNotEmbedded": "Moonlight Web אינו גרסה משובצת של OpenBot.",
+  "error.backend.moonlightWebNotEmbedded": "Moonlight Web אינו גרסה משובצת של Openbot Infinite.",
   "error.backend.moonlightEmptyResponse": "Moonlight החזיר תשובה ריקה.",
   "error.backend.remoteDesktopTimeout": "פג הזמן של בקשת שולחן העבודה המרוחק.",
   "error.backend.moonlightApiHttp": "ה-API של Moonlight נכשל עם HTTP {status}.",
@@ -54,12 +54,12 @@ export const messages = {
   "error.backend.browserTeachUnsupported": "המארח המרוחק הזה אינו תומך בהקלטת משימה.",
   "error.backend.browserUserControlUnsupported": "המארח המרוחק הזה אינו תומך בשליטה בלשונית דפדפן.",
   "error.backend.browserSignInUnsupported": "המארח המרוחק הזה אינו יכול לקבל התחברות מהמחשב הזה.",
-  "error.backend.browserSignInOpenFailed": "OpenBot לא הצליח לפתוח את חלון ההתחברות.",
+  "error.backend.browserSignInOpenFailed": "Openbot Infinite לא הצליח לפתוח את חלון ההתחברות.",
   "error.backend.browserSignInLoadFailed":
-    "OpenBot לא הצליח לטעון את הדף בחלון ההתחברות. בדקו את החיבור לאינטרנט, ואז פתחו שוב את חלון ההתחברות.",
-  "error.backend.browserSignInReadFailed": "OpenBot לא הצליח לקרוא את ההתחברות מהחלון.",
+    "Openbot Infinite לא הצליח לטעון את הדף בחלון ההתחברות. בדקו את החיבור לאינטרנט, ואז פתחו שוב את חלון ההתחברות.",
+  "error.backend.browserSignInReadFailed": "Openbot Infinite לא הצליח לקרוא את ההתחברות מהחלון.",
   "error.backend.browserSignInSitePrompt":
-    "האתר הזה מבקש שם משתמש וסיסמה משלו. OpenBot לא יכול לשלוח סוג כזה של התחברות מהמחשב הזה.",
+    "האתר הזה מבקש שם משתמש וסיסמה משלו. Openbot Infinite לא יכול לשלוח סוג כזה של התחברות מהמחשב הזה.",
   "error.backend.browserStopUnsupported": "המארח המרוחק הזה אינו יכול לעצור טעינת דף.",
   "error.backend.browserSiteDataUnsupported": "המארח המרוחק הזה אינו יכול לנקות נתוני אתר.",
   "error.backend.browserSiteDataUnavailable": "הכרטיסייה הזו לא מציגה אתר, לכן אין בה נתוני אתר לניקוי.",
@@ -79,18 +79,22 @@ export const messages = {
   "error.backend.sunshineNotReadyReason": "Sunshine לא הפך למוכן. {reason}",
   "error.backend.channelLeadModelUnavailable": "המודל של מוביל הערוץ אינו זמין.",
   "error.backend.contextCompactionIneffective":
-    "הדחיסה אינה מקטינה את הצ'אט הזה: אחרי שתי דחיסות הוא עדיין תופס {percent}% מחלון ההקשר של המודל, ולכן OpenBot מפסיק לדחוס אותו. כלים והנחיות תופסים את רוב החלון. יש לכבות את שרתי ה-MCP או את השליטה במחשב שהסוכן הזה לא צריך, או לבחור מודל עם חלון גדול יותר. אחר כך יש להתחיל צ'אט חדש.",
+    "הדחיסה אינה מקטינה את הצ'אט הזה: אחרי שתי דחיסות הוא עדיין תופס {percent}% מחלון ההקשר של המודל, ולכן Openbot Infinite מפסיק לדחוס אותו. כלים והנחיות תופסים את רוב החלון. יש לכבות את שרתי ה-MCP או את השליטה במחשב שהסוכן הזה לא צריך, או לבחור מודל עם חלון גדול יותר. אחר כך יש להתחיל צ'אט חדש.",
   "error.backend.contextCompactionStopped":
-    "שתי דחיסות של הצ'אט הזה נכשלו ברצף, ולכן OpenBot מפסיק לדחוס אותו אוטומטית. כל ניסיון שולח את כל הצ'אט למודל וצורך ממגבלת התוכנית שלך. יש לבחור Compact now כדי לנסות שוב, או להתחיל צ'אט חדש.",
+    "שתי דחיסות של הצ'אט הזה נכשלו ברצף, ולכן Openbot Infinite מפסיק לדחוס אותו אוטומטית. כל ניסיון שולח את כל הצ'אט למודל וצורך ממגבלת התוכנית שלך. יש לבחור Compact now כדי לנסות שוב, או להתחיל צ'אט חדש.",
+  "error.backend.contextCompactionStoppedLocal":
+    "שתי דחיסות של הצ'אט הזה נכשלו ברצף, ולכן Openbot Infinite מפסיק לדחוס אותו אוטומטית. יש לבחור Compact now כדי לנסות שוב, או להתחיל צ'אט חדש.",
   "error.backend.contextCompactionRetrying":
-    "הספק לא הצליח לדחוס את הצ'אט הזה ומנסה שוב. הודעות חדשות בצ'אט הזה ממתינות עד שהדחיסה תסתיים. אם היא לא תסתיים בקרוב, OpenBot יעצור אותה וישלח את ההודעות שלך.",
+    "הספק לא הצליח לדחוס את הצ'אט הזה ומנסה שוב. הודעות חדשות בצ'אט הזה ממתינות עד שהדחיסה תסתיים. אם היא לא תסתיים בקרוב, Openbot Infinite יעצור אותה וישלח את ההודעות שלך.",
   "error.backend.contextCompactionFailed": "דחיסת הצ'אט הזה נכשלה. הצ'אט לא השתנה. הודעות ממתינות נשלחות עכשיו לסוכן.",
   "error.backend.contextCompactionRefused":
     "{provider} סירב לדחוס את הצ'אט הזה. הצ'אט לא השתנה. הודעות ממתינות נשלחות עכשיו לסוכן. יש לבחור \"כיווץ עכשיו\" כדי לנסות שוב, או להתחיל צ'אט חדש.",
   "error.backend.contextCompactionRefusedStopped":
-    "{provider} סירב לדחוס את הצ'אט הזה. שתי דחיסות של הצ'אט הזה נכשלו ברצף, ולכן OpenBot מפסיק לדחוס אותו אוטומטית. יש לבחור \"כיווץ עכשיו\" כדי לנסות שוב, או להתחיל צ'אט חדש.",
+    "{provider} סירב לדחוס את הצ'אט הזה. שתי דחיסות של הצ'אט הזה נכשלו ברצף, ולכן Openbot Infinite מפסיק לדחוס אותו אוטומטית. יש לבחור \"כיווץ עכשיו\" כדי לנסות שוב, או להתחיל צ'אט חדש.",
+  "error.backend.contextCompactionCancelled":
+    "הרחבה של Pi ביטלה את הדחיסה הזו, ולכן הצ'אט לא השתנה. ההרחבה יכולה להקטין את הצ'אט בעצמה. כדי לאפשר ל-Openbot Infinite לדחוס אותו, יש לשנות את הגדרות ההרחבה או לכבות אותה.",
   "error.backend.contextCompactionTimedOut":
-    "דחיסת הצ'אט הזה נמשכה יותר מדי זמן, ולכן OpenBot עצר אותה. הצ'אט לא השתנה. הודעות ממתינות נשלחות עכשיו לסוכן.",
+    "דחיסת הצ'אט הזה נמשכה יותר מדי זמן, ולכן Openbot Infinite עצר אותה. הצ'אט לא השתנה. הודעות ממתינות נשלחות עכשיו לסוכן.",
   "error.backend.providerModelAtCapacity":
     "המודל בעומס מלא. הספק ינסה שוב בעוד כמה דקות. כדי להמשיך עכשיו, עצור את התור ובחר מודל אחר.",
   "error.backend.providerModelRerouted": "OpenAI ענה עם {toModel} במקום {fromModel}. הגדרות הסוכן לא השתנו.",
@@ -109,12 +113,14 @@ export const messages = {
   "error.backend.providerRetryingSignIn":
     "הספק נכשל בבקשה הזו {attempts} פעמים ומנסה שוב. בפעם האחרונה, הספק לא קיבל את ההתחברות. אם הסוכן אינו ממשיך, יש לעצור את התור.",
   "error.backend.providerRetryingLargeContext":
-    "הספק נכשל בבקשה הזו {attempts} פעמים ומנסה שוב. הצ'אט הזה תופס {percent}% מחלון ההקשר של המודל. אם הסוכן אינו ממשיך, יש לעצור את התור: אז OpenBot ידחוס את הצ'אט לפני ההודעה הבאה.",
+    "הספק נכשל בבקשה הזו {attempts} פעמים ומנסה שוב. הצ'אט הזה תופס {percent}% מחלון ההקשר של המודל. אם הסוכן אינו ממשיך, יש לעצור את התור: אז Openbot Infinite ידחוס את הצ'אט לפני ההודעה הבאה.",
   "error.backend.sharedDataUnavailable": "הנתונים המשותפים אינם זמינים.",
   "error.backend.sharedTableMissing": "הטבלה הזו כבר לא קיימת.",
-  "error.backend.shuttingDown": "OpenBot נסגר.",
+  "error.backend.shuttingDown": "Openbot Infinite נסגר.",
   "error.backend.channelUnconfirmedStart": "לערוץ יש התחלת הקצאה שלא אושרה. יש לבדוק את תוצאתה לפני המחיקה.",
   "error.backend.channelNotFound": "הערוץ לא נמצא.",
+  "error.backend.channelIdNear":
+    "לאף ערוץ אין את המזהה {id}. לערוץ {name} יש את המזהה {nearId}, שהוא כמעט זהה. אם הכוונה לערוץ הזה, יש לנסות שוב עם המזהה שלו.",
   "error.backend.channelMemberUnavailable": "חבר בערוץ אינו זמין.",
   "error.backend.channelInstructionsTooLong": "קצרו את ההוראות ל-2,000 תווים. הוראות ארוכות יותר לא נשמרות.",
   "error.backend.channelWaitBeforeNewConversation": "המתינו עד שהעבודה בערוץ הזה תיפסק, ואז התחילו שיחה חדשה.",
@@ -193,12 +199,17 @@ export const messages = {
   "error.backend.routineRunGone": "הרצת השגרה הזו כבר אינה קיימת.",
   "error.backend.routineProviderFailures":
     "הבקשות לספק נכשלו בשלוש ההפעלות המתוזמנות האחרונות של ״{name}״. התזמון עדיין פעיל. יש לבדוק את היסטוריית ההפעלות ואת המודל של הסוכן.",
+  "error.backend.routineProviderFailuresSlowed":
+    "הבקשות לספק נכשלו בשלוש ההפעלות המתוזמנות האחרונות של ״{name}״. Openbot Infinite מריץ אותה לעיתים רחוקות יותר עד שהרצה תצליח. יש לבדוק את היסטוריית ההפעלות ואת המודל של הסוכן.",
   "error.backend.routineRunFailedNoReason":
     "ההרצה נעצרה עם שגיאה, אך לא התקבלה סיבה. פתחו את ההרצה כדי לראות מה הסוכן עשה.",
-  "error.backend.routineRunNotStarted": "OpenBot לא הצליח לפתוח את התיקייה של הסוכן, ולכן ההרצה הזו לא התחילה.",
+  "error.backend.routineRunNotStarted":
+    "Openbot Infinite לא הצליח לפתוח את התיקייה של הסוכן, ולכן ההרצה הזו לא התחילה.",
+  "error.backend.scheduledRunFolderUnavailable":
+    "Openbot Infinite לא הצליח לפתוח את התיקייה של הסוכן, ולכן ההרצה הזו לא התחילה. כשהתיקייה תהיה זמינה שוב, פתחו את השגרה ובחרו ריצת בדיקה.",
   "error.backend.turnNotStarted": "הספק לא התחיל את התור הזה.",
   "error.backend.turnStartUnconfirmed":
-    "{provider} לא אישר בזמן שהוא התחיל את ההודעה הזו. OpenBot לא שולח אותה שוב, כדי שהעבודה לא תרוץ פעמיים. OpenBot ממתין עד 5 דקות שהסוכן יתחיל.",
+    "{provider} לא אישר בזמן שהוא התחיל את ההודעה הזו. Openbot Infinite לא שולח אותה שוב, כדי שהעבודה לא תרוץ פעמיים. Openbot Infinite ממתין עד 5 דקות שהסוכן יתחיל.",
   "error.backend.turnStartAbandoned": "הסוכן לא התחיל את ההודעה הזו תוך 5 דקות. שלחו את ההודעה שוב.",
   "error.backend.routineResultConnectionOff": "חיבור ההודעות הזה כבוי או הוסר. יש לבחור מקום אחר.",
   "error.backend.routineResultNoDelivery": "להרצה הזו אין תשובה לשלוח שוב.",
@@ -239,7 +250,7 @@ export const messages = {
   "error.backend.queueOrderStale": "סדר התור אינו מעודכן. יש לרענן את התור ולנסות שוב.",
   "error.backend.fileGone": "הקובץ אינו קיים או שכבר נמחק.",
   "error.backend.managedAttachmentChanged": "הקובץ המצורף המנוהל חסר או השתנה: {name}",
-  "error.backend.mailboxStateCorrupt": "מצב תיבת הדואר פגום או שייך לגרסה חדשה יותר של OpenBot; הוא לא יידרס.",
+  "error.backend.mailboxStateCorrupt": "מצב תיבת הדואר פגום או שייך לגרסה חדשה יותר של Openbot Infinite; הוא לא יידרס.",
   "error.backend.recipientDeleting": "הנמען נמחק. יש לנסות שוב אחרי שהמחיקה תסתיים.",
   "error.backend.recipientHidden": "הסוכן הזה מוסתר. יש לשחזר אותו כדי לשלוח הודעות.",
   "error.backend.agentIdUnknown": "לאף סוכן אין את המזהה {id}. יש לקבל את המזהים מ-openbot.list_agents ולנסות שוב.",
@@ -260,7 +271,7 @@ export const messages = {
   "error.backend.imageGenerationInterrupted": "יצירת התמונה הופסקה.",
   "error.backend.grokVideoNoQuota": "חשבון ה-Grok הזה לא יכול ליצור סרטונים. אפשר ליצור את הסרטון באמצעות קרדיטים.",
   "error.backend.attachmentNotRegularFile": "אפשר לצרף רק קבצים רגילים: {name}",
-  "error.backend.attachmentCopyFailed": "OpenBot לא הצליח להעתיק את {name}.",
+  "error.backend.attachmentCopyFailed": "Openbot Infinite לא הצליח להעתיק את {name}.",
   "error.backend.routineNameRequired": "נדרש שם לשגרה.",
   "error.backend.routineNameTooLong": "שם השגרה ארוך מדי.",
   "error.backend.routineInstructionRequired": "נדרשת הוראה לשגרה.",
@@ -281,7 +292,8 @@ export const messages = {
   "error.backend.routineDeletionBusy": "מחיקה אחרת של שגרה כבר מתבצעת עבור הסוכן הזה.",
   "error.backend.routineWaitForAgent": "יש להמתין לסיום פעולת הסוכן לפני הרצת שגרה.",
   "error.backend.routineRunStarting": "הרצת השגרה הזו עדיין מתחילה. יש לנסות שוב אחרי שהתור שלה יתחיל.",
-  "error.backend.routineRunNoSession": "OpenBot אינו יכול להפסיק את הרצת השגרה הפעילה כי סשן הספק שלה אינו זמין.",
+  "error.backend.routineRunNoSession":
+    "Openbot Infinite אינו יכול להפסיק את הרצת השגרה הפעילה כי סשן הספק שלה אינו זמין.",
   "error.backend.interruptSelf": "סוכן אינו יכול להפסיק את עצמו.",
   "error.backend.interruptOtherWork":
     "הסוכן הזה עובד על משימה שההודעה שלך לא התחילה. רק המשתמש או שולח המשימה יכולים לעצור אותה.",
@@ -290,7 +302,7 @@ export const messages = {
   "error.backend.interruptStarting": "הסוכן הזה עדיין מתחיל תור. יש לנסות שוב אחרי שהתור יתחיל.",
   "error.backend.interruptStartingCancelled":
     "הבקשות שלך בתור בוטלו. הפעולה עדיין מתחילה. כדי לעצור אותה, יש לנסות שוב אחרי שתתחיל.",
-  "error.backend.interruptNoSession": "OpenBot אינו יכול להפסיק את הסוכן הזה כי סשן הספק שלו אינו זמין.",
+  "error.backend.interruptNoSession": "Openbot Infinite אינו יכול להפסיק את הסוכן הזה כי סשן הספק שלו אינו זמין.",
   "error.backend.memoryTextRequired": "נדרש טקסט לזיכרון.",
   "error.backend.memoryTextTooLong": "טקסט הזיכרון ארוך מדי.",
   "error.backend.mcpServerGone": "שרת ה-MCP הזה כבר אינו קיים.",
@@ -304,12 +316,16 @@ export const messages = {
   "error.backend.agentWaitLimit":
     "לסוכן הזה כבר יש {count} המתנות פתוחות. יש לסגור המתנה עם openbot.close_wait לפני שפותחים אחרת.",
   "error.backend.agentWaitGone": "ההמתנה הזו אינה פתוחה. הסוכן סגר אותה, או שמישהו ביטל אותה.",
+  "error.backend.agentWaitOtherAgent":
+    "ההמתנה הזו פתוחה, אבל היא שייכת לסוכן אחר. כדי לסגור אותה, יש לקרוא שוב ל-openbot.close_wait עם agentId {agentId}.",
+  "error.backend.agentWaitUnknown":
+    "אין המתנה פתוחה עם המזהה הזה. ההמתנה כבר נסגרה, או שהמזהה שגוי. התוצאה כוללת את ההמתנות הפתוחות.",
   "error.backend.agentWaitNoRequest": "המתנה צריכה הודעה כדי להמשיך. לתור הזה אין הודעה.",
   "error.backend.agentWaitOwnChatOnly":
     "יש לפתוח המתנה בצ'אט שלך או בשרשור צדדי. שיחת ערוץ או הודעות אינה יכולה להמתין.",
   "error.backend.agentWaitNoteRequired": "יש לכתוב הערה קצרה שאומרת בשביל מה ההמתנה.",
   "error.backend.agentWaitUnknownFields":
-    "{fields}: אינו שדה של openbot.await_event. יש לתת רק note, ו-routineId אם צריך. OpenBot יוצר את ה-waitId ומחזיר אותו בתוצאה.",
+    "{fields}: אינו שדה של openbot.await_event. יש לתת רק note, ו-routineId אם צריך. Openbot Infinite יוצר את ה-waitId ומחזיר אותו בתוצאה.",
   "error.backend.agentWaitRoutineGone": "לסוכן הזה אין שגרה עם המזהה הזה.",
   "error.backend.agentWaitNoRoutine":
     "רק הרצה של אחת השגרות שלך מעירה המתנה, ואין לך שגרה. יש ליצור אחת עם openbot.create_routine ואז לפתוח את ההמתנה.",
@@ -323,9 +339,9 @@ export const messages = {
   "error.backend.routineFlowHandoffFailed": "השגרה לא הצליחה להעביר את העבודה לסוכן הזה.",
   "error.backend.routineFlowNoReport": "הסוכן הקודם סיים בלי דוח, ולכן הסוכן הזה לא התחיל.",
   "error.backend.routineFlowEarlierAgentEnded": "הסוכן הקודם לא סיים את העבודה שלו, ולכן הסוכן הזה לא התחיל.",
-  "error.backend.mcpServerLimit": "OpenBot שומר עד {limit} שרתי MCP.",
+  "error.backend.mcpServerLimit": "Openbot Infinite שומר עד {limit} שרתי MCP.",
   "error.backend.mcpServerNameTaken": "כבר קיים שרת MCP בשם {name}.",
-  "error.backend.mcpServerInvalid": "OpenBot אינו יכול לשמור את תצורת שרת ה-MCP הזו.",
+  "error.backend.mcpServerInvalid": "Openbot Infinite אינו יכול לשמור את תצורת שרת ה-MCP הזו.",
   "error.backend.mcpHeaderNameInvalid":
     "שמות כותרות לא יכולים להכיל רווחים או סמלים כמו : ( ) /. השתמשו בשם כמו Authorization, והזינו את המפתח או האסימון בשדה ערך.",
   "error.backend.mcpServerNoAnswer": "השרת לא ענה תוך {seconds} שניות.",
@@ -338,12 +354,19 @@ export const messages = {
   "error.backend.mcpSignInUnsavedAccountRefused":
     "השרת דחה את החשבון הזה. יש לבדוק שלחשבון יש הרשאת גישה או לעבור לחשבון אחר בדפדפן ולנסות שוב.",
   "error.backend.mcpSignInClientRefused":
-    "שרת ההתחברות לא קיבל את OpenBot כשהתחברות הושלמה. יש להתחבר שוב: OpenBot ירשום את עצמו שוב בשרת.",
+    "שרת ההתחברות לא קיבל את Openbot Infinite כשהתחברות הושלמה. יש להתחבר שוב: Openbot Infinite ירשום את עצמו שוב בשרת.",
   "error.backend.googleSignInNeedsAccount":
-    "יש להתחבר קודם לחשבון OpenBot. OpenBot צריך אותו כדי להשלים התחברות עם Google.",
-  "error.backend.googleSignInUnavailable": "OpenBot לא הצליח להשלים את ההתחברות עם Google. יש לנסות שוב מאוחר יותר.",
+    "יש להתחבר קודם לחשבון Openbot Infinite. Openbot Infinite צריך אותו כדי להשלים התחברות עם Google.",
+  "error.backend.googleSignInUnavailable":
+    "Openbot Infinite לא הצליח להשלים את ההתחברות עם Google. יש לנסות שוב מאוחר יותר.",
+  "error.backend.googleSignInHostRemoved":
+    "ה-Openbot Infinite הזה הוסר מהחשבון שלך, ולכן הוא לא יכול להשלים התחברות עם Google. יש לחבר אותו שוב כדי להמשיך.",
+  "error.backend.googleSignInOtherAccount":
+    "ה-Openbot Infinite הזה שייך לחשבון Openbot Infinite אחר. יש להתחבר עם החשבון הזה כדי לחבר את אפליקציות Google.",
+  "error.backend.googleSignInServerDeleted":
+    "השרת המקומי במחשב הזה נמחק, ולכן הוא לא יכול להשלים התחברות עם Google. יש לשחזר את השרת כדי להמשיך.",
   "error.backend.googleMcpDailyLimit":
-    "{service} הגיע למגבלה היומית של OpenBot עבור חשבון Google הזה. השירות יפעל שוב מחר.",
+    "{service} הגיע למגבלה היומית של Openbot Infinite עבור חשבון Google הזה. השירות יפעל שוב מחר.",
   "error.backend.googleMcpLimited": "Google הגבילה את השימוש ב-{service} לעת עתה. יש לנסות שוב מאוחר יותר.",
   "error.backend.googleAppsLimitReached":
     "{service} נעצר: השרת הזה השתמש במגבלת הקרדיטים החודשית שלו לאפליקציות של Google. בעלים או מנהל יכולים לשנות את המגבלה בהגדרות השרת > אפליקציות Google.",
@@ -352,69 +375,73 @@ export const messages = {
   "error.backend.googleAppsBuyOnComputer":
     "{service} נעצר: השרת הזה השתמש בקריאות החינמיות שלו לאפליקציות של Google לחודש הזה, ואין לו מספיק קרדיטים לקריאות נוספות. קריאות חינמיות חדשות יתחילו בחודש הבא. במחשב, בעלים או מנהל יכולים לקנות קרדיטים בהגדרות השרת > אפליקציות Google.",
   "error.backend.googleAppsCreditsUnavailable":
-    "‏OpenBot לא יכול לקבל עכשיו קרדיטים לקריאות ל־{service}. יש לנסות שוב מאוחר יותר.",
+    "‏Openbot Infinite לא יכול לקבל עכשיו קרדיטים לקריאות ל־{service}. יש לנסות שוב מאוחר יותר.",
   "error.backend.googleAppsMonthlyLimit":
     "‏לשרת הזה לא נשארו החודש קריאות בתשלום לאפליקציות של Google. יש להוסיף קרדיטים ולנסות שוב.",
   "error.backend.googleCalendarWithheld":
-    "Google דחתה את הבקשה: כלל להגנת נתונים של Google מגן על לוח שנה או אירוע אחד או יותר שבה. OpenBot לא יכול לשנות את הכלל הזה. כדי לקרוא אירועים, יש לנסות שוב עם לוח השנה הראשי בלבד או עם טווח זמן קצר יותר.",
+    "Google דחתה את הבקשה: כלל להגנת נתונים של Google מגן על לוח שנה או אירוע אחד או יותר שבה. Openbot Infinite לא יכול לשנות את הכלל הזה. כדי לקרוא אירועים, יש לנסות שוב עם לוח השנה הראשי בלבד או עם טווח זמן קצר יותר.",
   "error.backend.mcpSignInAppRefused":
     "שרת ההתחברות לא קיבל את אפליקציית ההתחברות של השרת הזה. יש לבדוק את ה-Client ID ואת ה-Client secret של אפליקציית ההתחברות, ואז להתחבר שוב.",
   "error.backend.mcpSignInAppSecretMissing":
     "שרת ההתחברות צריך Client secret. יש להזין את ה-Client secret באפליקציית ההתחברות של השרת הזה, ואז להתחבר שוב.",
   "error.backend.mcpCommandNotFound": "הפקודה לא נמצאה: {command}",
   "error.backend.mcpPaperDesktopMissing":
-    "OpenBot לא מצא את Paper. יש להתקין את Paper Desktop במחשב שבו פועל OpenBot. יש להפעיל את Paper Desktop, לפתוח קובץ ואז להתחבר שוב. אפשר גם לחבר את האפליקציה Paper Cloud, שפועלת בלי Paper Desktop.",
+    "Openbot Infinite לא מצא את Paper. יש להתקין את Paper Desktop במחשב שבו פועל Openbot Infinite. יש להפעיל את Paper Desktop, לפתוח קובץ ואז להתחבר שוב. אפשר גם לחבר את האפליקציה Paper Cloud, שפועלת בלי Paper Desktop.",
   "error.backend.mcpProviderLimit":
     "הסוכן הזה יכול להשתמש רק במספר מוגבל של שרתי MCP. כדי להשתמש בשרת הזה, כבו שרת MCP שהסוכן לא צריך.",
   "error.backend.mcpWorkingDirectoryConfined":
     "סוכן במצב סביבת עבודה בלבד לא יכול להפעיל שרת MCP בספריית עבודה. יש לנקות את ספריית העבודה של השרת, או לבחור גישה מלאה בהגדרות הסוכן.",
   "error.backend.mcpRegistrationRefused":
-    "שרת ההתחברות עדיין אינו מקבל את OpenBot כאפליקציה. החשבון שלך אינו הסיבה. יש להשתמש בדרך חיבור אחרת, כמו שרת MCP מקומי.",
+    "שרת ההתחברות עדיין אינו מקבל את Openbot Infinite כאפליקציה. החשבון שלך אינו הסיבה. יש להשתמש בדרך חיבור אחרת, כמו שרת MCP מקומי.",
   "error.backend.mcpRegistrationUnavailable":
-    "שרת ההתחברות אינו יכול לרשום את OpenBot כאפליקציה. החשבון שלך אינו הסיבה. כדי להתחבר, יש לשמור את השרת הזה בחנות, אפליקציות, ואחר כך להוסיף לו אפליקציית התחברות.",
+    "שרת ההתחברות אינו יכול לרשום את Openbot Infinite כאפליקציה. החשבון שלך אינו הסיבה. כדי להתחבר, יש לשמור את השרת הזה בחנות, אפליקציות, ואחר כך להוסיף לו אפליקציית התחברות.",
   "error.backend.mcpSignInAppNeeded":
-    "שרת ההתחברות אינו יכול לרשום את OpenBot כאפליקציה. החשבון שלך אינו הסיבה. כדי להתחבר, יש לפתוח את השרת הזה בחנות, אפליקציות, ללחוץ על בדיקת חיבור, ואחר כך להוסיף אפליקציית התחברות.",
+    "שרת ההתחברות אינו יכול לרשום את Openbot Infinite כאפליקציה. החשבון שלך אינו הסיבה. כדי להתחבר, יש לפתוח את השרת הזה בחנות, אפליקציות, ללחוץ על בדיקת חיבור, ואחר כך להוסיף אפליקציית התחברות.",
   "error.backend.mcpSignInAbandonedGeneric": "ההתחברות ננטשה.",
   "error.backend.mcpSignInForgotten": "התחברות ה-MCP נשכחה בזמן שהיא רצה.",
   "error.backend.mcpSignInAbandoned": "התחברות ה-MCP ננטשה.",
   "error.backend.mcpSignInNoBrowser": "התחברות ה-MCP הזו אינה יכולה לפתוח דפדפן.",
   "error.backend.mcpSignInNotWebPage": "כתובת ההתחברות אינה דף אינטרנט.",
   "error.backend.mcpSignInRequired": "השרת הזה דורש התחברות. יש לבחור Sign in כדי להמשיך בדפדפן.",
-  "error.backend.mcpSignInOnHost": "השרת הזה דורש התחברות. יש להתחבר אליו ב-OpenBot במחשב המארח.",
+  "error.backend.mcpSignInOnHost": "השרת הזה דורש התחברות. יש להתחבר אליו ב-Openbot Infinite במחשב המארח.",
   "error.backend.mcpSignInRenewalUnreached":
-    "OpenBot לא הצליח לחדש עכשיו את הכניסה לשרת הזה, כי שירות הכניסה שלו לא ענה. הכניסה שלך עדיין פעילה. נסה שוב בעוד כמה דקות.",
+    "Openbot Infinite לא הצליח לחדש עכשיו את הכניסה לשרת הזה, כי שירות הכניסה שלו לא ענה. הכניסה שלך עדיין פעילה. נסה שוב בעוד כמה דקות.",
   "error.backend.mcpSignInNeedsHttps":
-    "השרת הזה דורש התחברות, ו-OpenBot מתחבר רק דרך https. יש לשנות את הכתובת ל-{url}.",
+    "השרת הזה דורש התחברות, ו-Openbot Infinite מתחבר רק דרך https. יש לשנות את הכתובת ל-{url}.",
   "error.backend.mcpSignInOtherAddress": "השרת הזה מתחבר רק בכתובת {url}. יש לשנות את הכתובת לכתובת הזו ולהתחבר שוב.",
   "error.backend.mcpSignInCancelled": "ההתחברות בוטלה.",
   "error.backend.mcpSignInTimedOut": "ההתחברות לא הושלמה בדפדפן.",
   "error.backend.mcpSignInReturnTaken":
-    "תוכנה אחרת במחשב הזה חוסמת את החזרה מדף הכניסה. סגרו עותקים אחרים של OpenBot, הפעילו מחדש את OpenBot והיכנסו שוב. אפשר גם להיכנס מאפליקציית OpenBot בטלפון או מ-openbot.run/app.",
+    "תוכנה אחרת במחשב הזה חוסמת את החזרה מדף הכניסה. סגרו עותקים אחרים של Openbot Infinite, הפעילו מחדש את Openbot Infinite והיכנסו שוב. אפשר גם להיכנס מאפליקציית Openbot Infinite בטלפון או מ-openbot.run/app.",
   "error.backend.mcpSignInRefused": "דף ההתחברות דחה את הגישה. התחבר שוב.",
   "error.backend.mcpSignInResponseTimedOut": "תשובת ההתחברות לא הגיעה בזמן.",
   "error.backend.mcpSignInMetadataUnreadable":
-    "OpenBot לא הצליח לקרוא את פרטי ההתחברות של השרת הזה. יש לבדוק את כתובת השרת ולנסות שוב.",
+    "Openbot Infinite לא הצליח לקרוא את פרטי ההתחברות של השרת הזה. יש לבדוק את כתובת השרת ולנסות שוב.",
   "error.backend.mcpSignInAnswerUnreadable":
-    "שרת ההתחברות שלח תשובה ש-OpenBot לא יכול לקרוא. אם השירות נותן לך מפתח API או טוקן, יש להוסיף אותו להגדרות של השרת הזה ולבדוק שוב את החיבור.",
+    "שרת ההתחברות שלח תשובה ש-Openbot Infinite לא יכול לקרוא. אם השירות נותן לך מפתח API או טוקן, יש להוסיף אותו להגדרות של השרת הזה ולבדוק שוב את החיבור.",
   "error.backend.mcpSignInMetadataInvalid":
-    "השרת הזה שלח פרטי התחברות ש-OpenBot לא יכול להשתמש בהם. ייתכן שהשרת לא יודע את הכתובת שלו: באפליקציה שמפעילה את השרת, יש להגדיר את כתובת ה-URL שלו ולהתחבר שוב. לחלופין, אם השירות נותן לך מפתח API או טוקן, יש להוסיף אותו בכותרות ולבדוק שוב את החיבור.",
+    "השרת הזה שלח פרטי התחברות ש-Openbot Infinite לא יכול להשתמש בהם. ייתכן שהשרת לא יודע את הכתובת שלו: באפליקציה שמפעילה את השרת, יש להגדיר את כתובת ה-URL שלו ולהתחבר שוב. לחלופין, אם השירות נותן לך מפתח API או טוקן, יש להוסיף אותו בכותרות ולבדוק שוב את החיבור.",
   "error.backend.mcpServerExited": "השרת נעצר לפני שענה. יש להריץ את הפקודה במסוף כדי לראות את השגיאה שלו.",
   "error.backend.mcpServerExitedWithOutput": "השרת נעצר לפני שענה. הוא כתב: {detail}",
   "error.backend.mcpServerExitedWithCode": "השרת נעצר עם קוד יציאה {code} לפני שענה. הוא כתב: {detail}",
   "error.backend.mcpServerExitedSilentlyWithCode":
-    "השרת נעצר עם קוד יציאה {code} לפני שענה ולא כתב טקסט שגיאה. OpenBot מפעיל אותו עם פחות משתני סביבה ממסוף, ולא בתיקייה של המסוף. אם הוא צריך משתנה, כמו מפתח API, יש להוסיף את השם שלו תחת העברת משתני סביבה: השרת יקבל את הערך מהמחשב שמריץ את OpenBot. אם הוא קורא קבצים מתיקייה, יש להגדיר את ספריית עבודה לתיקייה הזו: אז רק סוכני Claude ו-Codex יקבלו את השרת הזה.",
+    "השרת נעצר עם קוד יציאה {code} לפני שענה ולא כתב טקסט שגיאה. Openbot Infinite מפעיל אותו עם פחות משתני סביבה ממסוף, ולא בתיקייה של המסוף. אם הוא צריך משתנה, כמו מפתח API, יש להוסיף את השם שלו תחת העברת משתני סביבה: השרת יקבל את הערך מהמחשב שמריץ את Openbot Infinite. אם הוא קורא קבצים מתיקייה, יש להגדיר את ספריית עבודה לתיקייה הזו: אז רק סוכני Claude ו-Codex יקבלו את השרת הזה.",
   "error.backend.mcpServerDownloadFailed": "השרת לא התחיל, כי ההורדה שלו נכשלה. בדקו את החיבור לאינטרנט ונסו שוב.",
+  "error.backend.mcpServerDownloadUnfinished":
+    "השרת לא התחיל, כי ההורדה שלו לא הסתיימה תוך {seconds} שניות. עדיין לא נבדק שום מפתח. נסו שוב: החלקים שכבר הורדו נשמרים.",
   "error.backend.mcpServerCaFileUnusable":
-    "השרת לא התחיל, כי קובץ האישור {path} חסר או לא תקין. יש לתקן או למחוק את השורה cafile בקובץ .npmrc או .bunfig.toml בתיקיית הבית של המחשב שמריץ את OpenBot, ואז לנסות שוב.",
+    "השרת לא התחיל, כי קובץ האישור {path} חסר או לא תקין. יש לתקן או למחוק את השורה cafile בקובץ .npmrc או .bunfig.toml בתיקיית הבית של המחשב שמריץ את Openbot Infinite, ואז לנסות שוב.",
   "error.backend.mcpServerFailedToStart": "השרת לא התחיל: {reason}",
   "error.backend.mcpServerProgramMissing":
-    "OpenBot לא הצליח להפעיל את שרת ה-MCP {name}, כי התוכנה שלו לא מותקנת במחשב שמריץ את OpenBot. יש להתקין את האפליקציה שמספקת את {name} במחשב הזה, או לכבות את {name} בחנות, אפליקציות.",
+    "Openbot Infinite לא הצליח להפעיל את שרת ה-MCP {name}, כי התוכנה שלו לא מותקנת במחשב שמריץ את Openbot Infinite. יש להתקין את האפליקציה שמספקת את {name} במחשב הזה, או לכבות את {name} בחנות, אפליקציות.",
   "error.backend.mcpServerToolNameUnsupported":
     "{provider} לא יכול להשתמש בשרת ה-MCP ‏{name} כי הוא לא מקבל את שם הכלי {tool}. ספקים אחרים עדיין יכולים להשתמש ב-{name}.",
   "error.backend.mcpServerToolSchemaUnsupported":
     "{provider} לא יכול להשתמש בשרת ה-MCP {name}, כי לכלי {tool} שלו יש פורמט קלט ש-{provider} לא תומך בו. הסוכנים של {provider} עובדים בלי {name}. סוכנים עם ספקים אחרים עדיין יכולים להשתמש בו.",
+  "error.backend.mcpServerToolsLeftOut":
+    "{provider} לא מקבל את הכלים האלה של שרת ה-MCP {name}: {tools}. שאר הכלים של {name} עובדים. סוכנים עם ספקים אחרים יכולים להשתמש בכל הכלים שלו.",
   "error.backend.mcpServerToolCheckPending":
-    "הסוכנים של {provider} לא משתמשים בשרת ה-MCP {name} בצ׳אט הזה, כי {name} לא שלח את רשימת הכלים שלו בזמן. צ׳אט מאוחר יותר יוכל להשתמש ב-{name} אחרי ש-OpenBot יבדוק את הכלים שלו.",
+    "הסוכנים של {provider} לא משתמשים בשרת ה-MCP {name} בצ׳אט הזה, כי {name} לא שלח את רשימת הכלים שלו בזמן. צ׳אט מאוחר יותר יוכל להשתמש ב-{name} אחרי ש-Openbot Infinite יבדוק את הכלים שלו.",
   "error.backend.mcpServerStartAbandoned":
     "{provider} הפסיק לחכות לפני שהשרת התחיל, ולכן הסוכנים שלו לא מקבלים את הכלים של השרת הזה.",
   "error.backend.mcpServerStoppedDuringCall": "שרת ה-MCP נעצר לפני שענה לקריאה הזו.",
@@ -427,9 +454,9 @@ export const messages = {
   "error.backend.mcpServerKeyForProvider":
     "{provider} לא הצליח להשתמש בשרת ה-MCP {name}, כי השרת דורש מפתח. יש לפתוח את {name} בחנות, אפליקציות, לבחור עריכה ולהזין את המפתח הנכון בכותרות.",
   "error.backend.mcpServerFailedForProvider":
-    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}. יש לפתוח את {name} בחנות, אפליקציות, ולבחור Test connection כדי לראות את הסיבה.",
+    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}. יש לפתוח את {name} בחנות, אפליקציות, ולבחור ״בדיקת חיבור״ כדי לראות את הסיבה.",
   "error.backend.mcpServerFailedInProvider":
-    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}. הכלים שלו אינם זמינים ל-{provider}. {provider} מפעיל את השרת בעצמו, ולכן בדיקת החיבור ב-OpenBot יכולה לעבור. יש להתחיל צ׳אט חדש כדי לנסות שוב.",
+    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}. הכלים שלו אינם זמינים ל-{provider}. {provider} מפעיל את השרת בעצמו, ולכן בדיקת החיבור ב-Openbot Infinite יכולה לעבור. יש להתחיל צ׳אט חדש כדי לנסות שוב.",
   "error.backend.mcpServerRateLimitedInProvider":
     "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, כי השרת קיבל יותר מדי בקשות. יש להמתין כמה דקות ואז להתחיל צ׳אט חדש כדי לנסות שוב.",
   "error.backend.mcpServerTimedOutInProvider":
@@ -438,8 +465,26 @@ export const messages = {
     "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, כי השרת לא זמין כרגע. יש להמתין כמה דקות ואז להתחיל צ׳אט חדש כדי לנסות שוב.",
   "error.backend.mcpServerUnreachableInProvider":
     "{provider} לא הצליח להגיע לשרת ה-MCP {name}. יש לפתוח את {name} בחנות, אפליקציות, ולוודא שהכתובת שלו נכונה ושהשרת פועל. לאחר מכן יש להתחיל צ׳אט חדש כדי לנסות שוב.",
+  "error.backend.mcpServerNoToolListInProvider":
+    "{provider} הגיע לשרת ה-MCP {name}, אבל לא קיבל רשימת כלים שאפשר להשתמש בה. יש לוודא שהאפליקציה שמריצה את השרת פתוחה, מוכנה ומעודכנת. יש להמתין דקה ואז לשלוח הודעה חדשה.",
+  "error.backend.mcpServerAccessRefusedInProvider":
+    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, כי השרת סירב לגישה. יש לפתוח אותו בחנות, אפליקציות, ולהתחבר שוב או לבדוק את המפתח שלו. ייתכן שהחשבון שלך לא יכול להשתמש בשרת הזה.",
+  "error.backend.mcpServerSignInNotRenewedInProvider":
+    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, כי Openbot Infinite לא הצליח לחדש את ההתחברות. אם האזהרה חוזרת, יש לפתוח את השרת בחנות, אפליקציות, לבחור התנתקות ולהתחבר שוב.",
+  "error.backend.mcpServerAddressUnusableInProvider":
+    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, כי הכתובת שלו לא החזירה תשובה שמישה. יש לפתוח את השרת בחנות, אפליקציות, ולבדוק את הכתובת שלו.",
+  "error.backend.mcpServerNotStartedInProvider":
+    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, ולכן הכלים שלו לא זמינים. {provider} ינסה שוב בהודעה מאוחרת יותר. אם האזהרה חוזרת, ייתכן שסוכן עם ספק אחר יכול להשתמש בשרת.",
+  "error.backend.mcpServerLastStartFailed":
+    "הבדיקה הצליחה, אבל ההפעלה האחרונה על ידי {provider} נכשלה. יש לשלוח הודעה חדשה כדי לנסות שוב. הסיבה הייתה: {reason}",
+  "error.backend.mcpServerAnswerRefusedByProvider":
+    "{provider} לא יכול להשתמש בשרת ה-MCP {name}, כי הוא לא מקבל תשובה של השרת. צ'אט חדש לא יעזור. ייתכן שסוכנים עם ספקים אחרים יכולים להשתמש בו.",
+  "error.backend.mcpServerAnswerRefusedAtLastStart":
+    "בפעם האחרונה ש-{provider} הפעיל את שרת ה-MCP {name}, הוא לא קיבל תשובה של השרת. ייתכן שסוכנים עם ספקים אחרים יכולים להשתמש בו.",
+  "error.backend.mcpServerToolRefusedByProvider":
+    "{provider} לא יכול להשתמש בשרת ה-MCP {name}, כי הוא לא מקבל את הפורמט של הכלי {tool}. צ'אט חדש לא יעזור. ייתכן שסוכנים עם ספקים אחרים יכולים להשתמש בו.",
   "error.backend.mcpServerProgramNotFoundForProvider":
-    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, כי OpenBot לא מצא את התוכנה שלו. אפשר להתחיל צ׳אט חדש כדי לנסות שוב. אם הוא עדיין לא מופעל, יש לפתוח את {name} בחנות, אפליקציות, לבחור עריכה ולבדוק את הפקודה שלו.",
+    "{provider} לא הצליח להפעיל את שרת ה-MCP {name}, כי Openbot Infinite לא מצא את התוכנה שלו. אפשר להתחיל צ׳אט חדש כדי לנסות שוב. אם הוא עדיין לא מופעל, יש לפתוח את {name} בחנות, אפליקציות, לבחור עריכה ולבדוק את הפקודה שלו.",
   "error.backend.mcpServerNameConflictForProvider":
     "{provider} לא יכול להשתמש בשרת ה-MCP {name}, כי לשרת MCP אחר יש אותו שם עבור {provider}. יש לפתוח את {name} בחנות, אפליקציות, לבחור עריכה ולתת לו שם אחר.",
   "error.backend.mcpServerWorkingDirectoryForProvider":
@@ -449,32 +494,43 @@ export const messages = {
   "error.backend.mcpServerOverLimitForProvider":
     "הסוכנים של {provider} לא מקבלים את שרת ה-MCP {name}, כי הם יכולים להשתמש רק במספר מוגבל של שרתי MCP. כדי להשתמש ב-{name}, יש לכבות שרת MCP שהסוכנים לא צריכים.",
   "error.backend.mcpServerConnectionForProvider":
-    "{provider} לא הצליח להשתמש בשרת ה-MCP {name}, כי OpenBot לא הצליח להכין את החיבור שלו. יש להפעיל מחדש את OpenBot ולנסות שוב.",
+    "{provider} לא הצליח להשתמש בשרת ה-MCP {name}, כי Openbot Infinite לא הצליח להכין את החיבור שלו. יש להפעיל מחדש את Openbot Infinite ולנסות שוב.",
   "error.backend.githubToolsNotStarted":
     "{provider} לא הצליח לקבל את כלי GitHub, כי GitHub לא ענה. יש לפתוח את GitHub בחנות, אפליקציות, ולחבר אותו שוב אם הוא מבקש. לאחר מכן יש להתחיל צ׳אט חדש כדי לנסות שוב.",
   "error.backend.computerUseNotStarted":
-    "{provider} לא הצליח להפעיל שליטה במחשב, ולכן סוכנים לא יכולים להשתמש באפליקציות אחרות כרגע. יש להתחיל צ׳אט חדש כדי לנסות שוב. אם זה נכשל שוב, יש להפעיל מחדש את OpenBot ולבדוק את ההגדרה בהגדרות, שליטה במחשב.",
+    "{provider} לא הצליח להפעיל שליטה במחשב, ולכן סוכנים לא יכולים להשתמש באפליקציות אחרות כרגע. יש להתחיל צ׳אט חדש כדי לנסות שוב. אם זה נכשל שוב, יש להפעיל מחדש את Openbot Infinite ולבדוק את ההגדרה בהגדרות, שליטה במחשב.",
+  "error.backend.computerUseNotStartedInMainChat":
+    "שליטה במחשב לא הופעלה עבור {agent} בצ׳אט הראשי, ולכן הסוכן הזה לא יכול להשתמש שם באפליקציות אחרות. יש להתחיל איתו צ׳אט חדש כדי לנסות שוב. אם זה נכשל שוב, יש להפעיל מחדש את Openbot Infinite ולבדוק בהגדרות, שליטה במחשב.",
+  "error.backend.computerUseNotStartedInThread":
+    "שליטה במחשב לא הופעלה עבור {agent} ב״{thread}״, ולכן הסוכן הזה לא יכול להשתמש שם באפליקציות אחרות. יש להתחיל צ׳אט או שרשור חדש כדי לנסות שוב. אם זה נכשל שוב, יש להפעיל מחדש את Openbot Infinite ולבדוק בהגדרות, שליטה במחשב.",
+  "error.backend.codexAutoReviewRequired":
+    "מדיניות Codex של הארגון מחייבת בדיקה אוטומטית. המערכת של Codex מאשרת או דוחה את הפעולות של הסוכן הזה, ולכן Openbot Infinite לא מבקש אישור מראש.",
   "error.backend.mcpOAuthProxyUnavailable":
-    "OpenBot לא הצליח להפעיל את חיבור ההתחברות המקומי שלו עבור השרת הזה. יש להפעיל מחדש את OpenBot ולנסות שוב.",
-  "error.backend.mcpOAuthSignInNeeded": "ההתחברות לשרת ה-MCP הזה הסתיימה. המשתמש צריך להתחבר אליו שוב ב-OpenBot.",
+    "Openbot Infinite לא הצליח להפעיל את חיבור ההתחברות המקומי שלו עבור השרת הזה. יש להפעיל מחדש את Openbot Infinite ולנסות שוב.",
+  "error.backend.mcpOAuthSignInNeeded":
+    "ההתחברות לשרת ה-MCP הזה הסתיימה. המשתמש צריך להתחבר אליו שוב ב-Openbot Infinite.",
   "error.backend.mcpOAuthRenewalFailed":
-    "OpenBot לא הצליח לחדש עכשיו את ההתחברות לשרת ה-MCP הזה. ההתחברות נשמרת, והבקשה הבאה תנסה שוב. אם השגיאה נמשכת, המשתמש יכול להתנתק מהשרת ב-OpenBot ולהתחבר שוב.",
+    "Openbot Infinite לא הצליח לחדש עכשיו את ההתחברות לשרת ה-MCP הזה. ההתחברות נשמרת, והבקשה הבאה תנסה שוב. אם השגיאה נמשכת, המשתמש יכול להתנתק מהשרת ב-Openbot Infinite ולהתחבר שוב.",
   "error.backend.mcpOAuthScopeUnavailable":
-    "שרת ה-MCP צריך לבקשה הזו יותר גישה ממה שההתחברות של OpenBot עם Google יכולה לתת. ההתחברות נשמרת עבור הכלים האחרים, והתחברות חדשה לא יכולה לתת את הגישה הזו. המשתמש יכול לבצע את הפעולה הזו באפליקציה עצמה, למשל בדף האינטרנט שלה, או לשמור ב-OpenBot אפליקציית התחברות משלו עבור השרת הזה.",
-  "error.backend.mcpServerUnreachable": "OpenBot לא הצליח להגיע אל השרת. יש לבדוק את ה-URL ואת הרשת.",
+    "שרת ה-MCP צריך לבקשה הזו יותר גישה ממה שההתחברות של Openbot Infinite יכולה לתת. ההתחברות נשמרת עבור הכלים האחרים, והתחברות חדשה לא יכולה לתת את הגישה הזו. המשתמש יכול לבצע את הפעולה הזו באפליקציה עצמה, למשל בדף האינטרנט שלה, או לשמור ב-Openbot Infinite אפליקציית התחברות משלו עבור השרת הזה.",
+  "error.backend.mcpServerUnreachable": "Openbot Infinite לא הצליח להגיע אל השרת. יש לבדוק את ה-URL ואת הרשת.",
+  "error.backend.mcpServerUnreachableAt":
+    "המחשב שמריץ את Openbot Infinite לא הצליח להתחבר אל {host}. יש לוודא שחומת אש, VPN, שרת proxy או מסנן DNS במחשב הזה לא חוסמים את הכתובת הזו.",
   "error.backend.mcpServerCertificateUntrusted":
-    "OpenBot לא סומך על אישור האבטחה של השרת הזה. יש לוודא שהמחשב שמריץ את OpenBot סומך עליו. אם סימנת אותו כמהימן אחרי ש-OpenBot נפתח, יש לצאת מ-OpenBot במחשב הזה ולפתוח אותו שוב.",
+    "Openbot Infinite לא סומך על אישור האבטחה של השרת הזה. יש לוודא שהמחשב שמריץ את Openbot Infinite סומך עליו. אם סימנת אותו כמהימן אחרי ש-Openbot Infinite נפתח, יש לצאת מ-Openbot Infinite במחשב הזה ולפתוח אותו שוב.",
   "error.backend.mcpLocalServerOff":
     "אין שרת שעונה בכתובת {address} במחשב הזה. יש להפעיל את השרת, או להדליק אותו באפליקציה שמריצה אותו, ולנסות שוב.",
   "error.backend.mcpServerBlocked":
     "המחשב הזה חסם את החיבור אל השרת. יש לבדוק את חומת האש או את תוכנת האבטחה ולנסות שוב.",
   "error.backend.mcpServerCookieCheck":
-    "השרת הזה דורש בדיקת דפדפן ששומרת קובץ Cookie. OpenBot לא יכול לשמור את הקובץ הזה, ולכן הוא לא יכול להתחבר. יש לבקש מבעל השרת להסיר את הבדיקה הזו עבור הכתובת הזו, או להשתמש בכתובת אחרת.",
+    "השרת הזה דורש בדיקת דפדפן ששומרת קובץ Cookie. Openbot Infinite לא יכול לשמור את הקובץ הזה, ולכן הוא לא יכול להתחבר. יש לבקש מבעל השרת להסיר את הבדיקה הזו עבור הכתובת הזו, או להשתמש בכתובת אחרת.",
   "error.backend.mcpServerIncompatible":
     "משהו ענה בכתובת הזו, אבל לא כשרת MCP דרך Streamable HTTP. יש לבדוק את ה-URL ולעדכן את האפליקציה שמריצה את השרת.",
+  "error.backend.mcpServerNoToolList":
+    "השרת ענה, אבל לא נתן רשימת כלים ש-Openbot Infinite יכול להשתמש בה. יש לוודא שהאפליקציה שמריצה את השרת פתוחה, מוכנה ומעודכנת, ואז לבדוק שוב.",
   "error.backend.mcpServerKeyNotAccepted": "השרת לא קיבל את מפתח ה-API. יש לבדוק את המפתח ולנסות שוב.",
   "error.backend.mcpRemoteBridge":
-    "{reason} הפקודה הזו מריצה את הגשר mcp-remote. במקום זאת יש לבחור Streamable HTTP עם ה-URL {url}, ו-OpenBot יתחבר בשבילך.",
+    "{reason} הפקודה הזו מריצה את הגשר mcp-remote. במקום זאת יש לבחור Streamable HTTP עם ה-URL {url}, ו-Openbot Infinite יתחבר בשבילך.",
   "error.backend.oauthNotHttps": "נקודת הקצה של OAuth {origin} אינה https, ולכן פרטי הגישה לא נשלחו.",
   "error.backend.oauthTooManyRedirects": "נקודת הקצה של OAuth הפנתה יותר מדי פעמים.",
   "error.backend.oauthRedirectOrigin": "נקודת הקצה של OAuth הפנתה אל {origin}, ולכן פרטי הגישה לא הועברו.",
@@ -504,13 +560,17 @@ export const messages = {
   "error.backend.dashboardChart": "התרשים בכרטיס אינו תקין.",
   "error.backend.dashboardContent": "הכותרת או התוכן של הכרטיס ריקים או ארוכים מדי.",
   "error.backend.dashboardRefresh": "עדכון אוטומטי צריך פקודה ומרווח זמן בין 10 שניות ליום אחד.",
+  "error.backend.dashboardTabLimit": "לוח המחוונים יכול להכיל רק {limit} לשוניות.",
+  "error.backend.dashboardTabGone": "הלשונית לא קיימת או שכבר נמחקה.",
+  "error.backend.dashboardTabAccess":
+    "בלשונית הזו יש כרטיסים של סוכנים שאין לך אפשרות להשתמש בהם. יש לבקש ממנהל לשנות אותה.",
   "error.backend.dashboardPageLimit": "לוח המחוונים יכול להכיל רק {limit} דפים.",
   "error.backend.dashboardPageGone": "הדף לא קיים או שכבר הוסר.",
-  "error.backend.dashboardPagePublishUnavailable": "יש להתחבר ל-OpenBot כדי לפרסם דף.",
+  "error.backend.dashboardPagePublishUnavailable": "יש להתחבר ל-Openbot Infinite כדי לפרסם דף.",
   "error.backend.dashboardPageContent":
     "הכותרת או הטקסט של הדף ריקים או ארוכים מדי, או שהמקורות או השגרה שלו אינם תקינים.",
   "error.backend.dashboardPageMasked":
-    "OpenBot מסתיר סודות כשהוא מציג דף, והוא היה מסתיר חלק מהטקסט של {field} בשורה {line}, תו {column}. ייתכן שסיסמה, קוד PIN או מפתח שמורים הם שם חלק ממילה או מצבע, או ששדה שם הוא בעל שם סודי כמו key. יש לשנות את החלק הזה, ואז לכתוב את הדף שוב.",
+    "Openbot Infinite מסתיר סודות כשהוא מציג דף, והוא היה מסתיר חלק מהטקסט של {field} בשורה {line}, תו {column}. ייתכן שסיסמה, קוד PIN או מפתח שמורים הם שם חלק ממילה או מצבע, או ששדה שם הוא בעל שם סודי כמו key. יש לשנות את החלק הזה, ואז לכתוב את הדף שוב.",
   "error.backend.workflowFolderLimit": "בשרת יכולות להיות לכל היותר {limit} תיקיות של תהליכי עבודה.",
   "error.backend.workflowFolderPlacementLimit": "יש יותר מדי תהליכי עבודה בתיקיות.",
   "error.backend.sectionNameDuplicate": "שמות החלקים חייבים להיות ייחודיים.",
@@ -523,7 +583,7 @@ export const messages = {
   "error.backend.pathIsFolder": "הקישור הזה מוביל לתיקייה, לא לקובץ. בקשו מהסוכן קישור לקובץ בתוך התיקייה.",
   "error.backend.spreadsheetTooLarge": "חוברת העבודה הזו גדולה מדי לעריכה כאן. פתחו אותה באפליקציה אחרת.",
   "error.backend.spreadsheetSheetMissing": "הגיליון הזה כבר לא נמצא בחוברת העבודה. פתחו את הקובץ שוב.",
-  "error.backend.spreadsheetEditFailed": "OpenBot לא הצליח לשנות את חוברת העבודה הזו.",
+  "error.backend.spreadsheetEditFailed": "Openbot Infinite לא הצליח לשנות את חוברת העבודה הזו.",
   "error.backend.sharedPathNotFile": "הנתיב המשותף אינו קובץ.",
   "error.backend.workspaceFileOutside": "קובץ בסביבת עבודה חייב להיות בתוך סביבת העבודה של הסוכן.",
   "error.backend.workspacePathNotFile": "נתיב סביבת העבודה אינו קובץ.",
@@ -543,19 +603,24 @@ export const messages = {
   "error.backend.promptInactive": "ההנחיה הזו אינה פעילה עוד.",
   "error.backend.promptAnswerMismatch": "תשובה להנחיה אינה תואמת לשאלה פעילה.",
   "error.backend.promptChoiceOnly": "השאלה הזו מקבלת רק את האפשרויות שברשימה. יש לענות באחת מהן.",
+  "error.backend.promptTooManyChoices": {
+    one: "השאלה הזו מקבלת אפשרות אחת בלבד. יש להסיר את האחרות ולשלוח שוב את התשובה.",
+    two: "השאלה הזו מקבלת עד שתי אפשרויות. יש להסיר חלק מהן ולשלוח שוב את התשובה.",
+    other: "השאלה הזו מקבלת עד {count} אפשרויות. יש להסיר חלק מהן ולשלוח שוב את התשובה.",
+  },
   "error.backend.uiBlockAnswerInvalid": "התשובה הזו אינה מתאימה לבלוק של הסוכן.",
   "error.backend.uiBlockActionNotAllowed": "רק בעל השרת או מנהל יכולים לבחור בפעולה הזו.",
   "error.backend.approvalInactive": "האישור הזה אינו פעיל עוד.",
   "error.backend.approvalOwnerOnly": "רק בעל השרת יכול לאשר את הפעולה הזו.",
   "error.backend.feedbackNeedsPhone":
-    "רק אפליקציית OpenBot לטלפון יכולה לשלוח את הדיווח הזה, כי היא מוסיפה את גרסת הטלפון ואת יומן התמיכה. יש לפתוח את הצ'אט הזה בטלפון. אם ההודעה הזו מופיעה שם, יש לעדכן את אפליקציית הטלפון.",
+    "רק אפליקציית Openbot Infinite לטלפון יכולה לשלוח את הדיווח הזה, כי היא מוסיפה את גרסת הטלפון ואת יומן התמיכה. יש לפתוח את הצ'אט הזה בטלפון. אם ההודעה הזו מופיעה שם, יש לעדכן את אפליקציית הטלפון.",
   "error.backend.takeoverInactive": "השתלטות הדפדפן הזו אינה פעילה עוד.",
   "error.backend.authSubmitting": "שליחת האימות כבר מתבצעת.",
-  "error.backend.apiKeyListFailed": "OpenBot לא הצליח לקרוא את מפתחות ה-API השמורים.",
-  "error.backend.apiKeySaveFailed": "OpenBot לא הצליח לשמור את מפתח ה-API. יש לנסות שוב.",
+  "error.backend.apiKeyListFailed": "Openbot Infinite לא הצליח לקרוא את מפתחות ה-API השמורים.",
+  "error.backend.apiKeySaveFailed": "Openbot Infinite לא הצליח לשמור את מפתח ה-API. יש לנסות שוב.",
   "error.backend.apiKeySaving": "מפתח ה-API כבר נשמר.",
   "error.backend.apiKeyAnswerUnreadable":
-    "OpenBot לא הצליח לקרוא את מפתח ה-API. יש להזין מפתח של עד 8,000 תווים ולבחור מי יכול להשתמש בו.",
+    "Openbot Infinite לא הצליח לקרוא את מפתח ה-API. יש להזין מפתח של עד 8,000 תווים ולבחור מי יכול להשתמש בו.",
   "error.backend.vaultItemSaving": "פריט הכספת כבר נשמר.",
   "error.backend.authRequestInactive": "בקשת האימות המאובטח הזו אינה פעילה עוד.",
   "error.backend.secureAuthUnavailable": "אימות מאובטח אינו זמין.",
@@ -576,16 +641,16 @@ export const messages = {
   "error.backend.browserProxyUnreachable": "הפרוקסי {name} אינו עונה, ולכן הדף לא נפתח.",
   "error.backend.browserProxySignInRefused": "הפרוקסי {name} דחה את ההתחברות, ולכן הדף לא נפתח.",
   "error.backend.browserSystemProxyFailed":
-    "הפרוקסי בהגדרות של המחשב שמריץ את OpenBot אינו עונה או דחה את החיבור, ולכן הדף לא נפתח. בדקו את הגדרות הפרוקסי של המחשב הזה.",
+    "הפרוקסי בהגדרות של המחשב שמריץ את Openbot Infinite אינו עונה או דחה את החיבור, ולכן הדף לא נפתח. בדקו את הגדרות הפרוקסי של המחשב הזה.",
   "error.backend.browserSystemProxyOrSiteClosed":
-    "האתר או הפרוקסי בהגדרות של המחשב שמריץ את OpenBot סגרו את החיבור בלי תשובה, ולכן הדף לא נפתח. אם אף אתר לא נפתח, בדקו את הגדרות הפרוקסי של המחשב הזה.",
+    "האתר או הפרוקסי בהגדרות של המחשב שמריץ את Openbot Infinite סגרו את החיבור בלי תשובה, ולכן הדף לא נפתח. אם אף אתר לא נפתח, בדקו את הגדרות הפרוקסי של המחשב הזה.",
   "error.backend.browserProfileProxyOrSiteClosed":
     "האתר או הפרוקסי של פרופיל הדפדפן הזה סגרו את החיבור בלי תשובה, ולכן הדף לא נפתח. אם אף אתר לא נפתח, בדקו את הפרוקסי של הפרופיל.",
   "error.backend.browserProxyComputerUnreachable": "המחשב שהפרופיל הזה משתמש בו אינו עונה, ולכן הדף לא נפתח.",
   "error.backend.browserProxyMemberComputerOffline":
-    "המחשב של {name} לא מחובר, ולכן הדף לא נפתח. פתחו את OpenBot במחשב הזה. בעלים או מנהל יכולים גם לשנות את ה־proxy של פרופיל הדפדפן הזה ל„אוטומטי”.",
+    "המחשב של {name} לא מחובר, ולכן הדף לא נפתח. פתחו את Openbot Infinite במחשב הזה. בעלים או מנהל יכולים גם לשנות את ה־proxy של פרופיל הדפדפן הזה ל„אוטומטי”.",
   "error.backend.browserProxyComputerOffline":
-    "המחשב שהפרופיל הזה משתמש בו לא מחובר, ולכן הדף לא נפתח. פתחו את OpenBot במחשב הזה. בעלים או מנהל יכולים גם לשנות את ה־proxy של פרופיל הדפדפן הזה ל„אוטומטי”.",
+    "המחשב שהפרופיל הזה משתמש בו לא מחובר, ולכן הדף לא נפתח. פתחו את Openbot Infinite במחשב הזה. בעלים או מנהל יכולים גם לשנות את ה־proxy של פרופיל הדפדפן הזה ל„אוטומטי”.",
   "error.backend.browserProxyComputerSiteNotFound":
     "המחשב שהפרופיל הזה משתמש בו לא מוצא את האתר, ולכן הדף לא נפתח. בדקו את הכתובת. אם אף אתר לא נפתח, בדקו את חיבור האינטרנט של המחשב הזה.",
   "error.backend.browserProxyComputerSiteNoAnswer":
@@ -597,10 +662,14 @@ export const messages = {
     "הדף נשאר פתוח כי יש בו שינויים שלא נשמרו. אפשר לשמור אותם, או לסגור את הלשונית כדי לוותר עליהם.",
   "error.backend.browserLowMemory":
     "בשרת הזה נותר מעט זיכרון, ולכן הדפדפן אינו יכול לפתוח לשונית נוספת. יש לסגור לשונית או להמתין לסיום העבודה של סוכנים אחרים.",
+  "error.backend.browserLowMemoryComputer":
+    "במחשב הזה נותר מעט זיכרון, ולכן הדפדפן אינו יכול לפתוח לשונית נוספת. יש לסגור לשונית או להמתין לסיום העבודה של סוכנים אחרים.",
   "error.backend.browserNoMemory":
     "הזיכרון בשרת הזה כמעט נגמר, ולכן הדפדפן אינו יכול לפתוח לשונית כרגע. יש להמתין לסיום העבודה של סוכנים אחרים ולנסות שוב.",
+  "error.backend.browserNoMemoryComputer":
+    "הזיכרון במחשב הזה כמעט נגמר, ולכן הדפדפן אינו יכול לפתוח לשונית כרגע. יש להמתין לסיום העבודה של סוכנים אחרים ולנסות שוב.",
   "error.backend.browserProcessLimit":
-    "הדפדפן לא הצליח להריץ את הדף הזה, כנראה כי השרת הזה הגיע למגבלה של {limit} תהליכים ותהליכונים. יש לבקש מבעל השרת להגדיל את המגבלה, למשל את מגבלת התהליכים של הקונטיינר שלו, ולאחר מכן להפעיל מחדש את OpenBot. {detail}",
+    "הדפדפן לא הצליח להריץ את הדף הזה, כנראה כי השרת הזה הגיע למגבלה של {limit} תהליכים ותהליכונים. יש לבקש מבעל השרת להגדיל את המגבלה, למשל את מגבלת התהליכים של הקונטיינר שלו, ולאחר מכן להפעיל מחדש את Openbot Infinite. {detail}",
   "error.backend.browserOpenFailed": "לא ניתן לפתוח את {url}: {reason}",
   "error.backend.popupSecureInput":
     "חלונות קופצים חסומים בזמן קלט מאובטח. יש לסיים או לבטל את הקלט המאובטח ולנסות שוב מהדף.",
@@ -615,6 +684,7 @@ export const messages = {
   "error.backend.authDigitsRange": "קודי אימות דורשים 4–12 ספרות.",
   "error.backend.authExpired": "תוקף בקשת האימות פג.",
   "error.backend.authDigitsRequired": "יש להזין את מספר הספרות המבוקש.",
+  "error.backend.authCodeRequired": "יש להזין את הקוד המלא.",
   "error.backend.browserViewProtected": "תצוגת הדפדפן מוגנת בזמן אימות.",
   "error.backend.browserPreviewPageChanged": "דף הדפדפן השתנה במהלך התצוגה המקדימה. יש לנסות שוב.",
   "error.backend.browserInputProtected": "קלט הדפדפן מוגן בזמן אימות.",
@@ -623,6 +693,8 @@ export const messages = {
     "הדף העביר את המוקד לפני שכל הטקסט הוקלד. רק החלק הראשון של הטקסט נמצא בשדה. יש לצלם snapshot חדש ולבדוק את השדה לפני הקלדה נוספת.",
   "error.backend.browserScreenshotViewportCut":
     "צילום המסך לא הצליח להציג את כל אזור התצוגה המדומה, כי גודל תצוגת הדפדפן השתנה במהלך הצילום. צלם את המסך שוב.",
+  "error.backend.browserAppNotDrawing":
+    "Openbot Infinite הפסיק לצייר את החלונות שלו, ולכן הדפדפן לא יכול לצלם את המסך. Openbot Infinite מנסה לתקן זאת כשהמחשב לא נעול ונמצא בשימוש. נסה שוב בעוד דקה. אם החלון של Openbot Infinite עדיין קפוא, צא מ-Openbot Infinite ופתח אותו מחדש.",
   "error.backend.browserTypingSubmitSkipped":
     "הטקסט נמצא בשדה, אבל הדף העביר את המוקד, ולכן Enter לא נשלח. אין להקליד את הטקסט שוב. יש לצלם snapshot חדש.",
   "error.backend.browserTypingTargetHidden":
@@ -637,13 +709,13 @@ export const messages = {
   "error.backend.mcpServerHttpUrl": "השרת ענה {status}. יש לבדוק את ה-URL. ייתכן שהקישור שגוי, פג תוקפו או נמחק.",
   "error.backend.mcpServerTemporaryFailure": "ל-{host} יש בעיה כרגע. יש לנסות שוב בעוד כמה דקות.",
   "error.backend.mcpServerBlocksNetwork":
-    "{host} חוסם חיבורים מהרשת של המחשב שמריץ את OpenBot. התחברות מחדש לא תעזור. יש לנסות שוב מאוחר יותר או להשתמש ברשת אחרת.",
+    "{host} חוסם חיבורים מהרשת של המחשב שמריץ את Openbot Infinite. התחברות מחדש לא תעזור. יש לנסות שוב מאוחר יותר או להשתמש ברשת אחרת.",
   "error.backend.mcpServerBearerKey":
     "השרת הזה משתמש במפתח API, לא בהתחברות. בכותרות, הגדר את המפתח ל-Authorization ואת הערך ל-Bearer, רווח, ומפתח ה-API שלך.",
   "error.backend.mcpSignInAppUrl": "אפליקציית ההתחברות דורשת כתובת שרת תקינה.",
   "error.backend.mcpSignInAppClientId": "יש להזין את מזהה הלקוח של אפליקציית ההתחברות.",
   "error.backend.mcpSignInAppIssuerChanged":
-    "שרת ההתחברות של שרת ה-MCP הזה השתנה, ולכן OpenBot לא שלח לו את אפליקציית ההתחברות. אם השינוי נכון, יש להסיר את אפליקציית ההתחברות ולהוסיף אותה שוב.",
+    "שרת ההתחברות של שרת ה-MCP הזה השתנה, ולכן Openbot Infinite לא שלח לו את אפליקציית ההתחברות. אם השינוי נכון, יש להסיר את אפליקציית ההתחברות ולהוסיף אותה שוב.",
   "error.backend.mcpSignInAppNoServer": "יש לשמור את שרת ה-MCP הזה כשרת URL לפני הוספת אפליקציית התחברות.",
   "error.backend.mcpSignInAppUnavailable": "המחשב הזה אינו יכול לשמור אפליקציית התחברות.",
   "error.backend.taskMoveRefused": "רק הודעה ששלחת לסוכן הזה לבדו יכולה לרוץ כמשימה.",
@@ -672,11 +744,12 @@ export const messages = {
     "לסוכן הזה כבר יש {count} משימות שלא הסתיימו. יש להתחיל משימה נוספת כשאחת מהן תסתיים.",
   "error.backend.taskOpenLimitReached": "לסוכן הזה יש {count} משימות פתוחות. יש לסגור משימה ואז להתחיל או לפתוח אחרת.",
   "error.backend.taskRemoteUnsupported": "משימות זמינות רק לסוכנים שנמצאים במחשב הזה.",
-  "error.backend.taskMessageFailed": "OpenBot לא הצליח לשלוח את ההודעה למשימה. יש לנסות שוב מאוחר יותר.",
-  "error.backend.taskStartFailed": "OpenBot לא הצליח להתחיל את המשימה. יש לבצע את העבודה בתור הזה במקום.",
-  "error.backend.uiBlockActionRunning": "OpenBot עדיין מבצע את הפעולה. יש להמתין עד שתסתיים.",
+  "error.backend.taskFollowUpFailed": "הטיפול בהודעת ההמשך בשעה {time} UTC ב״{title}״ נכשל. {reason}",
+  "error.backend.taskMessageFailed": "Openbot Infinite לא הצליח לשלוח את ההודעה למשימה. יש לנסות שוב מאוחר יותר.",
+  "error.backend.taskStartFailed": "Openbot Infinite לא הצליח להתחיל את המשימה. יש לבצע את העבודה בתור הזה במקום.",
+  "error.backend.uiBlockActionRunning": "Openbot Infinite עדיין מבצע את הפעולה. יש להמתין עד שתסתיים.",
   "error.backend.gmailDraftChanged":
-    "הטיוטה השתנתה אחרי ש-OpenBot הציג אותה, ולכן היא לא נשלחה. יש לבקש מהסוכן להציג אותה שוב.",
+    "הטיוטה השתנתה אחרי ש-Openbot Infinite הציג אותה, ולכן היא לא נשלחה. יש לבקש מהסוכן להציג אותה שוב.",
   "error.backend.gmailSendFailed": "Gmail לא שלח את הטיוטה: {reason}",
   "error.backend.outlookSendFailed": "Outlook לא שלח את הטיוטה: {reason}",
   "error.backend.memorySourceSignedOut": "{name} לא מחובר עבור הסוכן הזה. יש לבקש מהמשתמש להתחבר שוב בהגדרות שלך.",
@@ -684,7 +757,7 @@ export const messages = {
     "{name} אינו זמין עבור הסוכן הזה. יש לבקש מהמשתמש לחבר אותו שוב בהגדרות שלך.",
   "error.backend.webhookDomainInvalid": "הזן שם דומיין, לדוגמה hooks.example.com.",
   "error.backend.webhookDomainUnreachable":
-    "OpenBot לא הצליח להגיע אל https://{domain}. בדוק את רשומת ה-DNS ואת אישור ה-TLS, ונסה שוב.",
+    "Openbot Infinite לא הצליח להגיע אל https://{domain}. בדוק את רשומת ה-DNS ואת אישור ה-TLS, ונסה שוב.",
   "error.backend.webhookDomainNotForwarded":
     "{domain} לא שולח בקשות Webhook ללא שינוי אל hooks.openbot.run. בדוק את הפרוקסי, ונסה שוב.",
   "error.backend.dashboardPageChanged": "דף לוח הבקרה השתנה. יש לבדוק אותו ולנסות שוב.",

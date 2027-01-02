@@ -24,6 +24,10 @@ export const messages = defineMessages("startup", {
   "startup.newerDataLoopTitle": "The latest Openbot Infinite did not open",
   "startup.newerDataLoopBody":
     "A newer version of Openbot Infinite saved your data, and this version ({version}) cannot open it. Openbot Infinite {loopVersion} stopped before it opened several times in a row, so it is not installed again.\n\nInstall a version newer than {loopVersion} when one is available. To get help, open the guide.\n\nYour local data was not reset or overwritten.",
+  "startup.missingDataTitle": "Openbot Infinite cannot find your agents and chats",
+  "startup.missingDataBody":
+    "This computer has agent folders from an earlier use of Openbot Infinite, but the Openbot Infinite data file is missing. If you continue, Openbot Infinite starts with no agents and no chats. The agent folders stay.\n\nIf you have a backup, quit Openbot Infinite and restore the Openbot Infinite data folder first.",
+  "startup.missingDataStart": "Start empty",
   "startup.newerDataReleases": "Show releases",
   "startup.windowBlockedTitle": "Openbot Infinite couldn’t open its window",
   "startup.windowBlockedBody":
@@ -33,9 +37,9 @@ export const messages = defineMessages("startup", {
   "startup.recoveryWindowTitle": "Openbot Infinite recovery",
   "startup.recoveryTitle": "Openbot Infinite did not open",
   "startup.recoveryBody": {
-    one: "OpenBot {version} stopped before it opened, {count} time in a row. Your local data was not reset or overwritten.",
+    one: "Openbot Infinite {version} stopped before it opened, {count} time in a row. Your local data was not reset or overwritten.",
     other:
-      "OpenBot {version} stopped before it opened, {count} times in a row. Your local data was not reset or overwritten.",
+      "Openbot Infinite {version} stopped before it opened, {count} times in a row. Your local data was not reset or overwritten.",
   },
   "startup.recoveryHint":
     "Try again, or install the last version that opened. To get help, export the diagnostics and send the file with your report.",
@@ -51,7 +55,10 @@ export const messages = defineMessages("startup", {
   "startup.recoveryQuit": "Quit",
   "startup.recoveryDiagnosticsSaved": "The diagnostics file is saved.",
   "startup.recoveryActionFailed": "Openbot Infinite could not do this action.",
-  "startup.databaseCheckTitle": "Checking the database",
-  "startup.databaseCheckBody":
-    "Openbot Infinite checks your data before it opens. With a large database, this can take a few minutes.",
+  "startup.databaseTitle": "Getting your data ready",
+  "startup.databaseBody": "Openbot Infinite opens by itself when this is done.",
+  "startup.databaseReading": "Reading your data",
+  "startup.databaseReadAmount": "{read} of {total}",
+  "startup.databaseUpdating": "Updating your data for this version",
+  "startup.databaseChecking": "Checking your data for damage",
 });

@@ -96,7 +96,7 @@ export const messages = {
     "Openbot Infinite verbindet sich selbst neu mit {app}. Bis dahin beantwortet es dort keine Nachrichten.",
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "Personen erwähnen @Openbot Infinite in Slack oder senden ihm eine Direktnachricht. Der Slack Orchestrator fragt den passenden Agenten und antwortet.",
+    "Personen erwähnen @OpenBot in Slack oder senden ihm eine Direktnachricht. Der Slack Orchestrator fragt den passenden Agenten und antwortet.",
   "connector.slack.statusConnected": "Verbunden",
   "connector.slack.statusAttention": "Handlungsbedarf",
   "connector.slack.summaryConnected": "{workspace} · Slack Orchestrator antwortet",
@@ -114,11 +114,11 @@ export const messages = {
   "connector.slack.addAgent": "Agenten hinzufügen",
   "connector.slack.actionFailed": "Slack hat die Änderung nicht angenommen",
   "connector.slack.workspaceTitle": "Arbeitsbereiche",
-  "connector.slack.workspaceDescription": "Personen erwähnen @Openbot Infinite oder senden ihm eine Direktnachricht.",
+  "connector.slack.workspaceDescription": "Personen erwähnen @OpenBot oder senden ihm eine Direktnachricht.",
   "connector.slack.disconnectWorkspace": "Trennen",
   "connector.slack.disconnectAllTitle": "Slack trennen",
   "connector.slack.disconnectAllSummary":
-    "Alle Workspaces werden getrennt. Niemand erreicht deine Agenten dann noch über @Openbot Infinite.",
+    "Alle Workspaces werden getrennt. Niemand erreicht deine Agenten dann noch über @OpenBot.",
   "connector.slack.disconnectAllSummaryOrchestrator":
     "Alle Workspaces werden getrennt. Der Slack Orchestrator und seine Unterhaltungen werden aus Openbot Infinite gelöscht.",
   "connector.slack.missingScopes":
@@ -135,7 +135,7 @@ export const messages = {
   "connector.slack.orchestratorNone": "Noch kein Agent antwortet",
   "connector.slack.orchestratorNoneDescription": "Füge den Slack Orchestrator hinzu, sonst erhält Slack keine Antwort.",
   "connector.slack.inviteNote":
-    "Openbot Infinite tritt allen öffentlichen Kanälen und jedem neuen Kanal automatisch bei. Lade ihn in einen privaten Kanal ein: /invite @Openbot Infinite.",
+    "Openbot Infinite tritt allen öffentlichen Kanälen und jedem neuen Kanal automatisch bei. Lade ihn in einen privaten Kanal ein: /invite @OpenBot.",
   "connector.slack.stepWorkspace": "Arbeitsbereich",
   "connector.slack.stepAgent": "Agent",
   "connector.slack.connectTitle": "Slack-Arbeitsbereich verbinden",
@@ -150,7 +150,7 @@ export const messages = {
     "Die Verbindung mit Slack wurde nicht abgeschlossen. Wähle unten die Schaltfläche, um es erneut zu versuchen.",
   "connector.slack.agentStepTitle": "Slack Orchestrator hinzufügen",
   "connector.slack.agentStepDescription":
-    "Dieser neue Agent beantwortet alles, was Personen in {workspace} an @Openbot Infinite senden.",
+    "Dieser neue Agent beantwortet alles, was Personen in {workspace} an @OpenBot senden.",
   "connector.slack.orchestratorName": "Slack Orchestrator",
   "connector.slack.orchestratorRole": "Antwortet in Slack und fragt das Team",
   "connector.slack.orchestratorDoesReceive": "Erhält jede Slack-Anfrage zuerst",
@@ -159,7 +159,7 @@ export const messages = {
   "connector.slack.orchestratorModel": "Modell",
   "connector.slack.doneTitle": "Openbot Infinite ist in {workspace}",
   "connector.slack.doneDescription":
-    "Erwähne @Openbot Infinite in einem öffentlichen Kanal oder sende ihm eine Direktnachricht.",
+    "Erwähne @OpenBot in einem öffentlichen Kanal oder sende ihm eine Direktnachricht.",
   "connector.slack.done": "Fertig",
   "connector.slack.disconnectTitle": "{workspace} trennen?",
   "connector.slack.disconnectDescription":
@@ -167,7 +167,7 @@ export const messages = {
   "connector.slack.disconnectDescriptionHost":
     "Openbot Infinite antwortet nicht mehr in {workspace} und entfernt sein Slack-Token von {host}.",
   "connector.slack.disconnectEffect":
-    "Personen in {workspace} können deine Agenten nicht mehr über @Openbot Infinite erreichen.",
+    "Personen in {workspace} können deine Agenten nicht mehr über @OpenBot erreichen.",
   "connector.slack.removeEffectKept":
     "Die Unterhaltungen und der Slack Orchestrator bleiben in Openbot Infinite erhalten.",
   "connector.slack.removeEffectDeleted":
@@ -185,7 +185,7 @@ export const messages = {
   },
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "Personen erwähnen @Openbot Infinite in einem Kanal eines Discord-Servers. Der Discord Orchestrator fragt den passenden Agenten und antwortet.",
+    "Personen erwähnen @OpenBot in einem Kanal eines Discord-Servers. Der Discord Orchestrator fragt den passenden Agenten und antwortet.",
   "connector.discord.statusConnected": "Verbunden",
   "connector.discord.statusAttention": "Handlungsbedarf",
   "connector.discord.summaryConnected": "{workspace} · Discord Orchestrator antwortet",
@@ -204,11 +204,11 @@ export const messages = {
   "connector.discord.actionFailed": "Discord hat die Änderung nicht angenommen",
   "connector.discord.workspaceTitle": "Discord-Server",
   "connector.discord.workspaceDescription":
-    "Erwähne @Openbot Infinite in einem Kanal. Antworte Openbot Infinite, um fortzufahren.",
+    "Erwähne @OpenBot in einem Kanal. Antworte Openbot Infinite, um fortzufahren.",
   "connector.discord.disconnectWorkspace": "Trennen",
   "connector.discord.disconnectAllTitle": "Discord trennen",
   "connector.discord.disconnectAllSummary":
-    "Alle Server werden getrennt. Niemand erreicht deine Agenten dann noch über @Openbot Infinite.",
+    "Alle Server werden getrennt. Niemand erreicht deine Agenten dann noch über @OpenBot.",
   "connector.discord.disconnectAllSummaryOrchestrator":
     "Alle Server werden getrennt. Der Discord Orchestrator und seine Unterhaltungen werden aus Openbot Infinite gelöscht.",
   "connector.discord.missingScopes":
@@ -246,7 +246,7 @@ export const messages = {
     "Dieser Link hat nicht funktioniert. Kopiere den Link erneut von der Browserseite oder schließe dieses Fenster und verbinde neu.",
   "connector.discord.agentStepTitle": "Discord Orchestrator hinzufügen",
   "connector.discord.agentStepDescription":
-    "Dieser neue Agent beantwortet alles, was Personen in {workspace} an @Openbot Infinite senden.",
+    "Dieser neue Agent beantwortet alles, was Personen in {workspace} an @OpenBot senden.",
   "connector.discord.orchestratorName": "Discord Orchestrator",
   "connector.discord.orchestratorRole": "Antwortet in Discord und fragt das Team",
   "connector.discord.orchestratorDoesReceive": "Erhält jede Discord-Anfrage zuerst",
@@ -254,8 +254,7 @@ export const messages = {
   "connector.discord.orchestratorDoesAnswer": "Sendet die Antwort im Discord-Kanal",
   "connector.discord.orchestratorModel": "Modell",
   "connector.discord.doneTitle": "Openbot Infinite ist in {workspace}",
-  "connector.discord.doneDescription":
-    "Erwähne @Openbot Infinite in einem Kanal. Antworte Openbot Infinite, um fortzufahren.",
+  "connector.discord.doneDescription": "Erwähne @OpenBot in einem Kanal. Antworte Openbot Infinite, um fortzufahren.",
   "connector.discord.done": "Fertig",
   "connector.discord.disconnectTitle": "{workspace} trennen?",
   "connector.discord.disconnectDescription":
@@ -263,7 +262,7 @@ export const messages = {
   "connector.discord.disconnectDescriptionHost":
     "Openbot Infinite antwortet nicht mehr in {workspace} und entfernt die Discord-Verbindung von {host}.",
   "connector.discord.disconnectEffect":
-    "Personen in {workspace} können deine Agenten nicht mehr über @Openbot Infinite erreichen.",
+    "Personen in {workspace} können deine Agenten nicht mehr über @OpenBot erreichen.",
   "connector.discord.removeEffectKept":
     "Die Unterhaltungen und der Discord Orchestrator bleiben in Openbot Infinite erhalten.",
   "connector.discord.removeEffectDeleted":
@@ -542,6 +541,8 @@ export const messages = {
   "connector.whatsapp.sendersDescription": "Diese Kontakte und Gruppen können deinen Agenten Aufgaben geben.",
   "connector.whatsapp.sendersEmpty": "Nur du kannst schreiben. Füge einen Kontakt oder eine Gruppe hinzu.",
   "connector.whatsapp.sendersLimit": "Eine Nummer kann bis zu {count} Kontakte und Gruppen zulassen.",
+  "connector.whatsapp.sendersPaused":
+    "Diese Nummer ist pausiert. Um eine Gruppe hinzuzufügen, klicke zuerst auf „{action}“.",
   "connector.whatsapp.senderGroup": "Gruppe",
   "connector.whatsapp.removeSender": "Entfernen",
   "connector.whatsapp.senderAccess": "Zugriff für {name}",
@@ -549,6 +550,8 @@ export const messages = {
   "connector.whatsapp.senderReadOnly": "Nur lesen",
   "connector.whatsapp.senderMentions": "Nur Erwähnungen",
   "connector.whatsapp.senderEveryMessage": "Jede Nachricht",
+  "connector.whatsapp.everyMessageDetail":
+    "Der Agent liest jede Nachricht und beantwortet Anfragen. Grüße, Dank und Gespräche zwischen Personen bekommen keine Antwort. Erwähne die Nummer, um immer eine Antwort zu bekommen.",
   "connector.whatsapp.addContact": "Kontakt hinzufügen",
   "connector.whatsapp.addGroup": "Gruppe hinzufügen",
   "connector.whatsapp.contactTitle": "Kontakt hinzufügen",

@@ -411,8 +411,8 @@ export const messages = {
   "workflow.github.event.pr.checksFailed": "Denetimler başarısız",
   "workflow.github.event.pr.merged": "Çekme isteği birleştirildi",
   "workflow.github.event.comment": "Yeni yorum",
-  "workflow.github.event.mention": "Bahsedildi: @Openbot Infinitegit",
-  "workflow.github.event.assigned": "Atandı: @Openbot Infinitegit",
+  "workflow.github.event.mention": "Bahsedildi: @openbotgit",
+  "workflow.github.event.assigned": "Atandı: @openbotgit",
   "workflow.github.trigger.event": "Olay",
   "workflow.github.trigger.labelAdded": "Eklenen etiket",
   "workflow.github.trigger.hasLabel": "Etiketi var",
@@ -432,6 +432,10 @@ export const messages = {
   "workflow.github.alert.readOnly":
     "Openbot Infinite, {repository} deposundaki sorunları ve çekme isteklerini değiştiremez.",
   "workflow.github.alert.eventsOff": "GitHub henüz {repository} deposundan olay göndermiyor.",
+  "workflow.github.alert.hostRemoved":
+    "Bu Openbot Infinite hesabınızdan kaldırıldı, bu yüzden GitHub olaylarını almıyor.",
+  "workflow.github.alert.reconnecting":
+    "{repository} deposundan olay gelmiyor. Openbot Infinite yeniden bağlanmayı deniyor.",
   "workflow.github.alert.notReceiving":
     "Openbot Infinite şu anda {repository} deposundan olay almıyor. Yeniden bağlanana kadar yeni olaylar çalıştırma başlatmaz.",
   "workflow.github.alert.noEvent": "Tetikleyici bir GitHub olayı değil. Bir depo seçin ve numarayı girdiden alın.",
@@ -545,6 +549,8 @@ export const messages = {
   "workflow.canvas.label": "İş akışı tuvali: {name}",
   "workflow.canvas.untitled": "Adsız iş akışı",
   "workflow.canvas.opening": "İş akışı açılıyor…",
+  "workflow.canvas.failed.title": "Bu iş akışı açılamadı",
+  "workflow.canvas.failed.open": "{name} öğesini aç",
   "workflow.canvas.updating": "Güncelleniyor…",
   "workflow.canvas.copyOf": "{name} kopyası",
   "workflow.canvas.step": "Adım",
@@ -775,11 +781,6 @@ export const messages = {
   "workflow.canvas.deleteUndo.action": "Geri al",
   "workflow.canvas.deleteConfirm.title": "{name} silinsin mi?",
   "workflow.canvas.deleteConfirm.body": "İş akışı ve çalıştırmaları sunucunun tüm üyeleri için silinir.",
-  "workflow.canvas.none.lead": "Adımları bir kez kurun.",
-  "workflow.canvas.none.title": "Bırakın {run}.",
-  "workflow.canvas.none.run": "çalışsın",
-  "workflow.canvas.none.trigger": "Bir tetikleyici iş akışını başlatır.",
-  "workflow.canvas.none.handoff": "Her adım sonucunu bir sonrakine aktarır.",
   "workflow.builder.minimize": "İş akışı sohbetini küçült",
   "workflow.builder.expand": "İş akışı sohbetini genişlet",
   "workflow.builder.title": "İş akışı sohbeti",
@@ -801,7 +802,7 @@ export const messages = {
   "workflow.builder.change.linked": "Bağlandı",
   "workflow.page.failed": "Openbot Infinite bunu yapamadı. Tekrar deneyin.",
   "workflow.page.needsNewerApp":
-    "Bu iş akışında daha yeni bir Openbot Infinite sürümünden adımlar var. Değiştirmek için Openbot Infinite'u güncelleyin.",
+    "Bu iş akışında daha yeni bir Openbot Infinite sürümünden adımlar var. Değiştirmek için bu bilgisayardaki Openbot Infinite uygulamasını güncelleyin.",
   "workflow.page.needsReload":
     "Bu iş akışında daha yeni bir Openbot Infinite sürümünden adımlar var. Değiştirmek için bu sayfayı yeniden yükleyin.",
   "workflow.page.manageOnly": "Bu iş akışını değiştirmek için her bir ajanı üzerinde Yönetme erişiminiz olmalı.",

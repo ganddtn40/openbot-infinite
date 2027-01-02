@@ -442,8 +442,8 @@ export const messages = {
   "workflow.github.event.pr.checksFailed": "Kontrole nie przeszły",
   "workflow.github.event.pr.merged": "Pull request scalony",
   "workflow.github.event.comment": "Nowy komentarz",
-  "workflow.github.event.mention": "Wzmianka o @Openbot Infinitegit",
-  "workflow.github.event.assigned": "Przypisano do @Openbot Infinitegit",
+  "workflow.github.event.mention": "Wzmianka o @openbotgit",
+  "workflow.github.event.assigned": "Przypisano do @openbotgit",
   "workflow.github.trigger.event": "Zdarzenie",
   "workflow.github.trigger.labelAdded": "Dodana etykieta",
   "workflow.github.trigger.hasLabel": "Ma etykietę",
@@ -462,6 +462,10 @@ export const messages = {
   "workflow.github.alert.missing": "Openbot Infinite nie widzi {repository} w GitHub.",
   "workflow.github.alert.readOnly": "Openbot Infinite nie może zmieniać zgłoszeń ani pull requestów w {repository}.",
   "workflow.github.alert.eventsOff": "GitHub nie wysyła jeszcze zdarzeń z {repository}.",
+  "workflow.github.alert.hostRemoved":
+    "Ten Openbot Infinite został usunięty z Twojego konta, więc nie odbiera zdarzeń GitHub.",
+  "workflow.github.alert.reconnecting":
+    "Zdarzenia z {repository} teraz nie docierają. Openbot Infinite sam próbuje połączyć się ponownie.",
   "workflow.github.alert.notReceiving":
     "Openbot Infinite nie odbiera teraz zdarzeń z {repository}. Nowe zdarzenia nie uruchomią przebiegów, dopóki połączenie nie wróci.",
   "workflow.github.alert.noEvent": "Wyzwalacz nie jest zdarzeniem GitHub. Wybierz repozytorium i weź numer z wejścia.",
@@ -580,6 +584,8 @@ export const messages = {
   "workflow.canvas.label": "Kanwa przepływu pracy: {name}",
   "workflow.canvas.untitled": "Przepływ bez nazwy",
   "workflow.canvas.opening": "Otwieranie przepływu…",
+  "workflow.canvas.failed.title": "Nie udało się otworzyć tego przepływu",
+  "workflow.canvas.failed.open": "Otwórz {name}",
   "workflow.canvas.updating": "Aktualizowanie…",
   "workflow.canvas.copyOf": "{name} – kopia",
   "workflow.canvas.step": "Krok",
@@ -825,11 +831,6 @@ export const messages = {
   "workflow.canvas.deleteUndo.action": "Cofnij",
   "workflow.canvas.deleteConfirm.title": "Usunąć {name}?",
   "workflow.canvas.deleteConfirm.body": "Przepływ i jego uruchomienia zostaną usunięte dla każdego członka serwera.",
-  "workflow.canvas.none.lead": "Ustaw kroki raz.",
-  "workflow.canvas.none.title": "Niech {run}.",
-  "workflow.canvas.none.run": "działa",
-  "workflow.canvas.none.trigger": "Wyzwalacz uruchamia przepływ.",
-  "workflow.canvas.none.handoff": "Każdy krok przekazuje wynik następnemu.",
   "workflow.builder.minimize": "Zminimalizuj czat przepływu pracy",
   "workflow.builder.expand": "Rozwiń czat przepływu pracy",
   "workflow.builder.title": "Czat przepływu",
@@ -851,7 +852,7 @@ export const messages = {
   "workflow.builder.change.linked": "Połączono",
   "workflow.page.failed": "Openbot Infinite nie mógł tego zrobić. Spróbuj ponownie.",
   "workflow.page.needsNewerApp":
-    "Ten przepływ ma kroki z nowszej wersji Openbot Infinite. Zaktualizuj Openbot Infinite, aby go zmienić.",
+    "Ten przepływ ma kroki z nowszej wersji Openbot Infinite. Zaktualizuj aplikację Openbot Infinite na tym komputerze, aby go zmienić.",
   "workflow.page.needsReload":
     "Ten przepływ ma kroki z nowszej wersji Openbot Infinite. Odśwież tę stronę, aby go zmienić.",
   "workflow.page.manageOnly": "Aby zmienić ten przepływ, potrzebujesz dostępu do zarządzania każdym z jego agentów.",

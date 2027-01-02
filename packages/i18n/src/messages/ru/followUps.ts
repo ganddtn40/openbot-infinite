@@ -33,6 +33,9 @@ export const messages = {
   "followUps.goalDetail": "«Составить список задач для запуска?»",
   "followUps.ideaDetail": "Сохранять предложения на потом без уведомлений.",
   "followUps.agentChats": "Чаты с агентами",
+  "followUps.channels": "Каналы",
+  "followUps.channelsDetail":
+    "Источник — только ваши сообщения в отмеченных каналах. Если снять отметку с канала, Openbot Infinite не будет его использовать.",
   "followUps.checkNow": "Проверить",
   "followUps.sourceNotice":
     "Провайдер модели видит фрагменты ваших сообщений и ваши приоритеты. Проверки могут расходовать лимит тарифа или кредиты. Openbot Infinite никогда не отправляет черновики.",

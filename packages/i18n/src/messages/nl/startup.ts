@@ -25,6 +25,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "De nieuwste Openbot Infinite opende niet",
   "startup.newerDataLoopBody":
     "Een nieuwere versie van Openbot Infinite heeft je gegevens opgeslagen, en deze versie ({version}) kan ze niet openen. Openbot Infinite {loopVersion} stopte meerdere keren achter elkaar voordat het opende, dus het wordt niet opnieuw geïnstalleerd.\n\nInstalleer een versie nieuwer dan {loopVersion} zodra er een beschikbaar is. Open de gids voor hulp.\n\nJe lokale gegevens zijn niet gereset of overschreven.",
+  "startup.missingDataTitle": "Openbot Infinite kan je agents en chats niet vinden",
+  "startup.missingDataBody":
+    "Deze computer heeft agentmappen van een eerder gebruik van Openbot Infinite, maar het gegevensbestand van Openbot Infinite ontbreekt. Als je doorgaat, start Openbot Infinite zonder agents en zonder chats. De agentmappen blijven staan.\n\nHeb je een back-up, stop Openbot Infinite dan en zet eerst de gegevensmap van Openbot Infinite terug.",
+  "startup.missingDataStart": "Leeg starten",
   "startup.newerDataReleases": "Versies tonen",
   "startup.windowBlockedTitle": "Openbot Infinite kon zijn venster niet openen",
   "startup.windowBlockedBody":
@@ -34,9 +38,9 @@ export const messages = {
   "startup.recoveryWindowTitle": "Openbot Infinite-herstel",
   "startup.recoveryTitle": "Openbot Infinite is niet geopend",
   "startup.recoveryBody": {
-    one: "OpenBot {version} stopte voordat het openging, {count} keer achter elkaar. Je lokale gegevens zijn niet gewist of overschreven.",
+    one: "Openbot Infinite {version} stopte voordat het openging, {count} keer achter elkaar. Je lokale gegevens zijn niet gewist of overschreven.",
     other:
-      "OpenBot {version} stopte voordat het openging, {count} keer achter elkaar. Je lokale gegevens zijn niet gewist of overschreven.",
+      "Openbot Infinite {version} stopte voordat het openging, {count} keer achter elkaar. Je lokale gegevens zijn niet gewist of overschreven.",
   },
   "startup.recoveryHint":
     "Probeer het opnieuw, of installeer de laatste versie die wel opende. Exporteer voor hulp de diagnose en stuur het bestand mee met je melding.",
@@ -52,7 +56,10 @@ export const messages = {
   "startup.recoveryQuit": "Stoppen",
   "startup.recoveryDiagnosticsSaved": "Het diagnosebestand is opgeslagen.",
   "startup.recoveryActionFailed": "Openbot Infinite kon deze actie niet uitvoeren.",
-  "startup.databaseCheckTitle": "Database controleren",
-  "startup.databaseCheckBody":
-    "Openbot Infinite controleert je gegevens voordat het opent. Bij een grote database kan dit een paar minuten duren.",
+  "startup.databaseTitle": "Je gegevens worden voorbereid",
+  "startup.databaseBody": "Openbot Infinite opent vanzelf als dit klaar is.",
+  "startup.databaseReading": "Je gegevens worden gelezen",
+  "startup.databaseReadAmount": "{read} van {total}",
+  "startup.databaseUpdating": "Je gegevens worden bijgewerkt voor deze versie",
+  "startup.databaseChecking": "Je gegevens worden op schade gecontroleerd",
 } as const satisfies PartialTranslation<typeof source>;

@@ -101,7 +101,7 @@ export const messages = {
 
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "يذكر الأشخاص @Openbot Infinite في Slack أو يرسلون إليه رسالة مباشرة. يسأل Slack Orchestrator الوكيل المناسب ويجيب.",
+    "يذكر الأشخاص @OpenBot في Slack أو يرسلون إليه رسالة مباشرة. يسأل Slack Orchestrator الوكيل المناسب ويجيب.",
   "connector.slack.statusConnected": "متصل",
   "connector.slack.statusAttention": "يحتاج إلى انتباه",
   "connector.slack.summaryConnected": "{workspace} · يجيب Slack Orchestrator",
@@ -127,11 +127,11 @@ export const messages = {
   "connector.slack.addAgent": "إضافة وكيل",
   "connector.slack.actionFailed": "لم يقبل Slack التغيير",
   "connector.slack.workspaceTitle": "مساحات العمل",
-  "connector.slack.workspaceDescription": "يذكر الأشخاص @Openbot Infinite أو يرسلون إليه رسالة مباشرة.",
+  "connector.slack.workspaceDescription": "يذكر الأشخاص @OpenBot أو يرسلون إليه رسالة مباشرة.",
   "connector.slack.disconnectWorkspace": "قطع الاتصال",
   "connector.slack.disconnectAllTitle": "قطع اتصال Slack",
   "connector.slack.disconnectAllSummary":
-    "يُقطع اتصال كل مساحات العمل. لن يتمكن الأشخاص بعد ذلك من الوصول إلى وكلائك عبر @Openbot Infinite.",
+    "يُقطع اتصال كل مساحات العمل. لن يتمكن الأشخاص بعد ذلك من الوصول إلى وكلائك عبر @OpenBot.",
   "connector.slack.disconnectAllSummaryOrchestrator":
     "يُقطع اتصال كل مساحات العمل. يُحذف Slack Orchestrator ومحادثاته من Openbot Infinite.",
   "connector.slack.missingScopes":
@@ -147,7 +147,7 @@ export const messages = {
   "connector.slack.orchestratorNone": "لا يجيب أي وكيل بعد",
   "connector.slack.orchestratorNoneDescription": "أضف Slack Orchestrator، وإلا فلن يتلقى Slack أي إجابة.",
   "connector.slack.inviteNote":
-    "ينضم Openbot Infinite بنفسه إلى كل قناة عامة، وإلى كل قناة جديدة. للقناة الخاصة، ادعه إليها: /invite @Openbot Infinite.",
+    "ينضم Openbot Infinite بنفسه إلى كل قناة عامة، وإلى كل قناة جديدة. للقناة الخاصة، ادعه إليها: /invite @OpenBot.",
   "connector.slack.stepWorkspace": "مساحة العمل",
   "connector.slack.stepAgent": "الوكيل",
   "connector.slack.connectTitle": "ربط مساحة عمل Slack",
@@ -160,8 +160,7 @@ export const messages = {
   "connector.slack.connectWaiting": "في انتظار Slack. أكمل التثبيت في المتصفح.",
   "connector.slack.connectFailed": "لم يكتمل الاتصال مع Slack. اختر الزر أدناه للمحاولة مرة أخرى.",
   "connector.slack.agentStepTitle": "إضافة Slack Orchestrator",
-  "connector.slack.agentStepDescription":
-    "يجيب هذا الوكيل الجديد عن كل ما يرسله الأشخاص إلى @Openbot Infinite في {workspace}.",
+  "connector.slack.agentStepDescription": "يجيب هذا الوكيل الجديد عن كل ما يرسله الأشخاص إلى @OpenBot في {workspace}.",
   "connector.slack.orchestratorName": "Slack Orchestrator",
   "connector.slack.orchestratorRole": "يجيب في Slack ويسأل الفريق",
   "connector.slack.orchestratorDoesReceive": "يستقبل كل طلب من Slack أولًا",
@@ -169,15 +168,14 @@ export const messages = {
   "connector.slack.orchestratorDoesAnswer": "ينشر الإجابة في سلسلة Slack",
   "connector.slack.orchestratorModel": "النموذج",
   "connector.slack.doneTitle": "Openbot Infinite موجود في {workspace}",
-  "connector.slack.doneDescription": "اذكر @Openbot Infinite في أي قناة عامة، أو أرسل إليه رسالة مباشرة.",
+  "connector.slack.doneDescription": "اذكر @OpenBot في أي قناة عامة، أو أرسل إليه رسالة مباشرة.",
   "connector.slack.done": "تم",
   "connector.slack.disconnectTitle": "هل تريد قطع اتصال {workspace}؟",
   "connector.slack.disconnectDescription":
     "يتوقف Openbot Infinite عن الإجابة في {workspace} ويزيل رمز Slack من هذا الحاسوب.",
   "connector.slack.disconnectDescriptionHost":
     "يتوقف Openbot Infinite عن الإجابة في {workspace} ويزيل رمز Slack من {host}.",
-  "connector.slack.disconnectEffect":
-    "لن يتمكن الأشخاص في {workspace} بعد ذلك من الوصول إلى وكلائك عبر @Openbot Infinite.",
+  "connector.slack.disconnectEffect": "لن يتمكن الأشخاص في {workspace} بعد ذلك من الوصول إلى وكلائك عبر @OpenBot.",
   "connector.slack.removeEffectKept": "تبقى المحادثات وSlack Orchestrator في Openbot Infinite.",
   "connector.slack.removeEffectDeleted": "يُحذف Slack Orchestrator ومحادثاته من Openbot Infinite.",
   "connector.slack.keep": "إبقاء الاتصال",
@@ -202,7 +200,7 @@ export const messages = {
 
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "يذكر الأشخاص @Openbot Infinite في قناة على خادم Discord. يسأل Discord Orchestrator الوكيل المناسب ويجيب.",
+    "يذكر الأشخاص @OpenBot في قناة على خادم Discord. يسأل Discord Orchestrator الوكيل المناسب ويجيب.",
   "connector.discord.statusConnected": "متصل",
   "connector.discord.statusAttention": "يحتاج إلى انتباه",
   "connector.discord.summaryConnected": "{workspace} · يجيب Discord Orchestrator",
@@ -228,11 +226,11 @@ export const messages = {
   "connector.discord.addAgent": "إضافة وكيل",
   "connector.discord.actionFailed": "لم يقبل Discord التغيير",
   "connector.discord.workspaceTitle": "خوادم Discord",
-  "connector.discord.workspaceDescription": "اذكر @Openbot Infinite في قناة. ردّ على Openbot Infinite للمتابعة.",
+  "connector.discord.workspaceDescription": "اذكر @OpenBot في قناة. ردّ على Openbot Infinite للمتابعة.",
   "connector.discord.disconnectWorkspace": "قطع الاتصال",
   "connector.discord.disconnectAllTitle": "قطع اتصال Discord",
   "connector.discord.disconnectAllSummary":
-    "يُقطع اتصال كل الخوادم. لن يتمكن الأشخاص بعد ذلك من الوصول إلى وكلائك عبر @Openbot Infinite.",
+    "يُقطع اتصال كل الخوادم. لن يتمكن الأشخاص بعد ذلك من الوصول إلى وكلائك عبر @OpenBot.",
   "connector.discord.disconnectAllSummaryOrchestrator":
     "يُقطع اتصال كل الخوادم. يُحذف Discord Orchestrator ومحادثاته من Openbot Infinite.",
   "connector.discord.missingScopes":
@@ -266,7 +264,7 @@ export const messages = {
     "لم يعمل هذا الرابط. انسخ الرابط مرة أخرى من صفحة المتصفح، أو أغلق هذه النافذة واتصل من جديد.",
   "connector.discord.agentStepTitle": "إضافة Discord Orchestrator",
   "connector.discord.agentStepDescription":
-    "يجيب هذا الوكيل الجديد عن كل ما يرسله الأشخاص إلى @Openbot Infinite في {workspace}.",
+    "يجيب هذا الوكيل الجديد عن كل ما يرسله الأشخاص إلى @OpenBot في {workspace}.",
   "connector.discord.orchestratorName": "Discord Orchestrator",
   "connector.discord.orchestratorRole": "يجيب في Discord ويسأل الفريق",
   "connector.discord.orchestratorDoesReceive": "يستقبل كل طلب من Discord أولًا",
@@ -274,15 +272,14 @@ export const messages = {
   "connector.discord.orchestratorDoesAnswer": "يردّ بالإجابة في قناة Discord",
   "connector.discord.orchestratorModel": "النموذج",
   "connector.discord.doneTitle": "Openbot Infinite موجود في {workspace}",
-  "connector.discord.doneDescription": "اذكر @Openbot Infinite في قناة. ردّ على Openbot Infinite للمتابعة.",
+  "connector.discord.doneDescription": "اذكر @OpenBot في قناة. ردّ على Openbot Infinite للمتابعة.",
   "connector.discord.done": "تم",
   "connector.discord.disconnectTitle": "هل تريد قطع اتصال {workspace}؟",
   "connector.discord.disconnectDescription":
     "يتوقف Openbot Infinite عن الإجابة في {workspace} ويزيل اتصال Discord من هذا الحاسوب.",
   "connector.discord.disconnectDescriptionHost":
     "يتوقف Openbot Infinite عن الإجابة في {workspace} ويزيل اتصال Discord من {host}.",
-  "connector.discord.disconnectEffect":
-    "لن يتمكن الأشخاص في {workspace} بعد ذلك من الوصول إلى وكلائك عبر @Openbot Infinite.",
+  "connector.discord.disconnectEffect": "لن يتمكن الأشخاص في {workspace} بعد ذلك من الوصول إلى وكلائك عبر @OpenBot.",
   "connector.discord.removeEffectKept": "تبقى المحادثات وDiscord Orchestrator في Openbot Infinite.",
   "connector.discord.removeEffectDeleted": "يُحذف Discord Orchestrator ومحادثاته من Openbot Infinite.",
   "connector.discord.keep": "إبقاء الاتصال",
@@ -580,6 +577,7 @@ export const messages = {
   "connector.whatsapp.sendersDescription": "يمكن لجهات الاتصال والمجموعات هذه إسناد أعمال إلى وكلائك.",
   "connector.whatsapp.sendersEmpty": "أنت فقط تستطيع الكتابة. أضف جهة اتصال أو مجموعة.",
   "connector.whatsapp.sendersLimit": "يمكن لرقم واحد أن يسمح بما يصل إلى {count} من جهات الاتصال والمجموعات.",
+  "connector.whatsapp.sendersPaused": "هذا الرقم متوقف مؤقتًا. لإضافة مجموعة، انقر على «{action}» أولًا.",
   "connector.whatsapp.senderGroup": "مجموعة",
   "connector.whatsapp.removeSender": "إزالة",
   "connector.whatsapp.senderAccess": "صلاحية {name}",
@@ -587,6 +585,8 @@ export const messages = {
   "connector.whatsapp.senderReadOnly": "للقراءة فقط",
   "connector.whatsapp.senderMentions": "الإشارات فقط",
   "connector.whatsapp.senderEveryMessage": "كل رسالة",
+  "connector.whatsapp.everyMessageDetail":
+    "يقرأ الوكيل كل رسالة ويرد على الطلبات. لا يرد على التحيات والشكر والمحادثات بين الأشخاص. اذكر الرقم لتحصل على رد دائمًا.",
   "connector.whatsapp.addContact": "إضافة جهة اتصال",
   "connector.whatsapp.addGroup": "إضافة مجموعة",
   "connector.whatsapp.contactTitle": "إضافة جهة اتصال",

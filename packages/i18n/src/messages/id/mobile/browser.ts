@@ -17,7 +17,7 @@ export const messages = {
   "mobile.browser.siteData.body":
     "Tindakan ini mengeluarkan akun Anda dari {site} dan menghapus cookie serta data tersimpannya di profil browser ini. Situs lain tetap masuk. Halaman {site} yang terbuka akan dimuat ulang.",
   "mobile.browser.siteData.confirm": "Hapus data",
-  "mobile.browser.siteData.failed": "OpenBot tidak dapat menghapus data situs.",
+  "mobile.browser.siteData.failed": "Openbot Infinite tidak dapat menghapus data situs.",
   "mobile.browser.previousPage": "Halaman sebelumnya",
   "mobile.browser.nextPage": "Halaman berikutnya",
   "mobile.browser.share": "Bagikan",
@@ -57,13 +57,16 @@ export const messages = {
   "mobile.browser.status.offline": "Server tidak terhubung.",
   "mobile.browser.status.noTab": "{name} tidak memiliki tab browser yang terbuka.",
   "mobile.browser.status.unsupported":
-    "Server ini tidak dapat menampilkan browsernya di ponsel. Perbarui OpenBot di server ini.",
+    "Server ini tidak dapat menampilkan browsernya di ponsel. Perbarui Openbot Infinite di server ini.",
   "mobile.browser.status.off": "Browser tidak tersedia di versi aplikasi ini.",
   "mobile.browser.notice.copied": "Disalin ke ponsel Anda.",
   "mobile.browser.notice.nothingSelected": "Tidak ada yang dipilih di halaman.",
   "mobile.browser.notice.copyFailed": "Gagal menyalin dari halaman.",
   "mobile.browser.notice.copyTooLarge": "Pilihan terlalu panjang untuk disalin.",
   "mobile.browser.notice.clipboardEmpty": "Papan klip Anda kosong.",
+  "mobile.browser.appLink.title": "Aplikasi tidak dibuka",
+  "mobile.browser.appLink.description":
+    "Halaman ini mencoba membuka aplikasi, tetapi browser Openbot Infinite tidak dapat membuka aplikasi. Jika halaman ini memiliki opsi untuk melanjutkan di browser, gunakan opsi itu. Jika tidak, mulai lagi di perangkat yang memiliki aplikasi tersebut.",
   "mobile.browser.notice.pasteFailed": "Gagal membaca papan klip Anda.",
   "mobile.browser.notice.handBackFailed": "Gagal mengembalikan kendali browser. Coba lagi.",
   "mobile.browser.notice.navigateFailed": "Halaman tidak merespons. Coba lagi.",
@@ -111,9 +114,11 @@ export const messages = {
   "mobile.browser.httpSignIn.title": "Masuk ke {site}",
   "mobile.browser.httpSignIn.description":
     "Situs ini meminta nama pengguna dan kata sandi khusus untuk situs tersebut.",
+  "mobile.browser.httpSignIn.notSecure":
+    "Situs ini meminta nama pengguna dan kata sandi khusus untuk situs tersebut melalui koneksi yang tidak aman. Masuk hanya ke perangkat di jaringan Anda sendiri.",
   "mobile.browser.httpSignIn.refused": "Situs tidak menerima nama pengguna atau kata sandi ini.",
   "mobile.browser.httpSignIn.username": "Nama pengguna",
   "mobile.browser.httpSignIn.password": "Kata sandi",
   "mobile.browser.httpSignIn.submit": "Masuk",
-  "mobile.browser.httpSignIn.failed": "OpenBot tidak dapat mengirim sesi masuk.",
+  "mobile.browser.httpSignIn.failed": "Openbot Infinite tidak dapat mengirim sesi masuk.",
 } as const satisfies PartialTranslation<typeof source>;

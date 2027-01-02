@@ -102,7 +102,6 @@ export const en = {
   ...workflow,
   ...agent,
   ...agentTemplate,
-  ...infinite,
   ...importAgent,
   ...files,
   ...island,
@@ -115,6 +114,7 @@ export const en = {
   ...dashboard,
   ...email,
   ...wrapped,
+  ...infinite,
 } as const satisfies MessageCatalog;
 
 export type AppMessages = typeof en;

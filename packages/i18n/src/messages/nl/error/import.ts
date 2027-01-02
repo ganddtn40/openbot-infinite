@@ -3,9 +3,9 @@ import type { messages as source } from "../../en/error/import";
 
 export const messages = {
   "error.import.manifestNotJson": "{manifest} is geen geldige JSON.",
-  "error.import.notAgentExport": "{manifest} is geen agentexport van OpenBot.",
+  "error.import.notAgentExport": "{manifest} is geen agentexport van Openbot Infinite.",
   "error.import.newerExportSkill":
-    "Deze export is gemaakt door een nieuwere exportvaardigheid. Werk OpenBot bij en probeer het opnieuw.",
+    "Deze export is gemaakt door een nieuwere exportvaardigheid. Werk Openbot Infinite bij en probeer het opnieuw.",
   "error.import.noAgents": "De export bevat geen agents.",
   "error.import.tooManyAgents": "De export bevat meer dan {limit} agents.",
   "error.import.tooManyChannels": "De export bevat meer dan {limit} kanalen.",
@@ -21,7 +21,7 @@ export const messages = {
   },
   "error.import.memoryLimit": "{name}: alleen de eerste {limit} herinneringen zijn geïmporteerd.",
   "error.import.memoryInclusionReset":
-    "{name}: OpenBot kon niet herstellen welke herinneringen in elke chat worden gebruikt en heeft ze opnieuw gekozen.",
+    "{name}: Openbot Infinite kon niet herstellen welke herinneringen in elke chat worden gebruikt en heeft ze opnieuw gekozen.",
   "error.import.manifestMissing": "De export moet {manifest} bevatten.",
   "error.import.skillFolderMissing": "{name}: de vaardigheidsmap {skill} heeft geen SKILL.md.",
   "error.import.avatarSkipped":
@@ -57,8 +57,18 @@ export const messages = {
     one: "{name}: {count} vaardigheid wordt overgeslagen, omdat de mapnaam een volledig computerpad is.",
     other: "{name}: {count} vaardigheden worden overgeslagen, omdat hun mapnamen volledige computerpaden zijn.",
   },
+  "error.import.agentsWithoutItems": {
+    one: "{count} agent heeft geen vaardigheden en geen routines in de export ({names}). Had die er wel, maak dan een nieuwe export en importeer dat bestand in plaats van dit. Elke import voegt een nieuwe kopie van een agent toe.",
+    other:
+      "{count} agents hebben geen vaardigheden en geen routines in de export ({names}). Hadden ze die wel, maak dan een nieuwe export en importeer dat bestand in plaats van dit. Elke import voegt een nieuwe kopie van een agent toe.",
+  },
+  "error.import.unlistedSkillsSkipped": {
+    one: "{count} vaardigheid wordt overgeslagen, omdat die niet in de lijst van de export staat (agents: {names}). Maak een nieuwe export en importeer dat bestand in plaats van dit om die te krijgen.",
+    other:
+      "{count} vaardigheden worden overgeslagen, omdat ze niet in de lijst van de export staan (agents: {names}). Maak een nieuwe export en importeer dat bestand in plaats van dit om ze te krijgen.",
+  },
   "error.import.onlyFullPaths":
-    "Alle bestandsnamen in de export zijn volledige computerpaden, dus er kan niets worden geïmporteerd. Maak de export opnieuw met de OpenBot-exportagent.",
+    "Alle bestandsnamen in de export zijn volledige computerpaden, dus er kan niets worden geïmporteerd. Maak de export opnieuw met de Openbot Infinite-exportagent.",
   "error.import.transferChannelThreadsLeftOut": "De threads van {name} worden niet overgezet, alleen de hoofdchat.",
   "error.import.transferFoldersLeftOut":
     "Mappen zoals node_modules, .venv en .git worden weggelaten uit de werkruimtebestanden.",
@@ -69,7 +79,7 @@ export const messages = {
   "error.import.uploadDiskSpace":
     "De export heeft {size} GB vrije schijfruimte op de server nodig, en er is {free} GB vrij. Maak ruimte vrij op de server en kies de export dan opnieuw.",
   "error.import.remoteZipTooLargeOldHost":
-    "Deze server accepteert een export tot 100 MB. Werk OpenBot op de server bij om een grotere export te importeren.",
+    "Deze server accepteert een export tot 100 MB. Werk Openbot Infinite op de server bij om een grotere export te importeren.",
   "error.import.skillKept":
     "{name}: de server heeft de vaardigheid “{skill}” al, dus de agent gebruikt die vaardigheid. Vraag een beheerder om deze bij te werken.",
   "error.import.skillRenamed":
@@ -84,12 +94,12 @@ export const messages = {
   "error.import.hermesSkillCodeAdded":
     "Er staat code in die er niet was toen de profielen werden gelezen. Lees ze opnieuw om dit toe te staan.",
   "error.import.hermesLinkNotSaved":
-    "{name}: OpenBot kon niet opslaan welke agent uit dit profiel kwam, dus bij de volgende import wordt het een nieuwe agent.",
+    "{name}: Openbot Infinite kon niet opslaan welke agent uit dit profiel kwam, dus bij de volgende import wordt het een nieuwe agent.",
   "error.import.transferRemoteTooLarge":
     "Een overdrachtsbestand voor een server waaraan je deelneemt, moet kleiner zijn dan 100 MB. Zet werkruimtebestanden uit, of exporteer minder agents.",
-  "error.import.transferNotFile": "Dit bestand is geen overdrachtsbestand van OpenBot.",
+  "error.import.transferNotFile": "Dit bestand is geen overdrachtsbestand van Openbot Infinite.",
   "error.import.transferNewer":
-    "Een nieuwere versie van OpenBot heeft dit bestand gemaakt. Werk OpenBot bij en probeer het opnieuw.",
+    "Een nieuwere versie van Openbot Infinite heeft dit bestand gemaakt. Werk Openbot Infinite bij en probeer het opnieuw.",
   "error.import.transferEmpty": "Het bestand bevat geen agents en geen instellingen.",
   "error.import.transferTooLarge":
     "Een overdrachtsbestand moet kleiner zijn dan 2 GB en 50.000 bestanden. Zet werkruimtebestanden uit, of exporteer minder agents.",
@@ -97,6 +107,10 @@ export const messages = {
     "Een overdrachtsbestand moet kleiner zijn dan 64 GB en 500.000 bestanden. Zet werkruimtebestanden uit, of exporteer minder agents.",
   "error.import.transferHostUpdate":
     "Deze server accepteert overdrachtsbestanden kleiner dan 2 GB en 50.000 bestanden. Werk de server bij om een groter bestand te sturen.",
+  "error.import.transferCopyHistoryUnavailable":
+    "Een van deze servers kan geen chatgeschiedenis kopiëren. Werk Openbot Infinite daar bij of zet ‘Chatgeschiedenis’ uit.",
+  "error.import.transferMessagesHostUpdate":
+    "Op deze server draait een oudere Openbot Infinite-versie die geen chat- en kanaalberichten kan importeren. Werk de server bij voordat je dit bestand importeert om ze te behouden.",
   "error.import.transferAgentInvalid": "Agent {number} in het bestand is ongeldig, dus deze is overgeslagen.",
   "error.import.transferSettingsInvalid":
     "De app-instellingen in het bestand zijn ongeldig, dus ze zijn niet geïmporteerd.",
@@ -128,7 +142,7 @@ export const messages = {
   "error.import.transferCustomAgentCommand":
     "{name}: aangepaste agents worden niet geïmporteerd, omdat ze een opdracht uitvoeren. Controleer de opdracht “{command}” en voeg de agent opnieuw toe in Instellingen.",
   "error.import.transferOlderSkillLimit":
-    "Een oudere OpenBot-versie importeert alleen de eerste {limit} vaardigheden van elke agent.",
+    "Een oudere Openbot Infinite-versie importeert alleen de eerste {limit} vaardigheden van elke agent.",
   "error.import.transferSkillLimit":
     "{name}: alleen de eerste {limit} van de {total} vaardigheden staan in het bestand, omdat een agent {limit} vaardigheden kan hebben.",
   "error.import.transferFilesGone": {
@@ -138,7 +152,7 @@ export const messages = {
   "error.import.transferFileBusy":
     "Een ander programma gebruikt “{item}”, dus de export kan het niet lezen. Sluit dat programma en probeer het opnieuw.",
   "error.import.transferFileNoAccess":
-    "OpenBot heeft geen machtiging om “{item}” te lezen. Wijzig de machtigingen en probeer het opnieuw.",
+    "Openbot Infinite heeft geen machtiging om “{item}” te lezen. Wijzig de machtigingen en probeer het opnieuw.",
   "error.import.transferFilePathLong":
     "Het pad van “{item}” is te lang, dus de export kan het niet lezen. Verplaats het of wijzig de naam zodat het pad korter wordt, en probeer het opnieuw.",
   "error.import.transferFileUnreadable":
@@ -157,6 +171,10 @@ export const messages = {
   },
   "error.import.transferPartSkipped":
     "Sommige delen van het bestand konden niet worden geïmporteerd. De andere delen staan op deze server, dus importeer het bestand niet opnieuw.",
+  "error.import.transferMessagesMissing":
+    "{name}: sommige berichten ontbreken in het bestand of zijn niet leesbaar. De andere berichten worden geïmporteerd. Verwijder het origineel nog niet.",
+  "error.import.transferMessagesTooLarge":
+    "{name}: sommige berichten zijn te groot om over te zetten en staan daarom niet in het bestand.",
   "error.import.transferStalled":
     "Het uploaden is gestopt omdat de server niet reageerde. Controleer de verbinding en probeer het opnieuw.",
   "error.import.transferDiskFull":

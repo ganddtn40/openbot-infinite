@@ -26,6 +26,7 @@ export const messages = {
   "mobile.agent.appearance.style": "Stile dell'avatar",
   "mobile.agent.appearance.stylePlush": "Peluche",
   "mobile.agent.appearance.styleFlat": "Piatto",
+  "mobile.agent.appearance.look": "Aspetto",
   "mobile.agent.appearance.styleHeading": "Stile",
   "mobile.agent.appearance.shape": "Forma",
   "mobile.agent.appearance.shapeOption": "Forma {number}",
@@ -62,7 +63,7 @@ export const messages = {
   "mobile.agent.menu.deleteTitle": "Vuoi eliminare {name}?",
   "mobile.agent.menu.deleteBody": "Questo rimuove l'agente da questo server.",
   "mobile.agent.menu.deleteBodyWithProviderHistory":
-    "Questo rimuove dall’app l’agente e la sua conversazione OpenBot. Coda, memorie, routine e workspace dell’agente vengono eliminati. Viene eliminata anche la cronologia delle sue chat salvata dal provider CLI collegato. Codex archivia soltanto le sue chat e parte della cronologia del provider può restare.",
+    "Questo rimuove dall’app l’agente e la sua conversazione Openbot Infinite. Coda, memorie, routine e workspace dell’agente vengono eliminati. Viene eliminata anche la cronologia delle sue chat salvata dal provider CLI collegato. Codex archivia soltanto le sue chat e parte della cronologia del provider può restare.",
   "mobile.agent.menu.markRead": "Segna come letta",
   "mobile.agent.menu.markUnread": "Segna come da leggere",
   "mobile.agent.menu.mute": "Silenzia",
@@ -81,6 +82,10 @@ export const messages = {
   "mobile.agent.files.fileCount": {
     one: "{count} file",
     other: "{count} file",
+  },
+  "mobile.agent.files.fileCountMore": {
+    one: "{count}+ file",
+    other: "{count}+ file",
   },
   "mobile.agent.files.messageCount": {
     one: "{count} messaggio",
@@ -107,7 +112,6 @@ export const messages = {
   "mobile.agent.photo.openFailed": "Non è stato possibile aprire questa foto. Prova di nuovo.",
   "mobile.agent.photo.change": "Sostituisci la foto",
   "mobile.agent.photo.add": "Aggiungi una foto",
-  "mobile.agent.photo.remove": "Togli la foto",
   "mobile.agent.usage.oneYear": "Un anno",
   "mobile.agent.usage.custom": "Su misura",
   "mobile.agent.usage.days": {
@@ -160,13 +164,15 @@ export const messages = {
   "mobile.agent.info.addMemory": "Aggiungi una memoria",
   "mobile.agent.info.routinePaused": "Sospesa",
   "mobile.agent.info.noRoutines": "Non ci sono ancora routine.",
+  "mobile.agent.info.webhooksForAdmins": "Solo il proprietario del server o un amministratore vede le routine webhook.",
   "mobile.agent.info.addRoutine": "Aggiungi una routine",
-  "mobile.agent.info.skillsUnsupported": "Questo host non supporta le skill. Aggiorna OpenBot sull’host.",
+  "mobile.agent.info.skillsUnsupported": "Questo host non supporta le skill. Aggiorna Openbot Infinite sull’host.",
   "mobile.agent.info.noSkills": "Non ci sono ancora skill.",
   "mobile.agent.info.skillsManaged": "Le skill di questo agente sono gestite sull'host.",
   "mobile.agent.info.skillsAddInMarketplace":
     "Usa + per creare una skill con questo agente. Aggiungi altre skill dal Marketplace.",
-  "mobile.agent.info.filesUnsupported": "Questo host non supporta la gestione dei file. Aggiorna OpenBot sull’host.",
+  "mobile.agent.info.filesUnsupported":
+    "Questo host non supporta la gestione dei file. Aggiorna Openbot Infinite sull’host.",
   "mobile.agent.info.memoryGone": "Questa memoria non esiste più.",
   "mobile.agent.info.routineGone": "Questa routine non esiste più.",
   "mobile.agent.skill.workspaceFolder": "Cartella nel workspace",
@@ -178,7 +184,8 @@ export const messages = {
   "mobile.agent.skill.uninstall": "Rimuovi",
   "mobile.agent.skill.uninstallNamed": "Rimuovi {name}",
   "mobile.agent.skill.uninstallTitle": "Vuoi rimuovere {name}?",
-  "mobile.agent.skill.uninstallBody": "OpenBot rimuoverà questa skill dall’agente. La cronologia delle chat resta.",
+  "mobile.agent.skill.uninstallBody":
+    "Openbot Infinite rimuoverà questa skill dall’agente. La cronologia delle chat resta.",
   "mobile.agent.skill.uninstallModifiedBody":
     "Questa skill ha modifiche locali nel workspace dell'agente. Disinstallarla elimina quei file. La cronologia delle chat resta.",
   "mobile.agent.skill.uninstalling": "Disinstallazione in corso…",
@@ -191,11 +198,12 @@ export const messages = {
   "mobile.agent.skill.updateFailed": "Impossibile aggiornare {name}.",
   "mobile.agent.skill.replaceTitle": "Sostituire le modifiche locali di {name}?",
   "mobile.agent.skill.replaceBody":
-    "Questa skill ha modifiche locali nel workspace dell'agente. OpenBot le sostituirà con la v{version}. Le tue modifiche andranno perse. La cronologia delle chat resta.",
+    "Questa skill ha modifiche locali nel workspace dell'agente. Openbot Infinite le sostituirà con la v{version}. Le tue modifiche andranno perse. La cronologia delle chat resta.",
   "mobile.agent.skill.replace": "Sostituisci",
   "mobile.agent.skill.enableFailed": "Attivazione di {name} non riuscita.",
   "mobile.agent.skill.disableFailed": "Disattivazione di {name} non riuscita.",
-  "mobile.agent.skill.manageUnsupported": "Questo host non può modificare le skill. Aggiorna OpenBot sull’host.",
+  "mobile.agent.skill.manageUnsupported":
+    "Questo host non può modificare le skill. Aggiorna Openbot Infinite sull’host.",
   "mobile.agent.discard.title": "Vuoi scartare le modifiche?",
   "mobile.agent.discard.body": "Le tue modifiche non sono state salvate.",
   "mobile.agent.discard.keepEditing": "Torna alle modifiche",
@@ -238,7 +246,8 @@ export const messages = {
     "Metti il testo tra virgolette quando sembra un numero, true, false o null.",
   "mobile.agent.record.addEventFilter": "Aggiungi un filtro",
   "mobile.agent.record.removeEventFilter": "Togli il filtro",
-  "mobile.agent.record.eventsUnsupported": "Questo host non supporta le routine a eventi. Aggiorna OpenBot sull’host.",
+  "mobile.agent.record.eventsUnsupported":
+    "Questo host non supporta le routine a eventi. Aggiorna Openbot Infinite sull’host.",
   "mobile.agent.webhook.url": "Endpoint",
   "mobile.agent.webhook.urlNew": "Salva la routine per ottenere il suo endpoint e il secret di firma.",
   "mobile.agent.webhook.urlPending": "L’host non ha ancora creato l’endpoint. Riapri questa routine più tardi.",
@@ -246,13 +255,15 @@ export const messages = {
   "mobile.agent.webhook.secret": "Secret di firma",
   "mobile.agent.webhook.secretHidden": "Secret di firma, nascosto",
   "mobile.agent.webhook.secretOnce": "Copia subito questo secret. Non verrà mostrato di nuovo.",
+  "mobile.agent.webhook.secretUnreadable":
+    "Openbot Infinite non riesce a leggere il secret di firma di questa routine, quindi rifiuta ogni richiesta. Rigenera il secret e dai quello nuovo al mittente.",
   "mobile.agent.webhook.copySecret": "Copia secret",
   "mobile.agent.webhook.secretUrl": "URL con segreto",
   "mobile.agent.webhook.copySecretUrl": "Copia l’URL con segreto",
   "mobile.agent.webhook.secretUrlHint":
-    "Dai questo URL a un mittente che non può creare la firma di OpenBot, come Tally o Gumroad. Accetta qualsiasi corpo JSON o un corpo di modulo.",
+    "Dai questo URL a un mittente che non può creare la firma di Openbot Infinite, come Tally o Gumroad. Accetta qualsiasi corpo JSON o un corpo di modulo.",
   "mobile.agent.webhook.copyFailed": "Copia non riuscita. Prova di nuovo.",
-  "mobile.agent.webhook.rotate": "Rigenera il secret di firma",
+  "mobile.agent.webhook.newSecret": "Nuovo segreto",
   "mobile.agent.webhook.events": "Eventi",
   "mobile.agent.webhook.filterEvents": "Filtra gli eventi",
   "mobile.agent.webhook.eventsAll": "Ogni evento",
@@ -261,10 +272,10 @@ export const messages = {
     many: "{count} di filtri",
     other: "{count} filtri",
   },
-  "mobile.agent.webhook.rotateTitle": "Rigenerare il secret di firma?",
+  "mobile.agent.webhook.rotateTitle": "Vuoi creare un nuovo segreto di firma?",
   "mobile.agent.webhook.rotateBody":
     "Il secret attuale smette di funzionare. L'host rifiuta le richieste che lo usano.",
-  "mobile.agent.webhook.rotateConfirm": "Genera di nuovo",
+  "mobile.agent.webhook.rotateConfirm": "Crea di nuovo",
   "mobile.agent.webhook.rotateFailed": "Impossibile rigenerare il secret. Riprova.",
   "mobile.agent.webhook.giveToAgent": "Dai il segreto di firma a {name}",
   "mobile.agent.webhook.giveTitle": "Dare un nuovo segreto di firma a {name}?",
@@ -273,6 +284,16 @@ export const messages = {
   "mobile.agent.webhook.giveConfirm": "Dai segreto",
   "mobile.agent.webhook.giveFailed": "Impossibile dare il segreto di firma all'agente. Riprova.",
   "mobile.agent.webhook.given": "{name} ha il nuovo segreto di firma.",
+  "mobile.agent.webhook.verifyNotion": "Verifica webhook di Notion",
+  "mobile.agent.webhook.notionWaiting":
+    "In attesa di Notion… Crea la sottoscrizione webhook in Notion con l’endpoint sopra.",
+  "mobile.agent.webhook.notionReady":
+    "Incolla questo token in Notion per verificare. Openbot Infinite lo ha salvato come segreto di firma.",
+  "mobile.agent.webhook.notionToken": "Token di verifica Notion",
+  "mobile.agent.webhook.copyNotionToken": "Copia token di verifica",
+  "mobile.agent.webhook.notionFailed": "Impossibile avviare la verifica di Notion.",
+  "mobile.agent.webhook.notionExpired": "Verifica scaduta. Riavvia per attendere Notion.",
+  "mobile.agent.webhook.notionCancel": "Annulla verifica",
   "mobile.agent.webhook.activity": "Cronologia attività",
   "mobile.agent.webhook.activityFailed": "Impossibile caricare l’attività. Riprova.",
   "mobile.agent.webhook.activity.ignored": "Ignorato",
@@ -336,16 +357,17 @@ export const messages = {
   "mobile.agent.record.minute": "Minuto",
   "mobile.agent.record.timeZone": "Fuso orario",
   "mobile.agent.record.missedPolicy": "Se il server era spento all'ora pianificata",
+  "mobile.agent.record.missedPolicyBusy": "Se il server era spento o occupato all'ora pianificata",
   "mobile.agent.record.missedPolicy.skip": "Salta questa esecuzione",
   "mobile.agent.record.missedPolicy.runOnce": "Esegui una volta al ritorno del server",
   "mobile.agent.record.checkScript": "Script di controllo",
   "mobile.agent.record.checkScript.help":
-    "Prima di ogni esecuzione pianificata, OpenBot esegue questo script dalla cartella degli script dell'agente. Se lo script non trova nulla di nuovo, l'esecuzione termina senza il modello.",
+    "Prima di ogni esecuzione pianificata, Openbot Infinite esegue questo script dalla cartella degli script dell'agente. Se lo script non trova nulla di nuovo, l'esecuzione termina senza il modello.",
   "mobile.agent.record.checkScript.remove": "Rimuovi script",
   "mobile.agent.record.checkScript.removeFailed": "Lo script di controllo non è stato rimosso. Riprova.",
   "mobile.agent.record.endTime": "Ora di fine",
   "mobile.agent.record.endTime.help":
-    "A quest'ora OpenBot ferma la routine e pubblica un aggiornamento nella chat. L'agente può terminarla prima quando il compito è finito.",
+    "A quest'ora Openbot Infinite ferma la routine e pubblica un aggiornamento nella chat. L'agente può terminarla prima quando il compito è finito.",
   "mobile.agent.record.endTime.set": "Imposta ora di fine",
   "mobile.agent.record.endTime.remove": "Rimuovi ora di fine",
   "mobile.agent.record.endTime.passed": "L’ora di fine deve essere nel futuro.",
@@ -363,7 +385,7 @@ export const messages = {
   "mobile.agent.record.resultDestination.createFailed":
     "La routine è salvata, ma il suo luogo di messaggistica no. Apri la routine per scegliere di nuovo il luogo.",
   "mobile.agent.record.resultDestinationUnsupported":
-    "Questo host non può inviare le risposte delle routine a un luogo di messaggistica. Aggiorna OpenBot sull'host.",
+    "Questo host non può inviare le risposte delle routine a un luogo di messaggistica. Aggiorna Openbot Infinite sull'host.",
   "mobile.agent.record.enabled": "Abilitata",
   "mobile.agent.record.routine": "Routine",
   "mobile.agent.record.testStarting": "Sto avviando…",
@@ -379,8 +401,11 @@ export const messages = {
   "mobile.agent.permissions.title": "Autorizzazioni",
   "mobile.agent.advanced.title": "Opzioni avanzate",
   "mobile.agent.runtime.unavailable": "Non disponibile",
-  "mobile.agent.runtime.updateToUse": "Aggiorna OpenBot per usare {name}",
-  "mobile.agent.runtime.hostDefault": "Predefinito dell'host",
+  "mobile.agent.runtime.updateToUse": "Aggiorna Openbot Infinite per usare {name}",
+  "mobile.agent.runtime.hostDefault": "Predefinito del server",
+  "mobile.agent.runtime.useHostDefault": "Usa il predefinito del server",
+  "mobile.agent.runtime.hostDefaultUnknown":
+    "Aggiorna Openbot Infinite sul server per vedere qui il suo valore predefinito.",
   "mobile.agent.runtime.provider": "Provider",
   "mobile.agent.runtime.customProvider": "Su misura",
   "mobile.agent.runtime.account": "Account",
@@ -415,7 +440,7 @@ export const messages = {
   "mobile.agent.runtime.usageLimitWindow": "Limite ({window})",
   "mobile.agent.runtime.usageLimitResets": "{limit} · Si azzera il {time}",
   "mobile.agent.runtime.pendingWait":
-    "Questo modello inizia quando il lavoro attuale dell’agente finisce, anche nei thread laterali. Fino ad allora i nuovi messaggi aspettano.",
+    "Questo modello inizia quando il lavoro attuale dell’agente finisce, anche nei thread laterali. Fino ad allora i nuovi messaggi aspettano. Durante il lavoro in background, risponde il modello attuale.",
   "mobile.agent.runtime.keepCurrent": "Mantieni il modello attuale",
   "mobile.agent.access.title": "Accesso",
   "mobile.agent.access.label": "Accesso dell’agente",
@@ -442,6 +467,12 @@ export const messages = {
   "mobile.agent.host.automation": "Script locali",
   "mobile.agent.host.automationFooter":
     "Lascia che gli script sull'host inviino messaggi, eseguano routine, rispondano alle domande e accettino o rifiutino le approvazioni",
+  "mobile.agent.host.automationOff": "Disattivato",
+  "mobile.agent.host.automationView": "Solo lettura",
+  "mobile.agent.host.automationFull": "Completo",
+  "mobile.agent.host.automationFooterOff": "Gli script locali non possono vedere né controllare questo agente.",
+  "mobile.agent.host.automationFooterView":
+    "Gli script locali possono leggere nome, avatar e stato di questo agente. Non possono inviare messaggi, avviare routine o accettare approvazioni.",
   "mobile.agent.host.failed": "Questa impostazione non è stata modificata.",
   "mobile.agent.host.unsupported": "Da un dispositivo remoto questo host non permette di cambiare queste impostazioni.",
   "mobile.agent.backupModels.title": "Modelli di riserva",
@@ -473,6 +504,19 @@ export const messages = {
   "mobile.agent.backupModels.withProvider": "{model} · {provider}",
   "mobile.agent.backupModels.note":
     "Se un limite di utilizzo ferma {name} dopo l'inizio del lavoro, {name} continua lo stesso lavoro con il primo modello disponibile nell'ordine. Torna a {model} quando il limite termina, o 10 minuti dopo un errore del provider.",
+  "mobile.agent.backupModels.copy": "Copia sugli agenti con {model}",
+  "mobile.agent.backupModels.copyTitle": {
+    one: "Copiare su {count} agente?",
+    many: "Copiare su {count} agenti?",
+    other: "Copiare su {count} agenti?",
+  },
+  "mobile.agent.backupModels.copyDescription":
+    "I modelli di riserva di questi agenti vengono sostituiti con l'elenco di {name}. Il loro modello non cambia.",
+  "mobile.agent.backupModels.copyConfirm": "Copia elenco",
+  "mobile.agent.backupModels.copyReading": "Controllo degli agenti…",
+  "mobile.agent.backupModels.copyNone": "Nessun altro agente con {model} ha bisogno di questo elenco.",
+  "mobile.agent.backupModels.copyUnread": "Impossibile controllare {names}.",
+  "mobile.agent.backupModels.copyFailed": "Impossibile copiare su {names}: {reason}",
   "mobile.agent.busyMessage.label": "Mentre lavora",
   "mobile.agent.busyMessage.footer":
     "Cosa fa un tuo messaggio, o quello di un altro agente, quando arriva mentre l'agente lavora. Accoda lo tiene finché il turno non finisce. Indirizza lo consegna all'agente durante il turno. Mentre l'agente lavora alla richiesta di un altro agente, il tuo messaggio resta in coda.",
@@ -487,6 +531,15 @@ export const messages = {
   "mobile.agent.taskLimit.default": "Predefinito ({count})",
   "mobile.agent.taskLimit.oneTurn":
     "{provider} esegue un turno alla volta. I thread di questo agente si aspettano a vicenda.",
+  "mobile.agent.browserComputer.label": "Naviga tramite il mio computer",
+  "mobile.agent.browserComputer.memberLabel": "Naviga tramite il computer di un membro",
+  "mobile.agent.browserComputer.online":
+    "{computer} è online. Tutti gli agenti di questo server navigano tramite questo computer.",
+  "mobile.agent.browserComputer.offline":
+    "{computer} è offline. Gli agenti navigano dal server finché non torna online.",
+  "mobile.agent.browserComputer.desktopOnly":
+    "Gli agenti navigano dal server. Per usare il tuo computer, attiva l’opzione nell’app desktop di Openbot Infinite.",
+  "mobile.agent.browserComputer.failed": "Impossibile cambiare la connessione del browser.",
   "mobile.agent.browserProfile.label": "Profilo del browser",
   "mobile.agent.browserProfile.shared": "Condiviso",
   "mobile.agent.browserProfile.own": "Solo questo agente",
@@ -497,15 +550,20 @@ export const messages = {
     "Ogni profilo ha i propri accessi e cookie. Una modifica chiude le schede aperte dell'agente.",
   "mobile.agent.browserProfile.movedNote":
     "Gli accessi ai siti restano nel profilo precedente. L'agente deve accedere di nuovo a questi siti.",
-  "mobile.agent.browserProfile.saveFailed": "OpenBot non è riuscito a modificare il profilo del browser dell'agente.",
+  "mobile.agent.browserProfile.saveFailed":
+    "Openbot Infinite non è riuscito a modificare il profilo del browser dell'agente.",
   "mobile.agent.emailSend.label": "Invia email senza chiedere",
   "mobile.agent.emailSend.footer":
     "L'agente invia email dai tuoi account senza una scheda di conferma. Vedi ogni email inviata nella chat.",
+  "mobile.agent.autoContinue.label": "Continua il lavoro non finito",
+  "mobile.agent.autoContinue.footer":
+    "Dopo una risposta, Openbot Infinite controlla se la richiesta è completata e può riavviare l'agente. Se disattivato, l'agente si ferma dopo la risposta.",
+  "mobile.agent.compactionSize.provider": "Come il provider",
   "mobile.agent.planCard.label": "Mostra il piano prima delle attività lunghe",
   "mobile.agent.planCard.footer":
     "Prima di un'attività lunga, l'agente mostra il suo piano. Inizia dopo 10 s o quando premi Avvia.",
   "mobile.agent.memorySource.title": "Memoria",
-  "mobile.agent.memorySource.openbot": "OpenBot",
+  "mobile.agent.memorySource.openbot": "Openbot Infinite",
   "mobile.agent.memorySource.off": "Disattivata",
   "mobile.agent.memorySource.account": "Account {name}",
   "mobile.agent.memorySource.server": "Server {name}",
@@ -519,10 +577,10 @@ export const messages = {
   "mobile.agent.memorySource.useCloud": "Usa Cloud",
   "mobile.agent.memorySource.signInTitle": "Accedi a {name} per {agent}",
   "mobile.agent.memorySource.signInDescription":
-    "{agent} salva e trova le sue memorie nel tuo account {name}. Ogni agente usa il proprio accesso. Le memorie salvate da OpenBot restano.",
+    "{agent} salva e trova le sue memorie nel tuo account {name}. Ogni agente usa il proprio accesso. Le memorie salvate da Openbot Infinite restano.",
   "mobile.agent.memorySource.connectTitle": "Connetti {name} per {agent}",
   "mobile.agent.memorySource.connectDescription":
-    "{agent} salva e trova le sue memorie in {name}. Scegli Cloud o il tuo server locale. Le memorie salvate da OpenBot restano.",
+    "{agent} salva e trova le sue memorie in {name}. Scegli Cloud o il tuo server locale. Le memorie salvate da Openbot Infinite restano.",
   "mobile.agent.memorySource.serverAddress": "Indirizzo del server",
   "mobile.agent.memorySource.apiKey": "Chiave API (facoltativa)",
   "mobile.agent.memorySource.apiKeyPlaceholder": "Lascia vuoto se non serve",
@@ -532,7 +590,7 @@ export const messages = {
   "mobile.agent.memorySource.bankPlaceholder": "Predefinita per questo agente",
   "mobile.agent.memorySource.urlInvalid": "Inserisci un indirizzo server http:// o https://.",
   "mobile.agent.memorySource.bankInvalid": "Inserisci un nome più corto per la banca memoria.",
-  "mobile.agent.builtinMemory.label": "Memoria di OpenBot",
+  "mobile.agent.builtinMemory.label": "Memoria di Openbot Infinite",
   "mobile.agent.builtinMemory.footer":
     "L'agente salva e legge le proprie memorie. Disattiva per usare solo un'app di memoria, come Mem0. Le memorie salvate restano.",
   "mobile.agent.workspace.title": "Cartella workspace",
@@ -550,13 +608,14 @@ export const messages = {
     "Tutti quelli che hanno una conversazione vocale con {name} sentono questa voce. Con Predefinita, ognuno sente la GPT Live Voice scelta nelle proprie impostazioni. Solo chi può gestire {name} può cambiarla.",
   "mobile.agent.voice.loadFailed": "Impossibile caricare la voce.",
   "mobile.agent.voice.saveFailed": "Impossibile cambiare la voce. Riprova.",
-  "mobile.agent.voice.unsupported": "Questo host non supporta le voci degli agenti. Aggiorna OpenBot sull’host.",
+  "mobile.agent.voice.unsupported":
+    "Questo host non supporta le voci degli agenti. Aggiorna Openbot Infinite sull’host.",
   "mobile.agent.notificationLevel.title": "Avvisami per",
   "mobile.agent.notificationLevel.server": "Impostazione del server",
   "mobile.agent.notificationLevel.serverValue": "Impostazione del server ({level})",
   "mobile.agent.notificationLevel.footer": "«Avvisami per» vale solo per te, su tutti i tuoi dispositivi.",
   "mobile.agent.notificationLevel.unsupported":
-    "Questo server non può salvare il tuo livello di notifiche per un agente. Aggiorna OpenBot sul computer che lo esegue.",
+    "Questo server non può salvare il tuo livello di notifiche per un agente. Aggiorna Openbot Infinite sul computer che lo esegue.",
   "mobile.agent.newChat.title": "Nuova chat",
   "mobile.agent.newChat.starting": "Avvio di una nuova chat…",
   "mobile.agent.newChat.footer":
@@ -578,7 +637,7 @@ export const messages = {
     "Ancora nessuna tabella. Un agente ne crea una da solo quando un'attività richiede record tra un turno e l'altro, e ogni agente può usarla.",
   "mobile.agent.tables.note":
     "Tutti gli agenti su questo host condividono queste tabelle. Una tabella eliminata sparisce per ogni agente.",
-  "mobile.agent.tables.madeOutside": "Creata fuori da OpenBot · ogni agente può eliminarla",
+  "mobile.agent.tables.madeOutside": "Creata fuori da Openbot Infinite · ogni agente può eliminarla",
   "mobile.agent.tables.keptBy": "Tenuta da {name}",
   "mobile.agent.tables.keptByDeleted": "Tenuta da un agente che non esiste più",
   "mobile.agent.tables.notCounted": "Non conteggiata",
@@ -726,7 +785,7 @@ export const messages = {
   "mobile.agent.add.create": "Crea l’agente",
   "mobile.agent.add.creating": "Sto creando…",
   "mobile.agent.form.name": "Nome",
-  "mobile.agent.add.namePlaceholder": "Scegli un nome per l’agente",
+  "mobile.agent.add.namePlaceholder": "Organizzatore di viaggi",
   "mobile.agent.add.descriptionLabel": "Con cosa deve aiutare questo agente?",
   "mobile.agent.add.descriptionPlaceholder": "Pianifica viaggi, confronta opzioni o aiuta nel lavoro di ogni giorno.",
   "mobile.agent.add.nameRequired": "Indica un nome per questo agente.",
@@ -734,6 +793,16 @@ export const messages = {
   "mobile.agent.add.providerSetupManage": "Apri Provider per configurarlo, poi crea di nuovo l’agente.",
   "mobile.agent.add.providerSetupAsk": "Chiedi al proprietario del server di configurarlo, poi riprova.",
   "mobile.agent.add.openProviders": "Apri Provider",
+  "mobile.agent.add.connecting":
+    "Connessione a {server} in corso. Openbot Infinite creerà l’agente quando la connessione sarà attiva.",
+  "mobile.agent.add.otherProvider": "{unavailable} non è pronto su questo server. Questo agente userà {provider}.",
+  "mobile.agent.add.noProviderReady":
+    "Nessun provider è pronto su questo server. Accedi a un provider o usa un modello gratuito.",
+  "mobile.agent.add.noProviderReadyAsk":
+    "Nessun provider è pronto su questo server. Chiedi al proprietario del server di configurarne uno.",
+  "mobile.agent.add.useFreeModel": "Usa un modello gratuito",
+  "mobile.agent.add.useOther": "Usa {provider}",
+  "mobile.agent.add.useOtherHint": "Puoi usare {provider} per questo agente ora.",
   "mobile.agent.edit.loading": "Caricamento dell’agente…",
   "mobile.agent.edit.gone": "Su questo host l’agente non esiste più.",
   "mobile.agent.edit.failed": "L’aggiornamento di questo agente non è riuscito.",
@@ -773,7 +842,7 @@ export const messages = {
   "mobile.agent.home.serversFailedBody": "Controlla che l’app desktop sia in esecuzione e riprova.",
   "mobile.agent.home.noServers": "Nessun server a disposizione",
   "mobile.agent.home.noServersBody":
-    "Apri OpenBot sul tuo computer con questo account e attiva Pubblica questo server in Impostazioni server → Membri. Oppure unisciti a un server remoto.",
+    "Apri Openbot Infinite sul tuo computer con questo account e attiva «Pubblica il server» in Impostazioni server → Membri. Oppure unisciti a un server remoto.",
   "mobile.agent.home.chooseServer": "Seleziona un server",
   "mobile.agent.home.openServers": "Mostra i server",
   "mobile.agent.home.noChatOpen": "Nessuna chat aperta",
@@ -782,7 +851,7 @@ export const messages = {
   "mobile.agent.home.waiting": "In attesa di connessione",
   "mobile.agent.home.waitingBody": "L’elenco degli agenti si caricherà quando questo server sarà connesso.",
   "mobile.agent.home.waitingOwnerBody":
-    "Verifica che il computer di {name} sia acceso e che OpenBot sia aperto. Se questo server funziona nell'app desktop di OpenBot, verifica anche che Pubblica questo server sia attivo in Impostazioni server → Membri.",
+    "Verifica che il computer di {name} sia acceso e che Openbot Infinite sia aperto. Se questo server funziona nell'app desktop di Openbot Infinite, verifica anche che «Pubblica il server» sia attivo in Impostazioni server → Membri.",
   "mobile.agent.home.noAgents": "Su questo server non ci sono agenti",
   "mobile.agent.home.noAgentsBody": "Aggiungi un agente per cominciare a lavorare dal tuo telefono.",
   "mobile.agent.home.chatOptions": "Opzioni per la chat",
@@ -828,7 +897,8 @@ export const messages = {
   "mobile.agent.folders.inWorkspace": "{folder} è nel workspace, quindi {agent} può già modificarla",
   "mobile.agent.folders.inShared": "{folder} è nella cartella condivisa, quindi {agent} può già modificarla",
   "mobile.agent.folders.inFolder": "{folder} è in {parent}, che è già aggiunta",
-  "mobile.agent.folders.protected": "Non puoi aggiungere {folder}: contiene dati di OpenBot o i file di altri agenti",
+  "mobile.agent.folders.protected":
+    "Non puoi aggiungere {folder}: contiene dati di Openbot Infinite o i file di altri agenti",
   "mobile.agent.folders.wholeDrive": "{folder} è un’intera unità. Aggiungi una cartella al suo interno",
   "mobile.agent.folders.missing": "{folder} non è una cartella del computer host",
   "mobile.agent.folders.limit": {
@@ -876,6 +946,12 @@ export const messages = {
   "mobile.agent.fastMode.confirmBody":
     "Claude risponde più velocemente, ma ogni token costa di più. Con un abbonamento Claude, la modalità veloce usa sempre i crediti di utilizzo, anche quando il tuo piano ha ancora utilizzo disponibile.",
   "mobile.agent.fastMode.confirm": "Attiva",
+  "mobile.agent.daybreak.title": "Daybreak",
+  "mobile.agent.daybreak.footer":
+    "Usa OpenAI Daybreak sui modelli supportati per questo account. La modifica si applica dal turno successivo.",
+  "mobile.agent.daybreak.standard": "Standard",
+  "mobile.agent.daybreak.daybreakBlue": "Daybreak Blue",
+  "mobile.agent.daybreak.daybreakRed": "Daybreak Red",
   "mobile.agent.compact.title": "Compatta contesto",
   "mobile.agent.compact.compacting": "Avvio della compattazione…",
   "mobile.agent.compact.footer": "Il provider accorcia il contesto di questa chat. I messaggi restano.",
@@ -889,7 +965,7 @@ export const messages = {
     "I messaggi di questa chat vengono eliminati e l'agente li dimentica. La sua configurazione resta.",
   "mobile.agent.deleteHistory.confirmTitle": "Eliminare la cronologia della chat con {name}?",
   "mobile.agent.deleteHistory.confirmBody":
-    "Tutti i messaggi e i file di questa chat vengono eliminati da OpenBot e l'agente li dimentica. Non puoi annullare. Thread secondari, istruzioni, modello, strumenti, memorie, spazio di lavoro e browser non cambiano. OpenBot elimina anche la cronologia salvata dal provider CLI. Una parte può restare: Codex archivia soltanto le sue chat, alcuni provider non possono eliminare la propria e un server con una versione precedente la conserva.",
+    "Tutti i messaggi e i file di questa chat vengono eliminati da Openbot Infinite e l'agente li dimentica. Non puoi annullare. Thread secondari, istruzioni, modello, strumenti, memorie, spazio di lavoro e browser non cambiano. Openbot Infinite elimina anche la cronologia salvata dal provider CLI. Una parte può restare: Codex archivia soltanto le sue chat, alcuni provider non possono eliminare la propria e un server con una versione precedente la conserva.",
   "mobile.agent.deleteHistory.confirm": "Elimina cronologia",
   "mobile.agent.deleteHistory.failed": "Impossibile eliminare la cronologia",
   "mobile.agent.deleteHistory.failedBody": "L'host non ha potuto eliminare la cronologia.",

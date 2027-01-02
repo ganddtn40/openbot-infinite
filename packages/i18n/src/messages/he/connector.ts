@@ -87,7 +87,7 @@ export const messages = {
 
   "connector.slack.title": "Slack",
   "connector.slack.description":
-    "אפשר לתייג את @Openbot Infinite ב-Slack או לשלוח לו הודעה ישירה. מתזמר Slack פונה לסוכן המתאים ועונה.",
+    "אפשר לתייג את @OpenBot ב-Slack או לשלוח לו הודעה ישירה. מתזמר Slack פונה לסוכן המתאים ועונה.",
   "connector.slack.statusConnected": "מחובר",
   "connector.slack.statusAttention": "דורש תשומת לב",
   "connector.slack.summaryConnected": "{workspace} · מתזמר Slack עונה",
@@ -107,11 +107,10 @@ export const messages = {
   "connector.slack.addAgent": "הוספת סוכן",
   "connector.slack.actionFailed": "Slack לא קיבל את השינוי",
   "connector.slack.workspaceTitle": "סביבות עבודה",
-  "connector.slack.workspaceDescription": "אפשר לתייג את @Openbot Infinite או לשלוח לו הודעה ישירה.",
+  "connector.slack.workspaceDescription": "אפשר לתייג את @OpenBot או לשלוח לו הודעה ישירה.",
   "connector.slack.disconnectWorkspace": "ניתוק",
   "connector.slack.disconnectAllTitle": "ניתוק Slack",
-  "connector.slack.disconnectAllSummary":
-    "כל סביבות העבודה מתנתקות. אי אפשר עוד להגיע לסוכנים שלך דרך @Openbot Infinite.",
+  "connector.slack.disconnectAllSummary": "כל סביבות העבודה מתנתקות. אי אפשר עוד להגיע לסוכנים שלך דרך @OpenBot.",
   "connector.slack.disconnectAllSummaryOrchestrator":
     "כל סביבות העבודה מתנתקות. מתזמר Slack והשיחות שלו נמחקים מ-Openbot Infinite.",
   "connector.slack.missingScopes":
@@ -127,7 +126,7 @@ export const messages = {
   "connector.slack.orchestratorNone": "אין עדיין סוכן שעונה",
   "connector.slack.orchestratorNoneDescription": "יש להוסיף את מתזמר Slack, אחרת Slack לא יקבל תשובה.",
   "connector.slack.inviteNote":
-    "Openbot Infinite מצטרף בעצמו לכל ערוץ ציבורי, וגם לכל ערוץ חדש. לערוץ פרטי יש להזמין אותו: /invite @Openbot Infinite.",
+    "Openbot Infinite מצטרף בעצמו לכל ערוץ ציבורי, וגם לכל ערוץ חדש. לערוץ פרטי יש להזמין אותו: /invite @OpenBot.",
   "connector.slack.stepWorkspace": "סביבת עבודה",
   "connector.slack.stepAgent": "סוכן",
   "connector.slack.connectTitle": "חיבור סביבת עבודה של Slack",
@@ -140,7 +139,7 @@ export const messages = {
   "connector.slack.connectWaiting": "ממתין ל-Slack. יש לסיים את ההתקנה בדפדפן.",
   "connector.slack.connectFailed": "החיבור ל-Slack לא הושלם. יש לבחור את הכפתור למטה כדי לנסות שוב.",
   "connector.slack.agentStepTitle": "הוספת מתזמר Slack",
-  "connector.slack.agentStepDescription": "הסוכן החדש הזה עונה על כל מה שנשלח אל @Openbot Infinite ב-{workspace}.",
+  "connector.slack.agentStepDescription": "הסוכן החדש הזה עונה על כל מה שנשלח אל @OpenBot ב-{workspace}.",
   "connector.slack.orchestratorName": "מתזמר Slack",
   "connector.slack.orchestratorRole": "עונה ב-Slack ופונה לצוות",
   "connector.slack.orchestratorDoesReceive": "מקבל קודם כל בקשה מ-Slack",
@@ -148,14 +147,14 @@ export const messages = {
   "connector.slack.orchestratorDoesAnswer": "מפרסם את התשובה בשרשור ב-Slack",
   "connector.slack.orchestratorModel": "מודל",
   "connector.slack.doneTitle": "Openbot Infinite נמצא ב-{workspace}",
-  "connector.slack.doneDescription": "אפשר לתייג את @Openbot Infinite בכל ערוץ ציבורי או לשלוח לו הודעה ישירה.",
+  "connector.slack.doneDescription": "אפשר לתייג את @OpenBot בכל ערוץ ציבורי או לשלוח לו הודעה ישירה.",
   "connector.slack.done": "סיום",
   "connector.slack.disconnectTitle": "לנתק את {workspace}?",
   "connector.slack.disconnectDescription":
     "Openbot Infinite מפסיק לענות ב-{workspace} ומסיר את אסימון Slack שלו מהמחשב הזה.",
   "connector.slack.disconnectDescriptionHost":
     "Openbot Infinite מפסיק לענות ב-{workspace} ומסיר את אסימון Slack שלו מ-{host}.",
-  "connector.slack.disconnectEffect": "אנשים ב-{workspace} לא יוכלו עוד להגיע לסוכנים שלך דרך @Openbot Infinite.",
+  "connector.slack.disconnectEffect": "אנשים ב-{workspace} לא יוכלו עוד להגיע לסוכנים שלך דרך @OpenBot.",
   "connector.slack.removeEffectKept": "השיחות ומתזמר Slack נשארים ב-Openbot Infinite.",
   "connector.slack.removeEffectDeleted": "מתזמר Slack והשיחות שלו נמחקים מ-Openbot Infinite.",
   "connector.slack.keep": "השארת החיבור",
@@ -174,7 +173,7 @@ export const messages = {
 
   "connector.discord.title": "Discord",
   "connector.discord.description":
-    "אפשר לתייג את @Openbot Infinite בערוץ של שרת Discord. מתזמר Discord פונה לסוכן המתאים ועונה.",
+    "אפשר לתייג את @OpenBot בערוץ של שרת Discord. מתזמר Discord פונה לסוכן המתאים ועונה.",
   "connector.discord.statusConnected": "מחובר",
   "connector.discord.statusAttention": "דורש תשומת לב",
   "connector.discord.summaryConnected": "{workspace} · מתזמר Discord עונה",
@@ -194,11 +193,10 @@ export const messages = {
   "connector.discord.addAgent": "הוספת סוכן",
   "connector.discord.actionFailed": "Discord לא קיבל את השינוי",
   "connector.discord.workspaceTitle": "שרתי Discord",
-  "connector.discord.workspaceDescription":
-    "אפשר לתייג את @Openbot Infinite בערוץ. כדי להמשיך יש להשיב ל-Openbot Infinite.",
+  "connector.discord.workspaceDescription": "אפשר לתייג את @OpenBot בערוץ. כדי להמשיך יש להשיב ל-Openbot Infinite.",
   "connector.discord.disconnectWorkspace": "ניתוק",
   "connector.discord.disconnectAllTitle": "ניתוק Discord",
-  "connector.discord.disconnectAllSummary": "כל השרתים מתנתקים. אי אפשר עוד להגיע לסוכנים שלך דרך @Openbot Infinite.",
+  "connector.discord.disconnectAllSummary": "כל השרתים מתנתקים. אי אפשר עוד להגיע לסוכנים שלך דרך @OpenBot.",
   "connector.discord.disconnectAllSummaryOrchestrator":
     "כל השרתים מתנתקים. מתזמר Discord והשיחות שלו נמחקים מ-Openbot Infinite.",
   "connector.discord.missingScopes":
@@ -231,7 +229,7 @@ export const messages = {
   "connector.messaging.pasteLinkFailed":
     "הקישור הזה לא עבד. העתיקו את הקישור שוב מדף הדפדפן, או סגרו את החלון הזה והתחברו מחדש.",
   "connector.discord.agentStepTitle": "הוספת מתזמר Discord",
-  "connector.discord.agentStepDescription": "הסוכן החדש הזה עונה על כל מה שנשלח אל @Openbot Infinite ב-{workspace}.",
+  "connector.discord.agentStepDescription": "הסוכן החדש הזה עונה על כל מה שנשלח אל @OpenBot ב-{workspace}.",
   "connector.discord.orchestratorName": "מתזמר Discord",
   "connector.discord.orchestratorRole": "עונה ב-Discord ופונה לצוות",
   "connector.discord.orchestratorDoesReceive": "מקבל קודם כל בקשה מ-Discord",
@@ -239,14 +237,14 @@ export const messages = {
   "connector.discord.orchestratorDoesAnswer": "משיב עם התשובה בערוץ ב-Discord",
   "connector.discord.orchestratorModel": "מודל",
   "connector.discord.doneTitle": "Openbot Infinite נמצא ב-{workspace}",
-  "connector.discord.doneDescription": "אפשר לתייג את @Openbot Infinite בערוץ. כדי להמשיך יש להשיב ל-Openbot Infinite.",
+  "connector.discord.doneDescription": "אפשר לתייג את @OpenBot בערוץ. כדי להמשיך יש להשיב ל-Openbot Infinite.",
   "connector.discord.done": "סיום",
   "connector.discord.disconnectTitle": "לנתק את {workspace}?",
   "connector.discord.disconnectDescription":
     "Openbot Infinite מפסיק לענות ב-{workspace} ומסיר את החיבור ל-Discord מהמחשב הזה.",
   "connector.discord.disconnectDescriptionHost":
     "Openbot Infinite מפסיק לענות ב-{workspace} ומסיר את החיבור ל-Discord מ-{host}.",
-  "connector.discord.disconnectEffect": "אנשים ב-{workspace} לא יוכלו עוד להגיע לסוכנים שלך דרך @Openbot Infinite.",
+  "connector.discord.disconnectEffect": "אנשים ב-{workspace} לא יוכלו עוד להגיע לסוכנים שלך דרך @OpenBot.",
   "connector.discord.removeEffectKept": "השיחות ומתזמר Discord נשארים ב-Openbot Infinite.",
   "connector.discord.removeEffectDeleted": "מתזמר Discord והשיחות שלו נמחקים מ-Openbot Infinite.",
   "connector.discord.keep": "השארת החיבור",
@@ -508,6 +506,7 @@ export const messages = {
   "connector.whatsapp.sendersDescription": "אנשי הקשר והקבוצות האלה יכולים לתת עבודה לסוכנים שלך.",
   "connector.whatsapp.sendersEmpty": "רק בעל החשבון יכול לכתוב. אפשר להוסיף איש קשר או קבוצה.",
   "connector.whatsapp.sendersLimit": "מספר אחד יכול לאשר עד {count} אנשי קשר וקבוצות.",
+  "connector.whatsapp.sendersPaused": "המספר הזה מושהה. כדי להוסיף קבוצה, יש ללחוץ קודם על „{action}”.",
   "connector.whatsapp.senderGroup": "קבוצה",
   "connector.whatsapp.removeSender": "הסרה",
   "connector.whatsapp.senderAccess": "גישה עבור {name}",
@@ -515,6 +514,8 @@ export const messages = {
   "connector.whatsapp.senderReadOnly": "קריאה בלבד",
   "connector.whatsapp.senderMentions": "אזכורים בלבד",
   "connector.whatsapp.senderEveryMessage": "כל הודעה",
+  "connector.whatsapp.everyMessageDetail":
+    "הסוכן קורא כל הודעה ועונה לבקשות. ברכות, תודות ושיחות בין אנשים לא מקבלות תשובה. תיוג של המספר תמיד מקבל תשובה.",
   "connector.whatsapp.addContact": "הוספת איש קשר",
   "connector.whatsapp.addGroup": "הוספת קבוצה",
   "connector.whatsapp.contactTitle": "הוספת איש קשר",

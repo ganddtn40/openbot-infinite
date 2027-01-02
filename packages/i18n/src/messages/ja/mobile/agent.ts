@@ -26,6 +26,7 @@ export const messages = {
   "mobile.agent.appearance.style": "アバターのスタイル",
   "mobile.agent.appearance.stylePlush": "ぬいぐるみ",
   "mobile.agent.appearance.styleFlat": "フラット",
+  "mobile.agent.appearance.look": "外観",
   "mobile.agent.appearance.styleHeading": "スタイル",
   "mobile.agent.appearance.shape": "形",
   "mobile.agent.appearance.shapeOption": "形 {number}",
@@ -62,7 +63,7 @@ export const messages = {
   "mobile.agent.menu.deleteTitle": "{name} を削除しますか？",
   "mobile.agent.menu.deleteBody": "このサーバーからエージェントを削除します。",
   "mobile.agent.menu.deleteBodyWithProviderHistory":
-    "エージェントとその OpenBot の会話をアプリから削除します。キュー、メモリー、ルーティン、ワークスペースも削除されます。接続した CLI プロバイダーが保存しているチャット履歴も削除されます。Codex はチャットをアーカイブするだけで、プロバイダーの履歴が一部残ることがあります。",
+    "エージェントとその Openbot Infinite の会話をアプリから削除します。キュー、メモリー、ルーティン、ワークスペースも削除されます。接続した CLI プロバイダーが保存しているチャット履歴も削除されます。Codex はチャットをアーカイブするだけで、プロバイダーの履歴が一部残ることがあります。",
   "mobile.agent.menu.markRead": "既読にする",
   "mobile.agent.menu.markUnread": "未読にする",
   "mobile.agent.menu.mute": "ミュート",
@@ -79,6 +80,7 @@ export const messages = {
   "mobile.agent.files.total": "{name} の使用量: {size}",
   "mobile.agent.files.chatsBySize": "サイズ別のチャット",
   "mobile.agent.files.fileCount": { other: "{count} 個のファイル" },
+  "mobile.agent.files.fileCountMore": { other: "{count}+ 個のファイル" },
   "mobile.agent.files.messageCount": { other: "{count} 件のメッセージ" },
   "mobile.agent.files.files": "ファイル",
   "mobile.agent.files.empty": "{name} に送ったファイルと {name} が作ったファイルがここに表示されます。",
@@ -92,14 +94,13 @@ export const messages = {
     "「{name}」をディスクから削除します。このファイルを表示するメッセージは、ファイルなしでチャットに残ります。",
   "mobile.agent.files.keep": "残す",
   "mobile.agent.files.deleteFailed": "ファイルを削除できませんでした",
-  "mobile.agent.files.deleteFailedBody": "OpenBot はこのファイルを削除できませんでした。",
+  "mobile.agent.files.deleteFailedBody": "Openbot Infinite はこのファイルを削除できませんでした。",
   "mobile.agent.files.downloading": "ダウンロード中…",
   "mobile.agent.files.removeNamed": "{name} を一覧から外す",
   "mobile.agent.files.deleteNamed": "{name} を削除",
   "mobile.agent.photo.openFailed": "この写真を開けませんでした。もう一度お試しください。",
   "mobile.agent.photo.change": "写真を変更",
   "mobile.agent.photo.add": "写真を追加",
-  "mobile.agent.photo.remove": "写真を削除",
   "mobile.agent.usage.oneYear": "1 年",
   "mobile.agent.usage.custom": "カスタム",
   "mobile.agent.usage.days": { other: "{count} 日" },
@@ -148,14 +149,16 @@ export const messages = {
   "mobile.agent.info.addMemory": "メモリーを追加",
   "mobile.agent.info.routinePaused": "一時停止中",
   "mobile.agent.info.noRoutines": "ルーティンはまだありません。",
+  "mobile.agent.info.webhooksForAdmins": "Webhook ルーティンを表示できるのはサーバーの所有者または管理者だけです。",
   "mobile.agent.info.addRoutine": "ルーティンを追加",
-  "mobile.agent.info.skillsUnsupported": "このホストはスキルに対応していません。ホストの OpenBot を更新してください。",
+  "mobile.agent.info.skillsUnsupported":
+    "このホストはスキルに対応していません。ホストの Openbot Infinite を更新してください。",
   "mobile.agent.info.noSkills": "スキルはまだありません。",
   "mobile.agent.info.skillsManaged": "このエージェントのスキルはホストで管理されています。",
   "mobile.agent.info.skillsAddInMarketplace":
     "+ を使うと、このエージェントとスキルを作成できます。ほかのスキルはマーケットプレイスから追加します。",
   "mobile.agent.info.filesUnsupported":
-    "このホストはファイル管理に対応していません。ホストの OpenBot を更新してください。",
+    "このホストはファイル管理に対応していません。ホストの Openbot Infinite を更新してください。",
   "mobile.agent.info.memoryGone": "このメモリーは利用できなくなりました。",
   "mobile.agent.info.routineGone": "このルーティンは利用できなくなりました。",
   "mobile.agent.skill.workspaceFolder": "ワークスペースのフォルダー",
@@ -167,7 +170,8 @@ export const messages = {
   "mobile.agent.skill.uninstall": "アンインストール",
   "mobile.agent.skill.uninstallNamed": "{name} をアンインストール",
   "mobile.agent.skill.uninstallTitle": "{name} をアンインストールしますか？",
-  "mobile.agent.skill.uninstallBody": "OpenBot はこのスキルをエージェントから削除します。チャット履歴は残ります。",
+  "mobile.agent.skill.uninstallBody":
+    "Openbot Infinite はこのスキルをエージェントから削除します。チャット履歴は残ります。",
   "mobile.agent.skill.uninstallModifiedBody":
     "このスキルにはエージェントのワークスペースでのローカルな変更があります。アンインストールするとそれらのファイルは削除されます。チャット履歴は残ります。",
   "mobile.agent.skill.uninstalling": "アンインストール中…",
@@ -180,11 +184,12 @@ export const messages = {
   "mobile.agent.skill.updateFailed": "{name} を更新できませんでした。",
   "mobile.agent.skill.replaceTitle": "{name} のローカルな変更を置き換えますか？",
   "mobile.agent.skill.replaceBody":
-    "このスキルにはエージェントのワークスペースでのローカルな変更があります。OpenBot はそれを v{version} で置き換えます。編集内容は失われます。チャット履歴は残ります。",
+    "このスキルにはエージェントのワークスペースでのローカルな変更があります。Openbot Infinite はそれを v{version} で置き換えます。編集内容は失われます。チャット履歴は残ります。",
   "mobile.agent.skill.replace": "置き換える",
   "mobile.agent.skill.enableFailed": "{name} を有効にできませんでした。",
   "mobile.agent.skill.disableFailed": "{name} を無効にできませんでした。",
-  "mobile.agent.skill.manageUnsupported": "このホストではスキルを変更できません。ホストの OpenBot を更新してください。",
+  "mobile.agent.skill.manageUnsupported":
+    "このホストではスキルを変更できません。ホストの Openbot Infinite を更新してください。",
   "mobile.agent.discard.title": "変更を破棄しますか？",
   "mobile.agent.discard.body": "変更は保存されていません。",
   "mobile.agent.discard.keepEditing": "編集を続ける",
@@ -227,7 +232,7 @@ export const messages = {
   "mobile.agent.record.addEventFilter": "フィルターを追加",
   "mobile.agent.record.removeEventFilter": "フィルターを削除",
   "mobile.agent.record.eventsUnsupported":
-    "このホストはイベントのルーティンに対応していません。ホストの OpenBot を更新してください。",
+    "このホストはイベントのルーティンに対応していません。ホストの Openbot Infinite を更新してください。",
   "mobile.agent.webhook.url": "エンドポイント",
   "mobile.agent.webhook.urlNew": "エンドポイントと署名シークレットを取得するには、ルーティンを保存してください。",
   "mobile.agent.webhook.urlPending":
@@ -236,13 +241,15 @@ export const messages = {
   "mobile.agent.webhook.secret": "署名シークレット",
   "mobile.agent.webhook.secretHidden": "署名シークレット (非表示)",
   "mobile.agent.webhook.secretOnce": "このシークレットを今すぐコピーしてください。再表示されません。",
+  "mobile.agent.webhook.secretUnreadable":
+    "Openbot Infinite はこのルーティンの署名シークレットを読み取れないため、すべてのリクエストを拒否しています。シークレットを再生成し、新しいシークレットを送信元に設定してください。",
   "mobile.agent.webhook.copySecret": "シークレットをコピー",
   "mobile.agent.webhook.secretUrl": "シークレット付き URL",
   "mobile.agent.webhook.copySecretUrl": "シークレット付き URL をコピー",
   "mobile.agent.webhook.secretUrlHint":
-    "OpenBot の署名を作成できない送信元（Tally や Gumroad など）には、この URL を渡します。任意の JSON 本文またはフォーム形式の本文を受け付けます。",
+    "Openbot Infinite の署名を作成できない送信元（Tally や Gumroad など）には、この URL を渡します。任意の JSON 本文またはフォーム形式の本文を受け付けます。",
   "mobile.agent.webhook.copyFailed": "コピーできませんでした。もう一度お試しください。",
-  "mobile.agent.webhook.rotate": "署名シークレットを再生成",
+  "mobile.agent.webhook.newSecret": "新規作成",
   "mobile.agent.webhook.events": "イベント",
   "mobile.agent.webhook.filterEvents": "イベントを絞り込む",
   "mobile.agent.webhook.eventsAll": "すべてのイベント",
@@ -259,6 +266,16 @@ export const messages = {
   "mobile.agent.webhook.giveConfirm": "渡す",
   "mobile.agent.webhook.giveFailed": "署名シークレットをエージェントに渡せませんでした。もう一度お試しください。",
   "mobile.agent.webhook.given": "{name} が新しい署名シークレットを受け取りました。",
+  "mobile.agent.webhook.verifyNotion": "Notion Webhook を検証",
+  "mobile.agent.webhook.notionWaiting":
+    "Notion を待機中… 上記のエンドポイントを使って Notion で Webhook サブスクリプションを作成してください。",
+  "mobile.agent.webhook.notionReady":
+    "このトークンを Notion に貼り付けて検証してください。Openbot Infinite が署名シークレットとして保存しました。",
+  "mobile.agent.webhook.notionToken": "Notion 検証トークン",
+  "mobile.agent.webhook.copyNotionToken": "検証トークンをコピー",
+  "mobile.agent.webhook.notionFailed": "Notion の検証を開始できませんでした。",
+  "mobile.agent.webhook.notionExpired": "検証がタイムアウトしました。もう一度開始して Notion を待機してください。",
+  "mobile.agent.webhook.notionCancel": "検証をキャンセル",
   "mobile.agent.webhook.activity": "アクティビティ",
   "mobile.agent.webhook.activityFailed": "アクティビティを読み込めませんでした。もう一度お試しください。",
   "mobile.agent.webhook.activity.ignored": "無視",
@@ -314,16 +331,17 @@ export const messages = {
   "mobile.agent.record.minute": "分",
   "mobile.agent.record.timeZone": "タイムゾーン",
   "mobile.agent.record.missedPolicy": "予定時刻にサーバーがオフだった場合",
+  "mobile.agent.record.missedPolicyBusy": "予定時刻にサーバーがオフか処理中だった場合",
   "mobile.agent.record.missedPolicy.skip": "この実行をスキップ",
   "mobile.agent.record.missedPolicy.runOnce": "サーバーが戻ったときに 1 回実行",
   "mobile.agent.record.checkScript": "チェックスクリプト",
   "mobile.agent.record.checkScript.help":
-    "予定された各実行の前に、OpenBot はエージェントの scripts フォルダーからこのスクリプトを実行します。新しいものが見つからない場合、実行はモデルを使わずに終了します。",
+    "予定された各実行の前に、Openbot Infinite はエージェントの scripts フォルダーからこのスクリプトを実行します。新しいものが見つからない場合、実行はモデルを使わずに終了します。",
   "mobile.agent.record.checkScript.remove": "スクリプトを削除",
   "mobile.agent.record.checkScript.removeFailed": "チェックスクリプトを削除できませんでした。もう一度お試しください。",
   "mobile.agent.record.endTime": "終了時刻",
   "mobile.agent.record.endTime.help":
-    "この時刻に OpenBot はルーティンを停止し、チャットに更新を 1 件投稿します。タスクが終わったら、エージェントはそれより早く終了できます。",
+    "この時刻に Openbot Infinite はルーティンを停止し、チャットに更新を 1 件投稿します。タスクが終わったら、エージェントはそれより早く終了できます。",
   "mobile.agent.record.endTime.set": "終了時刻を設定",
   "mobile.agent.record.endTime.remove": "終了時刻を削除",
   "mobile.agent.record.endTime.passed": "終了時刻は未来の時刻にしてください。",
@@ -342,7 +360,7 @@ export const messages = {
   "mobile.agent.record.resultDestination.createFailed":
     "ルーティンは保存されましたが、メッセージの送信先は保存されていません。ルーティンを開いて送信先をもう一度選んでください。",
   "mobile.agent.record.resultDestinationUnsupported":
-    "このホストはルーティンの回答をメッセージの送信先に送れません。ホストの OpenBot を更新してください。",
+    "このホストはルーティンの回答をメッセージの送信先に送れません。ホストの Openbot Infinite を更新してください。",
   "mobile.agent.record.enabled": "有効",
   "mobile.agent.record.routine": "ルーティン",
   "mobile.agent.record.testStarting": "開始中…",
@@ -358,8 +376,11 @@ export const messages = {
   "mobile.agent.permissions.title": "権限",
   "mobile.agent.advanced.title": "詳細設定",
   "mobile.agent.runtime.unavailable": "利用できません",
-  "mobile.agent.runtime.updateToUse": "{name} を使うには OpenBot を更新してください",
-  "mobile.agent.runtime.hostDefault": "ホストの既定",
+  "mobile.agent.runtime.updateToUse": "{name} を使うには Openbot Infinite を更新してください",
+  "mobile.agent.runtime.hostDefault": "サーバーの既定",
+  "mobile.agent.runtime.useHostDefault": "サーバーの既定を使う",
+  "mobile.agent.runtime.hostDefaultUnknown":
+    "サーバーの既定をここに表示するには、サーバーの Openbot Infinite を更新してください。",
   "mobile.agent.runtime.provider": "プロバイダー",
   "mobile.agent.runtime.customProvider": "カスタム",
   "mobile.agent.runtime.account": "アカウント",
@@ -394,7 +415,7 @@ export const messages = {
   "mobile.agent.runtime.usageLimitWindow": "{window}の上限",
   "mobile.agent.runtime.usageLimitResets": "{limit} · {time} にリセット",
   "mobile.agent.runtime.pendingWait":
-    "このモデルは、サイドスレッドも含めてエージェントの現在の作業が終わると使われます。それまで新しいメッセージは待機します。",
+    "このモデルは、サイドスレッドも含めてエージェントの現在の作業が終わると使われます。それまで新しいメッセージは待機します。バックグラウンド作業の間は、現在のモデルが返信します。",
   "mobile.agent.runtime.keepCurrent": "現在のモデルのままにする",
   "mobile.agent.access.title": "アクセス",
   "mobile.agent.access.label": "エージェントのアクセス",
@@ -422,6 +443,12 @@ export const messages = {
   "mobile.agent.host.automation": "ローカルスクリプト",
   "mobile.agent.host.automationFooter":
     "ホスト上のスクリプトによるメッセージの送信、ルーティンの実行、質問への回答、承認リクエストの許可または拒否を許可します",
+  "mobile.agent.host.automationOff": "オフ",
+  "mobile.agent.host.automationView": "表示のみ",
+  "mobile.agent.host.automationFull": "フル",
+  "mobile.agent.host.automationFooterOff": "ローカルスクリプトはこのエージェントを表示も操作もできません。",
+  "mobile.agent.host.automationFooterView":
+    "ローカルスクリプトはこのエージェントの名前、アバター、状態だけを読み取れます。メッセージ送信、ルーティン実行、承認はできません。",
   "mobile.agent.host.failed": "この設定を変更できませんでした。",
   "mobile.agent.host.unsupported": "このホストでは、リモートデバイスからこれらの設定を変更できません。",
   "mobile.agent.backupModels.title": "バックアップモデル",
@@ -453,6 +480,15 @@ export const messages = {
   "mobile.agent.backupModels.withProvider": "{model} · {provider}",
   "mobile.agent.backupModels.note":
     "作業の開始後に利用上限で {name} が止まると、{name} は順序の中で最初に使えるモデルで同じ作業を続けます。上限が解除されると、またはプロバイダーのエラーから 10 分後に {model} に戻ります。",
+  "mobile.agent.backupModels.copy": "{model} のエージェントにコピー",
+  "mobile.agent.backupModels.copyTitle": { other: "{count} 個のエージェントにコピーしますか？" },
+  "mobile.agent.backupModels.copyDescription":
+    "これらのエージェントのバックアップモデルを {name} のリストに置き換えます。エージェント自身のモデルは変わりません。",
+  "mobile.agent.backupModels.copyConfirm": "リストをコピー",
+  "mobile.agent.backupModels.copyReading": "エージェントを確認中…",
+  "mobile.agent.backupModels.copyNone": "{model} を使うほかのエージェントに、このリストは必要ありません。",
+  "mobile.agent.backupModels.copyUnread": "{names} を確認できませんでした。",
+  "mobile.agent.backupModels.copyFailed": "{names} にコピーできませんでした: {reason}",
   "mobile.agent.busyMessage.label": "作業中",
   "mobile.agent.busyMessage.footer":
     "エージェントの作業中に届いた、あなたや他のエージェントからのメッセージの扱いです。「キュー」ではターンが終わるまで保持します。「方向を修正」ではターン中にエージェントに渡します。エージェントが別のエージェントの依頼を処理している間は、あなたのメッセージはキューで待機します。",
@@ -467,6 +503,15 @@ export const messages = {
   "mobile.agent.taskLimit.default": "デフォルト ({count})",
   "mobile.agent.taskLimit.oneTurn":
     "{provider} は一度に1ターンずつ実行します。このエージェントのスレッドは互いに待ち合わせます。",
+  "mobile.agent.browserComputer.label": "自分のコンピュータ経由で閲覧",
+  "mobile.agent.browserComputer.memberLabel": "メンバーのコンピュータ経由で閲覧",
+  "mobile.agent.browserComputer.online":
+    "{computer}はオンラインです。このサーバーのすべてのエージェントがこのコンピュータ経由で閲覧します。",
+  "mobile.agent.browserComputer.offline":
+    "{computer}はオフラインです。オンラインに戻るまで、エージェントはサーバーから閲覧します。",
+  "mobile.agent.browserComputer.desktopOnly":
+    "エージェントはサーバーから閲覧します。自分のコンピュータを使うには、Openbot Infinite のデスクトップアプリでオンにしてください。",
+  "mobile.agent.browserComputer.failed": "ブラウザーの接続を変更できませんでした。",
   "mobile.agent.browserProfile.label": "ブラウザープロファイル",
   "mobile.agent.browserProfile.shared": "共有",
   "mobile.agent.browserProfile.own": "このエージェントのみ",
@@ -477,15 +522,20 @@ export const messages = {
     "各プロファイルは独自のサインインと Cookie を保持します。変更するとエージェントの開いているタブは閉じます。",
   "mobile.agent.browserProfile.movedNote":
     "サイトへのサインインは古いプロファイルに残ります。エージェントはこれらのサイトに再度サインインする必要があります。",
-  "mobile.agent.browserProfile.saveFailed": "OpenBot はエージェントのブラウザープロファイルを変更できませんでした。",
+  "mobile.agent.browserProfile.saveFailed":
+    "Openbot Infinite はエージェントのブラウザープロファイルを変更できませんでした。",
   "mobile.agent.emailSend.label": "確認せずにメールを送信",
   "mobile.agent.emailSend.footer":
     "エージェントは確認カードなしでアカウントからメールを送信します。送信した各メールはチャットに表示されます。",
+  "mobile.agent.autoContinue.label": "未完了の作業を続ける",
+  "mobile.agent.autoContinue.footer":
+    "返信のあと、Openbot Infiniteが依頼の完了を確認し、エージェントを再開することがあります。オフにすると、エージェントは返信後に停止します。",
+  "mobile.agent.compactionSize.provider": "プロバイダーと同じ",
   "mobile.agent.planCard.label": "長いタスクの前に計画を表示",
   "mobile.agent.planCard.footer":
     "長いタスクの前に、エージェントが計画を表示します。10 秒後、または開始を押すと始まります。",
   "mobile.agent.memorySource.title": "メモリー",
-  "mobile.agent.memorySource.openbot": "OpenBot",
+  "mobile.agent.memorySource.openbot": "Openbot Infinite",
   "mobile.agent.memorySource.off": "オフ",
   "mobile.agent.memorySource.account": "{name} アカウント",
   "mobile.agent.memorySource.server": "{name} サーバー",
@@ -499,10 +549,10 @@ export const messages = {
   "mobile.agent.memorySource.useCloud": "クラウドを使う",
   "mobile.agent.memorySource.signInTitle": "{agent} 用に {name} にサインイン",
   "mobile.agent.memorySource.signInDescription":
-    "{agent} は {name} アカウントにメモリーを保存し、そこから検索します。エージェントごとに個別にサインインします。OpenBot が保存したメモリーは残ります。",
+    "{agent} は {name} アカウントにメモリーを保存し、そこから検索します。エージェントごとに個別にサインインします。Openbot Infinite が保存したメモリーは残ります。",
   "mobile.agent.memorySource.connectTitle": "{agent} に {name} を接続",
   "mobile.agent.memorySource.connectDescription":
-    "{agent} は {name} にメモリーを保存し、そこから検索します。クラウドかローカルサーバーを選択してください。OpenBot が保存したメモリーは残ります。",
+    "{agent} は {name} にメモリーを保存し、そこから検索します。クラウドかローカルサーバーを選択してください。Openbot Infinite が保存したメモリーは残ります。",
   "mobile.agent.memorySource.serverAddress": "サーバーアドレス",
   "mobile.agent.memorySource.apiKey": "API キー（任意）",
   "mobile.agent.memorySource.apiKeyPlaceholder": "不要な場合は空欄",
@@ -512,7 +562,7 @@ export const messages = {
   "mobile.agent.memorySource.bankPlaceholder": "このエージェントの既定",
   "mobile.agent.memorySource.urlInvalid": "http:// または https:// で始まるサーバーアドレスを入力してください。",
   "mobile.agent.memorySource.bankInvalid": "メモリーバンク名はもっと短く入力してください。",
-  "mobile.agent.builtinMemory.label": "OpenBot のメモリー",
+  "mobile.agent.builtinMemory.label": "Openbot Infinite のメモリー",
   "mobile.agent.builtinMemory.footer":
     "エージェントが自分のメモリーを保存して読み込みます。Mem0 などのメモリーアプリだけを使うにはオフにします。保存済みのメモリーは残ります。",
   "mobile.agent.workspace.title": "ワークスペースのフォルダー",
@@ -531,14 +581,14 @@ export const messages = {
   "mobile.agent.voice.loadFailed": "声を読み込めませんでした。",
   "mobile.agent.voice.saveFailed": "声を変更できませんでした。もう一度お試しください。",
   "mobile.agent.voice.unsupported":
-    "このホストはエージェントの声に対応していません。ホストの OpenBot を更新してください。",
+    "このホストはエージェントの声に対応していません。ホストの Openbot Infinite を更新してください。",
   "mobile.agent.notificationLevel.title": "通知する内容",
   "mobile.agent.notificationLevel.server": "サーバーの設定",
   "mobile.agent.notificationLevel.serverValue": "サーバーの設定（{level}）",
   "mobile.agent.notificationLevel.footer":
     "「通知する内容」はあなただけの設定で、あなたのすべてのデバイスに適用されます。",
   "mobile.agent.notificationLevel.unsupported":
-    "このサーバーはエージェントごとの通知レベルを保存できません。サーバーを実行しているコンピューターで OpenBot をアップデートしてください。",
+    "このサーバーはエージェントごとの通知レベルを保存できません。サーバーを実行しているコンピューターで Openbot Infinite をアップデートしてください。",
   "mobile.agent.newChat.title": "新しいチャット",
   "mobile.agent.newChat.starting": "新しいチャットを始めています…",
   "mobile.agent.newChat.footer":
@@ -560,7 +610,7 @@ export const messages = {
     "まだテーブルはありません。タスクでターン間にレコードが必要になると、エージェントが自分で作成します。どのエージェントも使用できます。",
   "mobile.agent.tables.note":
     "このホストのすべてのエージェントがこれらのテーブルを共有します。削除したテーブルは、すべてのエージェントから消えます。",
-  "mobile.agent.tables.madeOutside": "OpenBot の外部で作成 · どのエージェントでも削除できます",
+  "mobile.agent.tables.madeOutside": "Openbot Infinite の外部で作成 · どのエージェントでも削除できます",
   "mobile.agent.tables.keptBy": "{name} が保持",
   "mobile.agent.tables.keptByDeleted": "存在しないエージェントが保持",
   "mobile.agent.tables.notCounted": "未集計",
@@ -570,7 +620,7 @@ export const messages = {
   "mobile.agent.tables.deleteBody": "このテーブルはすべてのエージェントから削除されます。レコードは復元できません。",
   "mobile.agent.tables.keep": "残す",
   "mobile.agent.tables.deleteFailed": "テーブルを削除できませんでした",
-  "mobile.agent.tables.deleteFailedBody": "OpenBot はこのテーブルを削除できませんでした。",
+  "mobile.agent.tables.deleteFailedBody": "Openbot Infinite はこのテーブルを削除できませんでした。",
   "mobile.agent.tables.unsupported": "このホストでは、リモートデバイスにテーブルを表示できません。",
   "mobile.agent.publish.title": "公開",
   "mobile.agent.publish.loading": "読み込んでいます…",
@@ -690,11 +740,11 @@ export const messages = {
   "mobile.agent.attention.open": "会話を開く",
   "mobile.agent.attention.showInThreads": "スレッドで表示",
   "mobile.agent.attention.pictures": "画像: {total}",
-  "mobile.agent.add.failed": "OpenBot はこのエージェントを作成できませんでした。",
+  "mobile.agent.add.failed": "Openbot Infinite はこのエージェントを作成できませんでした。",
   "mobile.agent.add.create": "エージェントを作成",
   "mobile.agent.add.creating": "作成中…",
   "mobile.agent.form.name": "名前",
-  "mobile.agent.add.namePlaceholder": "エージェントに名前を付けてください",
+  "mobile.agent.add.namePlaceholder": "旅行プランナー",
   "mobile.agent.add.descriptionLabel": "このエージェントに何を手伝ってもらいますか？",
   "mobile.agent.add.descriptionPlaceholder": "旅行の計画、選択肢の比較、日々の作業の手伝いなど。",
   "mobile.agent.add.nameRequired": "このエージェントの名前を入力してください。",
@@ -702,9 +752,20 @@ export const messages = {
   "mobile.agent.add.providerSetupManage": "プロバイダーを開いて設定してから、もう一度エージェントを作成してください。",
   "mobile.agent.add.providerSetupAsk": "サーバーのオーナーに設定を依頼してから、もう一度お試しください。",
   "mobile.agent.add.openProviders": "プロバイダーを開く",
+  "mobile.agent.add.connecting":
+    "{server} に接続しています。接続が完了すると、Openbot Infinite がエージェントを作成します。",
+  "mobile.agent.add.otherProvider":
+    "このサーバーでは {unavailable} の準備ができていません。このエージェントは {provider} を使用します。",
+  "mobile.agent.add.noProviderReady":
+    "このサーバーには準備ができたプロバイダーがありません。プロバイダーにサインインするか、無料モデルを使用してください。",
+  "mobile.agent.add.noProviderReadyAsk":
+    "このサーバーには準備ができたプロバイダーがありません。サーバーの所有者に設定を依頼してください。",
+  "mobile.agent.add.useFreeModel": "無料モデルを使用",
+  "mobile.agent.add.useOther": "{provider} を使用",
+  "mobile.agent.add.useOtherHint": "このエージェントには今すぐ {provider} を使用できます。",
   "mobile.agent.edit.loading": "エージェントを読み込んでいます…",
   "mobile.agent.edit.gone": "このエージェントは、このホストで利用できなくなりました。",
-  "mobile.agent.edit.failed": "OpenBot はこのエージェントを更新できませんでした。",
+  "mobile.agent.edit.failed": "Openbot Infinite はこのエージェントを更新できませんでした。",
   "mobile.agent.edit.appearance": "外観を編集",
   "mobile.agent.edit.title": "タイトル",
   "mobile.agent.edit.titlePlaceholder": "エージェントが行うことを説明してください",
@@ -738,7 +799,7 @@ export const messages = {
   "mobile.agent.home.serversFailedBody": "デスクトップアプリが実行中か確認して、もう一度お試しください。",
   "mobile.agent.home.noServers": "利用できるサーバーはありません",
   "mobile.agent.home.noServersBody":
-    "このアカウントでコンピューターの OpenBot を開き、「サーバーの設定」→「メンバー」で「このサーバーを公開」をオンにしてください。または、リモートサーバーに参加してください。",
+    "このアカウントでコンピューターの Openbot Infinite を開き、「サーバーの設定」→「メンバー」で「このサーバーを公開」をオンにしてください。または、リモートサーバーに参加してください。",
   "mobile.agent.home.chooseServer": "サーバーを選択",
   "mobile.agent.home.openServers": "サーバーを開く",
   "mobile.agent.home.noChatOpen": "チャットが開いていません",
@@ -747,7 +808,7 @@ export const messages = {
   "mobile.agent.home.waiting": "接続を待っています",
   "mobile.agent.home.waitingBody": "このサーバーが接続されると、エージェントの一覧が読み込まれます。",
   "mobile.agent.home.waitingOwnerBody":
-    "{name} のコンピューターの電源が入っていて、OpenBot が開いていることを確認してください。このサーバーが OpenBot デスクトップアプリで動いている場合は、「サーバーの設定」→「メンバー」で「このサーバーを公開」がオンになっていることも確認してください。",
+    "{name} のコンピューターの電源が入っていて、Openbot Infinite が開いていることを確認してください。このサーバーが Openbot Infinite デスクトップアプリで動いている場合は、「サーバーの設定」→「メンバー」で「このサーバーを公開」がオンになっていることも確認してください。",
   "mobile.agent.home.noAgents": "このサーバーにエージェントはいません",
   "mobile.agent.home.noAgentsBody": "エージェントを追加すると、スマートフォンから作業を始められます。",
   "mobile.agent.home.chatOptions": "チャットのオプション",
@@ -794,7 +855,7 @@ export const messages = {
   "mobile.agent.folders.inShared": "{folder} は共有フォルダー内にあるため、{agent} はすでに変更できます",
   "mobile.agent.folders.inFolder": "{folder} は追加済みの {parent} 内にあります",
   "mobile.agent.folders.protected":
-    "{folder} は追加できません。OpenBot のデータか他のエージェントのファイルが含まれています",
+    "{folder} は追加できません。Openbot Infinite のデータか他のエージェントのファイルが含まれています",
   "mobile.agent.folders.wholeDrive": "{folder} はドライブ全体です。その中のフォルダを追加してください",
   "mobile.agent.folders.missing": "{folder} はホストのコンピューター上のフォルダではありません",
   "mobile.agent.folders.limit": { other: "追加できるフォルダーは最大 {count} 個です" },
@@ -836,6 +897,12 @@ export const messages = {
   "mobile.agent.fastMode.confirmBody":
     "Claude の応答が速くなりますが、トークンあたりの料金が高くなります。Claude サブスクリプションでは、プランの使用量が残っていても、高速モードは常に使用クレジットを使います。",
   "mobile.agent.fastMode.confirm": "オンにする",
+  "mobile.agent.daybreak.title": "Daybreak",
+  "mobile.agent.daybreak.footer":
+    "このアカウントで対応しているモデルに OpenAI Daybreak を使用します。変更は次のターンから適用されます。",
+  "mobile.agent.daybreak.standard": "標準",
+  "mobile.agent.daybreak.daybreakBlue": "Daybreak Blue",
+  "mobile.agent.daybreak.daybreakRed": "Daybreak Red",
   "mobile.agent.compact.title": "コンテキストを圧縮",
   "mobile.agent.compact.compacting": "圧縮を開始しています…",
   "mobile.agent.compact.footer": "プロバイダーがこのチャットのコンテキストを短くします。メッセージは残ります。",
@@ -848,7 +915,7 @@ export const messages = {
   "mobile.agent.deleteHistory.footer": "このチャットのメッセージを削除し、エージェントも忘れます。設定は残ります。",
   "mobile.agent.deleteHistory.confirmTitle": "{name} とのチャット履歴を削除しますか？",
   "mobile.agent.deleteHistory.confirmBody":
-    "このチャットのすべてのメッセージとファイルをOpenBotから削除し、エージェントも忘れます。元に戻せません。サイドスレッド、指示、モデル、ツール、メモリー、ワークスペース、ブラウザーは変わりません。CLI プロバイダーが保存している履歴も OpenBot が削除します。一部は残ることがあります。Codex はチャットをアーカイブするだけで、履歴を削除できないプロバイダーもあり、古いバージョンのサーバーでは履歴が残ります。",
+    "このチャットのすべてのメッセージとファイルをOpenbot Infiniteから削除し、エージェントも忘れます。元に戻せません。サイドスレッド、指示、モデル、ツール、メモリー、ワークスペース、ブラウザーは変わりません。CLI プロバイダーが保存している履歴も Openbot Infinite が削除します。一部は残ることがあります。Codex はチャットをアーカイブするだけで、履歴を削除できないプロバイダーもあり、古いバージョンのサーバーでは履歴が残ります。",
   "mobile.agent.deleteHistory.confirm": "履歴を削除",
   "mobile.agent.deleteHistory.failed": "履歴を削除できませんでした",
   "mobile.agent.deleteHistory.failedBody": "ホストは履歴を削除できませんでした。",

@@ -117,6 +117,7 @@ const WhatsNew = createSimpleContext({
 
     return {
       state,
+      installedBefore: previous !== null,
       start,
       reopen,
       retry: () => {

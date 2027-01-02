@@ -29,7 +29,7 @@ export const messages = {
   "error.skill.removeModified": "Esta habilidad tiene cambios locales. Confirma la eliminación para borrarlos.",
   "error.skill.notFound": "No se encontró la habilidad.",
   "error.skill.folderSkillToggle":
-    "OpenBot no instaló esta habilidad, así que no puede activarla ni desactivarla. Edítala o elimínala en {location}.",
+    "Openbot Infinite no instaló esta habilidad, así que no puede activarla ni desactivarla. Edítala o elimínala en {location}.",
   "error.skill.disableModified":
     "Esta habilidad tiene cambios locales. Guarda o concilia ambas copias de los proveedores antes de desactivarla.",
   "error.skill.disableDifferentChanges":
@@ -44,6 +44,10 @@ export const messages = {
   "error.skill.recordDamaged":
     "El registro de instalación de esta habilidad está dañado. Repara la habilidad o quítala.",
   "error.skill.installPathSymlink": "Las rutas de instalación de habilidades no pueden contener enlaces simbólicos.",
+  "error.skill.installPathLinked":
+    "Openbot Infinite no puede cambiar esta habilidad porque {path}, en la carpeta del agente, es un enlace. Si no necesitas el enlace, sustitúyelo por una copia de los archivos a los que apunta e inténtalo de nuevo.",
+  "error.skill.agentFolderLinkBroken":
+    "Openbot Infinite no puede cambiar esta habilidad porque la carpeta del agente es un enlace que no abre ninguna carpeta. Restaura la carpeta a la que apunta e inténtalo de nuevo.",
   "error.skill.duplicateSlug": "Dos habilidades se llaman «{slug}». Cambia el nombre de una antes de publicar.",
   "error.skill.publishNeedsRepair": "{name} tiene cambios locales o necesita reparación antes de publicarse.",
   "error.skill.publishUntracked":
@@ -53,10 +57,15 @@ export const messages = {
     "Este agente ya tiene su propia habilidad llamada {slug}. Pide al agente que cambie el nombre de esa habilidad o la elimine y vuelve a añadir esta habilidad.",
   "error.skill.ownCopyOlder":
     "La habilidad propia {slug} de este agente es una revisión anterior de esta habilidad. Sustituye sus archivos por esta revisión y vuelve a añadir la habilidad.",
-  "error.skill.managedSlug": "OpenBot da a cada agente su propia habilidad {slug}. Ponle otro nombre a esta habilidad.",
+  "error.skill.managedSlug":
+    "Openbot Infinite da a cada agente su propia habilidad {slug}. Ponle otro nombre a esta habilidad.",
+  "error.skill.managedReadOnly":
+    "La habilidad integrada {slug} es de solo lectura. Para añadir reglas personales, abre Instrucciones en los ajustes del agente.",
   "error.skill.templateMarkdownTooLarge": "{name}: SKILL.md supera los 64 KB. Acórtalo antes de publicar.",
   "error.skill.localNoRevisions": "La habilidad local no tiene revisiones publicadas.",
   "error.skill.localNotFound": "Esta habilidad local no existe. Comprueba su ID en la lista de habilidades locales.",
+  "error.skill.localIdNear":
+    "Ninguna habilidad local tiene el ID {id}. La habilidad {name} tiene el ID {nearId}, casi igual. Si te refieres a esa habilidad, vuelve a intentarlo con su ID.",
   "error.skill.localRevisionNotFound":
     "Esta habilidad local no tiene la revisión {revision}. Su última revisión es {latest}.",
   "error.skill.localRevisionDamaged":
@@ -77,13 +86,13 @@ export const messages = {
   "error.skill.pathSymlink": "Las rutas de habilidades no pueden contener enlaces simbólicos.",
   "error.skill.folderNotRead": "{provider} no lee {folder}. Copia esta carpeta a {target}.",
   "error.skill.githubLinkInvalid": "Pega un enlace a un repositorio o carpeta de GitHub.",
-  "error.skill.githubNotFound": "OpenBot no puede abrir {repository}. El repositorio es privado o no existe.",
+  "error.skill.githubNotFound": "Openbot Infinite no puede abrir {repository}. El repositorio es privado o no existe.",
   "error.skill.githubNoSkills": "No hay ningún SKILL.md en {folder}.",
-  "error.skill.githubUnavailable": "OpenBot no puede leer GitHub ahora. Inténtalo de nuevo más tarde.",
+  "error.skill.githubUnavailable": "Openbot Infinite no puede leer GitHub ahora. Inténtalo de nuevo más tarde.",
   "error.skill.githubRateLimited":
-    "GitHub limita la frecuencia con la que OpenBot puede leerlo sin una cuenta. Inténtalo de nuevo en una hora.",
+    "GitHub limita la frecuencia con la que Openbot Infinite puede leerlo sin una cuenta. Inténtalo de nuevo en una hora.",
   "error.skill.githubTooLarge":
-    "OpenBot no puede leer todos los archivos de {repository}. El repositorio es demasiado grande.",
+    "Openbot Infinite no puede leer todos los archivos de {repository}. El repositorio es demasiado grande.",
   "error.skill.githubHostTooOld": "Actualiza este servidor para añadir habilidades desde GitHub.",
   "error.skill.publishGithub": "{name} viene de GitHub. Solo puedes publicar las habilidades que creaste tú.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -65,7 +65,7 @@ export const messages = {
   "import.guide.commandNote":
     "在 Hermes 對話中輸入它。在終端中，請用相同的名稱執行 hermes skills install。Hermes 會在安裝前掃描該技能。",
   "import.guide.hermesSkillNote":
-    "把它儲存為 ~/.hermes/skills/Openbot Infinite-export/SKILL.md。Hermes 會在下一次對話中找到它。匯出時不會包含它。",
+    "把它儲存為 ~/.hermes/skills/openbot-export/SKILL.md。Hermes 會在下一次對話中找到它。匯出時不會包含它。",
   "import.guide.hermesMessageNote":
     "它會先問你要匯出哪些設定檔，再把 .zip 檔案存到「下載」資料夾。金鑰和 MCP 伺服器仍留在 Hermes 裡。",
   "import.review.title": "{source} 匯出檔案",

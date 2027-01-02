@@ -34,6 +34,12 @@ export const messages = {
   "update.scheduled.title": "{name} menjadwalkan pembaruan Openbot Infinite",
   "update.scheduled.automaticTitle": "Openbot Infinite memasang pembaruan",
   "update.scheduled.whenIdle": "Openbot Infinite dimulai ulang saat agen tidak aktif.",
+  "update.scheduled.whenAway": "Openbot Infinite dimulai ulang saat Anda tidak di komputer dan agen tidak aktif.",
+  "update.automatic.onTitle": "Openbot Infinite kini memasang pembaruan saat Anda tidak di komputer",
+  "update.automatic.onDescription":
+    "Openbot Infinite menunggu hingga agen tidak aktif dan tidak ada yang terbuka atau belum disimpan. Anda dapat menonaktifkannya.",
+  "update.automatic.offerTitle": "Openbot Infinite dapat memasang pembaruan saat Anda tidak di komputer",
+  "update.automatic.offerDescription": "Aktifkan pembaruan otomatis agar selalu mendapat perbaikan terbaru.",
   "update.scheduled.now": "Openbot Infinite dimulai ulang setelah pembaruan diunduh.",
   "update.scheduled.cancel": "Batalkan pembaruan",
   "update.scheduled.cancelFailed": "Gagal membatalkan pembaruan.",

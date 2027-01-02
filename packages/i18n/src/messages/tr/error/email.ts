@@ -3,17 +3,25 @@ import type { messages as source } from "../../en/error/email";
 
 export const messages = {
   "error.email.serverTooOld":
-    "Bu sunucu e-postayı desteklemiyor. OpenBot'u, sunucuyu çalıştıran bilgisayarda güncelleyin.",
+    "Bu sunucu e-postayı desteklemiyor. Openbot Infinite'u, sunucuyu çalıştıran bilgisayarda güncelleyin.",
   "error.email.tooLargeToSend": "Bu e-posta, bu istemciye gönderilemeyecek kadar büyük.",
   "error.email.auth": "Posta sunucusu bu kullanıcı adını ve şifreyi kabul etmiyor.",
+  "error.email.imapOff":
+    "Bu posta kutusu için IMAP kapalı, bu yüzden Openbot Infinite onu okuyamıyor. E-posta sağlayıcınızın ayarlarında IMAP'i açın veya e-posta planınızın IMAP'i içerdiğini kontrol edin.",
   "error.email.appPassword":
     "Bu sağlayıcı normal şifrenizi değil, bir uygulama şifresi istiyor. Hesap ayarlarınızda bir uygulama şifresi oluşturun ve burada kullanın.",
   "error.email.appPasswordRefused":
     "Sağlayıcı kullanıcı adını veya uygulama şifresini kabul etmedi. İkisini de kontrol edin: normal şifre çalışmaz ve Sunucu ayarları altındaki kullanıcı adı e-posta adresinizden farklı olabilir.",
   "error.email.oauthOnly":
-    "Bu sağlayıcı şifre değil, yalnızca kendi oturum açma yöntemini kabul ediyor. OpenBot henüz ona bağlanamıyor.",
+    "Bu sağlayıcı şifre değil, yalnızca kendi oturum açma yöntemini kabul ediyor. Openbot Infinite henüz ona bağlanamıyor.",
+  "error.email.signInAgain":
+    "Microsoft bu posta kutusunun oturumunu sonlandırdı. E-posta sayfasında yeniden oturum açın.",
+  "error.email.microsoftRefused":
+    "Microsoft bu posta kutusunu açmadı. Bu adresin Microsoft hesabını seçin ve Outlook ayarlarında IMAP'nin açık olduğunu kontrol edin. İş veya okul hesabı için yöneticinizden IMAP'yi açmasını isteyin.",
+  "error.email.microsoftDeclined":
+    "Microsoft oturum açma işlemi tamamlanmadı. İş veya okul hesabı için önce bir yöneticinin Openbot Infinite'u onaylaması gerekebilir.",
   "error.email.network":
-    "OpenBot posta sunucusuna bağlanamıyor. Sunucu adını, bağlantı noktasını ve internet bağlantısını kontrol edin.",
+    "Openbot Infinite posta sunucusuna bağlanamıyor. Sunucu adını, bağlantı noktasını ve internet bağlantısını kontrol edin.",
   "error.email.tls":
     "Posta sunucusu geçerli bir güvenli bağlantı sağlamadı. Sunucu adını ve güvenlik ayarını kontrol edin.",
   "error.email.timeout": "Posta sunucusu zamanında yanıt vermedi. Tekrar deneyin.",
@@ -35,7 +43,7 @@ export const messages = {
   "error.email.missing": "Bu artık yok. E-postaları yeniden yükleyin.",
   "error.email.tooLarge": "Dosyalar çok büyük. Daha az veya daha küçük dosya gönderin.",
   "error.email.filesGone": "Eklenen dosyalar artık sunucuda değil. Onları kaldırıp yeniden ekleyin.",
-  "error.email.secretStorage": "OpenBot posta şifresini bu bilgisayara kaydedemiyor.",
-  "error.email.saveFailed": "OpenBot e-posta ayarlarını bu bilgisayara kaydedemiyor.",
+  "error.email.secretStorage": "Openbot Infinite posta şifresini bu bilgisayara kaydedemiyor.",
+  "error.email.saveFailed": "Openbot Infinite e-posta ayarlarını bu bilgisayara kaydedemiyor.",
   "error.email.noReply": "Model bir yanıt yazmadı. Tekrar dene.",
 } as const satisfies PartialTranslation<typeof source>;

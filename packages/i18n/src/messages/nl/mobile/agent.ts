@@ -26,6 +26,7 @@ export const messages = {
   "mobile.agent.appearance.style": "Avatarstijl",
   "mobile.agent.appearance.stylePlush": "Pluche",
   "mobile.agent.appearance.styleFlat": "Plat",
+  "mobile.agent.appearance.look": "Uiterlijk",
   "mobile.agent.appearance.styleHeading": "Stijl",
   "mobile.agent.appearance.shape": "Vorm",
   "mobile.agent.appearance.shapeOption": "Vorm {number}",
@@ -62,7 +63,7 @@ export const messages = {
   "mobile.agent.menu.deleteTitle": "{name} verwijderen?",
   "mobile.agent.menu.deleteBody": "Hiermee verwijder je de agent van deze server.",
   "mobile.agent.menu.deleteBodyWithProviderHistory":
-    "Hiermee verwijder je de agent en zijn OpenBot-gesprek uit de app. De wachtrij, herinneringen, routines en werkruimte worden verwijderd. De chatgeschiedenis die de verbonden CLI-aanbieder bewaart, wordt ook verwijderd. Codex archiveert zijn chats alleen, en een deel van de aanbiedersgeschiedenis kan blijven.",
+    "Hiermee verwijder je de agent en zijn Openbot Infinite-gesprek uit de app. De wachtrij, herinneringen, routines en werkruimte worden verwijderd. De chatgeschiedenis die de verbonden CLI-aanbieder bewaart, wordt ook verwijderd. Codex archiveert zijn chats alleen, en een deel van de aanbiedersgeschiedenis kan blijven.",
   "mobile.agent.menu.markRead": "Markeer als gelezen",
   "mobile.agent.menu.markUnread": "Markeer als ongelezen",
   "mobile.agent.menu.mute": "Dempen",
@@ -79,6 +80,7 @@ export const messages = {
   "mobile.agent.files.total": "{name} gebruikt {size}",
   "mobile.agent.files.chatsBySize": "Chats op grootte",
   "mobile.agent.files.fileCount": { one: "{count} bestand", other: "{count} bestanden" },
+  "mobile.agent.files.fileCountMore": { one: "{count}+ bestand", other: "{count}+ bestanden" },
   "mobile.agent.files.messageCount": { one: "{count} bericht", other: "{count} berichten" },
   "mobile.agent.files.files": "Bestanden",
   "mobile.agent.files.empty":
@@ -94,14 +96,13 @@ export const messages = {
     "“{name}” wordt van de schijf verwijderd. De berichten die het tonen, blijven in de chat zonder het bestand.",
   "mobile.agent.files.keep": "Behouden",
   "mobile.agent.files.deleteFailed": "Kan bestand niet verwijderen",
-  "mobile.agent.files.deleteFailedBody": "OpenBot kan dit bestand niet verwijderen.",
+  "mobile.agent.files.deleteFailedBody": "Openbot Infinite kan dit bestand niet verwijderen.",
   "mobile.agent.files.downloading": "Downloaden…",
   "mobile.agent.files.removeNamed": "{name} weghalen",
   "mobile.agent.files.deleteNamed": "{name} verwijderen",
   "mobile.agent.photo.openFailed": "Kan deze foto niet openen. Probeer het opnieuw.",
   "mobile.agent.photo.change": "Foto wijzigen",
   "mobile.agent.photo.add": "Foto toevoegen",
-  "mobile.agent.photo.remove": "Foto verwijderen",
   "mobile.agent.usage.oneYear": "1 jaar",
   "mobile.agent.usage.custom": "Aangepast",
   "mobile.agent.usage.days": { one: "{count} dag", other: "{count} dagen" },
@@ -150,13 +151,16 @@ export const messages = {
   "mobile.agent.info.addMemory": "Herinnering toevoegen",
   "mobile.agent.info.routinePaused": "Gepauzeerd",
   "mobile.agent.info.noRoutines": "Nog geen routines.",
+  "mobile.agent.info.webhooksForAdmins": "Alleen de servereigenaar of een beheerder ziet webhookroutines.",
   "mobile.agent.info.addRoutine": "Routine toevoegen",
-  "mobile.agent.info.skillsUnsupported": "Deze host ondersteunt geen vaardigheden. Werk OpenBot bij op de host.",
+  "mobile.agent.info.skillsUnsupported":
+    "Deze host ondersteunt geen vaardigheden. Werk Openbot Infinite bij op de host.",
   "mobile.agent.info.noSkills": "Nog geen vaardigheden.",
   "mobile.agent.info.skillsManaged": "Vaardigheden voor deze agent worden op de host beheerd.",
   "mobile.agent.info.skillsAddInMarketplace":
     "Gebruik + om met deze agent een vaardigheid te maken. Voeg andere vaardigheden toe vanuit de Marktplaats.",
-  "mobile.agent.info.filesUnsupported": "Deze host ondersteunt geen bestandsbeheer. Werk OpenBot bij op de host.",
+  "mobile.agent.info.filesUnsupported":
+    "Deze host ondersteunt geen bestandsbeheer. Werk Openbot Infinite bij op de host.",
   "mobile.agent.info.memoryGone": "Deze herinnering is niet meer beschikbaar.",
   "mobile.agent.info.routineGone": "Deze routine is niet meer beschikbaar.",
   "mobile.agent.skill.workspaceFolder": "Werkruimtemap",
@@ -169,7 +173,7 @@ export const messages = {
   "mobile.agent.skill.uninstallNamed": "{name} verwijderen",
   "mobile.agent.skill.uninstallTitle": "{name} verwijderen?",
   "mobile.agent.skill.uninstallBody":
-    "OpenBot verwijdert deze vaardigheid van de agent. De chatgeschiedenis blijft bewaard.",
+    "Openbot Infinite verwijdert deze vaardigheid van de agent. De chatgeschiedenis blijft bewaard.",
   "mobile.agent.skill.uninstallModifiedBody":
     "Deze vaardigheid heeft lokale wijzigingen in de werkruimte van de agent. Verwijderen wist die bestanden. De chatgeschiedenis blijft bewaard.",
   "mobile.agent.skill.uninstalling": "Verwijderen…",
@@ -182,11 +186,12 @@ export const messages = {
   "mobile.agent.skill.updateFailed": "Kan {name} niet bijwerken.",
   "mobile.agent.skill.replaceTitle": "Lokale wijzigingen in {name} vervangen?",
   "mobile.agent.skill.replaceBody":
-    "Deze vaardigheid heeft lokale wijzigingen in de werkruimte van de agent. OpenBot vervangt ze door v{version}. Je wijzigingen gaan verloren. De chatgeschiedenis blijft bewaard.",
+    "Deze vaardigheid heeft lokale wijzigingen in de werkruimte van de agent. Openbot Infinite vervangt ze door v{version}. Je wijzigingen gaan verloren. De chatgeschiedenis blijft bewaard.",
   "mobile.agent.skill.replace": "Vervangen",
   "mobile.agent.skill.enableFailed": "Kan {name} niet inschakelen.",
   "mobile.agent.skill.disableFailed": "Kan {name} niet uitschakelen.",
-  "mobile.agent.skill.manageUnsupported": "Deze host kan geen vaardigheden wijzigen. Werk OpenBot bij op de host.",
+  "mobile.agent.skill.manageUnsupported":
+    "Deze host kan geen vaardigheden wijzigen. Werk Openbot Infinite bij op de host.",
   "mobile.agent.discard.title": "Wijzigingen weggooien?",
   "mobile.agent.discard.body": "Je wijzigingen zijn niet opgeslagen.",
   "mobile.agent.discard.keepEditing": "Verder bewerken",
@@ -230,7 +235,7 @@ export const messages = {
   "mobile.agent.record.addEventFilter": "Filter toevoegen",
   "mobile.agent.record.removeEventFilter": "Filter verwijderen",
   "mobile.agent.record.eventsUnsupported":
-    "Deze host ondersteunt geen gebeurtenisroutines. Werk OpenBot bij op de host.",
+    "Deze host ondersteunt geen gebeurtenisroutines. Werk Openbot Infinite bij op de host.",
   "mobile.agent.webhook.url": "Endpoint",
   "mobile.agent.webhook.urlNew": "Sla de routine op om het endpoint en het ondertekeningsgeheim te krijgen.",
   "mobile.agent.webhook.urlPending": "De host heeft het endpoint nog niet gemaakt. Open deze routine later opnieuw.",
@@ -238,18 +243,20 @@ export const messages = {
   "mobile.agent.webhook.secret": "Ondertekeningsgeheim",
   "mobile.agent.webhook.secretHidden": "Ondertekeningsgeheim, verborgen",
   "mobile.agent.webhook.secretOnce": "Kopieer dit geheim nu. Het wordt niet opnieuw getoond.",
+  "mobile.agent.webhook.secretUnreadable":
+    "Openbot Infinite kan het ondertekeningsgeheim van deze routine niet lezen en weigert daarom elk verzoek. Genereer het geheim opnieuw en geef het nieuwe geheim aan de afzender.",
   "mobile.agent.webhook.copySecret": "Kopieer geheim",
   "mobile.agent.webhook.secretUrl": "URL met geheim",
   "mobile.agent.webhook.copySecretUrl": "URL met geheim kopiëren",
   "mobile.agent.webhook.secretUrlHint":
-    "Geef deze URL aan een afzender die de OpenBot-handtekening niet kan maken, zoals Tally of Gumroad. Deze accepteert elke JSON-body of een formulierbody.",
+    "Geef deze URL aan een afzender die de Openbot Infinite-handtekening niet kan maken, zoals Tally of Gumroad. Deze accepteert elke JSON-body of een formulierbody.",
   "mobile.agent.webhook.copyFailed": "Kan niet kopiëren. Probeer het opnieuw.",
-  "mobile.agent.webhook.rotate": "Ondertekeningsgeheim opnieuw genereren",
+  "mobile.agent.webhook.newSecret": "Nieuw geheim",
   "mobile.agent.webhook.events": "Gebeurtenissen",
   "mobile.agent.webhook.filterEvents": "Gebeurtenissen filteren",
   "mobile.agent.webhook.eventsAll": "Alle gebeurtenissen",
   "mobile.agent.webhook.filterCount": { one: "{count} filter", other: "{count} filters" },
-  "mobile.agent.webhook.rotateTitle": "Het ondertekeningsgeheim opnieuw genereren?",
+  "mobile.agent.webhook.rotateTitle": "Ondertekeningsgeheim opnieuw genereren?",
   "mobile.agent.webhook.rotateBody": "Het huidige geheim werkt niet meer. De host weigert verzoeken die het gebruiken.",
   "mobile.agent.webhook.rotateConfirm": "Opnieuw genereren",
   "mobile.agent.webhook.rotateFailed": "Kan het geheim niet opnieuw genereren. Probeer het opnieuw.",
@@ -260,6 +267,16 @@ export const messages = {
   "mobile.agent.webhook.giveConfirm": "Geven",
   "mobile.agent.webhook.giveFailed": "Kan het ondertekeningsgeheim niet aan de agent geven. Probeer het opnieuw.",
   "mobile.agent.webhook.given": "{name} heeft het nieuwe ondertekeningsgeheim.",
+  "mobile.agent.webhook.verifyNotion": "Notion-webhook verifiëren",
+  "mobile.agent.webhook.notionWaiting":
+    "Wachten op Notion… Maak het webhook-abonnement in Notion aan met het eindpunt hierboven.",
+  "mobile.agent.webhook.notionReady":
+    "Plak dit token in Notion om te verifiëren. Openbot Infinite heeft het opgeslagen als ondertekeningsgeheim.",
+  "mobile.agent.webhook.notionToken": "Notion-verificatietoken",
+  "mobile.agent.webhook.copyNotionToken": "Verificatietoken kopiëren",
+  "mobile.agent.webhook.notionFailed": "De Notion-verificatie kon niet worden gestart.",
+  "mobile.agent.webhook.notionExpired": "De verificatie is verlopen. Start opnieuw om op Notion te wachten.",
+  "mobile.agent.webhook.notionCancel": "Verificatie annuleren",
   "mobile.agent.webhook.activity": "Activiteit",
   "mobile.agent.webhook.activityFailed": "Kan de activiteit niet laden. Probeer het opnieuw.",
   "mobile.agent.webhook.activity.ignored": "Genegeerd",
@@ -318,16 +335,17 @@ export const messages = {
   "mobile.agent.record.minute": "Minuut",
   "mobile.agent.record.timeZone": "Tijdzone",
   "mobile.agent.record.missedPolicy": "Als de server uitstond op het geplande tijdstip",
+  "mobile.agent.record.missedPolicyBusy": "Als de server uitstond of bezig was op het geplande tijdstip",
   "mobile.agent.record.missedPolicy.skip": "Deze run overslaan",
   "mobile.agent.record.missedPolicy.runOnce": "Eenmaal uitvoeren als de server terug is",
   "mobile.agent.record.checkScript": "Controlescript",
   "mobile.agent.record.checkScript.help":
-    "Voor elke geplande run voert OpenBot dit script uit de scriptmap van de agent uit. Als het script niets nieuws vindt, eindigt de run zonder het model.",
+    "Voor elke geplande run voert Openbot Infinite dit script uit de scriptmap van de agent uit. Als het script niets nieuws vindt, eindigt de run zonder het model.",
   "mobile.agent.record.checkScript.remove": "Script verwijderen",
   "mobile.agent.record.checkScript.removeFailed": "Het controlescript is niet verwijderd. Probeer het opnieuw.",
   "mobile.agent.record.endTime": "Eindtijd",
   "mobile.agent.record.endTime.help":
-    "Op dit tijdstip stopt OpenBot de routine en plaatst één update in de chat. De agent kan haar eerder beëindigen als de taak klaar is.",
+    "Op dit tijdstip stopt Openbot Infinite de routine en plaatst één update in de chat. De agent kan haar eerder beëindigen als de taak klaar is.",
   "mobile.agent.record.endTime.set": "Eindtijd instellen",
   "mobile.agent.record.endTime.remove": "Eindtijd verwijderen",
   "mobile.agent.record.endTime.passed": "De eindtijd moet in de toekomst liggen.",
@@ -345,7 +363,7 @@ export const messages = {
   "mobile.agent.record.resultDestination.createFailed":
     "De routine is opgeslagen, maar de berichtenplek niet. Open de routine om de plek opnieuw te kiezen.",
   "mobile.agent.record.resultDestinationUnsupported":
-    "Deze host kan geen routineantwoorden naar een berichtenplek sturen. Werk OpenBot bij op de host.",
+    "Deze host kan geen routineantwoorden naar een berichtenplek sturen. Werk Openbot Infinite bij op de host.",
   "mobile.agent.record.enabled": "Ingeschakeld",
   "mobile.agent.record.routine": "Routine",
   "mobile.agent.record.testStarting": "Starten…",
@@ -361,8 +379,10 @@ export const messages = {
   "mobile.agent.permissions.title": "Machtigingen",
   "mobile.agent.advanced.title": "Geavanceerd",
   "mobile.agent.runtime.unavailable": "Niet beschikbaar",
-  "mobile.agent.runtime.updateToUse": "Werk OpenBot bij om {name} te gebruiken",
-  "mobile.agent.runtime.hostDefault": "Hoststandaard",
+  "mobile.agent.runtime.updateToUse": "Werk Openbot Infinite bij om {name} te gebruiken",
+  "mobile.agent.runtime.hostDefault": "Serverstandaard",
+  "mobile.agent.runtime.useHostDefault": "Serverstandaard gebruiken",
+  "mobile.agent.runtime.hostDefaultUnknown": "Werk Openbot Infinite op de server bij om de standaard hier te zien.",
   "mobile.agent.runtime.provider": "Aanbieder",
   "mobile.agent.runtime.customProvider": "Eigen",
   "mobile.agent.runtime.account": "Account",
@@ -396,7 +416,7 @@ export const messages = {
   "mobile.agent.runtime.usageLimitWindow": "Limiet ({window})",
   "mobile.agent.runtime.usageLimitResets": "{limit} · Reset op {time}",
   "mobile.agent.runtime.pendingWait":
-    "Dit model begint als het huidige werk van de agent klaar is, ook in zijthreads. Tot dan wachten nieuwe berichten.",
+    "Dit model begint als het huidige werk van de agent klaar is, ook in zijthreads. Tot dan wachten nieuwe berichten. Tijdens achtergrondwerk beantwoordt het huidige model ze.",
   "mobile.agent.runtime.keepCurrent": "Huidig model houden",
   "mobile.agent.access.title": "Toegang",
   "mobile.agent.access.label": "Agenttoegang",
@@ -424,6 +444,12 @@ export const messages = {
   "mobile.agent.host.automation": "Lokale scripts",
   "mobile.agent.host.automationFooter":
     "Laat scripts op de host berichten sturen, routines uitvoeren, vragen beantwoorden en goedkeuringen accepteren of weigeren",
+  "mobile.agent.host.automationOff": "Uit",
+  "mobile.agent.host.automationView": "Alleen lezen",
+  "mobile.agent.host.automationFull": "Volledig",
+  "mobile.agent.host.automationFooterOff": "Lokale scripts kunnen deze agent niet zien of bedienen.",
+  "mobile.agent.host.automationFooterView":
+    "Lokale scripts kunnen de naam, avatar en status van deze agent lezen. Ze kunnen geen berichten sturen, routines starten of goedkeuringen accepteren.",
   "mobile.agent.host.failed": "Kan deze instelling niet wijzigen.",
   "mobile.agent.host.unsupported": "Deze host kan deze instellingen niet wijzigen vanaf een extern apparaat.",
   "mobile.agent.backupModels.title": "Reservemodellen",
@@ -455,6 +481,18 @@ export const messages = {
   "mobile.agent.backupModels.withProvider": "{model} · {provider}",
   "mobile.agent.backupModels.note":
     "Als een gebruikslimiet {name} stopt nadat het werk is begonnen, gaat {name} met hetzelfde werk verder op het eerste beschikbare model in de volgorde. Het gaat terug naar {model} als de limiet afloopt, of 10 minuten na een fout van de aanbieder.",
+  "mobile.agent.backupModels.copy": "Kopiëren naar agents met {model}",
+  "mobile.agent.backupModels.copyTitle": {
+    one: "Naar {count} agent kopiëren?",
+    other: "Naar {count} agents kopiëren?",
+  },
+  "mobile.agent.backupModels.copyDescription":
+    "Dit vervangt de reservemodellen van deze agents door de lijst van {name}. Hun eigen model verandert niet.",
+  "mobile.agent.backupModels.copyConfirm": "Lijst kopiëren",
+  "mobile.agent.backupModels.copyReading": "Agents controleren…",
+  "mobile.agent.backupModels.copyNone": "Geen andere agent met {model} heeft deze lijst nodig.",
+  "mobile.agent.backupModels.copyUnread": "Kan {names} niet controleren.",
+  "mobile.agent.backupModels.copyFailed": "Kan niet kopiëren naar {names}: {reason}",
   "mobile.agent.busyMessage.label": "Tijdens werk",
   "mobile.agent.busyMessage.footer":
     "Wat een bericht van jou of een andere agent doet als het binnenkomt terwijl de agent werkt. Wachtrij bewaart het tot de beurt eindigt. Bijsturen geeft het tijdens de beurt aan de agent. Terwijl de agent aan een verzoek van een andere agent werkt, wacht je bericht in de wachtrij.",
@@ -469,6 +507,14 @@ export const messages = {
   "mobile.agent.taskLimit.default": "Standaard ({count})",
   "mobile.agent.taskLimit.oneTurn":
     "{provider} voert één beurt tegelijk uit. De threads van deze agent wachten op elkaar.",
+  "mobile.agent.browserComputer.label": "Via mijn computer browsen",
+  "mobile.agent.browserComputer.memberLabel": "Via de computer van een lid browsen",
+  "mobile.agent.browserComputer.online": "{computer} is online. Alle agenten op deze server browsen via deze computer.",
+  "mobile.agent.browserComputer.offline":
+    "{computer} is offline. Agenten browsen vanaf de server tot deze weer online is.",
+  "mobile.agent.browserComputer.desktopOnly":
+    "Agenten browsen vanaf de server. Wil je je eigen computer gebruiken, zet dit dan aan in de desktopapp van Openbot Infinite.",
+  "mobile.agent.browserComputer.failed": "Kan de browserverbinding niet wijzigen.",
   "mobile.agent.browserProfile.label": "Browserprofiel",
   "mobile.agent.browserProfile.shared": "Gedeeld",
   "mobile.agent.browserProfile.own": "Alleen deze agent",
@@ -479,15 +525,19 @@ export const messages = {
     "Elk profiel heeft eigen aanmeldingen en cookies. Een wijziging sluit de open tabbladen van de agent.",
   "mobile.agent.browserProfile.movedNote":
     "Logins bij sites blijven in het oude profiel. De agent moet opnieuw inloggen op deze sites.",
-  "mobile.agent.browserProfile.saveFailed": "OpenBot kon het browserprofiel van de agent niet wijzigen.",
+  "mobile.agent.browserProfile.saveFailed": "Openbot Infinite kon het browserprofiel van de agent niet wijzigen.",
   "mobile.agent.emailSend.label": "E-mail verzenden zonder te vragen",
   "mobile.agent.emailSend.footer":
     "De agent verzendt e-mail vanuit je accounts zonder bevestigingskaart. Je ziet elke verzonden e-mail in de chat.",
+  "mobile.agent.autoContinue.label": "Onafgemaakt werk voortzetten",
+  "mobile.agent.autoContinue.footer":
+    "Na een antwoord controleert Openbot Infinite of het verzoek klaar is en kan het de agent opnieuw starten. Als dit uit staat, stopt de agent na zijn antwoord.",
+  "mobile.agent.compactionSize.provider": "Zelfde als aanbieder",
   "mobile.agent.planCard.label": "Plan tonen vóór lange taken",
   "mobile.agent.planCard.footer":
     "Vóór een lange taak toont de agent zijn plan. Hij begint na 10 s, of als je op Starten drukt.",
   "mobile.agent.memorySource.title": "Geheugen",
-  "mobile.agent.memorySource.openbot": "OpenBot",
+  "mobile.agent.memorySource.openbot": "Openbot Infinite",
   "mobile.agent.memorySource.off": "Uit",
   "mobile.agent.memorySource.account": "{name}-account",
   "mobile.agent.memorySource.server": "{name}-server",
@@ -501,10 +551,10 @@ export const messages = {
   "mobile.agent.memorySource.useCloud": "Gebruik Cloud",
   "mobile.agent.memorySource.signInTitle": "Inloggen bij {name} voor {agent}",
   "mobile.agent.memorySource.signInDescription":
-    "{agent} bewaart en vindt zijn herinneringen in je {name}-account. Elke agent gebruikt een eigen login. Herinneringen die OpenBot bewaarde, blijven.",
+    "{agent} bewaart en vindt zijn herinneringen in je {name}-account. Elke agent gebruikt een eigen login. Herinneringen die Openbot Infinite bewaarde, blijven.",
   "mobile.agent.memorySource.connectTitle": "{name} verbinden voor {agent}",
   "mobile.agent.memorySource.connectDescription":
-    "{agent} bewaart en vindt zijn herinneringen in {name}. Kies Cloud of je lokale server. Herinneringen die OpenBot bewaarde, blijven.",
+    "{agent} bewaart en vindt zijn herinneringen in {name}. Kies Cloud of je lokale server. Herinneringen die Openbot Infinite bewaarde, blijven.",
   "mobile.agent.memorySource.serverAddress": "Serveradres",
   "mobile.agent.memorySource.apiKey": "API-sleutel (optioneel)",
   "mobile.agent.memorySource.apiKeyPlaceholder": "Laat leeg indien niet nodig",
@@ -514,7 +564,7 @@ export const messages = {
   "mobile.agent.memorySource.bankPlaceholder": "Standaard voor deze agent",
   "mobile.agent.memorySource.urlInvalid": "Voer een http://- of https://-serveradres in.",
   "mobile.agent.memorySource.bankInvalid": "Voer een kortere naam voor de geheugenbank in.",
-  "mobile.agent.builtinMemory.label": "OpenBot-geheugen",
+  "mobile.agent.builtinMemory.label": "Openbot Infinite-geheugen",
   "mobile.agent.builtinMemory.footer":
     "De agent bewaart en leest zijn eigen herinneringen. Zet dit uit om alleen een geheugen-app zoals Mem0 te gebruiken. Bewaarde herinneringen blijven.",
   "mobile.agent.workspace.title": "Werkruimtemap",
@@ -532,13 +582,13 @@ export const messages = {
     "Iedereen die een spraakgesprek met {name} voert, hoort deze stem. Met Standaard hoort iedereen de GPT Live Voice die die persoon in de eigen instellingen koos. Alleen iemand die {name} mag beheren, kan dit wijzigen.",
   "mobile.agent.voice.loadFailed": "Kan de stem niet laden.",
   "mobile.agent.voice.saveFailed": "Kan de stem niet wijzigen. Probeer het opnieuw.",
-  "mobile.agent.voice.unsupported": "Deze host ondersteunt geen agentstemmen. Werk OpenBot op de host bij.",
+  "mobile.agent.voice.unsupported": "Deze host ondersteunt geen agentstemmen. Werk Openbot Infinite op de host bij.",
   "mobile.agent.notificationLevel.title": "Meld mij over",
   "mobile.agent.notificationLevel.server": "Serverinstelling",
   "mobile.agent.notificationLevel.serverValue": "Serverinstelling ({level})",
   "mobile.agent.notificationLevel.footer": "“Meld mij over” geldt alleen voor jou, op al je apparaten.",
   "mobile.agent.notificationLevel.unsupported":
-    "Deze server kan geen eigen meldingsniveau voor een agent bewaren. Werk OpenBot bij op de computer waarop hij draait.",
+    "Deze server kan geen eigen meldingsniveau voor een agent bewaren. Werk Openbot Infinite bij op de computer waarop hij draait.",
   "mobile.agent.newChat.title": "Nieuwe chat",
   "mobile.agent.newChat.starting": "Nieuwe chat starten…",
   "mobile.agent.newChat.footer":
@@ -560,7 +610,7 @@ export const messages = {
     "Nog geen tabellen. Een agent maakt er zelf een als een taak records tussen beurten nodig heeft, en elke agent kan die gebruiken.",
   "mobile.agent.tables.note":
     "Alle agents op deze host delen deze tabellen. Een verwijderde tabel is weg voor elke agent.",
-  "mobile.agent.tables.madeOutside": "Buiten OpenBot gemaakt · elke agent kan deze verwijderen",
+  "mobile.agent.tables.madeOutside": "Buiten Openbot Infinite gemaakt · elke agent kan deze verwijderen",
   "mobile.agent.tables.keptBy": "Bijgehouden door {name}",
   "mobile.agent.tables.keptByDeleted": "Bijgehouden door een agent die niet meer bestaat",
   "mobile.agent.tables.notCounted": "Niet geteld",
@@ -571,7 +621,7 @@ export const messages = {
     "De tabel wordt voor elke agent verwijderd. De records kunnen niet worden hersteld.",
   "mobile.agent.tables.keep": "Behouden",
   "mobile.agent.tables.deleteFailed": "Kan tabel niet verwijderen",
-  "mobile.agent.tables.deleteFailedBody": "OpenBot kan deze tabel niet verwijderen.",
+  "mobile.agent.tables.deleteFailedBody": "Openbot Infinite kan deze tabel niet verwijderen.",
   "mobile.agent.tables.unsupported": "Deze host kan zijn tabellen niet tonen op een extern apparaat.",
   "mobile.agent.publish.title": "Publiceren",
   "mobile.agent.publish.loading": "Laden…",
@@ -698,11 +748,11 @@ export const messages = {
   "mobile.agent.attention.open": "Gesprek openen",
   "mobile.agent.attention.showInThreads": "Tonen in threads",
   "mobile.agent.attention.pictures": "Afbeeldingen: {total}",
-  "mobile.agent.add.failed": "OpenBot kan deze agent niet maken.",
+  "mobile.agent.add.failed": "Openbot Infinite kan deze agent niet maken.",
   "mobile.agent.add.create": "Agent maken",
   "mobile.agent.add.creating": "Maken…",
   "mobile.agent.form.name": "Naam",
-  "mobile.agent.add.namePlaceholder": "Geef je agent een naam",
+  "mobile.agent.add.namePlaceholder": "Reisplanner",
   "mobile.agent.add.descriptionLabel": "Waarmee moet deze agent helpen?",
   "mobile.agent.add.descriptionPlaceholder": "Reizen plannen, opties vergelijken of helpen met dagelijks werk.",
   "mobile.agent.add.nameRequired": "Voer een naam in voor deze agent.",
@@ -711,9 +761,18 @@ export const messages = {
   "mobile.agent.add.providerSetupAsk":
     "Vraag de eigenaar van de server hem in te stellen en probeer het daarna opnieuw.",
   "mobile.agent.add.openProviders": "Aanbieders openen",
+  "mobile.agent.add.connecting": "Verbinden met {server}. Openbot Infinite maakt de agent zodra er verbinding is.",
+  "mobile.agent.add.otherProvider": "{unavailable} is niet klaar op deze server. Deze agent gebruikt {provider}.",
+  "mobile.agent.add.noProviderReady":
+    "Er is geen aanbieder klaar op deze server. Log in bij een aanbieder of gebruik een gratis model.",
+  "mobile.agent.add.noProviderReadyAsk":
+    "Er is geen aanbieder klaar op deze server. Vraag de eigenaar van de server om er een in te stellen.",
+  "mobile.agent.add.useFreeModel": "Gratis model gebruiken",
+  "mobile.agent.add.useOther": "{provider} gebruiken",
+  "mobile.agent.add.useOtherHint": "Je kunt nu {provider} gebruiken voor deze agent.",
   "mobile.agent.edit.loading": "Agent laden…",
   "mobile.agent.edit.gone": "Deze agent is niet meer beschikbaar op deze host.",
-  "mobile.agent.edit.failed": "OpenBot kan deze agent niet bijwerken.",
+  "mobile.agent.edit.failed": "Openbot Infinite kan deze agent niet bijwerken.",
   "mobile.agent.edit.appearance": "Uiterlijk bewerken",
   "mobile.agent.edit.title": "Titel",
   "mobile.agent.edit.titlePlaceholder": "Beschrijf wat je agent doet",
@@ -749,7 +808,7 @@ export const messages = {
   "mobile.agent.home.serversFailedBody": "Controleer of de desktop-app draait en probeer het opnieuw.",
   "mobile.agent.home.noServers": "Geen servers beschikbaar",
   "mobile.agent.home.noServersBody":
-    "Open OpenBot op je computer met dit account en zet Publiceer deze server aan in Serverinstellingen → Leden. Of word lid van een externe server.",
+    "Open Openbot Infinite op je computer met dit account en zet Publiceer deze server aan in Serverinstellingen → Leden. Of word lid van een externe server.",
   "mobile.agent.home.chooseServer": "Kies een server",
   "mobile.agent.home.openServers": "Servers openen",
   "mobile.agent.home.noChatOpen": "Geen chat geopend",
@@ -758,7 +817,7 @@ export const messages = {
   "mobile.agent.home.waiting": "Wachten op verbinding",
   "mobile.agent.home.waitingBody": "De lijst met agents wordt geladen zodra deze server verbonden is.",
   "mobile.agent.home.waitingOwnerBody":
-    "Controleer of de computer van {name} aan staat en OpenBot erop open is. Draait deze server in de OpenBot-desktopapp, controleer dan ook of Publiceer deze server aan staat in Serverinstellingen → Leden.",
+    "Controleer of de computer van {name} aan staat en Openbot Infinite erop open is. Draait deze server in de Openbot Infinite-desktopapp, controleer dan ook of Publiceer deze server aan staat in Serverinstellingen → Leden.",
   "mobile.agent.home.noAgents": "Geen agents op deze server",
   "mobile.agent.home.noAgentsBody": "Voeg een agent toe om vanaf je telefoon te werken.",
   "mobile.agent.home.chatOptions": "Chatopties",
@@ -805,7 +864,7 @@ export const messages = {
   "mobile.agent.folders.inShared": "{folder} staat in de gedeelde map, dus {agent} kan de map al wijzigen",
   "mobile.agent.folders.inFolder": "{folder} staat in {parent}, en die map is al toegevoegd",
   "mobile.agent.folders.protected":
-    "Je kunt {folder} niet toevoegen: de map bevat OpenBot-gegevens of bestanden van andere agents",
+    "Je kunt {folder} niet toevoegen: de map bevat Openbot Infinite-gegevens of bestanden van andere agents",
   "mobile.agent.folders.wholeDrive": "{folder} is een hele schijf. Voeg een map erin toe",
   "mobile.agent.folders.missing": "{folder} is geen map op de hostcomputer",
   "mobile.agent.folders.limit": {
@@ -853,6 +912,12 @@ export const messages = {
   "mobile.agent.fastMode.confirmBody":
     "Claude antwoordt sneller, maar elk token kost meer. Met een Claude-abonnement gebruikt de snelle modus altijd gebruikstegoed, ook als je abonnement nog gebruik over heeft.",
   "mobile.agent.fastMode.confirm": "Inschakelen",
+  "mobile.agent.daybreak.title": "Daybreak",
+  "mobile.agent.daybreak.footer":
+    "Gebruikt OpenAI Daybreak op ondersteunde modellen voor dit account. Een wijziging geldt vanaf de volgende beurt.",
+  "mobile.agent.daybreak.standard": "Standaard",
+  "mobile.agent.daybreak.daybreakBlue": "Daybreak Blue",
+  "mobile.agent.daybreak.daybreakRed": "Daybreak Red",
   "mobile.agent.compact.title": "Context comprimeren",
   "mobile.agent.compact.compacting": "Comprimeren starten…",
   "mobile.agent.compact.footer": "De provider maakt de context van deze chat korter. De berichten blijven.",
@@ -866,7 +931,7 @@ export const messages = {
     "De berichten van deze chat worden gewist en de agent vergeet ze. De instellingen blijven.",
   "mobile.agent.deleteHistory.confirmTitle": "Chatgeschiedenis met {name} wissen?",
   "mobile.agent.deleteHistory.confirmBody":
-    "Alle berichten en bestanden van deze chat worden uit OpenBot gewist en de agent vergeet ze. Dit kun je niet ongedaan maken. Zijthreads, instructies, model, tools, herinneringen, werkruimte en browser veranderen niet. OpenBot verwijdert ook de geschiedenis die de CLI-aanbieder bewaart. Een deel kan blijven: Codex archiveert zijn chats alleen, sommige aanbieders kunnen hun geschiedenis niet verwijderen, en een server met een oudere versie bewaart de geschiedenis.",
+    "Alle berichten en bestanden van deze chat worden uit Openbot Infinite gewist en de agent vergeet ze. Dit kun je niet ongedaan maken. Zijthreads, instructies, model, tools, herinneringen, werkruimte en browser veranderen niet. Openbot Infinite verwijdert ook de geschiedenis die de CLI-aanbieder bewaart. Een deel kan blijven: Codex archiveert zijn chats alleen, sommige aanbieders kunnen hun geschiedenis niet verwijderen, en een server met een oudere versie bewaart de geschiedenis.",
   "mobile.agent.deleteHistory.confirm": "Geschiedenis wissen",
   "mobile.agent.deleteHistory.failed": "Kan de geschiedenis niet wissen",
   "mobile.agent.deleteHistory.failedBody": "De host kan de geschiedenis niet verwijderen.",

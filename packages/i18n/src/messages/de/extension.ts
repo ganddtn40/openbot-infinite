@@ -14,6 +14,10 @@ export const messages = {
   "extension.signIn.connected": "Mit Openbot Infinite verbunden",
   "extension.home.settings": "Einstellungen",
   "extension.chat.queued": "In der Warteschlange",
+  "extension.browserStep.title": "{name} wartet auf dich",
+  "extension.browserStep.body": "Öffne diesen Chat auf openbot.run und schließe den Browser-Schritt dort ab.",
+  "extension.browserStep.desktopBody":
+    "Diese Website akzeptiert keine Anmeldung vom Server. Öffne diesen Chat in der Openbot Infinite-Desktop-App auf deinem Computer und melde dich dort an.",
   "extension.chat.sendNowFailed":
     "Die Nachricht konnte jetzt nicht gesendet werden. Der Agent erhält sie, wenn er fertig ist.",
   "extension.browser.shareTabs": "Browser-Tabs teilen",

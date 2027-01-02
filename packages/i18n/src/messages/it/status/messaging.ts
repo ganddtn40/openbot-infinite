@@ -7,16 +7,17 @@ export const messages = {
   "status.messaging.busy": "Ci sono troppe richieste in coda. Riprova più tardi.",
   "status.messaging.requestRefused":
     "Un messaggio di {name} non ha raggiunto l'agente perché c'erano troppe richieste in attesa. Invialo di nuovo quando l'agente è libero.",
-  "status.messaging.failed": "OpenBot non è riuscito a completare questa richiesta. I dettagli sono sull’host OpenBot.",
+  "status.messaging.failed":
+    "Openbot Infinite non è riuscito a completare questa richiesta. I dettagli sono sull’host Openbot Infinite.",
   "status.messaging.stalled":
-    "L’agente non ha mostrato progressi per molto tempo, quindi OpenBot ha terminato questa richiesta. Invia di nuovo il messaggio.",
-  "status.messaging.noAnswer": "OpenBot ha terminato senza una risposta scritta.",
+    "L’agente non ha mostrato progressi per molto tempo, quindi Openbot Infinite ha terminato questa richiesta. Invia di nuovo il messaggio.",
+  "status.messaging.noAnswer": "Openbot Infinite ha terminato senza una risposta scritta.",
   "status.messaging.answerNotPosted":
-    "L’agente ha finito, ma OpenBot non ha potuto confermare che la risposta sia stata pubblicata qui. Se non la vedi, invia di nuovo il messaggio.",
+    "L’agente ha finito, ma Openbot Infinite non ha potuto confermare che la risposta sia stata pubblicata qui. Se non la vedi, invia di nuovo il messaggio.",
   "status.messaging.answerNotConfirmed":
-    "OpenBot non ha potuto confermare che questa risposta sia stata pubblicata, quindi la persona potrebbe non averla ricevuta.",
+    "Openbot Infinite non ha potuto confermare che questa risposta sia stata pubblicata, quindi la persona potrebbe non averla ricevuta.",
   "status.messaging.noAgent":
-    "Qui non c’è ancora nessun agente in grado di rispondere. Aggiungi lo Slack Orchestrator da OpenBot.",
+    "Qui non c’è ancora nessun agente in grado di rispondere. Aggiungi lo Slack Orchestrator da Openbot Infinite.",
   "status.messaging.delegated": "Un membro del team ci sta lavorando. La risposta arriva qui.",
   "status.messaging.delegatedBehindOtherWork":
     "Un collega inizierà appena finisce il lavoro in corso. La risposta arriva qui.",
@@ -25,7 +26,7 @@ export const messages = {
     "Il collega {agent} inizierà appena finisce il lavoro in corso. La risposta arriva qui.",
   "status.messaging.stopped": "Fermato.",
   "status.messaging.stop": "Ferma",
-  "status.messaging.approvalTitle": "OpenBot chiede l’approvazione per continuare.",
+  "status.messaging.approvalTitle": "Openbot Infinite chiede l’approvazione per continuare.",
   "status.messaging.approvalTitleTeammate": "Il collega {agent} chiede l'approvazione per continuare.",
   "status.messaging.approvalCommand": "Esegui un comando",
   "status.messaging.approvalFileChange": "Modificare file",
@@ -34,43 +35,47 @@ export const messages = {
   "status.messaging.deny": "Nega",
   "status.messaging.approvedBy": "Approvata da {user}.",
   "status.messaging.deniedBy": "Negata da {user}.",
-  "status.messaging.answeredOnHost": "Risposto sull’host OpenBot.",
+  "status.messaging.answeredOnHost": "Risposto sull’host Openbot Infinite.",
   "status.messaging.requestInactive": "Questa richiesta non è più valida.",
-  "status.messaging.onlyRequester": "Solo {user} può farlo. Può rispondere anche l’host OpenBot.",
-  "status.messaging.hostOnly": "Solo l’host OpenBot può rispondere a questa richiesta.",
+  "status.messaging.onlyRequester": "Solo {user} può farlo. Può rispondere anche l’host Openbot Infinite.",
+  "status.messaging.hostOnly": "Solo l’host Openbot Infinite può rispondere a questa richiesta.",
+  "status.messaging.approvalTooLong":
+    "Questa richiesta è troppo lunga per essere mostrata qui. Leggila per intero in Openbot Infinite, sull’host Openbot Infinite, per consentirla.",
   "status.messaging.filesSkipped": "Non sono stati inviati alcuni file: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "Risponde in Slack e interpella il team",
   "status.messaging.discordNoAgent":
-    "Qui non c’è ancora nessun agente in grado di rispondere. Aggiungi il Discord Orchestrator da OpenBot.",
+    "Qui non c’è ancora nessun agente in grado di rispondere. Aggiungi il Discord Orchestrator da Openbot Infinite.",
   "status.messaging.discordOrchestratorName": "Discord Orchestrator",
   "status.messaging.discordOrchestratorTitle": "Risponde in Discord e interpella il team",
   "status.messaging.integrationsSection": "Integrazioni",
-  "status.messaging.signInReceived": "OpenBot ha ricevuto l’installazione di Slack. Puoi chiudere questa scheda.",
+  "status.messaging.signInReceived":
+    "Openbot Infinite ha ricevuto l’installazione di Slack. Puoi chiudere questa scheda.",
   "status.messaging.signInUnknown":
-    "OpenBot non ha avviato questa installazione di Slack. Avviala di nuovo in OpenBot.",
+    "Openbot Infinite non ha avviato questa installazione di Slack. Avviala di nuovo in Openbot Infinite.",
   "status.messaging.telegramNoAgent":
-    "Qui non c’è ancora nessun agente in grado di rispondere. In OpenBot vai su Marketplace > App > Telegram e premi Aggiungi agente.",
+    "Qui non c’è ancora nessun agente in grado di rispondere. In Openbot Infinite vai su Marketplace > App > Telegram e premi Aggiungi agente.",
   "status.messaging.telegramLinked":
-    "OpenBot è collegato a questa chat. Per interpellare gli agenti, menziona {bot} oppure rispondi a un messaggio di OpenBot.",
+    "Openbot Infinite è collegato a questa chat. Per interpellare gli agenti, menziona {bot} oppure rispondi a un messaggio di Openbot Infinite.",
   "status.messaging.telegramNotLinked":
-    "OpenBot non è collegato a questa chat. Per collegarlo, apri l’app OpenBot, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Poi seleziona «Aggiungi in un gruppo» o «Avvia una chat diretta».",
+    "Openbot Infinite non è collegato a questa chat. Per collegarlo, apri l’app Openbot Infinite, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Poi seleziona «Aggiungi in un gruppo» o «Avvia una chat diretta».",
   "status.messaging.telegramLinkTaken":
-    "Un altro account OpenBot è collegato a questa chat. Per collegarla al tuo OpenBot, prima scollegala nell’altro account: Marketplace → App → Telegram → «Disconnetti».",
+    "Un altro account Openbot Infinite è collegato a questa chat. Per collegarla al tuo Openbot Infinite, prima scollegala nell’altro account: Marketplace → App → Telegram → «Disconnetti».",
   "status.messaging.telegramLinkLimit":
-    "Questo server OpenBot ha il numero massimo di chat Telegram. Per collegare questa chat, scollega un’altra chat in OpenBot: Marketplace → App → Telegram.",
+    "Questo server Openbot Infinite ha il numero massimo di chat Telegram. Per collegare questa chat, scollega un’altra chat in Openbot Infinite: Marketplace → App → Telegram.",
   "status.messaging.telegramLinkExpired":
-    "Questo link è scaduto o è già stato usato. In OpenBot, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Poi seleziona di nuovo «Avvia una chat diretta» o «Aggiungi in un gruppo».",
+    "Questo link è scaduto o è già stato usato. In Openbot Infinite, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Poi seleziona di nuovo «Avvia una chat diretta» o «Aggiungi in un gruppo».",
   "status.messaging.telegramLinkFailed":
-    "OpenBot non è riuscito a collegare questa chat. Attendi qualche minuto. Poi, in OpenBot, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Quindi seleziona di nuovo «Aggiungi in un gruppo» o «Avvia una chat diretta».",
+    "Openbot Infinite non è riuscito a collegare questa chat. Attendi qualche minuto. Poi, in Openbot Infinite, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Quindi seleziona di nuovo «Aggiungi in un gruppo» o «Avvia una chat diretta».",
   "status.messaging.telegramLinkRefusedGroup":
-    "OpenBot non è riuscito a collegare questo gruppo. Cause possibili: il link è scaduto, il server OpenBot ha il numero massimo di chat oppure un altro account OpenBot è collegato a questo gruppo. In OpenBot, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Poi seleziona di nuovo «Aggiungi in un gruppo».",
+    "Openbot Infinite non è riuscito a collegare questo gruppo. Cause possibili: il link è scaduto, il server Openbot Infinite ha il numero massimo di chat oppure un altro account Openbot Infinite è collegato a questo gruppo. In Openbot Infinite, vai su Marketplace → App → Telegram. Su un computer, seleziona prima «Connetti Telegram», oppure «Collega una chat» se hai già chat collegate. Poi seleziona di nuovo «Aggiungi in un gruppo».",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Risponde in Telegram e interpella il team",
   "status.messaging.whatsappGroupFailed": "Non ho potuto completare la tua richiesta.",
   "status.messaging.whatsappNoAgent":
-    "Nessun agente può ancora rispondere qui. Aggiungi il WhatsApp Orchestrator in OpenBot.",
+    "Nessun agente può ancora rispondere qui. In Openbot Infinite vai su Marketplace > App > WhatsApp e aggiungi il WhatsApp Orchestrator.",
   "status.messaging.whatsappApprovalMenu": "Rispondi 1 per approvare o 2 per rifiutare.",
+  "status.messaging.whatsappDenyMenu": "Rispondi 2 per rifiutare.",
   "status.messaging.whatsappStopMenu": "Rispondi «stop» per interrompere.",
   "status.messaging.whatsappQuotedMedia": "Allegato",
   "status.messaging.whatsappPairingCode":
@@ -78,13 +83,13 @@ export const messages = {
   "status.messaging.whatsappPairingApproved": "Ora puoi inviare richieste a questo numero.",
   "status.messaging.whatsappOwnChat": "Messaggio a te stesso",
   "status.messaging.whatsappWelcomeOwn":
-    "👋 *OpenBot è collegato*\n\nScrivi qui per chiedere ai tuoi agenti. Il WhatsApp Orchestrator risponde o passa il lavoro all'agente giusto.\n\nInvia *stop* per fermare una richiesta.",
+    "👋 *Openbot Infinite è collegato*\n\nScrivi qui per chiedere ai tuoi agenti. Il WhatsApp Orchestrator risponde o passa il lavoro all'agente giusto.\n\nInvia *stop* per fermare una richiesta.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *OpenBot è collegato*\n\nLe persone che autorizzi in OpenBot ora possono scrivere a questo numero. Una persona nuova riceve un codice: approvalo in OpenBot, in Richieste.\n\nInvia *stop* per fermare una richiesta.",
+    "👋 *Openbot Infinite è collegato*\n\nLe persone che autorizzi in Openbot Infinite ora possono scrivere a questo numero. Una persona nuova riceve un codice: approvalo in Openbot Infinite, in Richieste.\n\nInvia *stop* per fermare una richiesta.",
   "status.messaging.whatsappOtherOpenBot":
-    "Un altro OpenBot è collegato a questo numero WhatsApp, quindi puoi ricevere due risposte. Per risolvere, apri Dispositivi collegati in WhatsApp sul telefono ed esci dall’OpenBot che non usi.",
+    "Un altro Openbot Infinite è collegato a questo numero WhatsApp, quindi puoi ricevere due risposte. Per risolvere, apri Dispositivi collegati in WhatsApp sul telefono ed esci dall’Openbot Infinite che non usi.",
   "status.messaging.whatsappPaused":
-    "OpenBot non risponde qui per 10 minuti: sono arrivati troppi messaggi in poco tempo. Se un altro OpenBot è collegato a questo numero, apri Dispositivi collegati in WhatsApp sul telefono ed esci dall’OpenBot che non usi.",
+    "Openbot Infinite non risponde qui per 10 minuti: sono arrivati troppi messaggi in poco tempo. Se un altro Openbot Infinite è collegato a questo numero, apri Dispositivi collegati in WhatsApp sul telefono ed esci dall’Openbot Infinite che non usi.",
   "status.messaging.whatsappNotDelivered":
     "WhatsApp non ha accettato questa risposta, quindi la persona non l’ha ricevuta.",
   "status.messaging.whatsappPartlyDelivered":

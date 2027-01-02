@@ -25,6 +25,10 @@ export const messages = {
   "startup.newerDataLoopTitle": "הגרסה האחרונה של Openbot Infinite לא נפתחה",
   "startup.newerDataLoopBody":
     "גרסה חדשה יותר של Openbot Infinite שמרה את הנתונים שלך, והגרסה הזו ({version}) אינה יכולה לפתוח אותם. Openbot Infinite {loopVersion} נעצר לפני שנפתח כמה פעמים ברצף, ולכן הוא לא יותקן שוב.\n\nיש להתקין גרסה חדשה יותר מ-{loopVersion} כשתהיה זמינה. לקבלת עזרה, יש לפתוח את המדריך.\n\nהנתונים המקומיים שלך לא אופסו ולא נדרסו.",
+  "startup.missingDataTitle": "Openbot Infinite לא מוצא את הסוכנים והצ׳אטים שלך",
+  "startup.missingDataBody":
+    "במחשב הזה יש תיקיות סוכנים משימוש קודם ב-Openbot Infinite, אבל קובץ הנתונים של Openbot Infinite חסר. אם ממשיכים, Openbot Infinite ייפתח בלי סוכנים ובלי צ׳אטים. תיקיות הסוכנים יישארו.\n\nאם יש לך גיבוי, יש לצאת מ-Openbot Infinite ולשחזר קודם את תיקיית הנתונים של Openbot Infinite.",
+  "startup.missingDataStart": "התחלה ריקה",
   "startup.newerDataReleases": "הצגת הגרסאות",
   "startup.windowBlockedTitle": "Openbot Infinite לא הצליח לפתוח את החלון שלו",
   "startup.windowBlockedBody":
@@ -34,9 +38,9 @@ export const messages = {
   "startup.recoveryWindowTitle": "שחזור Openbot Infinite",
   "startup.recoveryTitle": "Openbot Infinite לא נפתח",
   "startup.recoveryBody": {
-    one: "OpenBot {version} נעצר לפני שנפתח, פעם אחת ({count}). הנתונים המקומיים שלך לא אופסו ולא נדרסו.",
-    two: "OpenBot {version} נעצר לפני שנפתח, פעמיים ברצף ({count}). הנתונים המקומיים שלך לא אופסו ולא נדרסו.",
-    other: "OpenBot {version} נעצר לפני שנפתח, {count} פעמים ברצף. הנתונים המקומיים שלך לא אופסו ולא נדרסו.",
+    one: "Openbot Infinite {version} נעצר לפני שנפתח, פעם אחת ({count}). הנתונים המקומיים שלך לא אופסו ולא נדרסו.",
+    two: "Openbot Infinite {version} נעצר לפני שנפתח, פעמיים ברצף ({count}). הנתונים המקומיים שלך לא אופסו ולא נדרסו.",
+    other: "Openbot Infinite {version} נעצר לפני שנפתח, {count} פעמים ברצף. הנתונים המקומיים שלך לא אופסו ולא נדרסו.",
   },
   "startup.recoveryHint":
     "נסה שוב, או התקן את הגרסה האחרונה שנפתחה. לקבלת עזרה, ייצא את נתוני האבחון ושלח את הקובץ עם הדיווח שלך.",
@@ -52,7 +56,10 @@ export const messages = {
   "startup.recoveryQuit": "יציאה",
   "startup.recoveryDiagnosticsSaved": "קובץ האבחון נשמר.",
   "startup.recoveryActionFailed": "Openbot Infinite לא הצליח לבצע את הפעולה הזו.",
-  "startup.databaseCheckTitle": "בודק את מסד הנתונים",
-  "startup.databaseCheckBody":
-    "Openbot Infinite בודק את הנתונים שלך לפני שהוא נפתח. במסד נתונים גדול זה עלול להימשך כמה דקות.",
+  "startup.databaseTitle": "מכין את הנתונים שלך",
+  "startup.databaseBody": "Openbot Infinite ייפתח מעצמו בסיום.",
+  "startup.databaseReading": "קורא את הנתונים שלך",
+  "startup.databaseReadAmount": "{read} מתוך {total}",
+  "startup.databaseUpdating": "מעדכן את הנתונים שלך לגרסה הזו",
+  "startup.databaseChecking": "בודק אם הנתונים שלך ניזוקו",
 } as const satisfies PartialTranslation<typeof source>;

@@ -20,6 +20,8 @@ function gateFor(providers: readonly ("opencode" | "codex")[]) {
       readUsage: () => Effect.succeed(null),
       held: () => Effect.void,
       waits: () => true,
+      paused: () => Effect.void,
+      sharedModels: () => [],
       released: (limit) =>
         Effect.sync(() => {
           released.push(limit.provider);
