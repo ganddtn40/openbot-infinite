@@ -57,8 +57,8 @@ Openbot Infinite supports Windows 10 or newer on x64 systems. Unsigned Linux x64
 macOS arm64 (DMG/ZIP) builds are published on the same release.
 
 1. Open [Releases](https://github.com/ganddtn40/openbot-infinite/releases/latest).
-2. Download `Openbot-Infinite-0.0.16-Setup.exe` to install the app, or
-   `Openbot-Infinite-0.0.16-Portable.zip`, unzip it and run `Openbot Infinite.exe` without
+2. Download `Openbot-Infinite-0.0.17-Setup.exe` to install the app, or
+   `Openbot-Infinite-0.0.17-Portable.zip`, unzip it and run `Openbot Infinite.exe` without
    installation.
 3. Start **Openbot Infinite**.
 

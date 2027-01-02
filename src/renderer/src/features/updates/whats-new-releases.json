@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.0.17",
+    "date": "2027-01-02",
+    "notices": [
+      "Openbot Infinite 0.0.17 fixes the Infinite bar and settings panel styling, plus the Dynamic Island and Agent Dock overlay styles."
+    ],
+    "groups": [
+      {
+        "type": "fixed",
+        "items": [
+          "Restored Infinite bar and settings panel styles in the main window, fixing the cramped status strip and transparent panel overlay.",
+          "Restored helper overlay styles for Dynamic Island, Agent Dock, Browser Dock and other helper surfaces."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.16",
     "date": "2027-01-02",
     "notices": [

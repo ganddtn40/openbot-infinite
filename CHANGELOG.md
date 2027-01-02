@@ -2,6 +2,13 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.17] - 2027-01-02
+
+### Fixed
+
+- Restored the missing Infinite bar and settings panel styles in the main window after the upstream merge, fixing the cramped status strip and transparent panel overlay.
+- Restored the helper stylesheet for Dynamic Island, Agent Dock and other overlay surfaces, fixing the unstyled Dynamic Island/emoji collision and broken Agent Dock layout.
+
 ## [0.0.16] - 2027-01-02
 
 ### Added
