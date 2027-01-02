@@ -34,7 +34,7 @@ import type { DynamicRecord } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
 
 const DEFAULT_BASE_URL = "http://127.0.0.1:18130";
-const CONTROL_PROTOCOL = 2;
+const CONTROL_PROTOCOL = 3;
 const TOKEN_PATTERN = /^[0-9a-f]{64}$/;
 const REQUEST_TIMEOUT_MS = 30_000;
 const LOGIN_TIMEOUT_MS = 320_000;
@@ -367,7 +367,9 @@ export class InfiniteService {
     if (!binary || !existsSync(binary)) throw new Error(sourceText("error.infinite.sidecarMissing"));
     mkdirSync(this.stateDir, { recursive: true });
     const child = this.spawnProcess(binary, [], {
-      env: { ...process.env, INFINITE_STATE_DIR: this.stateDir },
+      // OPENBOT_ACP=1 keeps the sidecar's watch loop from reading a stale loopback service.json
+      // (another OpenCode host) and bypassing the plugin's ACP recovery path.
+      env: { ...process.env, INFINITE_STATE_DIR: this.stateDir, OPENBOT_ACP: "1" },
       stdio: "ignore",
       windowsHide: true,
       detached: false,

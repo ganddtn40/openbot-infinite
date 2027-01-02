@@ -79,13 +79,45 @@ pub fn stop_active() {
     }
 }
 
+/// Binds the proxy listener for the WARP tunnel. A rotation drops the previous listener while
+/// accepted connections are still in TIME_WAIT, so a plain bind on the fixed proxy port fails
+/// with WSAEADDRINUSE on Windows. Fall back to SO_REUSEADDR only when nothing is accepting on
+/// the address, so a genuinely occupied port still reports as taken.
+fn bind_listener(addr: SocketAddr) -> io::Result<TcpListener> {
+    match TcpListener::bind(addr) {
+        Ok(l) => Ok(l),
+        Err(first) => {
+            let probe_addr = if addr.ip().is_unspecified() {
+                SocketAddr::new(
+                    if addr.is_ipv4() { IpAddr::V4(Ipv4Addr::LOCALHOST) } else { IpAddr::V6(Ipv6Addr::LOCALHOST) },
+                    addr.port(),
+                )
+            } else {
+                addr
+            };
+            if std::net::TcpStream::connect_timeout(&probe_addr, Duration::from_millis(150)).is_ok() {
+                return Err(first);
+            }
+            let socket = socket2::Socket::new(
+                socket2::Domain::for_address(addr),
+                socket2::Type::STREAM,
+                Some(socket2::Protocol::TCP),
+            )?;
+            socket.set_reuse_address(true)?;
+            socket.bind(&addr.into())?;
+            socket.listen(128)?;
+            Ok(socket.into())
+        }
+    }
+}
+
 pub fn start(conf_text: &str, log_path: &Path) -> Result<(), String> {
     stop_active();
     let conf = parse_conf(conf_text)?;
     let log_file = open_log(log_path)?;
     let log: LogFile = Arc::new(Mutex::new(log_file));
 
-    let listener = match TcpListener::bind(conf.bind) {
+    let listener = match bind_listener(conf.bind) {
         Ok(l) => l,
         Err(e) => {
             let msg = format!("listen tcp {}: bind: {}", conf.bind, e);
@@ -2107,5 +2139,37 @@ async fn relay_tunnel(mut stream: TcpStream, shared: Arc<ConnShared>) {
         shared.abort();
     } else {
         shared.finish();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::bind_listener;
+    use std::net::{TcpListener, TcpStream};
+    use std::thread;
+
+    #[test]
+    fn rebinds_after_time_wait_on_same_port() {
+        let listener = TcpListener::bind("127.0.0.1:0").expect("initial bind");
+        let addr = listener.local_addr().expect("local addr");
+        let client = thread::spawn(move || {
+            let mut stream = TcpStream::connect(addr).expect("client connect");
+            let mut buf = [0u8; 1];
+            use std::io::Read;
+            let _ = stream.read(&mut buf);
+        });
+        let (accepted, _) = listener.accept().expect("accept");
+        drop(accepted);
+        client.join().expect("client join");
+        drop(listener);
+        let rebound = bind_listener(addr).expect("rebind over TIME_WAIT");
+        assert_eq!(rebound.local_addr().expect("rebound addr").port(), addr.port());
+    }
+
+    #[test]
+    fn refuses_port_with_active_listener() {
+        let active = TcpListener::bind("127.0.0.1:0").expect("active bind");
+        let addr = active.local_addr().expect("active addr");
+        assert!(bind_listener(addr).is_err());
     }
 }

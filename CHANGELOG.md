@@ -2,6 +2,15 @@
 
 All notable changes to Openbot Infinite are documented here.
 
+## [0.0.18] - 2027-01-02
+
+### Fixed
+
+- OpenCode free-limit recovery no longer gets stuck on the "move to another model" card. The host-spawned Infinite sidecar now starts in ACP mode, so it ignores unrelated OpenCode `service.json` hosts, and the control protocol is bumped to 3 so a stale detached sidecar from an older build is retired on launch.
+- WARP exit rotation no longer fails with port 40001 in use on Windows after the previous tunnel's connections linger in `TIME_WAIT`; the listener rebinds over `TIME_WAIT` while still refusing ports held by an active listener.
+- Sidecar watch-loop rotations now write the `rotation-ok` marker, so the host clears the provider usage-limit hold and resumes held turns.
+- Rebuilt the bundled sidecar binary and embedded Infinite plugin bundle.
+
 ## [0.0.17] - 2027-01-02
 
 ### Fixed

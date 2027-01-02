@@ -1986,7 +1986,7 @@ import { fileURLToPath as fileURLToPath2 } from "node:url";
 var CONTROL_HOST = "127.0.0.1";
 var CONTROL_PORT = 18130;
 var CONTROL = `http://${CONTROL_HOST}:${CONTROL_PORT}`;
-var CONTROL_PROTOCOL = 2;
+var CONTROL_PROTOCOL = 3;
 function tryAuth() {
   try {
     return controlHeaders();

@@ -8,7 +8,7 @@ import { controlHeaders } from "./control"
 const CONTROL_HOST = "127.0.0.1"
 const CONTROL_PORT = 18130
 const CONTROL = `http://${CONTROL_HOST}:${CONTROL_PORT}`
-const CONTROL_PROTOCOL = 2
+const CONTROL_PROTOCOL = 3
 
 // The sidecar writes `control.token` before it binds the port, so a live sidecar always has one.
 // A missing file means the sidecar is not up yet; the empty header makes that request fail fast

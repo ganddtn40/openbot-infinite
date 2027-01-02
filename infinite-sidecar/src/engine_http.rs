@@ -323,6 +323,14 @@ pub(crate) fn record_watch_rotation(result: &Value) {
         .and_then(|m| m.as_str().map(ToOwned::to_owned))
         .unwrap_or_else(|| "AUTO".into());
     record_result(&mode, result);
+    // The host clears a free-limit hold when this marker changes (same file the plugin writes
+    // after its own rotations). Watch-loop rotations never go through the plugin, so write it here.
+    if result["stopped"].as_bool() != Some(true) && !eng::is_stopped() {
+        let marker = host::state_dir().join("rotation-ok");
+        if let Err(e) = std::fs::write(&marker, now_ms_u64().to_string()) {
+            eprintln!("rotation marker write failed: {e}");
+        }
+    }
 }
 
 /// Dashboard summary: limit timeline, latest recovery duration and per-exit success rates.
@@ -607,7 +615,7 @@ async fn status(state: &State) -> Value {
         "instanceId": instance_id(),
         // The server plugin requires this marker to recognise its own sidecar. A legacy
         // sidecar answers HTTP 200 without bearer auth and must be retired and replaced.
-        "controlProtocol": 2,
+        "controlProtocol": 3,
     })
 }
 
@@ -1186,6 +1194,20 @@ mod tests {
         assert_eq!(forever["message"], "Stopped continuous rotation and turned the option off.");
 
         eng::clear_stop();
+        host::set_host_paths(host::HostPaths::default());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn watch_rotation_writes_the_host_marker_only_on_success() {
+        let _guard = STATE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let dir = isolated_state_dir("watch-marker");
+        eng::clear_stop();
+        record_watch_rotation(&json!({ "ok": false, "ip": "" }));
+        assert!(!dir.join("rotation-ok").exists());
+        record_watch_rotation(&json!({ "ok": true, "ip": "" }));
+        let marker = std::fs::read_to_string(dir.join("rotation-ok")).expect("marker written");
+        assert!(marker.parse::<u64>().is_ok());
         host::set_host_paths(host::HostPaths::default());
         let _ = std::fs::remove_dir_all(&dir);
     }

@@ -48,7 +48,7 @@ const status = {
   stopped: false,
   stopGeneration: 0,
   instanceId: "sidecar-1",
-  controlProtocol: 2,
+  controlProtocol: 3,
 };
 
 const counts = { input: 10, output: 20, reasoning: 5, cacheRead: 1, cacheWrite: 2, total: 38 };

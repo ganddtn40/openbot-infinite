@@ -93,7 +93,7 @@ export interface InfiniteStatus {
   stopped: boolean;
   stopGeneration: number;
   instanceId: string;
-  controlProtocol: 2;
+  controlProtocol: 3;
 }
 
 export interface InfiniteTokenCounts {
@@ -338,7 +338,7 @@ export function isInfiniteStatus(value: unknown): value is InfiniteStatus {
     isBoolean(value.stopped) &&
     isCount(value.stopGeneration) &&
     isBoundedString(value.instanceId, ID_LIMIT) &&
-    value.controlProtocol === 2
+    value.controlProtocol === 3
   );
 }
 

@@ -108,7 +108,7 @@ export function createMockInfinite(): OpenBotDesktopApi["infinite"] {
     stopped,
     stopGeneration,
     instanceId: "mock-infinite",
-    controlProtocol: 2,
+    controlProtocol: 3,
   });
 
   const outcome = (text: string): InfiniteOutcome => {

@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.0.18",
+    "date": "2027-01-02",
+    "notices": [
+      "Openbot Infinite 0.0.18 fixes OpenCode free-limit recovery so the exit IP rotates and the held turn resumes on the same model."
+    ],
+    "groups": [
+      {
+        "type": "fixed",
+        "items": [
+          "The host-spawned Infinite sidecar now runs in ACP mode and older detached sidecars are retired on launch, so the limit recovery uses the right host and marker.",
+          "WARP exit rotation can rebind its proxy port after the previous tunnel leaves connections in TIME_WAIT.",
+          "Watch-loop rotations now notify the host so the usage-limit hold clears and the held turn continues."
+        ]
+      }
+    ]
+  },
+  {
     "version": "0.0.17",
     "date": "2027-01-02",
     "notices": [

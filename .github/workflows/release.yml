@@ -174,7 +174,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: "0.0.17"
+          VERSION: "0.0.18"
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_TYPE:-}"
@@ -187,7 +187,7 @@ jobs:
           if ! gh release view "$release_tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$release_tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
               --title "Openbot Infinite v$VERSION (unsigned)" \
-              --notes "Unsigned builds of Openbot Infinite $VERSION. This release restores the Infinite bar and settings panel styles in the main window, and the helper stylesheet used by the Dynamic Island, Agent Dock, Browser Dock and other overlay windows.
+              --notes "Unsigned builds of Openbot Infinite $VERSION. This release fixes OpenCode free-limit recovery so the exit IP rotates, the usage-limit hold clears, and the held turn resumes on the same model. It also retires stale detached sidecars on launch and lets WARP rebind its proxy port after TIME_WAIT.
           
           These artifacts are not code-signed or notarized. Windows SmartScreen and macOS Gatekeeper will warn on first launch.
           
